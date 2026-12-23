@@ -59,9 +59,21 @@ GitLab runs the tests, the format check and Android Lint on every push and merge
 
 ### Release
 
-Raise `versionCode` and `versionName` in `app/build.gradle.kts` and push to `main`. Then start the `release` job by hand in the pipeline. It builds and signs the app, creates the tag and publishes the APK in the [releases](https://gitlab.com/KazuAlex/m3-clock/-/releases). The App Bundle for the Play Store is in the files of the job.
+Push to `main`, wait for the tests to pass, then start one of these jobs by hand in the pipeline:
 
-The job needs a signing key, created only once:
+| Job | For | Example |
+|---|---|---|
+| `release-patch` | Fixes | 0.1.0 → 0.1.1 |
+| `release-minor` | New features | 0.1.0 → 0.2.0 |
+| `release-major` | A big change | 0.1.0 → 1.0.0 |
+
+It raises `versionCode` and `versionName`, commits them to `main`, builds and signs the app, creates the tag and publishes the APK in the [releases](https://gitlab.com/KazuAlex/m3-clock/-/releases). The App Bundle for the Play Store is in the files of the job. Run `git pull` afterwards to get the commit.
+
+A version that was never released is published as it is, whatever the job. This is the case of the first one, and of a release that failed after its commit: start it again from a new pipeline.
+
+The job has to be allowed to push: in Settings > CI/CD > Job token permissions, select "Allow Git push requests to the repository".
+
+It also needs a signing key, created only once:
 
 ```sh
 keytool -genkeypair -keystore m3-clock.jks -alias m3-clock -keyalg RSA -keysize 4096 -validity 10000

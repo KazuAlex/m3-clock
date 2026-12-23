@@ -47,56 +47,37 @@ test:
     reports:
       junit: app/build/test-results/testDebugUnitTest/TEST-*.xml
 
-# Builds and signs the version of app/build.gradle.kts, then publishes it with its tag.
-release:
+# Raises the version, commits it, then builds, signs and publishes the app with its tag.
+.release:
   extends: .gradle
   stage: release
+  # Never two at the same time.
+  resource_group: release
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: manual
       # So that the pipeline is green without a release.
       allow_failure: true
   script:
-    - |
-      if [ -z "$RELEASE_KEYSTORE" ] || [ -z "$RELEASE_KEYSTORE_PASSWORD" ]; then
-        echo "Set RELEASE_KEYSTORE and RELEASE_KEYSTORE_PASSWORD in the CI/CD variables. See README.md."
-        exit 1
-      fi
-    - VERSION=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
-    - API=$CI_API_V4_URL/projects/$CI_PROJECT_ID
-    - APK=m3-clock-$VERSION.apk
-    - |
-      if curl -fsS -o /dev/null -H "JOB-TOKEN: $CI_JOB_TOKEN" "$API/releases/v$VERSION"; then
-        echo "Version $VERSION is already released. Raise versionCode and versionName in app/build.gradle.kts."
-        exit 1
-      fi
-    - export RELEASE_KEYSTORE_FILE=$(mktemp)
-    - echo "$RELEASE_KEYSTORE" | base64 -d > "$RELEASE_KEYSTORE_FILE"
-    - ./gradlew lintRelease assembleRelease bundleRelease
-    - mkdir release
-    - cp app/build/outputs/apk/release/app-release.apk "release/$APK"
-    - cp app/build/outputs/bundle/release/app-release.aab "release/m3-clock-$VERSION.aab"
-    - cp app/build/outputs/mapping/release/mapping.txt release/
-    - 'curl -fsS -H "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "release/$APK" "$API/packages/generic/m3-clock/$VERSION/$APK"'
-    - |
-      curl -fsS -H "JOB-TOKEN: $CI_JOB_TOKEN" -H "Content-Type: application/json" "$API/releases" --data @- <<EOF
-      {
-        "name": "M3 Clock $VERSION",
-        "tag_name": "v$VERSION",
-        "ref": "$CI_COMMIT_SHA",
-        "description": "M3 Clock $VERSION, for Android 8.0 or later.",
-        "assets": {
-          "links": [{
-            "name": "$APK",
-            "url": "$API/packages/generic/m3-clock/$VERSION/$APK",
-            "direct_asset_path": "/m3-clock.apk",
-            "link_type": "package"
-          }]
-        }
-      }
-      EOF
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -qq -y git > /dev/null
+    - scripts/release.sh "$KIND"
   cache:
     policy: pull
   artifacts:
     expire_in: 3 months
     paths: [release]
+
+release-patch:
+  extends: .release
+  variables:
+    KIND: patch
+
+release-minor:
+  extends: .release
+  variables:
+    KIND: minor
+
+release-major:
+  extends: .release
+  variables:
+    KIND: major
