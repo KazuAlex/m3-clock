@@ -3,6 +3,9 @@ package io.gitlab.kazualex.m3clock.model
 import java.time.ZoneId
 import kotlinx.serialization.Serializable
 
+/** Also the color of the icon turned on in the manifest. */
+val DEFAULT_COLOR = ThemeColor.LightGreen
+
 /** Everything the app remembers. Screens, notifications and system alarms are all derived from it. */
 @Serializable
 data class AppState(
@@ -16,8 +19,11 @@ data class AppState(
     /** When the bedtime mode going on ends. Null when it is off: the app then leaves Do Not Disturb alone. */
     val bedtimeModeUntil: Long? = null,
     val look: Look = Look.System,
-    val color: ThemeColor = ThemeColor.LightGreen
+    val color: ThemeColor = DEFAULT_COLOR,
+    /** Whether the app's icon has the main color too. */
+    val matchIcon: Boolean = false
 ) {
+    val iconColor get() = if (matchIcon) color else DEFAULT_COLOR
     val ringingAlarm get() = active.firstOrNull { it.isRinging }
     val isRinging get() = ringingAlarm != null || timer.ringingSince != null
 

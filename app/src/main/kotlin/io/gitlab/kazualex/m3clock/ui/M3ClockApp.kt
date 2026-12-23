@@ -155,7 +155,9 @@ fun M3ClockApp(
 
                 Screen.Settings -> {
                     BackHandler { screen = Screen.Home }
-                    SettingsScreen(state.look, state.color, onChange, onBack = { screen = Screen.Home })
+                    SettingsScreen(state.look, state.color, state.matchIcon, onChange, onBack = {
+                        screen = Screen.Home
+                    })
                 }
 
                 is Screen.Edit -> EditAlarmScreen(

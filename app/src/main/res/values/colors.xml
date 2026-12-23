@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Colors needed before Compose starts. Keep in sync with ui/theme/ThemeColors.kt. -->
 <resources>
-    <color name="launcher_background">#CCEDA4</color>
-
     <!-- The light and dark launch screens, then the one that follows the phone. -->
     <color name="splash_light_background">#F9FAEF</color>
     <color name="splash_light_logo">#3E6A00</color>

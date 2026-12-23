@@ -217,6 +217,8 @@
     <string name="color_light_green">Vert clair</string>
     <string name="color_amber">Ambre</string>
     <string name="color_deep_orange">Orange foncé</string>
+    <string name="match_icon">Icône assortie à la couleur</string>
+    <string name="match_icon_text">Change quand vous quittez l\'application. Le raccourci de l\'écran d\'accueil peut bouger ou disparaître.</string>
     <string name="language">Langue</string>
     <string name="about_text">Open source. Material Design.\nFait pour votre temps.</string>
 

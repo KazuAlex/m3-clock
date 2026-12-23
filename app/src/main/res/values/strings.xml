@@ -213,6 +213,8 @@
     <string name="color_light_green">Light green</string>
     <string name="color_amber">Amber</string>
     <string name="color_deep_orange">Deep orange</string>
+    <string name="match_icon">App icon in this color</string>
+    <string name="match_icon_text">Changes when you leave the app. The home screen shortcut may move or disappear.</string>
     <string name="language">Language</string>
     <string name="about_text">Open source. Material design.\nMade for your time.</string>
 

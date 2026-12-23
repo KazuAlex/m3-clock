@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -57,6 +58,8 @@ import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
+import io.gitlab.kazualex.m3clock.ui.components.SwitchRow
+import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
@@ -67,6 +70,7 @@ import io.gitlab.kazualex.m3clock.ui.theme.seed
 fun SettingsScreen(
     look: Look,
     color: ThemeColor,
+    matchIcon: Boolean,
     onChange: (StateChange) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -114,7 +118,17 @@ fun SettingsScreen(
                 )
                 ColorPicker(color, onSelect = { onChange { _, _ -> copy(color = it) } })
             }
-            LanguageRow()
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                SwitchRow(
+                    icon = R.drawable.ic_palette,
+                    title = stringResource(R.string.match_icon),
+                    subtitle = stringResource(R.string.match_icon_text),
+                    checked = matchIcon,
+                    onChange = { onChange { _, _ -> copy(matchIcon = it) } },
+                    shape = groupShape(0, 2)
+                )
+                LanguageRow(groupShape(1, 2))
+            }
             About()
         }
     }
@@ -190,14 +204,14 @@ private fun Swatch(color: ThemeColor, isSelected: Boolean, onClick: () -> Unit, 
 private val LANGUAGES = mapOf("en" to "English", "fr" to "Français")
 
 @Composable
-private fun LanguageRow() {
+private fun LanguageRow(shape: Shape) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
     val current = LocalConfiguration.current.locales[0].language.takeIf { it in LANGUAGES } ?: LANGUAGES.keys.first()
     OptionRow(
         icon = R.drawable.ic_translate,
         title = stringResource(R.string.language),
         subtitle = LANGUAGES.getValue(current),
-        shape = RoundedCornerShape(16.dp),
+        shape = shape,
         modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer).clickable { isOpen = true }
     )
     if (isOpen) {
@@ -275,5 +289,5 @@ private const val LIGHT_SEED = 0.3f
 @PreviewLightDark
 @Composable
 private fun SettingsPreview() {
-    M3ClockTheme { SettingsScreen(Look.System, ThemeColor.LightGreen, onChange = {}, onBack = {}) }
+    M3ClockTheme { SettingsScreen(Look.System, ThemeColor.LightGreen, matchIcon = false, onChange = {}, onBack = {}) }
 }

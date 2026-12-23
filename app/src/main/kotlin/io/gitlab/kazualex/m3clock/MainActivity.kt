@@ -18,9 +18,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import io.gitlab.kazualex.m3clock.model.Look
+import io.gitlab.kazualex.m3clock.system.setLauncherIcon
 import io.gitlab.kazualex.m3clock.ui.M3ClockApp
 import io.gitlab.kazualex.m3clock.ui.Tab
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -57,6 +59,16 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         // Catches up with what changed outside: permissions, language, or a delayed alarm.
         clockApplication.scope.launch { clockApplication.repository.tick() }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (isChangingConfigurations) return
+        clockApplication.scope.launch {
+            val state = clockApplication.repository.states.first()
+            // Not while the alarm covers this screen: nothing must disturb it.
+            if (!state.isRinging) setLauncherIcon(clockApplication, state.iconColor)
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

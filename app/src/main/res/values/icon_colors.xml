@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app icon in each main color, from the design. The phone's theme picks light or dark. -->
+<resources>
+    <color name="icon_red_background">#FFDAD5</color>
+    <color name="icon_red_logo">#BB1614</color>
+    <color name="icon_red_hour_hand">#FFDAD5</color>
+    <color name="icon_red_minute_hand">#FFFFFF</color>
+
+    <color name="icon_pink_background">#FFD9DE</color>
+    <color name="icon_pink_logo">#BC004B</color>
+    <color name="icon_pink_hour_hand">#FFD9DE</color>
+    <color name="icon_pink_minute_hand">#FFFFFF</color>
+
+    <color name="icon_purple_background">#FFD6FE</color>
+    <color name="icon_purple_logo">#9A25AE</color>
+    <color name="icon_purple_hour_hand">#FFD6FE</color>
+    <color name="icon_purple_minute_hand">#FFFFFF</color>
+
+    <color name="icon_deep_purple_background">#EBDDFF</color>
+    <color name="icon_deep_purple_logo">#6F43C0</color>
+    <color name="icon_deep_purple_hour_hand">#EBDDFF</color>
+    <color name="icon_deep_purple_minute_hand">#FFFFFF</color>
+
+    <color name="icon_indigo_background">#DEE0FF</color>
+    <color name="icon_indigo_logo">#4355B9</color>
+    <color name="icon_indigo_hour_hand">#DEE0FF</color>
+    <color name="icon_indigo_minute_hand">#FFFFFF</color>
+
+    <color name="icon_blue_background">#D1E4FF</color>
+    <color name="icon_blue_logo">#0061A4</color>
+    <color name="icon_blue_hour_hand">#D1E4FF</color>
+    <color name="icon_blue_minute_hand">#FFFFFF</color>
+
+    <color name="icon_cyan_background">#A1EFFF</color>
+    <color name="icon_cyan_logo">#006876</color>
+    <color name="icon_cyan_hour_hand">#A1EFFF</color>
+    <color name="icon_cyan_minute_hand">#FFFFFF</color>
+
+    <color name="icon_teal_background">#9EF2E4</color>
+    <color name="icon_teal_logo">#006A60</color>
+    <color name="icon_teal_hour_hand">#9EF2E4</color>
+    <color name="icon_teal_minute_hand">#FFFFFF</color>
+
+    <color name="icon_green_background">#BCF0B4</color>
+    <color name="icon_green_logo">#006E1C</color>
+    <color name="icon_green_hour_hand">#BCF0B4</color>
+    <color name="icon_green_minute_hand">#FFFFFF</color>
+
+    <color name="icon_light_green_background">#CCEDA4</color>
+    <color name="icon_light_green_logo">#3E6A00</color>
+    <color name="icon_light_green_hour_hand">#CCEDA4</color>
+    <color name="icon_light_green_minute_hand">#FFFFFF</color>
+
+    <color name="icon_amber_background">#FFDF9E</color>
+    <color name="icon_amber_logo">#785900</color>
+    <color name="icon_amber_hour_hand">#FFDF9E</color>
+    <color name="icon_amber_minute_hand">#FFFFFF</color>
+
+    <color name="icon_deep_orange_background">#FFDBD1</color>
+    <color name="icon_deep_orange_logo">#B02F00</color>
+    <color name="icon_deep_orange_hour_hand">#FFDBD1</color>
+    <color name="icon_deep_orange_minute_hand">#FFFFFF</color>
+</resources>
