@@ -55,6 +55,24 @@ The code is in `app/src/main/kotlin/io/gitlab/kazualex/m3clock`:
 
 To add a language, translate `app/src/main/res/values/strings.xml` into a new `values-xx` folder, then add it to `LANGUAGES` in `SettingsScreen.kt`.
 
+GitLab runs the tests, the format check and Android Lint on every push and merge request.
+
+### Release
+
+Raise `versionCode` and `versionName` in `app/build.gradle.kts` and push to `main`. Then start the `release` job by hand in the pipeline. It builds and signs the app, creates the tag and publishes the APK in the [releases](https://gitlab.com/KazuAlex/m3-clock/-/releases). The App Bundle for the Play Store is in the files of the job.
+
+The job needs a signing key, created only once:
+
+```sh
+keytool -genkeypair -keystore m3-clock.jks -alias m3-clock -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 m3-clock.jks
+```
+
+Keep the file and its password somewhere safe: without them, the app can no longer be updated. Then add two variables in Settings > CI/CD > Variables, both masked and protected, with "Expand variable reference" off:
+
+- `RELEASE_KEYSTORE`: what the second command printed
+- `RELEASE_KEYSTORE_PASSWORD`: the password of the key
+
 Found a problem? [Open an issue](https://gitlab.com/KazuAlex/m3-clock/-/issues).
 
 ## License

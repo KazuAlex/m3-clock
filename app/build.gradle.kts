@@ -18,8 +18,22 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        // Only the release job of GitLab has the key. Everywhere else, F-Droid included, the release APK is unsigned.
+        val keystore = providers.environmentVariable("RELEASE_KEYSTORE_FILE").orNull
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
+                keyAlias = "m3-clock"
+                keyPassword = storePassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
