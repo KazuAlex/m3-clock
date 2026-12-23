@@ -77,7 +77,7 @@ It also needs a signing key, created only once:
 
 ```sh
 keytool -genkeypair -keystore m3-clock.jks -alias m3-clock -keyalg RSA -keysize 4096 -validity 10000
-base64 -w0 m3-clock.jks
+base64 -w0 m3-clock.jks; echo
 ```
 
 Keep the file and its password somewhere safe: without them, the app can no longer be updated. Then add two variables in Settings > CI/CD > Variables, both masked and protected, with "Expand variable reference" off:

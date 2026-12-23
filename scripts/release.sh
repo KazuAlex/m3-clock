@@ -34,6 +34,13 @@ next_version() {
 # Everything that can be refused is checked before the build, which takes minutes.
 [[ -n "${RELEASE_KEYSTORE:-}" && -n "${RELEASE_KEYSTORE_PASSWORD:-}" ]] ||
     fail "Set RELEASE_KEYSTORE and RELEASE_KEYSTORE_PASSWORD in the CI/CD variables. See README.md."
+RELEASE_KEYSTORE_FILE=$(mktemp)
+export RELEASE_KEYSTORE_FILE
+trap 'rm -f "$RELEASE_KEYSTORE_FILE"' EXIT
+base64 -d <<< "$RELEASE_KEYSTORE" > "$RELEASE_KEYSTORE_FILE" 2> /dev/null ||
+    fail "RELEASE_KEYSTORE is not valid base64. Was something else copied with it, like a final %?"
+keytool -list -keystore "$RELEASE_KEYSTORE_FILE" -storepass:env RELEASE_KEYSTORE_PASSWORD -alias m3-clock > /dev/null ||
+    fail "The key cannot be opened. Check RELEASE_KEYSTORE_PASSWORD, and that the key is named m3-clock."
 git config --global --add safe.directory "$CI_PROJECT_DIR"
 tip=$(git ls-remote "$REMOTE" "refs/heads/$CI_COMMIT_BRANCH" | cut -f1)
 [[ "$tip" == "$CI_COMMIT_SHA" ]] ||
@@ -63,10 +70,6 @@ commit=$(git rev-parse HEAD)
 echo "Releasing $version ($code) from $commit"
 
 # After the commit, because the APK contains the commit it was built from.
-RELEASE_KEYSTORE_FILE=$(mktemp)
-export RELEASE_KEYSTORE_FILE
-trap 'rm -f "$RELEASE_KEYSTORE_FILE"' EXIT
-base64 -d <<< "$RELEASE_KEYSTORE" > "$RELEASE_KEYSTORE_FILE"
 ./gradlew lintRelease assembleRelease bundleRelease
 
 apk="m3-clock-$version.apk"
