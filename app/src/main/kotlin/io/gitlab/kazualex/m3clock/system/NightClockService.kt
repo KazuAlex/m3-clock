@@ -1,6 +1,7 @@
 package io.gitlab.kazualex.m3clock.system
 
 import android.service.dreams.DreamService
+import android.text.format.DateFormat
 import android.view.View
 import android.widget.TextClock
 import android.widget.TextView
@@ -28,6 +29,11 @@ class NightClockService : DreamService() {
         isFullscreen = true
         isScreenBright = false
         setContentView(R.layout.night_clock)
+        findViewById<TextClock>(R.id.date).apply {
+            val format = DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEEdMMMM")
+            format12Hour = format
+            format24Hour = format
+        }
         scope = CoroutineScope(Dispatchers.Main)
         scope.launch { clockApplication.repository.states.collect(::show) }
         scope.launch { drift() }
