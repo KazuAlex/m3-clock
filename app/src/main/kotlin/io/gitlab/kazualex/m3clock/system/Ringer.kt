@@ -11,7 +11,6 @@ import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.model.SECOND
 import io.gitlab.kazualex.m3clock.model.Sound
-import io.gitlab.kazualex.m3clock.model.Tune
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -20,6 +19,7 @@ import kotlinx.coroutines.launch
 /** Makes the phone ring for the alarm or the timer that is due. */
 class Ringer(private val context: Context, private val scope: CoroutineScope) {
     private val player = AlertPlayer(context)
+    private val fallback = context.rawUri(R.raw.alarm_fallback)
     private var rise: Job? = null
 
     /** What rings, and since when. */
@@ -40,8 +40,9 @@ class Ringer(private val context: Context, private val scope: CoroutineScope) {
         if (alert.vibrates) player.vibrate(alert.buzz, isRepeated = true)
         val sound = alert.sound ?: return
         if (!alert.ringsInSilentMode && isPhoneSilent()) return
-        // The file of the user can be missing, on a new phone for example.
-        val sounds = listOf(sound, Sound.BuiltIn(Tune.Daybreak)).distinct().map { it.uri(context) }
+        // The sound can be missing, on a new phone for example.
+        val files = SoundFiles(context)
+        val sounds = files.sourcesOf(sound) + files.sourcesOf(Sound.Default) + fallback
         fun gain() = alert.gainAt(System.currentTimeMillis() - since)
         player.play(sounds, gain())
         if (!alert.isGradual) return
@@ -56,7 +57,7 @@ class Ringer(private val context: Context, private val scope: CoroutineScope) {
     private fun ringForTimer() {
         // The phone's sound can be missing, or unreadable until the phone is first unlocked.
         val chosen = RingtoneManager.getActualDefaultRingtoneUri(context, RingtoneManager.TYPE_ALARM)
-        player.play(listOfNotNull(chosen, context.rawUri(R.raw.sound_digital)), gain = 1f)
+        player.play(listOfNotNull(chosen, fallback), gain = 1f)
         player.vibrate(Buzz.Pulse, isRepeated = true)
     }
 

@@ -1,11 +1,13 @@
 package io.gitlab.kazualex.m3clock.ui.sound
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.clockApplication
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.Sound
-import io.gitlab.kazualex.m3clock.ui.nameRes
 
 val Alert.icon
     get() = when {
@@ -15,9 +17,16 @@ val Alert.icon
     }
 
 @Composable
+internal fun defaultPhoneSound(): Sound.Phone? {
+    val sounds = LocalContext.current.clockApplication.phoneSounds
+    return remember(sounds) { sounds.default }
+}
+
+@Composable
 fun soundName(sound: Sound?) = when (sound) {
     null -> stringResource(R.string.no_sound)
-    is Sound.BuiltIn -> stringResource(sound.tune.nameRes)
+    is Sound.Phone -> sound.name
+    Sound.Default -> defaultPhoneSound()?.name ?: stringResource(R.string.choose_sound)
     is Sound.File -> sound.name
 }
 

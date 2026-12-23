@@ -7,6 +7,8 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
@@ -30,26 +32,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.clockApplication
 import io.gitlab.kazualex.m3clock.model.Alert
-import io.gitlab.kazualex.m3clock.model.Mood
 import io.gitlab.kazualex.m3clock.model.Sound
-import io.gitlab.kazualex.m3clock.model.Tune
 import io.gitlab.kazualex.m3clock.system.SoundFiles
-import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
-import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The sounds of the app, a file of the user, or none. */
+/** The alarm sounds of the phone, a file of the user, or none. */
 @Composable
 internal fun SoundListScreen(
     alert: Alert,
@@ -112,32 +109,25 @@ internal fun SoundListScreen(
                 },
                 shape = groupShape(1, 2)
             )
-            Mood.entries.forEach { mood ->
-                GroupTitle(
-                    text = stringResource(mood.nameRes),
-                    modifier = Modifier
-                        .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp)
-                        .semantics { heading() }
-                )
-                val tunes = Tune.entries.filter { it.mood == mood }
-                tunes.forEachIndexed { index, tune ->
-                    val sound = Sound.BuiltIn(tune)
-                    val isPlaying = preview.playing == sound
-                    SoundRow(
-                        name = stringResource(tune.nameRes),
-                        isSelected = alert.sound == sound,
-                        onClick = {
-                            onChange(alert.copy(sound = sound))
-                            listen(sound)
-                        },
-                        shape = groupShape(index, tunes.size)
-                    ) {
-                        PlayButton(
-                            isPlaying = isPlaying,
-                            name = stringResource(tune.nameRes),
-                            onClick = { if (isPlaying) preview.stop() else listen(sound) }
-                        )
-                    }
+            Spacer(Modifier.height(14.dp))
+            val selected = if (alert.sound == Sound.Default) defaultPhoneSound() else alert.sound
+            val sounds = context.clockApplication.phoneSounds.all
+            sounds.forEachIndexed { index, sound ->
+                val isPlaying = preview.playing == sound
+                SoundRow(
+                    name = sound.name,
+                    isSelected = sound == selected,
+                    onClick = {
+                        onChange(alert.copy(sound = sound))
+                        listen(sound)
+                    },
+                    shape = groupShape(index, sounds.size)
+                ) {
+                    PlayButton(
+                        isPlaying = isPlaying,
+                        name = sound.name,
+                        onClick = { if (isPlaying) preview.stop() else listen(sound) }
+                    )
                 }
             }
         }

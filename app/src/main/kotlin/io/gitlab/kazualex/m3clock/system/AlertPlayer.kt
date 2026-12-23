@@ -14,10 +14,7 @@ import android.util.Log
 import androidx.annotation.RawRes
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
-import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Buzz
-import io.gitlab.kazualex.m3clock.model.Sound
-import io.gitlab.kazualex.m3clock.model.Tune
 import java.io.IOException
 
 /** Plays a sound in a loop, at the phone's alarm volume, and vibrates. */
@@ -116,24 +113,4 @@ private val Buzz.strengths
         Buzz.Strong -> intArrayOf(255, 0)
     }
 
-fun Sound.uri(context: Context): Uri = when (this) {
-    is Sound.BuiltIn -> context.rawUri(tune.rawRes)
-    is Sound.File -> SoundFiles(context).file(this).toUri()
-}
-
 internal fun Context.rawUri(@RawRes id: Int) = "android.resource://$packageName/$id".toUri()
-
-@get:RawRes
-private val Tune.rawRes
-    get() = when (this) {
-        Tune.Daybreak -> R.raw.sound_daybreak
-        Tune.Tide -> R.raw.sound_tide
-        Tune.Birdsong -> R.raw.sound_birdsong
-        Tune.MusicBox -> R.raw.sound_music_box
-        Tune.Marimba -> R.raw.sound_marimba
-        Tune.Piano -> R.raw.sound_piano
-        Tune.Pulse -> R.raw.sound_pulse
-        Tune.LiftOff -> R.raw.sound_lift_off
-        Tune.OldClock -> R.raw.sound_old_clock
-        Tune.Digital -> R.raw.sound_digital
-    }

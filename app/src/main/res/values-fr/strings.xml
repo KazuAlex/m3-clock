@@ -104,20 +104,6 @@
     <string name="mute_warning">Ni son ni vibration\u00a0: cette alarme ne vous réveillera pas.</string>
     <string name="play_sound">Écouter %1$s</string>
     <string name="stop_sound">Arrêter le son</string>
-    <string name="mood_gentle">Doux</string>
-    <string name="mood_melodic">Mélodique</string>
-    <string name="mood_energetic">Énergique</string>
-    <string name="mood_classic">Classique</string>
-    <string name="tune_daybreak">Aube</string>
-    <string name="tune_tide">Marée</string>
-    <string name="tune_birdsong">Chant d\'oiseaux</string>
-    <string name="tune_music_box">Boîte à musique</string>
-    <string name="tune_marimba">Marimba</string>
-    <string name="tune_piano">Piano</string>
-    <string name="tune_pulse">Pulsation</string>
-    <string name="tune_lift_off">Décollage</string>
-    <string name="tune_old_clock">Vieux réveil</string>
-    <string name="tune_digital">Numérique</string>
 
     <!-- Challenge -->
     <string name="challenge">Défi</string>

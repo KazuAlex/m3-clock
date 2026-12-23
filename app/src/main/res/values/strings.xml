@@ -102,20 +102,6 @@
     <string name="mute_warning">No sound and no vibration: this alarm will not wake you.</string>
     <string name="play_sound">Play %1$s</string>
     <string name="stop_sound">Stop the sound</string>
-    <string name="mood_gentle">Gentle</string>
-    <string name="mood_melodic">Melodic</string>
-    <string name="mood_energetic">Energetic</string>
-    <string name="mood_classic">Classic</string>
-    <string name="tune_daybreak">Daybreak</string>
-    <string name="tune_tide">Tide</string>
-    <string name="tune_birdsong">Birdsong</string>
-    <string name="tune_music_box">Music box</string>
-    <string name="tune_marimba">Marimba</string>
-    <string name="tune_piano">Piano</string>
-    <string name="tune_pulse">Pulse</string>
-    <string name="tune_lift_off">Lift-off</string>
-    <string name="tune_old_clock">Old clock</string>
-    <string name="tune_digital">Digital</string>
 
     <!-- Challenge -->
     <string name="challenge">Challenge</string>

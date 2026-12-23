@@ -9,7 +9,6 @@ import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.Sound
-import io.gitlab.kazualex.m3clock.model.Tune
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -45,10 +44,17 @@ class AppStateStoreTest {
     }
 
     @Test
+    fun soundsTheAppNoLongerHas_doNotLoseTheAlarms() = runTest {
+        val saved = """{"alarms":[{"id":1,"hour":6,"alert":{"sound":{"type":"tune","tune":"Piano"},"volume":45}}]}"""
+        val alarm = AppStateSerializer.readFrom(saved.byteInputStream()).alarms.single()
+        assertEquals(Alarm(id = 1, hour = 6, alert = Alert(Sound.Default, volume = 45)), alarm)
+    }
+
+    @Test
     fun sounds_areSaved() = runTest {
         val alerts = listOf(
             Alert(sound = null, stopAfterMinutes = null),
-            Alert(sound = Sound.BuiltIn(Tune.Piano), volume = 45),
+            Alert(sound = Sound.Phone("content://media/internal/audio/media/12", "Neon"), volume = 45),
             Alert(sound = Sound.File("1234", "My song"), buzz = Buzz.Strong)
         )
         val state = AppState(alerts.mapIndexed { index, alert -> Alarm(id = index + 1, alert = alert) })

@@ -15,8 +15,7 @@ import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Buzz
-import io.gitlab.kazualex.m3clock.model.Sound
-import io.gitlab.kazualex.m3clock.model.Tune
+import io.gitlab.kazualex.m3clock.system.FakePhoneSounds
 import io.gitlab.kazualex.m3clock.ui.AppRobot
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -32,7 +31,10 @@ class AlertScreenTest {
     val rule = createComposeRule()
 
     @Before
-    fun setUp() = ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(1_000, 0) }
+    fun setUp() {
+        FakePhoneSounds.install()
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(1_000, 0) }
+    }
 
     @After
     fun tearDown() = ShadowMediaPlayer.resetStaticState()
@@ -48,8 +50,8 @@ class AlertScreenTest {
     @Test
     fun soundVolumeAndVibration_areSavedWithTheAlarm() {
         val app = openSoundOf(Alert())
-        app.click("Daybreak")
-        app.scrollAndClick("Piano")
+        app.click("Argon")
+        app.scrollAndClick("Neon")
         app.click(R.string.back)
         rule.onNodeWithContentDescription("Volume").performSemanticsAction(SemanticsActions.SetProgress) { it(42f) }
         app.scrollAndClick("15 s")
@@ -57,11 +59,11 @@ class AlertScreenTest {
         app.scrollAndClick("Ring in silent mode")
         app.scrollAndClick("Never")
         app.click(R.string.back)
-        rule.onNodeWithText("Piano, 40%, gradual").assertExists()
+        rule.onNodeWithText("Neon, 40%, gradual").assertExists()
         app.click(R.string.save)
 
         val expected = Alert(
-            sound = Sound.BuiltIn(Tune.Piano),
+            sound = FakePhoneSounds.sound("Neon"),
             volume = 40,
             riseSeconds = 15,
             buzz = Buzz.Heartbeat,
@@ -85,24 +87,24 @@ class AlertScreenTest {
     @Test
     fun sound_isHeardWithoutBeingChosen() {
         val app = openSoundOf(Alert())
-        app.click("Daybreak")
-        app.scrollAndClick("Play Marimba")
+        app.click("Argon")
+        app.scrollAndClick("Play Carbon")
         rule.onNodeWithContentDescription("Stop the sound").assertExists()
         app.click("Stop the sound")
         rule.onNodeWithContentDescription("Stop the sound").assertDoesNotExist()
-        app.button("Daybreak").assertIsSelected()
+        app.button("Argon").assertIsSelected()
     }
 
     @Test
     fun sound_stopsByItselfAndWhenLeaving() {
         val app = openSoundOf(Alert())
-        app.click("Play Daybreak")
+        app.click("Play Argon")
         rule.onNodeWithContentDescription("Stop the sound").assertExists()
         rule.mainClock.advanceTimeBy(11_000)
         rule.onNodeWithContentDescription("Stop the sound").assertDoesNotExist()
 
-        app.click("Play Daybreak")
-        app.click("Daybreak")
+        app.click("Play Argon")
+        app.click("Argon")
         rule.onNodeWithContentDescription("Stop the sound").assertDoesNotExist()
     }
 

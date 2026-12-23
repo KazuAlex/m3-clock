@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3clock.system.FakePhoneSounds
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -23,6 +24,8 @@ class MainActivityTest {
 
     @Before
     fun waitForSplashToFinish() {
+        // The activity still copies sounds after the test, when the simulated phone has closed its own list.
+        FakePhoneSounds.install()
         // The launch screen appears once the saved state is read.
         rule.waitUntil(5_000) {
             rule.onAllNodesWithText(string(R.string.app_tagline)).fetchSemanticsNodes().isNotEmpty()

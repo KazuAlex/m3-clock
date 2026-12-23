@@ -10,6 +10,7 @@ import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.data.createAppStateStore
 import io.gitlab.kazualex.m3clock.model.CityCatalog
 import io.gitlab.kazualex.m3clock.system.AndroidClockSystem
+import io.gitlab.kazualex.m3clock.system.PhoneSounds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,6 +27,8 @@ class M3ClockApplication :
     }
 
     val cityCatalog by lazy { resources.openRawResource(R.raw.cities).bufferedReader().useLines(::CityCatalog) }
+
+    val phoneSounds by lazy { PhoneSounds(this) }
 
     /** Starts the QR code scanner faster, by looking for the back camera only. */
     override fun getCameraXConfig(): CameraXConfig = CameraXConfig.Builder

@@ -41,12 +41,7 @@ class MainActivity : AppCompatActivity() {
         }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (savedInstanceState == null) {
-            readIntent()
-            clockApplication.scope.launch(Dispatchers.IO) {
-                SoundFiles(clockApplication).clean(repository.states.first(), System.currentTimeMillis())
-            }
-        }
+        if (savedInstanceState == null) readIntent()
         showRingingAlarm()
         applyLookToSplash()
         setContent {
@@ -71,8 +66,9 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         if (isChangingConfigurations) return
-        clockApplication.scope.launch {
+        clockApplication.scope.launch(Dispatchers.IO) {
             val state = clockApplication.repository.states.first()
+            SoundFiles(clockApplication).update(state, System.currentTimeMillis())
             // Not while the alarm covers this screen: nothing must disturb it.
             if (!state.isRinging) setLauncherIcon(clockApplication, state.iconColor)
         }

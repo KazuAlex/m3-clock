@@ -6,6 +6,7 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Vibrator
 import androidx.core.content.getSystemService
+import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
@@ -15,7 +16,6 @@ import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Sound
-import io.gitlab.kazualex.m3clock.model.Tune
 import java.io.IOException
 import kotlinx.coroutines.test.TestScope
 import org.junit.After
@@ -34,11 +34,13 @@ class RingerTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val vibrator = shadowOf(context.getSystemService<Vibrator>())
     private val ringer = Ringer(context, TestScope())
-    private val sources = mutableListOf<DataSource>()
     private val players = mutableListOf<MediaPlayer>()
+    private val neon = FakePhoneSounds.sound("Neon")
+    private val argon = FakePhoneSounds.sound("Argon")
 
     @Before
     fun setUp() {
+        FakePhoneSounds.install()
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(1_000, 0) }
         ShadowMediaPlayer.setCreateListener { player, _ -> players += player }
     }
@@ -46,7 +48,9 @@ class RingerTest {
     @After
     fun tearDown() = ShadowMediaPlayer.resetStaticState()
 
-    private fun sourceOf(sound: Sound) = DataSource.toDataSource(context, sound.uri(context))
+    private fun sourceOf(sound: Sound.Phone) = DataSource.toDataSource(context, sound.uri.toUri())
+
+    private val fallback get() = DataSource.toDataSource(context, context.rawUri(R.raw.alarm_fallback))
 
     private fun ringing(alert: Alert, id: Int = 1, since: Long = System.currentTimeMillis()) =
         AppState().ring(Alarm(id, alert = alert), since)
@@ -55,8 +59,8 @@ class RingerTest {
 
     @Test
     fun alarm_playsItsSoundAndVibrates() {
-        ringer.follow(ringing(Alert(Sound.BuiltIn(Tune.Piano), volume = 100, isGradual = false, buzz = Buzz.Strong)))
-        assertEquals(sourceOf(Sound.BuiltIn(Tune.Piano)), playing)
+        ringer.follow(ringing(Alert(neon, volume = 100, isGradual = false, buzz = Buzz.Strong)))
+        assertEquals(sourceOf(neon), playing)
         assertEquals(1f, shadowOf(players.single()).leftVolume, 0.001f)
         assertTrue(players.single().isLooping)
         assertEquals(listOf(850L, 150L), vibrator.pattern.toList())
@@ -71,8 +75,8 @@ class RingerTest {
         val state = ringing(Alert())
         repeat(3) { ringer.follow(state) }
         assertEquals(1, players.size)
-        ringer.follow(ringing(Alert(Sound.BuiltIn(Tune.Tide)), id = 2))
-        assertEquals(sourceOf(Sound.BuiltIn(Tune.Tide)), playing)
+        ringer.follow(ringing(Alert(argon), id = 2))
+        assertEquals(sourceOf(argon), playing)
     }
 
     @Test
@@ -84,10 +88,15 @@ class RingerTest {
 
     @Test
     fun missingFile_isReplaced() {
-        val file = Sound.File("gone", "My song")
-        ShadowMediaPlayer.addException(sourceOf(file), IOException("missing"))
-        ringer.follow(ringing(Alert(file)))
-        assertEquals(sourceOf(Sound.BuiltIn(Tune.Daybreak)), playing)
+        ringer.follow(ringing(Alert(Sound.File("gone", "My song"))))
+        assertEquals("by the default sound", sourceOf(argon), playing)
+    }
+
+    @Test
+    fun unreadableSounds_areReplacedByTheOneOfTheApp() {
+        listOf(neon, argon).forEach { ShadowMediaPlayer.addException(sourceOf(it), IOException("locked")) }
+        ringer.follow(ringing(Alert(neon)))
+        assertEquals(fallback, playing)
     }
 
     @Test
@@ -126,7 +135,7 @@ class RingerTest {
     @Test
     fun timer_soundsEvenWithoutAPhoneSound() {
         ringer.follow(AppState(timer = CountdownTimer(phase = CountdownTimer.Phase.Done, ringingSince = 1)))
-        assertEquals(DataSource.toDataSource(context, context.rawUri(R.raw.sound_digital)), playing)
+        assertEquals(fallback, playing)
         assertTrue(vibrator.isVibrating)
     }
 }

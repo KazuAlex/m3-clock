@@ -7,11 +7,13 @@ import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.Serializer
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import io.gitlab.kazualex.m3clock.model.AppState
+import io.gitlab.kazualex.m3clock.model.Sound
 import java.io.InputStream
 import java.io.OutputStream
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.modules.SerializersModule
 
 /** Kept in device-protected storage, so that alarms still ring after a restart, before the first unlock. */
 fun createAppStateStore(context: Context, scope: CoroutineScope): DataStore<AppState> {
@@ -26,7 +28,13 @@ fun createAppStateStore(context: Context, scope: CoroutineScope): DataStore<AppS
 }
 
 internal object AppStateSerializer : Serializer<AppState> {
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        serializersModule = SerializersModule {
+            // The app used to have its own sounds. Without this, nothing at all could be read.
+            polymorphicDefaultDeserializer(Sound::class) { Sound.Default.serializer() }
+        }
+    }
 
     override val defaultValue = AppState()
 

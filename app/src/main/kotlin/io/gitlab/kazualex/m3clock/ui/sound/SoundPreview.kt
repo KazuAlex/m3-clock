@@ -15,7 +15,7 @@ import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.model.Sound
 import io.gitlab.kazualex.m3clock.system.AlertPlayer
-import io.gitlab.kazualex.m3clock.system.uri
+import io.gitlab.kazualex.m3clock.system.SoundFiles
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -41,7 +41,7 @@ class SoundPreview(private val context: Context, private val scope: CoroutineSco
         this.alert = alert
         playing = sound
         startedAt = System.currentTimeMillis()
-        player.play(listOf(sound.uri(context)), gain())
+        player.play(SoundFiles(context).sourcesOf(sound), gain())
         job = scope.launch {
             repeat((LENGTH / STEP).toInt()) {
                 delay(STEP)

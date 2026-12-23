@@ -38,7 +38,7 @@ class SoundFilesTest {
     fun file_isCopiedWhereItCanBeReadBeforeTheFirstUnlock() {
         val sound = files.import(phoneFile("audio"))!!
         assertEquals("My song", sound.name)
-        val copy = files.file(sound)
+        val copy = files.copyOf(sound)
         assertEquals("audio", copy.readText())
         assertTrue(copy.startsWith(context.createDeviceProtectedStorageContext().dataDir))
     }
@@ -46,7 +46,23 @@ class SoundFilesTest {
     @Test
     fun fileWithoutSound_isRefused() {
         assertNull(files.import(phoneFile("a picture")))
-        assertEquals(0, files.file(Sound.File("any", "")).parentFile!!.listFiles()!!.size)
+        assertEquals(0, files.copyOf(Sound.File("any", "")).parentFile!!.listFiles()!!.size)
+    }
+
+    @Test
+    fun phoneSounds_areCopied() {
+        FakePhoneSounds.install()
+        val neon = FakePhoneSounds.sound("Neon")
+        val argon = FakePhoneSounds.sound("Argon")
+        listOf(neon, argon).forEach {
+            shadowOf(context.contentResolver).registerInputStream(it.uri.toUri(), it.name.byteInputStream())
+        }
+        assertEquals(listOf(neon.uri.toUri()), files.sourcesOf(neon))
+
+        files.update(AppState(listOf(Alarm(1, alert = Alert(neon)))), System.currentTimeMillis())
+        assertEquals("Neon", files.copyOf(neon).readText())
+        assertEquals(listOf(files.copyOf(neon).toUri(), neon.uri.toUri()), files.sourcesOf(neon))
+        assertEquals("the first one, for lack of a choice", "Argon", files.copyOf(Sound.Default).readText())
     }
 
     @Test
@@ -55,11 +71,11 @@ class SoundFilesTest {
         val unused = files.import(phoneFile("audio"))!!
         val state = AppState(listOf(Alarm(1, alert = Alert(used))))
         val now = System.currentTimeMillis()
-        files.clean(state, now)
-        assertTrue("it may be about to be saved", files.file(unused).exists())
-        files.clean(state, now + 2 * 24 * 3_600_000)
-        assertFalse(files.file(unused).exists())
-        assertTrue(files.file(used).exists())
+        files.update(state, now)
+        assertTrue("it may be about to be saved", files.copyOf(unused).exists())
+        files.update(state, now + 2 * 24 * 3_600_000)
+        assertFalse(files.copyOf(unused).exists())
+        assertTrue(files.copyOf(used).exists())
     }
 }
 

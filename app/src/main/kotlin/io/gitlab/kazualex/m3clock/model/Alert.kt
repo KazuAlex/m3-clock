@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class Alert(
     /** Null when the alarm makes no sound. */
-    val sound: Sound? = Sound.BuiltIn(Tune.Daybreak),
+    val sound: Sound? = Sound.Default,
     /** In percent of the phone's own alarm volume. */
     val volume: Int = 70,
     val isGradual: Boolean = true,
@@ -42,31 +42,21 @@ data class Alert(
 
 @Serializable
 sealed interface Sound {
+    /** The alarm sound of the phone's settings. */
     @Serializable
-    @SerialName("tune")
-    data class BuiltIn(val tune: Tune) : Sound
+    @SerialName("default")
+    data object Default : Sound
+
+    /** One of the alarm sounds that come with the phone. */
+    @Serializable
+    @SerialName("phone")
+    data class Phone(val uri: String, val name: String) : Sound
 
     /** An audio file of the user, copied into the app under this [id]. */
     @Serializable
     @SerialName("file")
     data class File(val id: String, val name: String) : Sound
 }
-
-/** The sounds that come with the app, made by tools/make_sounds.py. */
-enum class Tune(val mood: Mood) {
-    Daybreak(Mood.Gentle),
-    Tide(Mood.Gentle),
-    Birdsong(Mood.Gentle),
-    MusicBox(Mood.Melodic),
-    Marimba(Mood.Melodic),
-    Piano(Mood.Melodic),
-    Pulse(Mood.Energetic),
-    LiftOff(Mood.Energetic),
-    OldClock(Mood.Classic),
-    Digital(Mood.Classic)
-}
-
-enum class Mood { Gentle, Melodic, Energetic, Classic }
 
 /** How the phone vibrates. */
 enum class Buzz { Soft, Pulse, Heartbeat, Strong }
