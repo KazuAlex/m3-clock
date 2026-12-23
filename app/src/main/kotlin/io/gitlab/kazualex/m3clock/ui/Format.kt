@@ -1,0 +1,80 @@
+package io.gitlab.kazualex.m3clock.ui
+
+import android.content.Context
+import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.model.Alarm
+import io.gitlab.kazualex.m3clock.model.City
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
+
+private const val MINUTE = 60_000L
+private const val HOUR_MINUTES = 60
+private const val DAY_MINUTES = 24 * HOUR_MINUTES
+
+/** Digits, the same in every language. */
+private fun twoDigits(value: Number) = value.toString().padStart(2, '0')
+
+/** "06:45", from minutes after midnight. */
+fun formatTime(minutes: Int) = "${twoDigits(minutes / HOUR_MINUTES)}:${twoDigits(minutes % HOUR_MINUTES)}"
+
+val Alarm.time get() = formatTime(hour * HOUR_MINUTES + minute)
+
+/** The phone's time at [millis]. */
+fun clockTime(millis: Long, zone: ZoneId = ZoneId.systemDefault()): String =
+    Instant.ofEpochMilli(millis).atZone(zone).run { formatTime(hour * HOUR_MINUTES + minute) }
+
+/** "8 h" or "7 h 30", from minutes. */
+fun formatDuration(minutes: Int) =
+    "${minutes / HOUR_MINUTES} h" + if (minutes % HOUR_MINUTES == 0) "" else " ${twoDigits(minutes % HOUR_MINUTES)}"
+
+/** "06:12" or "1:06:12". The last second counts until it is over. */
+fun formatCountdown(millis: Long): String {
+    val seconds = (millis + 999) / 1000
+    val hours = seconds / 3600
+    return (if (hours > 0) "$hours:" else "") + "${twoDigits(seconds / 60 % 60)}:${twoDigits(seconds % 60)}"
+}
+
+/** Minutes and seconds, then hundredths. */
+fun stopwatchParts(millis: Long) =
+    "${twoDigits(millis / MINUTE)}:${twoDigits(millis / 1000 % 60)}" to twoDigits(millis / 10 % 100)
+
+fun formatLap(millis: Long, separator: Char): String {
+    val (time, hundredths) = stopwatchParts(millis)
+    return "$time$separator$hundredths"
+}
+
+/** "8 h 12 min", rounded up to the minute. */
+fun Context.span(millis: Long): String {
+    val minutes = ((millis + MINUTE - 1) / MINUTE).coerceAtLeast(1).toInt()
+    val days = minutes / DAY_MINUTES
+    val hours = minutes % DAY_MINUTES / HOUR_MINUTES
+    return when {
+        days > 0 -> resources.getQuantityString(R.plurals.duration_days, days, days, hours)
+        hours > 0 -> getString(R.string.duration_hours, hours, minutes % HOUR_MINUTES)
+        else -> getString(R.string.duration_minutes, minutes)
+    }
+}
+
+fun Context.nameOf(alarm: Alarm): String = alarm.label.ifBlank { getString(R.string.tab_alarm) }
+
+fun Context.repeatText(days: Set<DayOfWeek>, locale: Locale): String {
+    val weekend = setOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)
+    return when (days) {
+        emptySet<DayOfWeek>() -> getString(R.string.repeat_once)
+        DayOfWeek.entries.toSet() -> getString(R.string.repeat_every_day)
+        DayOfWeek.entries.toSet() - weekend -> getString(R.string.repeat_weekdays)
+        weekend -> getString(R.string.repeat_weekends)
+        else -> days.sorted().joinToString { it.fullName(locale).take(3) }
+    }
+}
+
+fun DayOfWeek.fullName(locale: Locale) = getDisplayName(TextStyle.FULL_STANDALONE, locale).capitalized(locale)
+
+fun String.capitalized(locale: Locale) = replaceFirstChar { it.titlecase(locale) }
+
+fun City.hourAt(millis: Long) = Instant.ofEpochMilli(millis).atZone(ZoneId.of(zone)).hour
+
+fun isDaytime(hour: Int) = hour in 7..18

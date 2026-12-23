@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icons are separate views, because a widget can only recolor whole views. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="@string/open_clock"
+    tools:ignore="NestedWeights,UseCompoundDrawables">
+
+    <ImageView
+        android:id="@+id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_shape"
+        android:tint="@color/widget_surface" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:baselineAligned="false"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/city1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/icon1"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_light_mode"
+                        android:tint="@color/widget_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/name1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:layout_marginStart="6dp"
+                        android:maxLines="1"
+                        android:text="@string/city_montreal"
+                        android:textColor="@color/widget_on_surface_variant"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextClock
+                    android:id="@+id/time1"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:autoSizeMaxTextSize="32sp"
+                    android:autoSizeMinTextSize="12sp"
+                    android:autoSizeTextType="uniform"
+                    android:format12Hour="HH:mm"
+                    android:format24Hour="HH:mm"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:layout_weight="1"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on_surface"
+                    android:timeZone="America/Toronto" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/city2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/icon2"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_light_mode"
+                        android:tint="@color/widget_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/name2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:layout_marginStart="6dp"
+                        android:maxLines="1"
+                        android:text="@string/city_dakar"
+                        android:textColor="@color/widget_on_surface_variant"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextClock
+                    android:id="@+id/time2"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:autoSizeMaxTextSize="32sp"
+                    android:autoSizeMinTextSize="12sp"
+                    android:autoSizeTextType="uniform"
+                    android:format12Hour="HH:mm"
+                    android:format24Hour="HH:mm"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:layout_weight="1"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on_surface"
+                    android:timeZone="Africa/Dakar" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:baselineAligned="false"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/city3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/icon3"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_light_mode"
+                        android:tint="@color/widget_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/name3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:layout_marginStart="6dp"
+                        android:maxLines="1"
+                        android:text="@string/city_tokyo"
+                        android:textColor="@color/widget_on_surface_variant"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextClock
+                    android:id="@+id/time3"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:autoSizeMaxTextSize="32sp"
+                    android:autoSizeMinTextSize="12sp"
+                    android:autoSizeTextType="uniform"
+                    android:format12Hour="HH:mm"
+                    android:format24Hour="HH:mm"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:layout_weight="1"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on_surface"
+                    android:timeZone="Asia/Tokyo" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/city4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/icon4"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_light_mode"
+                        android:tint="@color/widget_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/name4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:layout_marginStart="6dp"
+                        android:maxLines="1"
+                        android:text="@string/city_noumea"
+                        android:textColor="@color/widget_on_surface_variant"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextClock
+                    android:id="@+id/time4"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:autoSizeMaxTextSize="32sp"
+                    android:autoSizeMinTextSize="12sp"
+                    android:autoSizeTextType="uniform"
+                    android:format12Hour="HH:mm"
+                    android:format24Hour="HH:mm"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:layout_weight="1"
+                    android:letterSpacing="0"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on_surface"
+                    android:timeZone="Pacific/Noumea" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

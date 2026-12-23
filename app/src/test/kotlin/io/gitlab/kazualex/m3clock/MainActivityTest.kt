@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -22,7 +23,10 @@ class MainActivityTest {
 
     @Before
     fun waitForSplashToFinish() {
-        rule.onNodeWithText(string(R.string.app_tagline)).assertExists()
+        // The launch screen appears once the saved state is read.
+        rule.waitUntil(5_000) {
+            rule.onAllNodesWithText(string(R.string.app_tagline)).fetchSemanticsNodes().isNotEmpty()
+        }
         rule.mainClock.advanceTimeBy(2_000)
     }
 
@@ -43,7 +47,7 @@ class MainActivityTest {
         rule.activityRule.scenario.recreate()
 
         tab(R.string.tab_timer).assertIsSelected()
-        rule.onNodeWithText(string(R.string.placeholder)).assertIsDisplayed()
+        rule.onNodeWithText(string(R.string.start)).assertIsDisplayed()
     }
 
     @Test

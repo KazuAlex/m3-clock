@@ -13,6 +13,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
+/** A change to the state, given the current time and time zone. */
+typealias StateChange = AppState.(now: Long, zone: ZoneId) -> AppState
+
 /** Holds the app's state, and keeps the phone's alarms, sounds and Do Not Disturb in line with it. */
 class ClockRepository(
     private val store: DataStore<AppState>,
@@ -29,7 +32,9 @@ class ClockRepository(
     /** Null until the saved state is read. */
     val latest: StateFlow<AppState?> = store.data.stateIn(scope, SharingStarted.Eagerly, null)
 
-    suspend fun update(change: AppState.(now: Long, zone: ZoneId) -> AppState) = mutex.withLock {
+    suspend fun update(change: StateChange) = update(isBoot = false, change)
+
+    private suspend fun update(isBoot: Boolean, change: StateChange) = mutex.withLock {
         val now = clock()
         val zone = zone()
         var wasBedtimeModeOn = false
@@ -41,7 +46,7 @@ class ClockRepository(
         }
         val isBedtimeModeOn = state.bedtimeModeUntil != null
         if (isBedtimeModeOn != wasBedtimeModeOn) system.setDoNotDisturb(isBedtimeModeOn)
-        system.apply(state, now, zone)
+        system.apply(state, now, zone, isBoot)
     }
 
     /** Makes everything that is due happen: alarms ring, timers end, reminders show. */
@@ -53,4 +58,7 @@ class ClockRepository(
             advanced.state
         }
     }
+
+    /** Puts everything back in place after the phone restarted or the app was updated. */
+    suspend fun restore() = update(isBoot = true) { now, _ -> restarted(now) }
 }

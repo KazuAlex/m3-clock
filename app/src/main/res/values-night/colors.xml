@@ -4,4 +4,13 @@
     <color name="splash_logo">#9ED75B</color>
     <color name="splash_logo_hour_hand">#344E16</color>
     <color name="splash_logo_minute_hand">#1E3700</color>
+
+    <!-- Widgets before they are filled in, for the previews. -->
+    <color name="widget_primary">#9ED75B</color>
+    <color name="widget_on_primary">#1E3700</color>
+    <color name="widget_primary_container">#344E16</color>
+    <color name="widget_on_primary_container">#CCEDA4</color>
+    <color name="widget_surface">#12140E</color>
+    <color name="widget_on_surface">#E2E3D8</color>
+    <color name="widget_on_surface_variant">#C5C8BA</color>
 </resources>

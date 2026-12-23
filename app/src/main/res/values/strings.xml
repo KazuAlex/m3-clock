@@ -3,13 +3,248 @@
     <string name="app_name" translatable="false">M3 Clock</string>
     <string name="app_tagline">Open source. Material design. Made for your time.</string>
 
+    <!-- Shared -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="settings">Settings</string>
+    <string name="delete_digit">Delete last digit</string>
+    <plurals name="duration_days">
+        <item quantity="one">%1$d day %2$d h</item>
+        <item quantity="other">%1$d days %2$d h</item>
+    </plurals>
+    <string name="duration_hours">%1$d h %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+
+    <!-- Tabs -->
     <string name="tab_alarm">Alarm</string>
     <string name="tab_world">World</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stopwatch</string>
     <string name="tab_bedtime">Bedtime</string>
-
     <string name="title_world">World clock</string>
+    <string name="title_stopwatch">Stopwatch</string>
 
-    <string name="placeholder">Coming soon</string>
+    <!-- Alarm list -->
+    <string name="next_alarm_in">Next alarm in %1$s</string>
+    <string name="no_upcoming_alarm">No upcoming alarms</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="edit_alarm_named">Edit %1$s, %2$s</string>
+    <string name="turn_on_alarm">Turn on %1$s</string>
+    <string name="alarm_set_for">Alarm set for %1$s from now</string>
+    <string name="alarm_deleted">Alarm deleted</string>
+    <string name="alarm_dismissed">Alarm dismissed</string>
+    <string name="rings_again_at">Rings again at %1$s</string>
+    <string name="repeat_once">Once</string>
+    <string name="repeat_every_day">Every day</string>
+    <string name="repeat_weekdays">Weekdays</string>
+    <string name="repeat_weekends">Weekends</string>
+
+    <!-- Missing permissions -->
+    <string name="allow">Allow</string>
+    <string name="notifications_off_title">Notifications are off</string>
+    <string name="notifications_off_text">Alarms ring, but cannot show on the screen.</string>
+    <string name="full_screen_off_title">Lock screen display is off</string>
+    <string name="full_screen_off_text">Alarms cannot open on the locked screen.</string>
+    <string name="exact_alarms_off_title">Exact alarms are off</string>
+    <string name="exact_alarms_off_text">Alarms may ring late.</string>
+
+    <!-- Alarm editor -->
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="new_alarm">New alarm</string>
+    <string name="close_without_saving">Close without saving</string>
+    <string name="delete_alarm">Delete alarm</string>
+    <string name="save">Save</string>
+    <string name="set_hour">Set hour, %1$s</string>
+    <string name="set_minutes">Set minutes, %1$s</string>
+    <plurals name="hours_value">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="minutes_value">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <string name="minute_less">One minute less</string>
+    <string name="minute_more">One minute more</string>
+    <string name="label">Label</string>
+    <string name="preview_alarm">Preview alarm</string>
+
+    <!-- Challenge -->
+    <string name="challenge">Challenge</string>
+    <string name="challenge_none">None</string>
+    <string name="challenge_none_text">Dismiss with one tap</string>
+    <string name="challenge_math">Math</string>
+    <string name="challenge_math_text">Solve sums to dismiss</string>
+    <string name="challenge_qr">QR code</string>
+    <string name="challenge_qr_text">Scan your saved code to dismiss</string>
+    <plurals name="sums_with_level">
+        <item quantity="one">%1$d sum, %2$s</item>
+        <item quantity="other">%1$d sums, %2$s</item>
+    </plurals>
+    <string name="difficulty">Difficulty</string>
+    <string name="level_easy">Easy</string>
+    <string name="level_medium">Medium</string>
+    <string name="level_hard">Hard</string>
+    <string name="example">Example</string>
+    <string name="number_of_sums">Number of sums</string>
+    <string name="fewer_sums">Fewer sums</string>
+    <string name="more_sums">More sums</string>
+    <string name="code_none">No code saved</string>
+    <string name="code_saved">Code saved</string>
+    <string name="code_scan">Scan code</string>
+    <string name="code_change">Change</string>
+    <string name="code_hint">Any QR code works, like the one on a shampoo bottle or a cereal box.</string>
+
+    <!-- Snooze -->
+    <string name="snooze">Snooze</string>
+    <string name="snooze_text">Postpone the alarm for a few minutes</string>
+    <string name="snooze_off">Off</string>
+    <string name="snooze_no_limit">%1$d min, no limit</string>
+    <plurals name="snooze_up_to">
+        <item quantity="one">%1$d min, up to %2$d time</item>
+        <item quantity="other">%1$d min, up to %2$d times</item>
+    </plurals>
+    <string name="snooze_duration">Duration (min)</string>
+    <string name="snooze_max_times">Maximum number of snoozes</string>
+    <string name="no_limit">No limit</string>
+
+    <!-- Ringing alarm -->
+    <string name="snooze_for">Snooze %1$d min</string>
+    <plurals name="snoozes_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <string name="dismiss">Dismiss</string>
+    <string name="solve_to_dismiss">Solve to dismiss</string>
+    <string name="scan_to_dismiss">Scan to dismiss</string>
+    <string name="are_you_awake">Are you awake?</string>
+    <string name="solve_this">Solve this to dismiss the alarm.</string>
+    <string name="wrong_answer">Not quite. Try again.</string>
+    <string name="right_answer">Correct. Next one.</string>
+    <string name="sum_progress">%1$d of %2$d</string>
+    <string name="check_answer">Check answer</string>
+
+    <!-- QR code scanner -->
+    <string name="scan_your_code">Scan your code</string>
+    <string name="scan_your_code_text">Point the camera at the QR code you saved.</string>
+    <string name="scan_wrong_code">This is not the code you saved.</string>
+    <string name="save_a_code">Save a code</string>
+    <string name="save_a_code_text">Point the camera at the QR code you want to use.</string>
+    <string name="cannot_scan">Can\'t scan? Solve sums</string>
+    <string name="flashlight">Flashlight</string>
+    <string name="camera_needed">The camera is needed to scan the code.</string>
+    <string name="allow_camera">Allow the camera</string>
+
+    <!-- World clock -->
+    <string name="local_time">Local time</string>
+    <string name="choose_cities">Choose cities</string>
+    <string name="cities">Cities</string>
+    <string name="same_time">Same time</string>
+    <string name="hours_ahead">+%1$s</string>
+    <string name="hours_behind">−%1$s</string>
+    <string name="offset_hours">%1$d h</string>
+    <string name="offset_tomorrow">%1$s, tomorrow</string>
+    <string name="offset_yesterday">%1$s, yesterday</string>
+    <string name="city_montreal">Montreal</string>
+    <string name="city_dakar">Dakar</string>
+    <string name="city_tokyo">Tokyo</string>
+    <string name="city_noumea">Nouméa</string>
+    <string name="city_paris">Paris</string>
+    <string name="city_london">London</string>
+    <string name="city_new_york">New York</string>
+    <string name="city_mumbai">Mumbai</string>
+    <string name="city_sydney">Sydney</string>
+    <string name="city_sao_paulo">São Paulo</string>
+
+    <!-- Timer -->
+    <string name="unit_hours">h</string>
+    <string name="unit_minutes">m</string>
+    <string name="unit_seconds">s</string>
+    <string name="preset_tea">Tea</string>
+    <string name="preset_pasta">Pasta</string>
+    <string name="preset_nap">Nap</string>
+    <string name="preset_with_minutes">%1$s %2$d min</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="restart">Restart</string>
+    <string name="reset_timer">Reset timer</string>
+    <string name="add_minute">Add one minute</string>
+    <string name="plus_minute" translatable="false">+1:00</string>
+    <string name="time_is_up">Time\'s up</string>
+    <string name="paused">Paused</string>
+    <string name="ends_at">Ends at %1$s</string>
+
+    <!-- Stopwatch -->
+    <string name="reset_stopwatch">Reset stopwatch</string>
+    <string name="lap">Lap</string>
+    <string name="lap_number">Lap %1$d</string>
+    <string name="fastest">Fastest</string>
+    <string name="slowest">Slowest</string>
+
+    <!-- Bedtime -->
+    <string name="of_sleep">of sleep</string>
+    <string name="wake_up">Wake up</string>
+    <string name="minutes_earlier">%1$s 15 minutes earlier</string>
+    <string name="minutes_later">%1$s 15 minutes later</string>
+    <string name="bedtime_reminder">Bedtime reminder</string>
+    <string name="bedtime_reminder_text">30 min before</string>
+    <string name="do_not_disturb">Do Not Disturb</string>
+    <string name="do_not_disturb_text">While you sleep</string>
+
+    <!-- Settings -->
+    <string name="preview">Preview</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="main_color">Main color</string>
+    <string name="main_color_text">The whole app adapts to the color you pick.</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_deep_purple">Deep purple</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_green">Green</string>
+    <string name="color_light_green">Light green</string>
+    <string name="color_amber">Amber</string>
+    <string name="color_deep_orange">Deep orange</string>
+    <string name="language">Language</string>
+    <string name="about_text">Open source. Material design.\nMade for your time.</string>
+
+    <!-- Notifications -->
+    <string name="channel_ringing">Alarms and timers</string>
+    <string name="channel_ongoing">Running timer and stopwatch</string>
+    <string name="channel_reminders">Bedtime and missed alarms</string>
+    <string name="missed_alarm">Missed alarm</string>
+    <string name="alarm_and_time">%1$s, %2$s</string>
+    <string name="stop">Stop</string>
+    <string name="reset">Reset</string>
+    <string name="add_one_min">+1 min</string>
+    <string name="running">Running</string>
+    <string name="bedtime_soon">Bedtime in 30 min</string>
+    <string name="bedtime_soon_text">%1$s of sleep, up at %2$s</string>
+    <string name="bedtime_start_now">Start now</string>
+    <string name="bedtime_skip">Skip tonight</string>
+    <string name="bedtime_on">Bedtime mode is on</string>
+    <string name="bedtime_on_text">Do Not Disturb until %1$s</string>
+    <string name="turn_off">Turn off</string>
+
+    <!-- Widgets and night clock -->
+    <string name="no_alarm">No alarm</string>
+    <string name="in_duration">in %1$s</string>
+    <string name="open_clock">Open the clock</string>
+    <string name="open_alarms">Open the alarms</string>
+    <string name="widget_large">Large clock</string>
+    <string name="widget_logo">Logo clock</string>
+    <string name="widget_stacked">Stacked clock</string>
+    <string name="widget_pill">Clock and date</string>
+    <string name="widget_dial">Dial clock</string>
+    <string name="widget_next_alarm">Next alarm</string>
+    <string name="widget_cities">World clock</string>
+    <string name="night_clock">Night clock</string>
 </resources>

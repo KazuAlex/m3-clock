@@ -1,0 +1,310 @@
+package io.gitlab.kazualex.m3clock.system
+
+import android.Manifest
+import android.app.Notification
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.SystemClock
+import android.view.View
+import android.widget.RemoteViews
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.app.NotificationChannelCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import io.gitlab.kazualex.m3clock.AlarmActivity
+import io.gitlab.kazualex.m3clock.MainActivity
+import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.model.ActiveAlarm
+import io.gitlab.kazualex.m3clock.model.Alarm
+import io.gitlab.kazualex.m3clock.model.AppState
+import io.gitlab.kazualex.m3clock.model.Bedtime
+import io.gitlab.kazualex.m3clock.model.ChallengeType
+import io.gitlab.kazualex.m3clock.model.CountdownTimer
+import io.gitlab.kazualex.m3clock.model.Stopwatch
+import io.gitlab.kazualex.m3clock.ui.Tab
+import io.gitlab.kazualex.m3clock.ui.clockTime
+import io.gitlab.kazualex.m3clock.ui.formatCountdown
+import io.gitlab.kazualex.m3clock.ui.formatDuration
+import io.gitlab.kazualex.m3clock.ui.formatTime
+import io.gitlab.kazualex.m3clock.ui.nameOf
+import io.gitlab.kazualex.m3clock.ui.nameRes
+import io.gitlab.kazualex.m3clock.ui.theme.lightScheme
+
+class ClockNotifications(private val app: Context) {
+    private val manager = NotificationManagerCompat.from(app)
+
+    /** Follows the language chosen in the app, which services and receivers ignore before Android 13. */
+    private val context get() = ContextCompat.getContextForLanguage(app)
+
+    /** Shows what [state] calls for and removes the rest. The alarm is left to [RingService]. */
+    fun show(state: AppState, now: Long) {
+        showTimer(state, now)
+        showOrCancel(STOPWATCH, stopwatch(state, now))
+        showOrCancel(BEDTIME_ON, state.bedtimeModeUntil?.let { bedtimeOn(state, it) })
+        val isNightSettled = state.bedtimeModeUntil != null || (state.bedtime.skippedUntil ?: 0) > now
+        if (isNightSettled) manager.cancel(BEDTIME_SOON)
+        if (state.ringingAlarm == null) manager.cancel(ALARM)
+    }
+
+    fun showTimer(state: AppState, now: Long) {
+        val isDone = state.timer.phase == CountdownTimer.Phase.Done
+        showOrCancel(TIMER, if (isDone) null else timer(state, now))
+        showOrCancel(TIMER_DONE, if (state.timer.ringingSince != null) timerDone(state) else null)
+    }
+
+    /** The notification that keeps [RingService] running. */
+    fun foreground(state: AppState, now: Long): Pair<Int, Notification>? {
+        val alarm = state.ringingAlarm
+        return when {
+            alarm != null -> ALARM to alarm(state, alarm, now)
+            state.timer.ringingSince != null -> TIMER_DONE to timerDone(state)
+            else -> timer(state, now)?.let { TIMER to it }
+        }
+    }
+
+    fun placeholder(): Pair<Int, Notification> = PLACEHOLDER to
+        builder(ONGOING_CHANNEL, AppState()).setContentTitle(context.getString(R.string.app_name)).build()
+
+    private fun alarm(state: AppState, active: ActiveAlarm, now: Long): Notification {
+        val id = active.alarm.id
+        val open = AlarmActivity.pendingIntent(app)
+        val builder = builder(RINGING_CHANNEL, state)
+            .setSmallIcon(R.drawable.ic_alarm_filled)
+            .setContentTitle(context.nameOf(active.alarm))
+            .setContentText(clockTime(now))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setOngoing(true)
+            .setContentIntent(open)
+            .setFullScreenIntent(open, true)
+        if (active.canSnooze) {
+            builder.addAction(0, context.getString(R.string.snooze), ClockAction.SnoozeAlarm.pendingIntent(app, id))
+        }
+        val stop = when (active.alarm.challenge.type) {
+            ChallengeType.None -> R.string.dismiss to ClockAction.DismissAlarm.pendingIntent(app, id)
+            ChallengeType.Math -> R.string.solve_to_dismiss to open
+            ChallengeType.Qr -> R.string.scan_to_dismiss to open
+        }
+        return builder.addAction(0, context.getString(stop.first), stop.second).build()
+    }
+
+    private fun timer(state: AppState, now: Long): Notification? {
+        val timer = state.timer
+        val isRunning = timer.phase == CountdownTimer.Phase.Running
+        if (!isRunning && timer.phase != CountdownTimer.Phase.Paused) return null
+        val left = timer.leftAt(now)
+        val title = context.getString(timer.nameRes)
+        val text = if (isRunning) {
+            context.getString(
+                R.string.ends_at,
+                clockTime(timer.endAt)
+            )
+        } else {
+            context.getString(R.string.paused)
+        }
+        val toggle = if (isRunning) R.string.pause else R.string.resume
+        return ongoing(
+            state,
+            Tab.Timer,
+            title,
+            text,
+            Count(left, isRunning, isDown = true, progress = left.toFloat() / timer.total)
+        )
+            .addAction(0, context.getString(toggle), ClockAction.ToggleTimer.pendingIntent(app))
+            .addAction(0, context.getString(R.string.add_one_min), ClockAction.AddTimerMinute.pendingIntent(app))
+            .addAction(0, context.getString(R.string.reset), ClockAction.ResetTimer.pendingIntent(app))
+            .build()
+    }
+
+    private fun timerDone(state: AppState) = builder(RINGING_CHANNEL, state)
+        .setSmallIcon(R.drawable.ic_alarm_filled)
+        .setSubText(context.getString(Tab.Timer.title))
+        .setContentTitle(context.getString(R.string.time_is_up))
+        .setContentText(context.getString(state.timer.nameRes))
+        .setCategory(NotificationCompat.CATEGORY_ALARM)
+        .setPriority(NotificationCompat.PRIORITY_MAX)
+        .setOngoing(true)
+        .setContentIntent(MainActivity.pendingIntent(app, Tab.Timer))
+        .addAction(0, context.getString(R.string.stop), ClockAction.ResetTimer.pendingIntent(app))
+        .addAction(0, context.getString(R.string.add_one_min), ClockAction.AddTimerMinute.pendingIntent(app))
+        .build()
+
+    private fun stopwatch(state: AppState, now: Long): Notification? {
+        val stopwatch = state.stopwatch
+        if (stopwatch == Stopwatch()) return null
+        val elapsed = stopwatch.elapsedAt(now)
+        val title = context.getString(R.string.lap_number, stopwatch.laps.size + 1)
+        val text = context.getString(if (stopwatch.isRunning) R.string.running else R.string.paused)
+        val builder = ongoing(state, Tab.Stopwatch, title, text, Count(elapsed, stopwatch.isRunning, isDown = false))
+        return if (stopwatch.isRunning) {
+            builder
+                .addAction(0, context.getString(R.string.pause), ClockAction.ToggleStopwatch.pendingIntent(app))
+                .addAction(0, context.getString(R.string.lap), ClockAction.AddLap.pendingIntent(app))
+        } else {
+            builder
+                .addAction(0, context.getString(R.string.resume), ClockAction.ToggleStopwatch.pendingIntent(app))
+                .addAction(0, context.getString(R.string.reset), ClockAction.ResetStopwatch.pendingIntent(app))
+        }.build()
+    }
+
+    fun showBedtimeSoon(bedtime: Bedtime) {
+        val text = context.getString(
+            R.string.bedtime_soon_text,
+            formatDuration(bedtime.duration),
+            formatTime(bedtime.wake)
+        )
+        val builder = bedtime(AppState())
+            .setContentTitle(context.getString(R.string.bedtime_soon))
+            .setContentText(text)
+            .setTimeoutAfter(Bedtime.REMINDER_MINUTES * 60_000L)
+            .setAutoCancel(true)
+        if (bedtime.doNotDisturb) {
+            builder
+                .addAction(
+                    0,
+                    context.getString(R.string.bedtime_start_now),
+                    ClockAction.StartBedtime.pendingIntent(app)
+                )
+                .addAction(0, context.getString(R.string.bedtime_skip), ClockAction.SkipBedtime.pendingIntent(app))
+        }
+        post(BEDTIME_SOON, builder.build())
+    }
+
+    private fun bedtimeOn(state: AppState, end: Long) = bedtime(state)
+        .setContentTitle(context.getString(R.string.bedtime_on))
+        .setContentText(context.getString(R.string.bedtime_on_text, clockTime(end)))
+        .setOngoing(true)
+        .setSilent(true)
+        .addAction(0, context.getString(R.string.turn_off), ClockAction.SkipBedtime.pendingIntent(app))
+        .build()
+
+    private fun bedtime(state: AppState) = builder(REMINDERS_CHANNEL, state)
+        .setSmallIcon(R.drawable.ic_bedtime_filled)
+        .setSubText(context.getString(Tab.Bedtime.title))
+        .setContentIntent(MainActivity.pendingIntent(app, Tab.Bedtime))
+
+    fun showMissed(alarm: Alarm) {
+        val text = context.getString(
+            R.string.alarm_and_time,
+            context.nameOf(alarm),
+            formatTime(alarm.hour * 60 + alarm.minute)
+        )
+        val notification = builder(REMINDERS_CHANNEL, AppState())
+            .setSmallIcon(R.drawable.ic_alarm_filled)
+            .setContentTitle(context.getString(R.string.missed_alarm))
+            .setContentText(text)
+            .setContentIntent(MainActivity.pendingIntent(app, Tab.Alarm))
+            .setAutoCancel(true)
+            .build()
+        post(FIRST_MISSED + alarm.id, notification)
+    }
+
+    private class Count(val millis: Long, val isRunning: Boolean, val isDown: Boolean, val progress: Float? = null)
+
+    /** A notification with the time in large digits, which Android keeps up to date by itself. */
+    private fun ongoing(
+        state: AppState,
+        tab: Tab,
+        title: String,
+        text: String,
+        count: Count
+    ): NotificationCompat.Builder {
+        fun views(withProgress: Boolean) = RemoteViews(app.packageName, R.layout.notification_count).apply {
+            setTextViewText(R.id.title, title)
+            setTextViewText(R.id.text, text)
+            setViewVisibility(R.id.chronometer, if (count.isRunning) View.VISIBLE else View.GONE)
+            setViewVisibility(R.id.time, if (count.isRunning) View.GONE else View.VISIBLE)
+            if (count.isRunning) {
+                val offset = if (count.isDown) count.millis else -count.millis
+                setChronometer(R.id.chronometer, SystemClock.elapsedRealtime() + offset, null, true)
+                setChronometerCountDown(R.id.chronometer, count.isDown)
+            } else {
+                setTextViewText(
+                    R.id.time,
+                    formatCountdown(
+                        if (count.isDown) {
+                            count.millis
+                        } else {
+                            count.millis / 1000 *
+                                1000
+                        }
+                    )
+                )
+            }
+            if (withProgress && count.progress != null) {
+                setViewVisibility(R.id.progress, View.VISIBLE)
+                setProgressBar(R.id.progress, PROGRESS_MAX, (count.progress * PROGRESS_MAX).toInt(), false)
+            }
+        }
+        return builder(ONGOING_CHANNEL, state)
+            .setSmallIcon(tab.selectedIcon)
+            .setSubText(context.getString(tab.title))
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(views(withProgress = false))
+            .setCustomBigContentView(views(withProgress = true))
+            .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
+            .setOngoing(true)
+            .setContentIntent(MainActivity.pendingIntent(app, tab))
+    }
+
+    private fun builder(channel: String, state: AppState): NotificationCompat.Builder {
+        createChannels()
+        return NotificationCompat.Builder(app, channel)
+            .setSmallIcon(R.drawable.ic_alarm_filled)
+            .setColor(state.color.lightScheme.primary.toArgb())
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+    }
+
+    /** Creating a channel again only updates its name, for when the language changed. */
+    private fun createChannels() {
+        fun channel(id: String, importance: Int, name: Int) =
+            NotificationChannelCompat.Builder(id, importance).setName(context.getString(name))
+        manager.createNotificationChannelsCompat(
+            listOf(
+                // Silent: RingPlayer plays the sound, so that it loops and stops with the alarm.
+                channel(RINGING_CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH, R.string.channel_ringing)
+                    .setSound(null, null).setVibrationEnabled(false).build(),
+                channel(ONGOING_CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW, R.string.channel_ongoing).build(),
+                channel(
+                    REMINDERS_CHANNEL,
+                    NotificationManagerCompat.IMPORTANCE_DEFAULT,
+                    R.string.channel_reminders
+                ).build()
+            )
+        )
+    }
+
+    private fun showOrCancel(id: Int, notification: Notification?) =
+        if (notification == null) manager.cancel(id) else post(id, notification)
+
+    private fun post(id: Int, notification: Notification) {
+        val isAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        if (isAllowed) manager.notify(id, notification)
+    }
+
+    companion object {
+        const val RINGING_CHANNEL = "ringing"
+        private const val ONGOING_CHANNEL = "ongoing"
+        private const val REMINDERS_CHANNEL = "reminders"
+
+        private const val PLACEHOLDER = 1
+        private const val ALARM = 2
+        private const val TIMER = 3
+        private const val TIMER_DONE = 4
+        private const val STOPWATCH = 5
+        private const val BEDTIME_SOON = 6
+        private const val BEDTIME_ON = 7
+        private const val FIRST_MISSED = 100
+
+        private const val PROGRESS_MAX = 1000
+    }
+}

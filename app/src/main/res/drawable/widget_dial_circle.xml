@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Large, because a clock widget only shrinks its images. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="400dp"
+    android:height="400dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56"
+    tools:ignore="VectorRaster">
+    <group
+        android:translateX="-26"
+        android:translateY="-26">
+        <path
+            android:fillColor="@color/widget_surface"
+            android:pathData="M26 54A28 28 0 1 1 82 54A28 28 0 1 1 26 54Z" />
+    </group>
+</vector>

@@ -43,6 +43,8 @@ android {
         warningsAsErrors = true
         // Depends on what was released today, so it would break the build at random.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+        // The layouts are only used by widgets, notifications and the night clock, where app:tint does nothing.
+        disable += "UseAppTint"
     }
 }
 

@@ -99,7 +99,7 @@ class ClockRepositoryTest {
         val doNotDisturb = mutableListOf<Boolean>()
         var allowed = true
 
-        override fun apply(state: AppState, now: Long, zone: ZoneId) {
+        override fun apply(state: AppState, now: Long, zone: ZoneId, isBoot: Boolean) {
             applied += state
         }
 

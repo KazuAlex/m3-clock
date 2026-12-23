@@ -1,0 +1,233 @@
+package io.gitlab.kazualex.m3clock.ui.alarm
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.contentColorFor
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
+import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.model.ActiveAlarm
+import io.gitlab.kazualex.m3clock.model.Alarm
+import io.gitlab.kazualex.m3clock.model.AppState
+import io.gitlab.kazualex.m3clock.model.Challenge
+import io.gitlab.kazualex.m3clock.model.ChallengeType
+import io.gitlab.kazualex.m3clock.ui.clockTime
+import io.gitlab.kazualex.m3clock.ui.components.currentMillis
+import io.gitlab.kazualex.m3clock.ui.icon
+import io.gitlab.kazualex.m3clock.ui.nameOf
+import io.gitlab.kazualex.m3clock.ui.nameRes
+import io.gitlab.kazualex.m3clock.ui.repeatText
+import io.gitlab.kazualex.m3clock.ui.span
+import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.time
+import java.time.DayOfWeek
+
+@Composable
+fun AlarmScreen(
+    state: AppState,
+    missingPermission: AlarmPermission?,
+    onFixPermission: (AlarmPermission) -> Unit,
+    onEdit: (Alarm) -> Unit,
+    onEnable: (Alarm, isEnabled: Boolean) -> Unit,
+    onDismissSnooze: (ActiveAlarm) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        val now = currentMillis()
+        Text(
+            text =
+                state.nextAlarmAt?.let { stringResource(R.string.next_alarm_in, LocalContext.current.span(it - now)) }
+                    ?: stringResource(R.string.no_upcoming_alarm),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        LazyColumn(
+            contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (missingPermission != null && state.alarms.isNotEmpty()) {
+                item(key = "permission") {
+                    PermissionCard(missingPermission, onFixPermission, Modifier.animateItem())
+                }
+            }
+            items(state.active.filter { !it.isRinging }, key = { "snoozed ${it.alarm.id}" }) {
+                SnoozedCard(it, onDismissSnooze, Modifier.animateItem())
+            }
+            items(state.alarms, key = { it.id }) { alarm ->
+                AlarmCard(
+                    alarm = alarm,
+                    onEdit = { onEdit(alarm) },
+                    onEnable = { onEnable(alarm, it) },
+                    modifier = Modifier.animateItem()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PermissionCard(
+    permission: AlarmPermission,
+    onFix: (AlarmPermission) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    ActionCard(
+        icon = R.drawable.ic_notifications,
+        title = stringResource(permission.title),
+        text = stringResource(permission.text),
+        action = stringResource(R.string.allow),
+        onAction = { onFix(permission) },
+        color = MaterialTheme.colorScheme.errorContainer,
+        buttonColor = MaterialTheme.colorScheme.error,
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun SnoozedCard(active: ActiveAlarm, onDismiss: (ActiveAlarm) -> Unit, modifier: Modifier = Modifier) {
+    ActionCard(
+        icon = R.drawable.ic_snooze,
+        title = LocalContext.current.nameOf(active.alarm),
+        text = stringResource(R.string.rings_again_at, clockTime(active.snoozedUntil ?: 0)),
+        action = stringResource(R.string.dismiss),
+        onAction = { onDismiss(active) },
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        buttonColor = MaterialTheme.colorScheme.tertiary,
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun ActionCard(
+    icon: Int,
+    title: String,
+    text: String,
+    action: String,
+    onAction: () -> Unit,
+    color: Color,
+    buttonColor: Color,
+    modifier: Modifier = Modifier
+) {
+    Surface(modifier, shape = RoundedCornerShape(28.dp), color = color) {
+        Row(
+            modifier = Modifier
+                .heightIn(min = 80.dp)
+                .padding(start = 24.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(painterResource(icon), null)
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(text, style = MaterialTheme.typography.bodyMedium)
+            }
+            Button(
+                onClick = onAction,
+                colors = ButtonDefaults.buttonColors(buttonColor, contentColorFor(buttonColor)),
+                contentPadding = PaddingValues(horizontal = 20.dp)
+            ) {
+                Text(action)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AlarmCard(alarm: Alarm, onEdit: () -> Unit, onEnable: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val name = context.nameOf(alarm)
+    val color by animateColorAsState(
+        MaterialTheme.colorScheme.run { if (alarm.enabled) primaryContainer else surfaceContainerHigh }
+    )
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(28.dp),
+        color = color,
+        contentColor = MaterialTheme.colorScheme.run { if (alarm.enabled) onPrimaryContainer else onSurfaceVariant }
+    ) {
+        val editLabel = stringResource(R.string.edit_alarm_named, name, alarm.time)
+        Row(
+            modifier = Modifier
+                .clickable(onClickLabel = editLabel, onClick = onEdit)
+                .padding(start = 24.dp, end = 20.dp, top = 16.dp, bottom = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                Text(alarm.time, style = MaterialTheme.typography.displayLarge, maxLines = 1)
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(
+                        text = context.repeatText(alarm.days, LocalConfiguration.current.locales[0]),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (alarm.challenge.type != ChallengeType.None) ChallengeLabel(alarm.challenge)
+                }
+            }
+            val switchLabel = stringResource(R.string.turn_on_alarm, name)
+            Switch(
+                checked = alarm.enabled,
+                onCheckedChange = onEnable,
+                modifier = Modifier.semantics { contentDescription = switchLabel }
+            )
+        }
+    }
+}
+
+@Composable
+private fun ChallengeLabel(challenge: Challenge) {
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(challenge.type.icon), null, Modifier.size(18.dp))
+        Text(stringResource(challenge.type.nameRes), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun AlarmPreview() {
+    val weekdays = DayOfWeek.entries.take(5).toSet()
+    val work = Alarm(1, 6, 45, "Work", weekdays, challenge = Challenge(ChallengeType.Math), nextAt = 1)
+    val run = Alarm(2, 8, 30, "Run", setOf(DayOfWeek.SATURDAY), enabled = false)
+    M3ClockTheme {
+        Surface {
+            AlarmScreen(
+                state = AppState(listOf(work, run), active = listOf(ActiveAlarm(work, 0, snoozedUntil = 1))),
+                missingPermission = AlarmPermission.Notifications,
+                onFixPermission = {},
+                onEdit = {},
+                onEnable = { _, _ -> },
+                onDismissSnooze = {}
+            )
+        }
+    }
+}

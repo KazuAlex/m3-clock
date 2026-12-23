@@ -7,8 +7,11 @@ import java.time.ZoneId
 
 /** What the app asks of the phone. */
 interface ClockSystem {
-    /** Brings the planned wake-ups, the sounds, the notifications and the widgets in line with [state]. */
-    fun apply(state: AppState, now: Long, zone: ZoneId)
+    /**
+     * Brings the planned wake-ups, the sounds, the notifications and the widgets in line with [state].
+     * With [isBoot], no service starts: Android would mute it. The planned wake-ups start it instead.
+     */
+    fun apply(state: AppState, now: Long, zone: ZoneId, isBoot: Boolean)
 
     fun notifyMissed(alarm: Alarm)
 

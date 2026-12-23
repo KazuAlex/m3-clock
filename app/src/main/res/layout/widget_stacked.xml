@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="@string/open_clock">
+
+    <ImageView
+        android:id="@+id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_shape"
+        android:tint="@color/widget_surface" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextClock
+            android:id="@+id/hours"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:autoSizeMaxTextSize="200sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeTextType="uniform"
+            android:format12Hour="HH"
+            android:format24Hour="HH"
+            android:gravity="bottom|center_horizontal"
+            android:includeFontPadding="false"
+            android:layout_weight="1"
+            android:letterSpacing="-0.03"
+            android:maxLines="1"
+            android:textColor="@color/widget_primary" />
+
+        <TextClock
+            android:id="@+id/minutes"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:autoSizeMaxTextSize="200sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeTextType="uniform"
+            android:format12Hour="mm"
+            android:format24Hour="mm"
+            android:gravity="top|center_horizontal"
+            android:includeFontPadding="false"
+            android:layout_weight="1"
+            android:letterSpacing="-0.03"
+            android:maxLines="1"
+            android:textColor="@color/widget_on_surface" />
+    </LinearLayout>
+</FrameLayout>

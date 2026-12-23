@@ -21,8 +21,13 @@ data class AppState(
     val ringingAlarm get() = active.firstOrNull { it.isRinging }
     val isRinging get() = ringingAlarm != null || timer.ringingSince != null
 
-    /** When the next alarm rings, whether scheduled or snoozed. */
-    val nextAlarmAt get() = (alarms.mapNotNull { it.nextAt } + active.mapNotNull { it.snoozedUntil }).minOrNull()
+    /** The next alarm to ring, whether scheduled or snoozed, and when. */
+    val nextAlarm: Pair<Long, Alarm>? get() {
+        val scheduled = alarms.mapNotNull { alarm -> alarm.nextAt?.let { it to alarm } }
+        val snoozed = active.mapNotNull { item -> item.snoozedUntil?.let { it to item.alarm } }
+        return (scheduled + snoozed).minByOrNull { it.first }
+    }
+    val nextAlarmAt get() = nextAlarm?.first
 
     fun saveAlarm(alarm: Alarm, now: Long, zone: ZoneId): AppState {
         val id = if (alarm.id == Alarm.NEW_ID) (alarms.maxOfOrNull { it.id } ?: 0) + 1 else alarm.id
