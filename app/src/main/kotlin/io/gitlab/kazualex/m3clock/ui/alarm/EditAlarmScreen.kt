@@ -196,6 +196,7 @@ private fun EditAlarm(
             } else {
                 HourDial(
                     hour = draft.hour,
+                    onTurn = { onChange(draft.copy(hour = it)) },
                     onPick = {
                         onChange(draft.copy(hour = it))
                         isMinuteShown = true

@@ -1,15 +1,20 @@
 package io.gitlab.kazualex.m3clock.ui.alarm
 
 import androidx.activity.ComponentDialog
+import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alarm
@@ -54,6 +59,47 @@ class EditAlarmTest {
         assertNotNull(alarm.nextAt)
         rule.onNodeWithText("18:31").assertIsDisplayed()
         rule.onNodeWithText("Tue").assertIsDisplayed()
+    }
+
+    @Test
+    fun hands_areDraggedAroundTheDial() {
+        val app = AppRobot(rule, AppState(listOf(work)))
+        rule.onNodeWithText("06:45").performClick()
+        rule.mainClock.advanceTimeBy(1_000)
+
+        // From the outer circle to the inner one. Leaving the hour shows the minutes.
+        drag(app, "6 hours", "8 hours", "10 hours", "22 hours")
+        app.button("Set hour, 22").assertIsNotSelected()
+        // To between two numbers: 3 minutes of 5 from 15 to 20.
+        drag(app, "45 minutes", "0 minutes", "15 minutes", "20 minutes", lastStep = 0.6f)
+        app.click(R.string.save)
+
+        val alarm = app.state.alarms.single()
+        assertEquals(listOf(22, 18), listOf(alarm.hour, alarm.minute))
+    }
+
+    @Test
+    fun movingAFingerAwayFromTheHand_changesNothing() {
+        val app = AppRobot(rule, AppState(listOf(work)))
+        rule.onNodeWithText("06:45").performClick()
+        rule.mainClock.advanceTimeBy(1_000)
+        drag(app, "3 hours", "2 hours", "1 hour")
+
+        app.button("Set hour, 6").assertIsSelected()
+    }
+
+    /** Moves a finger through the centers of these numbers, to only a part of the [lastStep]. */
+    private fun drag(app: AppRobot, vararg numbers: String, lastStep: Float = 1f) {
+        val places = numbers.map { app.button(it).fetchSemanticsNode().boundsInRoot.center }
+        rule.onRoot().performTouchInput {
+            down(places.first())
+            places.zipWithNext().forEach { (from, to) ->
+                val end = if (to == places.last()) lerp(from, to, lastStep) else to
+                for (step in 1..10) moveTo(lerp(from, end, step / 10f))
+            }
+            up()
+        }
+        rule.mainClock.advanceTimeBy(1_000)
     }
 
     @Test
