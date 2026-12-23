@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.data
 
 import androidx.datastore.core.DataStore

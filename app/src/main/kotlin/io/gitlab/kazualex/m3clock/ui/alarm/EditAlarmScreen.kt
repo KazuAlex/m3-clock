@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.ui.alarm
 
 import androidx.activity.compose.BackHandler

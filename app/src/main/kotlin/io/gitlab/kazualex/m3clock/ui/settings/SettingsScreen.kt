@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.ui.settings
 
 import androidx.activity.compose.BackHandler
@@ -295,7 +296,7 @@ private fun About() {
             Column {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = stringResource(R.string.about_text),
+                    text = stringResource(R.string.about_text) + "\n" + stringResource(R.string.about_license),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

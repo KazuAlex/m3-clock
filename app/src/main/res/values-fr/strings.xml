@@ -281,6 +281,7 @@
     <string name="match_icon_text">Change quand vous quittez l\'application. Le raccourci de l\'écran d\'accueil peut bouger ou disparaître.</string>
     <string name="language">Langue</string>
     <string name="about_text">Open source. Material Design.\nFait pour votre temps.</string>
+    <string name="about_license">Licence AGPL v3 ou ultérieure</string>
 
     <!-- Notifications -->
     <string name="channel_ringing">Alarmes et minuteurs</string>

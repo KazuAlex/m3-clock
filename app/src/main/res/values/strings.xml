@@ -274,6 +274,7 @@
     <string name="match_icon_text">Changes when you leave the app. The home screen shortcut may move or disappear.</string>
     <string name="language">Language</string>
     <string name="about_text">Open source. Material design.\nMade for your time.</string>
+    <string name="about_license">Licensed under AGPL v3 or later</string>
 
     <!-- Notifications -->
     <string name="channel_ringing">Alarms and timers</string>

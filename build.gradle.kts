@@ -18,6 +18,7 @@ spotless {
         target("app/src/**/*.kt")
         ktlint(ktlintVersion)
             .customRuleSets(listOf(libs.compose.rules.ktlint.get().toString()))
+        licenseHeader("// SPDX-License-Identifier: AGPL-3.0-or-later")
     }
     kotlinGradle {
         target("*.gradle.kts", "app/*.gradle.kts")
