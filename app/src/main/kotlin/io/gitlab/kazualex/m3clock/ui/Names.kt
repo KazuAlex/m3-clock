@@ -4,10 +4,10 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.ChallengeType
-import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.MathLevel
+import io.gitlab.kazualex.m3clock.model.Region
 import io.gitlab.kazualex.m3clock.model.ThemeColor
 import io.gitlab.kazualex.m3clock.model.TimerPreset
 
@@ -23,18 +23,13 @@ val TimerPreset.nameRes
     }
 
 @get:StringRes
-val City.nameRes
+val Region.nameRes
     get() = when (this) {
-        City.Montreal -> R.string.city_montreal
-        City.Dakar -> R.string.city_dakar
-        City.Tokyo -> R.string.city_tokyo
-        City.Noumea -> R.string.city_noumea
-        City.Paris -> R.string.city_paris
-        City.London -> R.string.city_london
-        City.NewYork -> R.string.city_new_york
-        City.Mumbai -> R.string.city_mumbai
-        City.Sydney -> R.string.city_sydney
-        City.SaoPaulo -> R.string.city_sao_paulo
+        Region.Africa -> R.string.region_africa
+        Region.Americas -> R.string.region_americas
+        Region.Asia -> R.string.region_asia
+        Region.Europe -> R.string.region_europe
+        Region.Oceania -> R.string.region_oceania
     }
 
 @get:StringRes

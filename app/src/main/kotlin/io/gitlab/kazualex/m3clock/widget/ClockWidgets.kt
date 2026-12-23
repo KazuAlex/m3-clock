@@ -10,9 +10,10 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
+import android.os.Bundle
 import android.os.UserManager
 import android.text.format.DateFormat
-import android.view.View
+import android.util.SizeF
 import android.widget.RemoteViews
 import androidx.annotation.LayoutRes
 import androidx.compose.material3.ColorScheme
@@ -21,6 +22,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.LocaleManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import androidx.core.os.BundleCompat
 import io.gitlab.kazualex.m3clock.MainActivity
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.clockApplication
@@ -30,10 +32,7 @@ import io.gitlab.kazualex.m3clock.system.ClockAction
 import io.gitlab.kazualex.m3clock.system.canBeExact
 import io.gitlab.kazualex.m3clock.ui.Tab
 import io.gitlab.kazualex.m3clock.ui.clockTime
-import io.gitlab.kazualex.m3clock.ui.hourAt
-import io.gitlab.kazualex.m3clock.ui.isDaytime
 import io.gitlab.kazualex.m3clock.ui.nameOf
-import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.span
 import io.gitlab.kazualex.m3clock.ui.theme.darkScheme
 import io.gitlab.kazualex.m3clock.ui.theme.lightScheme
@@ -45,6 +44,13 @@ abstract class ClockWidget(@param:LayoutRes val layout: Int, val tab: Tab, val f
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         // Goes through the state, which then updates every widget.
         context.clockApplication.update { _, _ -> this }
+    }
+
+    /** Whether [fill] looks at the size of the widget. */
+    open val dependsOnSize get() = false
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) {
+        if (dependsOnSize) onUpdate(context, manager, intArrayOf(id))
     }
 }
 
@@ -98,41 +104,18 @@ class NextAlarmWidget :
         )
     })
 
-class CitiesWidget :
-    ClockWidget(R.layout.widget_cities, Tab.World, {
-        tint(R.id.background, ColorScheme::surface)
-        CITY_SLOTS.forEachIndexed { i, slot ->
-            val city = state.cities.sorted().getOrNull(i)
-            views.setViewVisibility(slot.root, if (city == null) View.INVISIBLE else View.VISIBLE)
-            if (city != null) {
-                val icon = if (isDaytime(city.hourAt(now))) R.drawable.ic_light_mode else R.drawable.ic_bedtime_filled
-                views.setImageViewResource(slot.icon, icon)
-                views.setString(slot.time, "setTimeZone", city.zone)
-                text(slot.name, context.getString(city.nameRes))
-            }
-            tint(slot.icon, ColorScheme::onSurfaceVariant)
-            textColor(slot.name, ColorScheme::onSurfaceVariant)
-            textColor(slot.time, ColorScheme::onSurface)
-        }
-    })
-
-private class CitySlot(val root: Int, val icon: Int, val name: Int, val time: Int)
-
-private val CITY_SLOTS = listOf(
-    CitySlot(R.id.city1, R.id.icon1, R.id.name1, R.id.time1),
-    CitySlot(R.id.city2, R.id.icon2, R.id.name2, R.id.time2),
-    CitySlot(R.id.city3, R.id.icon3, R.id.name3, R.id.time3),
-    CitySlot(R.id.city4, R.id.icon4, R.id.name4, R.id.time4)
-)
-
-/** What a widget needs to fill in its [views]. */
-class WidgetScope(val context: Context, val views: RemoteViews, val state: AppState, val now: Long) {
+/** What a widget needs to fill in its [views], which take up [size] dp. */
+class WidgetScope(val context: Context, val views: RemoteViews, val state: AppState, val now: Long, val size: SizeF) {
     val nextAlarm = state.nextAlarm
 
     val noAlarm: String get() = context.getString(R.string.no_alarm)
 
     private val dayScheme = if (state.look == Look.Dark) state.color.darkScheme else state.color.lightScheme
     private val nightScheme = if (state.look == Look.Light) state.color.lightScheme else state.color.darkScheme
+
+    /** Another layout, to be added to this one. */
+    fun nested(@LayoutRes layout: Int, fill: WidgetScope.() -> Unit) =
+        RemoteViews(context.packageName, layout).also { WidgetScope(context, it, state, now, size).fill() }
 
     fun text(id: Int, value: String) = views.setTextViewText(id, value)
 
@@ -198,16 +181,63 @@ object ClockWidgets {
         val used = all
             .associateWith { manager.getAppWidgetIds(ComponentName(context, it.javaClass)) }
             .filterValues { it.isNotEmpty() }
-        used.forEach { (widget, ids) -> manager.updateAppWidget(ids, views(localized, widget, state, now)) }
+        used.forEach { (widget, ids) ->
+            if (widget.dependsOnSize) {
+                ids.forEach { id ->
+                    val sizes = manager.getAppWidgetOptions(id).sizes()
+                    manager.updateAppWidget(id, sizedViews(sizes) { views(localized, widget, state, now, it) })
+                }
+            } else {
+                manager.updateAppWidget(ids, views(localized, widget, state, now))
+            }
+        }
         val hasCountdown = used.keys.any { it is NextAlarmWidget } && state.nextAlarmAt != null
         planRefresh(context, if (hasCountdown) now - now % MINUTE + MINUTE else null)
     }
 
-    fun views(context: Context, widget: ClockWidget, state: AppState, now: Long): RemoteViews {
+    fun views(
+        context: Context,
+        widget: ClockWidget,
+        state: AppState,
+        now: Long,
+        size: SizeF = DEFAULT_SIZE
+    ): RemoteViews {
         val views = RemoteViews(context.packageName, widget.layout)
-        widget.fill(WidgetScope(context, views, state, now))
+        widget.fill(WidgetScope(context, views, state, now, size))
         views.setOnClickPendingIntent(R.id.root, MainActivity.pendingIntent(context, widget.tab))
         return views
+    }
+
+    /** The sizes the launcher gives the widget as the phone turns: portrait, then landscape. */
+    private fun Bundle.sizes(): List<SizeF> {
+        val exact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            BundleCompat.getParcelableArrayList(this, AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
+        } else {
+            null
+        }
+        if (!exact.isNullOrEmpty()) return exact
+        fun dp(option: String) = getInt(option).toFloat()
+        return listOf(
+            SizeF(
+                dp(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH),
+                dp(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+            ),
+            SizeF(
+                dp(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH),
+                dp(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
+            )
+        ).filter { it.width > 0 && it.height > 0 }
+    }
+
+    private fun sizedViews(sizes: List<SizeF>, views: (SizeF) -> RemoteViews): RemoteViews = when {
+        sizes.isEmpty() -> views(DEFAULT_SIZE)
+
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            RemoteViews(sizes.distinct().take(MAX_SIZES).associateWith(views))
+
+        sizes.size == 2 -> RemoteViews(views(sizes[1]), views(sizes[0]))
+
+        else -> views(sizes[0])
     }
 
     /** The time left before the next alarm changes every minute. This does not wake up a sleeping phone. */
@@ -222,4 +252,10 @@ object ClockWidgets {
     }
 
     private const val MINUTE = 60_000L
+
+    /** About 4 by 2 places of the home screen. */
+    private val DEFAULT_SIZE = SizeF(372f, 178f)
+
+    /** As many as Android accepts. */
+    private const val MAX_SIZES = 16
 }

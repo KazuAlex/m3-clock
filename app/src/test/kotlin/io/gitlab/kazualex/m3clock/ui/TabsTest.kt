@@ -17,7 +17,6 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.AppState
-import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.model.CountdownTimer.Phase
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.Stopwatch
@@ -55,20 +54,6 @@ class TabsTest {
             rule.onAllNodes(isTab and isSelected()).assertCountEquals(1)
             rule.onAllNodes(hasText(app.string(tab.title)) and !hasClickAction())[0].assertIsDisplayed()
         }
-    }
-
-    @Test
-    fun world_showsTheChosenCities() {
-        val app = AppRobot(rule, AppState(cities = setOf(City.Tokyo)))
-        app.click(R.string.tab_world)
-        app.click(R.string.choose_cities)
-        app.click(R.string.city_london)
-        app.click(R.string.city_tokyo)
-        app.click(R.string.done)
-
-        assertEquals(setOf(City.London), app.state.cities)
-        rule.onNodeWithText("London").assertIsDisplayed()
-        rule.onNodeWithText("Tokyo").assertDoesNotExist()
     }
 
     @Test

@@ -3,8 +3,11 @@ package io.gitlab.kazualex.m3clock.data
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Look
+import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,5 +24,20 @@ class AppStateStoreTest {
         assertTrue(folder.walk().any { it.name == "state.json" && it.length() > 0 })
         assertTrue(context.dataDir != folder)
         assertTrue(context.dataDir.walk().none { it.name == "state.json" })
+    }
+
+    @Test
+    fun citiesOfTheFirstVersions_areKept() = runTest {
+        val saved = """{"cities":["Paris","SaoPaulo","Noumea"]}"""
+        val state = AppStateSerializer.readFrom(saved.byteInputStream())
+        assertEquals(listOf("Nouméa NC", "Paris FR", "São Paulo BR"), state.cities)
+    }
+
+    @Test
+    fun cities_areSavedInOrder() = runTest {
+        val state = AppState(cities = listOf("Paris FR", "Dakar SN"))
+        val output = ByteArrayOutputStream()
+        AppStateSerializer.writeTo(state, output)
+        assertEquals(state, AppStateSerializer.readFrom(output.toByteArray().inputStream()))
     }
 }

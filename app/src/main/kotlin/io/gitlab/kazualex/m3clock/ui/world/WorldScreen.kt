@@ -1,12 +1,9 @@
 package io.gitlab.kazualex.m3clock.ui.world
 
-import android.content.Context
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,9 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -31,42 +29,43 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.gitlab.kazualex.m3clock.R
-import io.gitlab.kazualex.m3clock.data.StateChange
-import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.City
+import io.gitlab.kazualex.m3clock.model.Region
 import io.gitlab.kazualex.m3clock.ui.capitalized
 import io.gitlab.kazualex.m3clock.ui.clockTime
-import io.gitlab.kazualex.m3clock.ui.components.MainButton
-import io.gitlab.kazualex.m3clock.ui.components.Sheet
-import io.gitlab.kazualex.m3clock.ui.components.TitleAndSubtitle
+import io.gitlab.kazualex.m3clock.ui.components.BigButton
+import io.gitlab.kazualex.m3clock.ui.components.IconAndText
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
-import io.gitlab.kazualex.m3clock.ui.hourAt
-import io.gitlab.kazualex.m3clock.ui.isDaytime
-import io.gitlab.kazualex.m3clock.ui.nameRes
+import io.gitlab.kazualex.m3clock.ui.isDaytimeAt
+import io.gitlab.kazualex.m3clock.ui.offsetAndDayText
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlin.math.abs
 
 @Composable
-fun WorldScreen(state: AppState, modifier: Modifier = Modifier) {
+fun WorldScreen(cities: List<City>, onAdd: () -> Unit, modifier: Modifier = Modifier) {
     val now = currentMillis()
     Column(modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         LocalTime(now)
-        val cities = state.cities.sorted()
-        LazyColumn(
-            contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            itemsIndexed(cities, key = { _, city -> city }) { index, city ->
-                CityRow(city, now, groupShape(index, cities.size), Modifier.animateItem())
+        if (cities.isEmpty()) {
+            NoClocks(onAdd, Modifier.weight(1f))
+        } else {
+            LazyColumn(
+                contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                itemsIndexed(cities, key = { _, city -> city.id }) { index, city ->
+                    CityRow(city, now, groupShape(index, cities.size), Modifier.animateItem())
+                }
             }
         }
     }
@@ -98,7 +97,7 @@ private fun longDate(now: Long, locale: Locale): String {
 
 @Composable
 private fun CityRow(city: City, now: Long, shape: Shape, modifier: Modifier = Modifier) {
-    val isDay = isDaytime(city.hourAt(now))
+    val isDay = city.isDaytimeAt(now)
     Surface(modifier, shape = shape, color = MaterialTheme.colorScheme.surfaceContainer) {
         Row(
             modifier = Modifier
@@ -115,80 +114,88 @@ private fun CityRow(city: City, now: Long, shape: Shape, modifier: Modifier = Mo
                     Icon(painterResource(if (isDay) R.drawable.ic_light_mode else R.drawable.ic_bedtime_filled), null)
                 }
             }
-            TitleAndSubtitle(
-                title = stringResource(city.nameRes),
-                subtitle = LocalContext.current.offsetText(ZoneId.of(city.zone), ZoneId.systemDefault(), now),
+            CityText(
+                name = city.nameIn(LocalConfiguration.current.locales[0]),
+                detail = LocalContext.current.offsetAndDayText(city.zone, now),
                 modifier = Modifier.weight(1f)
             )
-            Text(clockTime(now, ZoneId.of(city.zone)), style = MaterialTheme.typography.headlineMedium)
+            Text(clockTime(now, city.zone), style = MaterialTheme.typography.headlineMedium)
         }
     }
 }
 
-/** "+13 h, tomorrow": how far [zone] is ahead of or behind [local]. */
-internal fun Context.offsetText(zone: ZoneId, local: ZoneId, now: Long): String {
-    val there = Instant.ofEpochMilli(now).atZone(zone)
-    val here = Instant.ofEpochMilli(now).atZone(local)
-    val minutes = (there.offset.totalSeconds - here.offset.totalSeconds) / 60
-    val hours = abs(minutes) / 60
-    val gap = if (minutes % 60 == 0) {
-        getString(R.string.offset_hours, hours)
-    } else {
-        getString(R.string.duration_hours, hours, abs(minutes) % 60)
-    }
-    val offset = when {
-        minutes > 0 -> getString(R.string.hours_ahead, gap)
-        minutes < 0 -> getString(R.string.hours_behind, gap)
-        else -> getString(R.string.same_time)
-    }
-    return when {
-        there.toLocalDate() > here.toLocalDate() -> getString(R.string.offset_tomorrow, offset)
-        there.toLocalDate() < here.toLocalDate() -> getString(R.string.offset_yesterday, offset)
-        else -> offset
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
+/** Two lines, however long the names are. */
 @Composable
-fun CitiesSheet(
-    cities: Set<City>,
-    onChange: (StateChange) -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Sheet(stringResource(R.string.cities), onDismiss, modifier) {
-        FlowRow(
-            modifier = Modifier.padding(horizontal = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            City.entries.forEach { city ->
-                val isSelected = city in cities
-                FilterChip(
-                    selected = isSelected,
-                    onClick = {
-                        onChange { _, _ ->
-                            copy(cities = if (city in this.cities) this.cities - city else this.cities + city)
-                        }
-                    },
-                    label = { Text(stringResource(city.nameRes)) },
-                    leadingIcon = if (isSelected) {
-                        { Icon(painterResource(R.drawable.ic_check), null, Modifier.size(18.dp)) }
-                    } else {
-                        null
-                    }
-                )
-            }
-        }
-        MainButton(
-            text = stringResource(R.string.done),
-            onClick = onDismiss,
-            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp)
+internal fun CityText(name: String, detail: String, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(
+            text = name,
+            style = MaterialTheme.typography.bodyLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            text = detail,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
 
+@Composable
+private fun NoClocks(onAdd: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
+    ) {
+        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+            Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
+                Icon(painterResource(R.drawable.ic_add_world), null, Modifier.size(40.dp))
+            }
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = stringResource(R.string.no_clocks),
+                style = MaterialTheme.typography.titleLarge,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = stringResource(R.string.no_clocks_text),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
+        BigButton(onAdd, height = 56.dp) {
+            Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconAndText(
+                    icon = R.drawable.ic_add,
+                    text = stringResource(R.string.add_city),
+                    style = MaterialTheme.typography.titleMedium,
+                    iconSize = 24.dp
+                )
+            }
+        }
+    }
+}
+
+internal val previewCities = listOf(
+    City("Montreal", "Montréal", "CA", Region.Americas, "America/Toronto"),
+    City("Dakar", "Dakar", "SN", Region.Africa, "Africa/Dakar"),
+    City("Tokyo", "Tokyo", "JP", Region.Asia, "Asia/Tokyo")
+)
+
 @PreviewLightDark
 @Composable
 private fun WorldPreview() {
-    M3ClockTheme { Surface { WorldScreen(AppState()) } }
+    M3ClockTheme { Surface { WorldScreen(previewCities, onAdd = {}) } }
+}
+
+@PreviewLightDark
+@Composable
+private fun NoClocksPreview() {
+    M3ClockTheme { Surface { WorldScreen(emptyList(), onAdd = {}) } }
 }

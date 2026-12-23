@@ -1,0 +1,1464 @@
+# Every capital and the largest cities, from the largest to the smallest.
+# From GeoNames (https://www.geonames.org), under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+# English name;French name if different;country;region;time zone
+Shanghai;;CN;Asia;Asia/Shanghai
+Istanbul;;TR;Asia;Europe/Istanbul
+Buenos Aires;;AR;Americas;America/Buenos_Aires
+Mumbai;;IN;Asia;Asia/Calcutta
+Mexico City;Mexico;MX;Americas;America/Mexico_City
+Beijing;Pékin;CN;Asia;Asia/Shanghai
+Karachi;;PK;Asia;Asia/Karachi
+Tianjin;;CN;Asia;Asia/Shanghai
+Guangzhou;Canton;CN;Asia;Asia/Shanghai
+Delhi;;IN;Asia;Asia/Calcutta
+Moscow;Moscou;RU;Asia;Europe/Moscow
+Shenzhen;;CN;Asia;Asia/Shanghai
+Dhaka;Dacca;BD;Asia;Asia/Dhaka
+Seoul;Séoul;KR;Asia;Asia/Seoul
+São Paulo;;BR;Americas;America/Sao_Paulo
+Wuhan;;CN;Asia;Asia/Shanghai
+Lagos;;NG;Africa;Africa/Lagos
+Jakarta;;ID;Asia;Asia/Jakarta
+Tokyo;;JP;Asia;Asia/Tokyo
+New York;;US;Americas;America/New_York
+Dongguan;;CN;Asia;Asia/Shanghai
+Taipei;;TW;Asia;Asia/Taipei
+Kinshasa;;CD;Africa;Africa/Kinshasa
+Lima;;PE;Americas;America/Lima
+Cairo;Le Caire;EG;Africa;Africa/Cairo
+Bogotá;Bogota;CO;Americas;America/Bogota
+London;Londres;GB;Europe;Europe/London
+Chongqing;;CN;Asia;Asia/Shanghai
+Chengdu;;CN;Asia;Asia/Shanghai
+Baghdad;Bagdad;IQ;Asia;Asia/Baghdad
+Nanjing;;CN;Asia;Asia/Shanghai
+Tehran;Téhéran;IR;Asia;Asia/Tehran
+Nanchong;;CN;Asia;Asia/Shanghai
+Hong Kong;;HK;Asia;Asia/Hong_Kong
+Xi'an;;CN;Asia;Asia/Shanghai
+Lahore;;PK;Asia;Asia/Karachi
+Shenyang;;CN;Asia;Asia/Shanghai
+Hangzhou;;CN;Asia;Asia/Shanghai
+Rio de Janeiro;;BR;Americas;America/Sao_Paulo
+Harbin;;CN;Asia;Asia/Shanghai
+Tai'an;;CN;Asia;Asia/Shanghai
+Suzhou;;CN;Asia;Asia/Shanghai
+Shantou;;CN;Asia;Asia/Shanghai
+Bangkok;;TH;Asia;Asia/Bangkok
+Bengaluru;;IN;Asia;Asia/Calcutta
+Saint Petersburg;Saint-Pétersbourg;RU;Asia;Europe/Moscow
+Santiago;;CL;Americas;America/Santiago
+Kolkata;Calcutta;IN;Asia;Asia/Calcutta
+Sydney;;AU;Oceania;Australia/Sydney
+Yangon;Rangoun;MM;Asia;Asia/Rangoon
+Jinan;;CN;Asia;Asia/Shanghai
+Chennai;;IN;Asia;Asia/Calcutta
+Zhengzhou;;CN;Asia;Asia/Shanghai
+Melbourne;;AU;Oceania;Australia/Melbourne
+Riyadh;Riyad;SA;Asia;Asia/Riyadh
+Changchun;;CN;Asia;Asia/Shanghai
+Dalian;;CN;Asia;Asia/Shanghai
+Los Angeles;;US;Americas;America/Los_Angeles
+Chattogram;;BD;Asia;Asia/Dhaka
+Kunming;;CN;Asia;Asia/Shanghai
+Alexandria;Alexandrie;EG;Africa;Africa/Cairo
+Ahmedabad;;IN;Asia;Asia/Calcutta
+Qingdao;;CN;Asia;Asia/Shanghai
+Busan;;KR;Asia;Asia/Seoul
+Abidjan;;CI;Africa;Africa/Abidjan
+Kano;;NG;Africa;Africa/Lagos
+Foshan;;CN;Asia;Asia/Shanghai
+Hyderabad;;IN;Asia;Asia/Calcutta
+Puyang;;CN;Asia;Asia/Shanghai
+Yokohama;;JP;Asia;Asia/Tokyo
+Ibadan;;NG;Africa;Africa/Lagos
+Singapore;Singapour;SG;Asia;Asia/Singapore
+Wuxi;;CN;Asia;Asia/Shanghai
+Xiamen;;CN;Asia;Asia/Shanghai
+Ankara;;TR;Asia;Europe/Istanbul
+Tianshui;;CN;Asia;Asia/Shanghai
+Ningbo;;CN;Asia;Asia/Shanghai
+Ho Chi Minh City;Hô-Chi-Minh-Ville;VN;Asia;Asia/Saigon
+Shiyan;;CN;Asia;Asia/Shanghai
+Cape Town;Le Cap;ZA;Africa;Africa/Johannesburg
+Taiyuan;;CN;Asia;Asia/Shanghai
+Berlin;;DE;Europe;Europe/Berlin
+Tangshan;;CN;Asia;Asia/Shanghai
+Hefei;;CN;Asia;Asia/Shanghai
+Madrid;;ES;Europe;Europe/Madrid
+Pyongyang;;KP;Asia;Asia/Pyongyang
+Casablanca;;MA;Africa;Africa/Casablanca
+Zibo;;CN;Asia;Asia/Shanghai
+Zhongshan;;CN;Asia;Asia/Shanghai
+Durban;;ZA;Africa;Africa/Johannesburg
+Changsha;;CN;Asia;Asia/Shanghai
+Kabul;Kaboul;AF;Asia;Asia/Kabul
+Ürümqi;;CN;Asia;Asia/Urumqi
+Caracas;;VE;Americas;America/Caracas
+Dubai;Dubaï;AE;Asia;Asia/Dubai
+Pune;;IN;Asia;Asia/Calcutta
+Surat;;IN;Asia;Asia/Calcutta
+Jeddah;Djeddah;SA;Asia;Asia/Riyadh
+Shijiazhuang;;CN;Asia;Asia/Shanghai
+Kanpur;;IN;Asia;Asia/Calcutta
+Kyiv;Kiev;UA;Europe;Europe/Kiev
+Luanda;;AO;Africa;Africa/Luanda
+Quezon City;;PH;Asia;Asia/Manila
+Addis Ababa;Addis-Abeba;ET;Africa;Africa/Addis_Ababa
+Nairobi;;KE;Africa;Africa/Nairobi
+Chicago;;US;Americas;America/Chicago
+Salvador;;BR;Americas;America/Bahia
+Jaipur;;IN;Asia;Asia/Calcutta
+Dar es Salaam;;TZ;Africa;Africa/Dar_es_Salaam
+Lanzhou;;CN;Asia;Asia/Shanghai
+Incheon;;KR;Asia;Asia/Seoul
+Yunfu;;CN;Asia;Asia/Shanghai
+Toronto;;CA;Americas;America/Toronto
+Basrah;Bassorah;IQ;Asia;Asia/Baghdad
+Osaka;;JP;Asia;Asia/Tokyo
+Mogadishu;Mogadiscio;SO;Africa;Africa/Mogadishu
+Daegu;;KR;Asia;Asia/Seoul
+Faisalabad;;PK;Asia;Asia/Karachi
+Izmir;;TR;Asia;Europe/Istanbul
+Dakar;;SN;Africa;Africa/Dakar
+Lucknow;;IN;Asia;Asia/Calcutta
+Giza;Gizeh;EG;Africa;Africa/Cairo
+Fortaleza;;BR;Americas;America/Fortaleza
+Cali;;CO;Americas;America/Bogota
+Surabaya;;ID;Asia;Asia/Jakarta
+Belo Horizonte;;BR;Americas;America/Sao_Paulo
+Nanchang;;CN;Asia;Asia/Shanghai
+Rome;;IT;Europe;Europe/Rome
+Mashhad;;IR;Asia;Asia/Tehran
+Houston;;US;Americas;America/Chicago
+Nagpur;;IN;Asia;Asia/Calcutta
+Maracaibo;;VE;Americas;America/Caracas
+Brasília;;BR;Americas;America/Sao_Paulo
+Santo Domingo;Saint-Domingue;DO;Americas;America/Santo_Domingo
+Nagoya;;JP;Asia;Asia/Tokyo
+Brisbane;;AU;Oceania;Australia/Brisbane
+Havana;La Havane;CU;Americas;America/Havana
+Paris;;FR;Europe;Europe/Paris
+Johannesburg;;ZA;Africa;Africa/Johannesburg
+Almaty;Alma Ata;KZ;Asia;Asia/Almaty
+Medellín;;CO;Americas;America/Bogota
+Tashkent;Tachkent;UZ;Asia;Asia/Tashkent
+Algiers;Alger;DZ;Africa;Africa/Algiers
+Khartoum;;SD;Africa;Africa/Khartoum
+Accra;;GH;Africa;Africa/Accra
+Guayaquil;;EC;Americas;America/Guayaquil
+Ordos;;CN;Asia;Asia/Shanghai
+Sanaa;;YE;Asia;Asia/Aden
+Beirut;Beyrouth;LB;Asia;Asia/Beirut
+Perth;;AU;Oceania;Australia/Perth
+Sapporo;;JP;Asia;Asia/Tokyo
+Jilin;;CN;Asia;Asia/Shanghai
+Bucharest;Bucarest;RO;Europe;Europe/Bucharest
+Indore;;IN;Asia;Asia/Calcutta
+Conakry;;GN;Africa;Africa/Conakry
+Bayan Nur;;CN;Asia;Asia/Shanghai
+Maracay;;VE;Americas;America/Caracas
+Medan;;ID;Asia;Asia/Jakarta
+Rawalpindi;;PK;Asia;Asia/Karachi
+Minsk;;BY;Europe;Europe/Minsk
+Budapest;;HU;Europe;Europe/Budapest
+Mosul;Mossoul;IQ;Asia;Asia/Baghdad
+Hamburg;Hambourg;DE;Europe;Europe/Berlin
+Curitiba;;BR;Americas;America/Sao_Paulo
+Warsaw;Varsovie;PL;Europe;Europe/Warsaw
+Bandung;;ID;Asia;Asia/Jakarta
+Vienna;Vienne;AT;Europe;Europe/Vienna
+Rabat;;MA;Africa;Africa/Casablanca
+Ecatepec de Morelos;;MX;Americas;America/Mexico_City
+Barcelona;Barcelone;ES;Europe;Europe/Madrid
+Pretoria;;ZA;Africa;Africa/Johannesburg
+Aleppo;Alep;SY;Asia;Asia/Damascus
+Montreal;Montréal;CA;Americas;America/Toronto
+Manila;Manille;PH;Asia;Asia/Manila
+Kunshan;;CN;Asia;Asia/Shanghai
+Patna;;IN;Asia;Asia/Calcutta
+Bhopal;;IN;Asia;Asia/Calcutta
+Manaus;Manaos;BR;Americas;America/Manaus
+Xinyang;;CN;Asia;Asia/Shanghai
+Kaduna;;NG;Africa;Africa/Lagos
+Phnom Penh;;KH;Asia;Asia/Phnom_Penh
+Damascus;Damas;SY;Asia;Asia/Damascus
+Philadelphia;Philadelphie;US;Americas;America/New_York
+Phoenix;;US;Americas;America/Phoenix
+Isfahan;Ispahan;IR;Asia;Asia/Tehran
+Ludhiana;;IN;Asia;Asia/Calcutta
+Harare;;ZW;Africa;Africa/Harare
+Kobe;;JP;Asia;Asia/Tokyo
+Bekasi;;ID;Asia;Asia/Jakarta
+Kaohsiung;;TW;Asia;Asia/Taipei
+Stockholm;;SE;Europe;Europe/Stockholm
+Caloocan City;;PH;Asia;Asia/Manila
+Guadalajara;;MX;Americas;America/Mexico_City
+Asunción;;PY;Americas;America/Asuncion
+Recife;;BR;Americas;America/Recife
+Daejeon;;KR;Asia;Asia/Seoul
+San Antonio;;US;Americas;America/Chicago
+Kumasi;;GH;Africa;Africa/Accra
+Kota Bharu;;MY;Asia;Asia/Kuala_Lumpur
+Kyoto;;JP;Asia;Asia/Tokyo
+Kuala Lumpur;;MY;Asia;Asia/Kuala_Lumpur
+Karaj;;IR;Asia;Asia/Tehran
+Kathmandu;Katmandou;NP;Asia;Asia/Katmandu
+Palembang;;ID;Asia;Asia/Jakarta
+Multan;;PK;Asia;Asia/Karachi
+Tirunelveli;;IN;Asia;Asia/Calcutta
+Puebla;;MX;Americas;America/Mexico_City
+Hanoi;Hanoï;VN;Asia;Asia/Bangkok
+Kharkiv;;UA;Europe;Europe/Kiev
+Agra;;IN;Asia;Asia/Calcutta
+Córdoba;;AR;Americas;America/Cordoba
+Tabriz;;IR;Asia;Asia/Tehran
+Novosibirsk;Novossibirsk;RU;Asia;Asia/Novosibirsk
+Gwangju;;KR;Asia;Asia/Seoul
+Bursa;;TR;Asia;Europe/Istanbul
+Vadodara;;IN;Asia;Asia/Calcutta
+Belém;;BR;Americas;America/Belem
+Fushun;;CN;Asia;Asia/Shanghai
+Quito;;EC;Americas;America/Guayaquil
+San Diego;;US;Americas;America/Los_Angeles
+Fukuoka;;JP;Asia;Asia/Tokyo
+Antananarivo;;MG;Africa;Indian/Antananarivo
+Luoyang;;CN;Asia;Asia/Shanghai
+Hyderabad;;PK;Asia;Asia/Karachi
+Valencia;;VE;Americas;America/Caracas
+Gujranwala;;PK;Asia;Asia/Karachi
+Barranquilla;;CO;Americas;America/Bogota
+Lubumbashi;;CD;Africa;Africa/Lubumbashi
+Porto Alegre;;BR;Americas;America/Sao_Paulo
+Tangerang;;ID;Asia;Asia/Jakarta
+Santa Cruz de la Sierra;;BO;Americas;America/La_Paz
+Handan;;CN;Asia;Asia/Shanghai
+Kampala;;UG;Africa;Africa/Kampala
+Yekaterinburg;Iekaterinbourg;RU;Asia;Asia/Yekaterinburg
+Khulna;;BD;Asia;Asia/Dhaka
+Douala;;CM;Africa;Africa/Douala
+Gorakhpur;;IN;Asia;Asia/Calcutta
+Sharjah;;AE;Asia;Asia/Dubai
+Mecca;La Mecque;SA;Asia;Asia/Riyadh
+Makassar;Macassar;ID;Asia;Asia/Makassar
+Ciudad Juárez;;MX;Americas;America/Ciudad_Juarez
+Kawasaki;;JP;Asia;Asia/Tokyo
+South Tangerang;;ID;Asia;Asia/Jakarta
+Baotou;;CN;Asia;Asia/Shanghai
+Tijuana;;MX;Americas;America/Tijuana
+Dallas;;US;Americas;America/Chicago
+Medina;Médine;SA;Asia;Asia/Riyadh
+Yaoundé;;CM;Africa;Africa/Douala
+Bamako;;ML;Africa;Africa/Bamako
+Nashik;;IN;Asia;Asia/Calcutta
+Semarang;;ID;Asia;Asia/Jakarta
+Brazzaville;;CG;Africa;Africa/Brazzaville
+Pimpri;;IN;Asia;Asia/Calcutta
+Nizhniy Novgorod;;RU;Asia;Europe/Moscow
+Amman;;JO;Asia;Asia/Amman
+Budta;;PH;Asia;Asia/Manila
+Belgrade;;RS;Europe;Europe/Belgrade
+Montevideo;;UY;Americas;America/Montevideo
+Lusaka;;ZM;Africa;Africa/Lusaka
+Xuchang;;CN;Asia;Asia/Shanghai
+Kalyān;;IN;Asia;Asia/Calcutta
+Thāne;;IN;Asia;Asia/Calcutta
+Munich;;DE;Europe;Europe/Berlin
+Shiraz;;IR;Asia;Asia/Tehran
+Adana;;TR;Asia;Europe/Istanbul
+Suwon;;KR;Asia;Asia/Seoul
+León de los Aldama;;MX;Americas;America/Mexico_City
+Milan;;IT;Europe;Europe/Rome
+Port-au-Prince;;HT;Americas;America/Port-au-Prince
+Adelaide;Adélaïde;AU;Oceania;Australia/Adelaide
+Meerut;;IN;Asia;Asia/Calcutta
+Nowrangapur;;IN;Asia;Asia/Calcutta
+Faridabad;;IN;Asia;Asia/Calcutta
+Peshawar;;PK;Asia;Asia/Karachi
+Davao;;PH;Asia;Asia/Manila
+Mandalay;;MM;Asia;Asia/Rangoon
+Santiago de los Caballeros;;DO;Americas;America/Santo_Domingo
+Omdurman;;SD;Africa;Africa/Khartoum
+Yueyang;;CN;Asia;Asia/Shanghai
+Anshan;;CN;Asia;Asia/Shanghai
+Tongshan;;CN;Asia;Asia/Shanghai
+Ghāziābād;;IN;Asia;Asia/Calcutta
+Depok;;ID;Asia;Asia/Jakarta
+Saitama;;JP;Asia;Asia/Tokyo
+Dombivli;;IN;Asia;Asia/Calcutta
+Maputo;;MZ;Africa;Africa/Maputo
+Gustavo Adolfo Madero;;MX;Americas;America/Mexico_City
+Fuzhou;;CN;Asia;Asia/Shanghai
+Rājkot;;IN;Asia;Asia/Calcutta
+Rosario;;AR;Americas;America/Cordoba
+Guiyang;;CN;Asia;Asia/Shanghai
+Goiânia;;BR;Americas;America/Sao_Paulo
+Guarulhos;;BR;Americas;America/Sao_Paulo
+Prague;;CZ;Europe;Europe/Prague
+Varanasi;;IN;Asia;Asia/Calcutta
+Batam;;ID;Asia;Asia/Jakarta
+Copenhagen;Copenhague;DK;Europe;Europe/Copenhagen
+Sofia;;BG;Europe;Europe/Sofia
+Tripoli;;LY;Africa;Africa/Tripoli
+Port Harcourt;;NG;Africa;Africa/Lagos
+Hiroshima;;JP;Asia;Asia/Tokyo
+Zapopan;;MX;Americas;America/Mexico_City
+Lijiang;;CN;Asia;Asia/Shanghai
+Monterrey;;MX;Americas;America/Monterrey
+Samara;;RU;Asia;Europe/Samara
+Omsk;;RU;Asia;Asia/Omsk
+Benin City;;NG;Africa;Africa/Lagos
+Malingao;;PH;Asia;Asia/Manila
+Baku;Bakou;AZ;Asia;Asia/Baku
+Maiduguri;;NG;Africa;Africa/Lagos
+Kazan;;RU;Asia;Europe/Moscow
+Ciudad Nezahualcoyotl;;MX;Americas;America/Mexico_City
+Yerevan;Erevan;AM;Asia;Asia/Yerevan
+Amritsar;;IN;Asia;Asia/Calcutta
+Ouagadougou;;BF;Africa;Africa/Ouagadougou
+Yono;;JP;Asia;Asia/Tokyo
+Rostov-na-Donu;;RU;Asia;Europe/Moscow
+Allahābād;;IN;Asia;Asia/Calcutta
+Goyang-si;;KR;Asia;Asia/Seoul
+Gaziantep;;TR;Asia;Europe/Istanbul
+Visakhapatnam;;IN;Asia;Asia/Calcutta
+Sendai;;JP;Asia;Asia/Tokyo
+Chelyabinsk;;RU;Asia;Asia/Yekaterinburg
+Datong;;CN;Asia;Asia/Shanghai
+Tbilisi;Tbilissi;GE;Asia;Asia/Tbilisi
+Changshu City;;CN;Asia;Asia/Shanghai
+Taichung;;TW;Asia;Asia/Taipei
+Xianyang;;CN;Asia;Asia/Shanghai
+Ufa;;RU;Asia;Asia/Yekaterinburg
+Dnipro;;UA;Europe;Europe/Kiev
+Seongnam-si;;KR;Asia;Asia/Seoul
+Campinas;;BR;Americas;America/Sao_Paulo
+Jabalpur;;IN;Asia;Asia/Calcutta
+Hāora;;IN;Asia;Asia/Calcutta
+Huainan;;CN;Asia;Asia/Shanghai
+San Jose;;US;Americas;America/Los_Angeles
+Donetsk;;UA;Europe;Europe/Kiev
+Dublin;;IE;Europe;Europe/Dublin
+Calgary;;CA;Americas;America/Edmonton
+Brussels;Bruxelles;BE;Europe;Europe/Brussels
+Aurangabad;;IN;Asia;Asia/Calcutta
+Volgograd;;RU;Asia;Europe/Volgograd
+Nova Iguaçu;;BR;Americas;America/Sao_Paulo
+Jieyang;;CN;Asia;Asia/Shanghai
+Odessa;;UA;Europe;Europe/Kiev
+Zhu Cheng City;;CN;Asia;Asia/Shanghai
+Kitakyushu;;JP;Asia;Asia/Tokyo
+Solāpur;;IN;Asia;Asia/Calcutta
+Guatemala City;Guatemala;GT;Americas;America/Guatemala
+Birmingham;;GB;Europe;Europe/London
+Managua;;NI;Americas;America/Managua
+Port Elizabeth;;ZA;Africa;Africa/Johannesburg
+Fès;;MA;Africa;Africa/Casablanca
+Cologne;;DE;Europe;Europe/Berlin
+Naples;;IT;Europe;Europe/Rome
+Maceió;;BR;Americas;America/Maceio
+Cartagena;;CO;Americas;America/Bogota
+Sulţānah;;SA;Asia;Asia/Riyadh
+Monrovia;;LR;Africa;Africa/Monrovia
+Kingston;;JM;Americas;America/Jamaica
+Erbil;;IQ;Asia;Asia/Baghdad
+Austin;;US;Americas;America/Chicago
+Krasnoyarsk;Krasnoïarsk;RU;Asia;Asia/Krasnoyarsk
+Nay Pyi Taw;Naypyidaw;MM;Asia;Asia/Rangoon
+Chiba;;JP;Asia;Asia/Tokyo
+São Luís;;BR;Americas;America/Fortaleza
+Sale;;MA;Africa;Africa/Casablanca
+Cochabamba;;BO;Americas;America/La_Paz
+Abū Ghurayb;;IQ;Asia;Asia/Baghdad
+Bishkek;Bichkek;KG;Asia;Asia/Bishkek
+Klang;;MY;Asia;Asia/Kuala_Lumpur
+Mendoza;;AR;Americas;America/Mendoza
+Mbuji-Mayi;;CD;Africa;Africa/Lubumbashi
+Pikine;;SN;Africa;Africa/Dakar
+Turin;;IT;Europe;Europe/Rome
+Jacksonville;;US;Americas;America/New_York
+San Francisco;;US;Americas;America/Los_Angeles
+Liverpool;;GB;Europe;Europe/London
+Saratov;;RU;Asia;Europe/Saratov
+Tegucigalpa;;HN;Americas;America/Tegucigalpa
+Columbus;;US;Americas;America/New_York
+Ulaanbaatar;Oulan-Bator;MN;Asia;Asia/Ulaanbaatar
+Takeo;;KH;Asia;Asia/Phnom_Penh
+Arequipa;;PE;Americas;America/Lima
+Marrakesh;Marrakech;MA;Africa;Africa/Casablanca
+Denpasar;;ID;Asia;Asia/Makassar
+Kampung Baru Subang;;MY;Asia;Asia/Kuala_Lumpur
+Fort Worth;;US;Americas;America/Chicago
+Indianapolis;;US;Americas;America/Indianapolis
+Charlotte;;US;Americas;America/New_York
+Duque de Caxias;;BR;Americas;America/Sao_Paulo
+Valencia;Valence;ES;Europe;Europe/Madrid
+Callao;;PE;Americas;America/Lima
+La Paz;;BO;Americas;America/La_Paz
+Ottawa;;CA;Americas;America/Toronto
+Barquisimeto;;VE;Americas;America/Caracas
+Chihuahua;;MX;Americas;America/Chihuahua
+Freetown;;SL;Africa;Africa/Freetown
+Johor Bahru;;MY;Asia;Asia/Kuala_Lumpur
+Jerusalem;Jérusalem;IL;Asia;Asia/Jerusalem
+Mombasa;;KE;Africa;Africa/Nairobi
+Muscat;Mascate;OM;Asia;Asia/Muscat
+Marseille;;FR;Europe;Europe/Paris
+Zarqa;;JO;Asia;Asia/Amman
+Naucalpan de Juárez;;MX;Americas;America/Mexico_City
+Boumerdas;;DZ;Africa;Africa/Algiers
+San Miguel de Tucumán;;AR;Americas;America/Argentina/Tucuman
+Cotonou;;BJ;Africa;Africa/Porto-Novo
+Mérida;;MX;Americas;America/Merida
+Homs;;SY;Asia;Asia/Damascus
+Niamey;;NE;Africa;Africa/Niamey
+Tainan;;TW;Asia;Asia/Taipei
+Łódź;;PL;Europe;Europe/Warsaw
+Dammam;;SA;Asia;Asia/Riyadh
+Natal;;BR;Americas;America/Fortaleza
+Antalya;;TR;Asia;Europe/Istanbul
+Krakow;Cracovie;PL;Europe;Europe/Warsaw
+Da Nang;;VN;Asia;Asia/Saigon
+Pietermaritzburg;;ZA;Africa;Africa/Johannesburg
+Lomé;;TG;Africa;Africa/Lome
+Trujillo;;PE;Americas;America/Lima
+Kigali;;RW;Africa;Africa/Kigali
+Teresina;;BR;Americas;America/Fortaleza
+Riga;;LV;Europe;Europe/Riga
+Amsterdam;;NL;Europe;Europe/Amsterdam
+Nottingham;;GB;Europe;Europe/London
+Campo Grande;;BR;Americas;America/Campo_Grande
+Ashgabat;Achgabat;TM;Asia;Asia/Ashgabat
+N'Djamena;N'Djaména;TD;Africa;Africa/Ndjamena
+Hermosillo;;MX;Americas;America/Hermosillo
+Edmonton;;CA;Americas;America/Edmonton
+Seville;Séville;ES;Europe;Europe/Madrid
+Santo Domingo Oeste;;DO;Americas;America/Santo_Domingo
+Rājshāhi;;BD;Asia;Asia/Dhaka
+Santo Domingo Este;;DO;Americas;America/Santo_Domingo
+Bulawayo;;ZW;Africa;Africa/Harare
+Zagreb;;HR;Europe;Europe/Zagreb
+Agadir;;MA;Africa;Africa/Casablanca
+Sarajevo;;BA;Europe;Europe/Sarajevo
+Tunis;;TN;Africa;Africa/Tunis
+Tangier;Tanger;MA;Africa;Africa/Casablanca
+Sheffield;;GB;Europe;Europe/London
+Seattle;;US;Americas;America/Los_Angeles
+Denver;;US;Americas;America/Denver
+El Paso;;US;Americas;America/Denver
+Dushanbe;Douchanbé;TJ;Asia;Asia/Dushanbe
+Detroit;Détroit;US;Americas;America/Detroit
+Culiacán;;MX;Americas;America/Mazatlan
+Matola;;MZ;Africa;Africa/Maputo
+Zaragoza;Saragosse;ES;Europe;Europe/Madrid
+Mississauga;;CA;Americas;America/Toronto
+Boston;;US;Americas;America/New_York
+Athens;Athènes;GR;Europe;Europe/Athens
+Nouakchott;;MR;Africa;Africa/Nouakchott
+Pointe-Noire;;CG;Africa;Africa/Brazzaville
+Memphis;;US;Americas;America/Chicago
+Benghazi;;LY;Africa;Africa/Tripoli
+Frankfurt;Francfort;DE;Europe;Europe/Berlin
+Palermo;Palerme;IT;Europe;Europe/Rome
+Colombo;;LK;Asia;Asia/Colombo
+Lilongwe;;MW;Africa;Africa/Blantyre
+Oran;;DZ;Africa;Africa/Algiers
+Ulyanovsk;Oulianovsk;RU;Asia;Europe/Ulyanovsk
+Al Aḩmadī;;KW;Asia;Asia/Kuwait
+North York;;CA;Americas;America/Toronto
+Chisinau;Chișinău;MD;Europe;Europe/Chisinau
+Wrocław;;PL;Europe;Europe/Warsaw
+Tébessa;;DZ;Africa;Africa/Algiers
+Portland;;US;Americas;America/Los_Angeles
+Winnipeg;;CA;Americas;America/Winnipeg
+Oklahoma City;;US;Americas;America/Chicago
+Cancún;;MX;Americas;America/Cancun
+Djibouti;;DJ;Africa;Africa/Djibouti
+Las Vegas;;US;Americas;America/Los_Angeles
+Baltimore;;US;Americas;America/New_York
+Al Ḩudaydah;;YE;Asia;Asia/Aden
+Bristol;;GB;Europe;Europe/London
+Ta‘izz;;YE;Asia;Asia/Aden
+Benoni;;ZA;Africa;Africa/Johannesburg
+Abu Dhabi;Abou Dabi;AE;Asia;Asia/Dubai
+Haiphong;;VN;Asia;Asia/Bangkok
+Washington;;US;Americas;America/New_York
+Islamabad;;PK;Asia;Asia/Karachi
+Milwaukee;;US;Americas;America/Chicago
+Vancouver;;CA;Americas;America/Vancouver
+Scarborough;;CA;Americas;America/Toronto
+Barnaul;;RU;Asia;Asia/Barnaul
+Rotterdam;;NL;Europe;Europe/Amsterdam
+Essen;;DE;Europe;Europe/Berlin
+Glasgow;;GB;Europe;Europe/London
+Gold Coast;;AU;Oceania;Australia/Brisbane
+Abuja;;NG;Africa;Africa/Lagos
+Stuttgart;;DE;Europe;Europe/Berlin
+Reynosa;;MX;Americas;America/Matamoros
+Dortmund;;DE;Europe;Europe/Berlin
+Vladivostok;;RU;Asia;Asia/Vladivostok
+Irkutsk;Irkoutsk;RU;Asia;Asia/Irkutsk
+Blantyre;;MW;Africa;Africa/Blantyre
+Genoa;Gênes;IT;Europe;Europe/Rome
+Oslo;;NO;Europe;Europe/Oslo
+Libreville;;GA;Africa;Africa/Libreville
+Chiclayo;;PE;Americas;America/Lima
+Düsseldorf;;DE;Europe;Europe/Berlin
+Göteborg;;SE;Europe;Europe/Stockholm
+Kuching;;MY;Asia;Asia/Kuching
+Poznań;;PL;Europe;Europe/Warsaw
+Málaga;;ES;Europe;Europe/Madrid
+Bouaké;;CI;Africa;Africa/Abidjan
+Nyala;;SD;Africa;Africa/Khartoum
+Asmara;;ER;Africa;Africa/Asmera
+Albuquerque;;US;Americas;America/Denver
+Hamhŭng;;KP;Asia;Asia/Pyongyang
+Helsinki;;FI;Europe;Europe/Helsinki
+Santiago de Cuba;;CU;Americas;America/Havana
+Aden;;YE;Asia;Asia/Aden
+Pristina;;XK;Europe;Europe/Belgrade
+Bremen;Brême;DE;Europe;Europe/Berlin
+Meknès;;MA;Africa;Africa/Casablanca
+Banqiao;;TW;Asia;Asia/Taipei
+Bangui;;CF;Africa;Africa/Bangui
+Vilnius;;LT;Europe;Europe/Vilnius
+Novokuznetsk;;RU;Asia;Asia/Novokuznetsk
+Kisangani;;CD;Africa;Africa/Lubumbashi
+Port Said;;EG;Africa;Africa/Cairo
+Tucson;;US;Americas;America/Phoenix
+Nashville;;US;Americas;America/Chicago
+Beira;;MZ;Africa;Africa/Maputo
+Touba;;SN;Africa;Africa/Dakar
+Quebec City;Québec;CA;Americas;America/Toronto
+San Salvador;;SV;Americas;America/El_Salvador
+Cuiabá;;BR;Americas;America/Cuiaba
+Macao;;MO;Asia;Asia/Macau
+Fresno;;US;Americas;America/Los_Angeles
+Hamilton;;CA;Americas;America/Toronto
+Lisbon;Lisbonne;PT;Europe;Europe/Lisbon
+Hanover;Hanovre;DE;Europe;Europe/Berlin
+Salta;;AR;Americas;America/Argentina/Salta
+Puente Alto;;CL;Americas;America/Santiago
+Leicester;;GB;Europe;Europe/London
+Leipzig;;DE;Europe;Europe/Berlin
+Duisburg;;DE;Europe;Europe/Berlin
+Astrakhan;;RU;Asia;Europe/Astrakhan
+Nuremberg;;DE;Europe;Europe/Berlin
+Sacramento;;US;Americas;America/Los_Angeles
+Ajman City;;AE;Asia;Asia/Dubai
+Port Sudan;;SD;Africa;Africa/Khartoum
+San Pedro Sula;;HN;Americas;America/Tegucigalpa
+Suez;;EG;Africa;Africa/Cairo
+Dresden;Dresde;DE;Europe;Europe/Berlin
+Tomsk;;RU;Asia;Asia/Tomsk
+Masina;;CD;Africa;Africa/Kinshasa
+Homyel';;BY;Europe;Europe/Minsk
+Hargeysa;;SO;Africa;Africa/Mogadishu
+Kansas City;;US;Americas;America/Chicago
+Skopje;;MK;Europe;Europe/Skopje
+The Hague;La Haye;NL;Europe;Europe/Amsterdam
+Long Beach;;US;Americas;America/Los_Angeles
+Mixco;;GT;Americas;America/Guatemala
+Lyon;;FR;Europe;Europe/Paris
+Mesa;;US;Americas;America/Phoenix
+Edinburgh;Édimbourg;GB;Europe;Europe/London
+Atlanta;;US;Americas;America/New_York
+Gdańsk;;PL;Europe;Europe/Warsaw
+Ḩamāh;;SY;Asia;Asia/Damascus
+Antwerp;Anvers;BE;Europe;Europe/Brussels
+Kanazawa;;JP;Asia;Asia/Tokyo
+Kirov;;RU;Asia;Europe/Kirov
+Colorado Springs;;US;Americas;America/Denver
+Pontianak;;ID;Asia;Asia/Pontianak
+Leeds;;GB;Europe;Europe/London
+Namp’o;;KP;Asia;Asia/Pyongyang
+Virginia Beach;;US;Americas;America/New_York
+Karagandy;;KZ;Asia;Asia/Almaty
+Raleigh;;US;Americas;America/New_York
+Constantine;;DZ;Africa;Africa/Algiers
+Juba;;SS;Africa;Africa/Juba
+Cardiff;;GB;Europe;Europe/London
+San Juan;;AR;Americas;America/Argentina/San_Juan
+Omaha;;US;Americas;America/Chicago
+Miami;;US;Americas;America/New_York
+Mawlamyine;;MM;Asia;Asia/Rangoon
+Sunch’ŏn;;KP;Asia;Asia/Pyongyang
+Garoua;;CM;Africa;Africa/Douala
+Murcia;Murcie;ES;Europe;Europe/Madrid
+Mwanza;;TZ;Africa;Africa/Dar_es_Salaam
+Kousséri;;CM;Africa;Africa/Douala
+Kaliningrad;;RU;Asia;Europe/Kaliningrad
+Brampton;;CA;Americas;America/Toronto
+Toulouse;;FR;Europe;Europe/Paris
+Tel Aviv;;IL;Asia;Asia/Jerusalem
+Namangan;;UZ;Asia;Asia/Tashkent
+Bratislava;;SK;Europe;Europe/Bratislava
+Luxor;;EG;Africa;Africa/Cairo
+Oakland;;US;Americas;America/Los_Angeles
+San Juan;;PR;Americas;America/Puerto_Rico
+Auckland;;NZ;Oceania;Pacific/Auckland
+Sevastopol;;UA;Europe;Europe/Simferopol
+Shymkent;;KZ;Asia;Asia/Almaty
+Florianópolis;;BR;Americas;America/Sao_Paulo
+Minneapolis;;US;Americas;America/Chicago
+Gaza;;PS;Asia;Asia/Gaza
+Jeju City;;KR;Asia;Asia/Seoul
+Panama City;Panama;PA;Americas;America/Panama
+Biên Hòa;;VN;Asia;Asia/Saigon
+Villa Nueva;;GT;Americas;America/Guatemala
+Oujda-Angad;;MA;Africa;Africa/Casablanca
+Zanzibar;;TZ;Africa;Africa/Dar_es_Salaam
+Tulsa;;US;Americas;America/Chicago
+Kassala;;SD;Africa;Africa/Khartoum
+Palma;;ES;Europe;Europe/Madrid
+Kitwe;;ZM;Africa;Africa/Lusaka
+Al Hoceïma;;MA;Africa;Africa/Casablanca
+Manchester;;GB;Europe;Europe/London
+Surrey;;CA;Americas;America/Vancouver
+Ndola;;ZM;Africa;Africa/Lusaka
+Tallinn;;EE;Europe;Europe/Tallinn
+Bamenda;;CM;Africa;Africa/Douala
+Kandahār;;AF;Asia;Asia/Kabul
+Wichita;;US;Americas;America/Chicago
+New Orleans;La Nouvelle-Orléans;US;Americas;America/Chicago
+Comilla;;BD;Asia;Asia/Dhaka
+Samut Prakan;;TH;Asia;Asia/Bangkok
+Nampula;;MZ;Africa;Africa/Maputo
+Arlington;;US;Americas;America/Chicago
+Cleveland;;US;Americas;America/New_York
+Bissau;;GW;Africa;Africa/Bissau
+Mişrātah;;LY;Africa;Africa/Tripoli
+Abomey-Calavi;;BJ;Africa;Africa/Porto-Novo
+N’dalatando;;AO;Africa;Africa/Luanda
+Delmas 73;;HT;Americas;America/Port-au-Prince
+Wellington;;NZ;Oceania;Pacific/Auckland
+Las Palmas de Gran Canaria;;ES;Europe;Atlantic/Canary
+Laval;;CA;Americas;America/Toronto
+Tirana;;AL;Europe;Europe/Tirane
+Kaunas;;LT;Europe;Europe/Vilnius
+Bakersfield;;US;Americas;America/Los_Angeles
+Stoke-on-Trent;;GB;Europe;Europe/London
+Honolulu;;US;Americas;Pacific/Honolulu
+Brno;;CZ;Europe;Europe/Prague
+Mahilyow;;BY;Europe;Europe/Minsk
+Tampa;;US;Americas;America/New_York
+Canberra;;AU;Oceania;Australia/Sydney
+Bologna;Bologne;IT;Europe;Europe/Rome
+Christchurch;;NZ;Oceania;Pacific/Auckland
+Manukau City;;NZ;Oceania;Pacific/Auckland
+Tamale;;GH;Africa;Africa/Accra
+Bobo-Dioulasso;;BF;Africa;Africa/Ouagadougou
+Aurora;;US;Americas;America/Denver
+Coventry;;GB;Europe;Europe/London
+Halifax;;CA;Americas;America/Halifax
+Taraz;;KZ;Asia;Asia/Almaty
+Ambon;;ID;Asia;Asia/Jayapura
+Bilbao;;ES;Europe;Europe/Madrid
+Thessaloniki;Thessalonique;GR;Europe;Europe/Athens
+Ras Al Khaimah City;;AE;Asia;Asia/Dubai
+Anaheim;;US;Americas;America/Los_Angeles
+Florence;;IT;Europe;Europe/Rome
+Etobicoke;;CA;Americas;America/Toronto
+Camagüey;;CU;Americas;America/Havana
+London;;CA;Americas;America/Toronto
+Hŭngnam;;KP;Asia;Asia/Pyongyang
+Astana;;KZ;Asia;Asia/Almaty
+Doha;;QA;Asia;Asia/Qatar
+Vitebsk;;BY;Europe;Europe/Minsk
+Zurich;;CH;Europe;Europe/Zurich
+Arusha;;TZ;Africa;Africa/Dar_es_Salaam
+Plovdiv;;BG;Europe;Europe/Sofia
+Chitungwiza;;ZW;Africa;Africa/Harare
+Latakia;;SY;Asia;Asia/Damascus
+Serekunda;;GM;Africa;Africa/Banjul
+Nice;;FR;Europe;Europe/Paris
+Sunderland;;GB;Europe;Europe/London
+San José;;CR;Americas;America/Costa_Rica
+Alicante;;ES;Europe;Europe/Madrid
+Bujumbura;;BI;Africa;Africa/Bujumbura
+Soyapango;;SV;Americas;America/El_Salvador
+Córdoba;Cordoue;ES;Europe;Europe/Madrid
+San Miguelito;;PA;Americas;America/Panama
+Ciudad del Este;;PY;Americas;America/Asuncion
+Thiès;;SN;Africa;Africa/Dakar
+Samarkand;Samarcande;UZ;Asia;Asia/Samarkand
+Holguín;;CU;Americas;America/Nassau
+Andijon;;UZ;Asia;Asia/Tashkent
+Iaşi;;RO;Europe;Europe/Bucharest
+Valladolid;;ES;Europe;Europe/Madrid
+New Delhi;;IN;Asia;Asia/Calcutta
+Hrodna;;BY;Europe;Europe/Minsk
+Cluj-Napoca;;RO;Europe;Europe/Bucharest
+Timişoara;;RO;Europe;Europe/Bucharest
+Ganja;;AZ;Asia;Asia/Baku
+Bonn;;DE;Europe;Europe/Berlin
+Ostrava;;CZ;Europe;Europe/Prague
+Varna;;BG;Europe;Europe/Sofia
+Cusco;;PE;Americas;America/Lima
+Antofagasta;;CL;Americas;America/Santiago
+Oshawa;;CA;Americas;America/Toronto
+Chita;Tchita;RU;Asia;Asia/Chita
+Newcastle;;AU;Oceania;Australia/Sydney
+Biskra;;DZ;Africa;Africa/Algiers
+Irbid;;JO;Asia;Asia/Amman
+Porto Velho;;BR;Americas;America/Porto_Velho
+San Salvador de Jujuy;;AR;Americas;America/Jujuy
+Pittsburgh;;US;Americas;America/New_York
+Craiova;;RO;Europe;Europe/Bucharest
+Mazār-e Sharīf;;AF;Asia;Asia/Kabul
+Malmö;;SE;Europe;Europe/Stockholm
+Naha;;JP;Asia;Asia/Tokyo
+Winejok;;SS;Africa;Africa/Juba
+Kyzylorda;;KZ;Asia;Asia/Qyzylorda
+Anchorage;;US;Americas;America/Anchorage
+Vigo;;ES;Europe;Europe/Madrid
+Cincinnati;;US;Americas;America/New_York
+Viña del Mar;;CL;Americas;America/Santiago
+Foz do Iguaçu;;BR;Americas;America/Sao_Paulo
+Wollongong;;AU;Oceania;Australia/Sydney
+Mbeya;;TZ;Africa;Africa/Dar_es_Salaam
+Mueang Nonthaburi;;TH;Asia;Asia/Bangkok
+Catania;;IT;Europe;Europe/Rome
+Utrecht;;NL;Europe;Europe/Amsterdam
+Victoria;;CA;Americas;America/Vancouver
+Tsuen Wan;;HK;Asia;Asia/Hong_Kong
+Sétif;;DZ;Africa;Africa/Algiers
+Huế;;VN;Asia;Asia/Saigon
+Port Moresby;;PG;Oceania;Pacific/Port_Moresby
+Pétionville;;HT;Americas;America/Port-au-Prince
+Logan City;;AU;Oceania;Australia/Brisbane
+Valparaíso;;CL;Americas;America/Santiago
+Batna;;DZ;Africa;Africa/Algiers
+Windsor;;CA;Americas;America/Toronto
+Gijón;;ES;Europe;Europe/Madrid
+Bari;;IT;Europe;Europe/Rome
+Sfax;;TN;Africa;Africa/Tunis
+Nantes;;FR;Europe;Europe/Paris
+Cuenca;;EC;Americas;America/Guayaquil
+Bab Ezzouar;;DZ;Africa;Africa/Algiers
+Strasbourg;;FR;Europe;Europe/Paris
+Belfast;;GB;Europe;Europe/London
+Herāt;;AF;Asia;Asia/Kabul
+Guantánamo;;CU;Americas;America/Havana
+Ar Rayyān;;QA;Asia;Asia/Qatar
+Ljubljana;;SI;Europe;Europe/Ljubljana
+Orlando;;US;Americas;America/New_York
+Russeifa;;JO;Asia;Asia/Amman
+Windhoek;;NA;Africa;Africa/Windhoek
+Haifa;;IL;Asia;Asia/Jerusalem
+Sumqayıt;;AZ;Asia;Asia/Baku
+Aktobe;;KZ;Asia;Asia/Aqtobe
+Markham;;CA;Americas;America/Toronto
+Nakuru;;KE;Africa;Africa/Nairobi
+Mukalla;;YE;Asia;Asia/Aden
+Buffalo;;US;Americas;America/New_York
+Rio Branco;;BR;Americas;America/Rio_Branco
+Chimoio;;MZ;Africa;Africa/Maputo
+Espoo;;FI;Europe;Europe/Helsinki
+Oaxaca;;MX;Americas;America/Mexico_City
+Woodlands;;SG;Asia;Asia/Singapore
+Thiès Nones;;SN;Africa;Africa/Dakar
+Dire Dawa;;ET;Africa;Africa/Addis_Ababa
+Port-de-Paix;;HT;Americas;America/Port-au-Prince
+Niš;;RS;Europe;Europe/Belgrade
+Porto;;PT;Europe;Europe/Lisbon
+Montpellier;;FR;Europe;Europe/Paris
+Bukhara;;UZ;Asia;Asia/Samarkand
+Udon Thani;;TH;Asia;Asia/Bangkok
+Kyain Seikgyi Township;;MM;Asia;Asia/Rangoon
+Louisville;;US;Americas;America/Louisville
+Berbera;;SO;Africa;Africa/Mogadishu
+Gatineau;;CA;Americas;America/Toronto
+Reno;;US;Americas;America/Los_Angeles
+Aswan;;EG;Africa;Africa/Cairo
+Lankaran;;AZ;Asia;Asia/Baku
+Vaughan;;CA;Americas;America/Toronto
+Seeb;;OM;Asia;Asia/Muscat
+Århus;;DK;Europe;Europe/Copenhagen
+Djougou;;BJ;Africa;Africa/Porto-Novo
+Košice;;SK;Europe;Europe/Bratislava
+Yakutsk;Iakoutsk;RU;Asia;Asia/Yakutsk
+Boa Vista;;BR;Americas;America/Boa_Vista
+Georgetown;;GY;Americas;America/Guyana
+Kismayo;;SO;Africa;Africa/Mogadishu
+Türkmenabat;;TM;Asia;Asia/Ashgabat
+Granada;;ES;Europe;Europe/Madrid
+Porto-Novo;;BJ;Africa;Africa/Porto-Novo
+Kitchener;;CA;Americas;America/Toronto
+Takoradi;;GH;Africa;Africa/Accra
+Bordeaux;;FR;Europe;Europe/Paris
+Ghent;Gand;BE;Europe;Europe/Brussels
+Marka;;SO;Africa;Africa/Mogadishu
+Tripoli;;LB;Asia;Asia/Beirut
+Croix-des-Bouquets;;HT;Americas;America/Port-au-Prince
+Lille;;FR;Europe;Europe/Paris
+Nassau;;BS;Americas;America/Nassau
+San Lorenzo;;PY;Americas;America/Asuncion
+Huambo;;AO;Africa;Africa/Luanda
+Geelong;;AU;Oceania;Australia/Melbourne
+Sucre;;BO;Americas;America/La_Paz
+Ashdod;;IL;Asia;Asia/Jerusalem
+Paramaribo;;SR;Americas;America/Paramaribo
+Santa Cruz de Tenerife;;ES;Europe;Atlantic/Canary
+Graz;;AT;Europe;Europe/Vienna
+Banja Luka;;BA;Europe;Europe/Sarajevo
+Rishon LeẔiyyon;;IL;Asia;Asia/Jerusalem
+Messina;;IT;Europe;Europe/Rome
+Dehiwala-Mount Lavinia;;LK;Asia;Asia/Colombo
+Chon Buri;;TH;Asia;Asia/Bangkok
+Verona;Vérone;IT;Europe;Europe/Rome
+Eldoret;;KE;Africa;Africa/Nairobi
+San Pedro de Macorís;;DO;Americas;America/Santo_Domingo
+Hobart;;AU;Oceania;Australia/Hobart
+Kisumu;;KE;Africa;Africa/Nairobi
+Freiburg;;DE;Europe;Europe/Berlin
+Daloa;;CI;Africa;Africa/Abidjan
+Mek'ele;;ET;Africa;Africa/Addis_Ababa
+Novi Sad;;RS;Europe;Europe/Belgrade
+Nazrēt;;ET;Africa;Africa/Addis_Ababa
+Bergen;;NO;Europe;Europe/Oslo
+Spokane;;US;Americas;America/Los_Angeles
+Tarhuna;;LY;Africa;Africa/Tripoli
+Kostanay;;KZ;Asia;Asia/Qostanay
+Eindhoven;;NL;Europe;Europe/Amsterdam
+Rennes;;FR;Europe;Europe/Paris
+Oruro;;BO;Americas;America/La_Paz
+Gaborone;;BW;Africa;Africa/Gaborone
+Lobito;;AO;Africa;Africa/Luanda
+Annaba;;DZ;Africa;Africa/Algiers
+Toamasina;;MG;Africa;Indian/Antananarivo
+Linz;;AT;Europe;Europe/Vienna
+Debrecen;;HU;Europe;Europe/Budapest
+Padua;Padoue;IT;Europe;Europe/Rome
+Bayamón;;PR;Americas;America/Puerto_Rico
+Atsiaman;;GH;Africa;Africa/Accra
+Tampere;;FI;Europe;Europe/Helsinki
+Al Khums;;LY;Africa;Africa/Tripoli
+Chiang Mai;;TH;Asia;Asia/Bangkok
+Nicosia;Nicosie;CY;Europe;Asia/Famagusta
+Santo Domingo de los Colorados;;EC;Americas;America/Guayaquil
+Jalālābād;;AF;Asia;Asia/Kabul
+Charleroi;;BE;Europe;Europe/Brussels
+Osh;;KG;Asia;Asia/Bishkek
+Pokhara;;NP;Asia;Asia/Katmandu
+Oral;Ouralsk;KZ;Asia;Asia/Oral
+Tilburg;;NL;Europe;Europe/Amsterdam
+Saskatoon;;CA;Americas;America/Regina
+Capiatá;;PY;Americas;America/Asuncion
+Machala;;EC;Americas;America/Guayaquil
+San-Pédro;;CI;Africa;Africa/Abidjan
+Vientiane;;LA;Asia;Asia/Vientiane
+Aberdeen;;GB;Europe;Europe/London
+Reims;;FR;Europe;Europe/Paris
+Laayoune;;EH;Africa;Africa/El_Aaiun
+Palmas;;BR;Americas;America/Araguaina
+Burgas;;BG;Europe;Europe/Sofia
+Yamoussoukro;;CI;Africa;Africa/Abidjan
+Salt Lake City;;US;Americas;America/Denver
+Klaipėda;;LT;Europe;Europe/Vilnius
+Zinder;;NE;Africa;Africa/Niamey
+Cork;;IE;Europe;Europe/Dublin
+Vantaa;;FI;Europe;Europe/Helsinki
+Santarém;;BR;Americas;America/Santarem
+Kabwe;;ZM;Africa;Africa/Lusaka
+San Fernando del Valle de Catamarca;;AR;Americas;America/Catamarca
+Petropavlovsk-Kamchatsky;;RU;Asia;Asia/Kamchatka
+Trieste;;IT;Europe;Europe/Rome
+Antsirabe;;MG;Africa;Indian/Antananarivo
+Le Havre;;FR;Europe;Europe/Paris
+Moratuwa;;LK;Asia;Asia/Colombo
+Brescia;;IT;Europe;Europe/Rome
+Mutare;;ZW;Africa;Africa/Harare
+San Luis;;AR;Americas;America/Argentina/San_Luis
+Geneva;Genève;CH;Europe;Europe/Zurich
+Cergy-Pontoise;;FR;Europe;Europe/Paris
+Pātan;;NP;Asia;Asia/Katmandu
+Liège;;BE;Europe;Europe/Brussels
+Biratnagar;;NP;Asia;Asia/Katmandu
+Wādī as Sīr;;JO;Asia;Asia/Amman
+Groningen;;NL;Europe;Europe/Amsterdam
+Dodoma;;TZ;Africa;Africa/Dar_es_Salaam
+Atyrau;Atyraou;KZ;Asia;Asia/Atyrau
+Amadora;;PT;Europe;Europe/Lisbon
+Kutaisi;;GE;Asia;Asia/Tbilisi
+Santa Ana;;SV;Americas;America/El_Salvador
+Yuzhno-Sakhalinsk;;RU;Asia;Asia/Sakhalin
+Almere Stad;;NL;Europe;Europe/Amsterdam
+Split;;HR;Europe;Europe/Zagreb
+Saint-Étienne;;FR;Europe;Europe/Paris
+Saint-Louis;;SN;Africa;Africa/Dakar
+Turku;;FI;Europe;Europe/Helsinki
+Mzuzu;;MW;Africa;Africa/Blantyre
+Bo;;SL;Africa;Africa/Freetown
+Khān Yūnis;;PS;Asia;Asia/Gaza
+Bata;;GQ;Africa;Africa/Malabo
+Miskolc;;HU;Europe;Europe/Budapest
+Prizren;;XK;Europe;Europe/Belgrade
+Oxford;;GB;Europe;Europe/London
+Carolina;;PR;Americas;America/Puerto_Rico
+Jaffna;;LK;Asia;Asia/Colombo
+Bahir Dar;;ET;Africa;Africa/Addis_Ababa
+Toulon;;FR;Europe;Europe/Paris
+Jabālyā;;PS;Asia;Asia/Gaza
+Angers;;FR;Europe;Europe/Paris
+Pátra;;GR;Europe;Europe/Athens
+Fianarantsoa;;MG;Africa;Indian/Antananarivo
+Daşoguz;;TM;Asia;Asia/Ashgabat
+Szeged;;HU;Europe;Europe/Budapest
+Basel;Bâle;CH;Europe;Europe/Zurich
+Zenica;;BA;Europe;Europe/Sarajevo
+Ḩawallī;;KW;Asia;Asia/Kuwait
+Pilsen;;CZ;Europe;Europe/Prague
+Sousse;;TN;Africa;Africa/Tunis
+Parakou;;BJ;Africa;Africa/Porto-Novo
+Piraeus;;GR;Europe;Europe/Athens
+Sidon;;LB;Asia;Asia/Beirut
+Maradi;;NE;Africa;Africa/Niamey
+Şalālah;;OM;Asia;Asia/Muscat
+La Rioja;;AR;Americas;America/Argentina/La_Rioja
+San Miguel;;SV;Americas;America/El_Salvador
+Malakal;;SS;Africa;Africa/Khartoum
+Hebron;Hébron;PS;Asia;Asia/Hebron
+Mejicanos;;SV;Americas;America/El_Salvador
+Bawshar;;OM;Asia;Asia/Muscat
+Jaigaon;;IN;Asia;Asia/Thimphu
+Grenoble;;FR;Europe;Europe/Paris
+Cambridge;;GB;Europe;Europe/London
+Tiraspol;;MD;Europe;Europe/Chisinau
+Sihanoukville;;KH;Asia;Asia/Phnom_Penh
+Pécs;;HU;Europe;Europe/Budapest
+Ruse;;BG;Europe;Europe/Sofia
+Malabo;;GQ;Africa;Africa/Malabo
+Zemun;;RS;Europe;Europe/Belgrade
+Port Louis;;MU;Africa;Indian/Mauritius
+Mahajanga;;MG;Africa;Indian/Antananarivo
+Limassol;;CY;Europe;Asia/Nicosia
+Salzburg;Salzbourg;AT;Europe;Europe/Vienna
+Cairns;;AU;Oceania;Australia/Brisbane
+Hamilton;;NZ;Oceania;Pacific/Auckland
+Ponce;;PR;Americas;America/Puerto_Rico
+Benguela;;AO;Africa;Africa/Luanda
+Battambang;;KH;Asia;Asia/Phnom_Penh
+Dili;;TL;Oceania;Asia/Makassar
+Dijon;;FR;Europe;Europe/Paris
+Cagliari;;IT;Europe;Europe/Rome
+Uppsala;;SE;Europe;Europe/Stockholm
+Chingola;;ZM;Africa;Africa/Lusaka
+Gyumri;;AM;Asia;Asia/Yerevan
+Nîmes;;FR;Europe;Europe/Paris
+Kragujevac;;RS;Europe;Europe/Belgrade
+Aktau;;KZ;Asia;Asia/Aqtau
+Trondheim;;NO;Europe;Europe/Oslo
+Manama;;BH;Asia;Asia/Bahrain
+Gulu;;UG;Africa;Africa/Kampala
+Aix-en-Provence;;FR;Europe;Europe/Paris
+Saint-Quentin-en-Yvelines;;FR;Europe;Europe/Paris
+Gweru;;ZW;Africa;Africa/Harare
+Boise;;US;Americas;America/Boise
+Odense;;DK;Europe;Europe/Copenhagen
+Savannah;;US;Americas;America/New_York
+Spanish Town;;JM;Americas;America/Jamaica
+Brest;;FR;Europe;Europe/Paris
+Khujand;;TJ;Asia;Asia/Dushanbe
+Sikasso;;ML;Africa;Africa/Bamako
+Lárisa;;GR;Europe;Europe/Athens
+León;;NI;Americas;America/Managua
+Le Mans;;FR;Europe;Europe/Paris
+Saguenay;;CA;Americas;America/Toronto
+Heidelberg;;DE;Europe;Europe/Berlin
+Kenema;;SL;Africa;Africa/Freetown
+Amiens;;FR;Europe;Europe/Paris
+Tuzla;;BA;Europe;Europe/Sarajevo
+Yuen Long Kau Hui;;HK;Asia;Asia/Hong_Kong
+Tours;;FR;Europe;Europe/Paris
+Petapa;;GT;Americas;America/Guatemala
+Limoges;;FR;Europe;Europe/Paris
+Rijeka;;HR;Europe;Europe/Zagreb
+Sollentuna;;SE;Europe;Europe/Stockholm
+Siem Reap;;KH;Asia;Asia/Phnom_Penh
+Şabāḩ as Sālim;;KW;Asia;Asia/Kuwait
+Choloma;;HN;Americas;America/Tegucigalpa
+Brighton;;GB;Europe;Europe/London
+Clermont-Ferrand;;FR;Europe;Europe/Paris
+Negombo;;LK;Asia;Asia/Colombo
+Saint-Denis;;RE;Africa;Indian/Reunion
+Irákleion;;GR;Europe;Europe/Athens
+San Juan Sacatepéquez;;GT;Americas;America/Guatemala
+Podgorica;;ME;Europe;Europe/Podgorica
+Tyre;;LB;Asia;Asia/Beirut
+Moundou;;TD;Africa;Africa/Ndjamena
+Birgañj;;NP;Asia;Asia/Katmandu
+Nzérékoré;;GN;Africa;Africa/Conakry
+Innsbruck;;AT;Europe;Europe/Vienna
+Šiauliai;;LT;Europe;Europe/Vilnius
+Nablus;;PS;Asia;Asia/Hebron
+La Ceiba;;HN;Americas;America/Tegucigalpa
+Masaya;;NI;Americas;America/Managua
+Bimbo;;CF;Africa;Africa/Bangui
+Sherbrooke;;CA;Americas;America/Toronto
+Darwin;;AU;Oceania;Australia/Darwin
+Besançon;;FR;Europe;Europe/Paris
+Yevlakh;;AZ;Asia;Asia/Baku
+Wau;;SS;Africa;Africa/Juba
+Chinandega;;NI;Americas;America/Managua
+Lambaré;;PY;Americas;America/Asuncion
+Willemstad;;CW;Americas;America/Curacao
+Bălţi;;MD;Europe;Europe/Chisinau
+Agadez;;NE;Africa;Africa/Niamey
+Orléans;;FR;Europe;Europe/Paris
+Metz;;FR;Europe;Europe/Paris
+Aalborg;;DK;Europe;Europe/Copenhagen
+Durrës;;AL;Europe;Europe/Tirane
+Batumi;;GE;Asia;Asia/Tbilisi
+Bern;Berne;CH;Europe;Europe/Zurich
+Stavanger;;NO;Europe;Europe/Oslo
+Braga;;PT;Europe;Europe/Lisbon
+Nabatîyé et Tahta;;LB;Asia;Asia/Beirut
+Kairouan;;TN;Africa;Africa/Tunis
+Trois-Rivières;;CA;Americas;America/Toronto
+Lira;;UG;Africa;Africa/Kampala
+Reykjavík;Reykjavik;IS;Europe;Atlantic/Reykjavik
+Maseru;;LS;Africa;Africa/Maseru
+Sokodé;;TG;Africa;Africa/Lome
+Punta Arenas;;CL;Americas;America/Punta_Arenas
+Panevėžys;;LT;Europe;Europe/Vilnius
+Setúbal;;PT;Europe;Europe/Lisbon
+Kindia;;GN;Africa;Africa/Conakry
+Lausanne;;CH;Europe;Europe/Zurich
+Bruges;;BE;Europe;Europe/Brussels
+Bizerte;;TN;Africa;Africa/Tunis
+Mary;;TM;Asia;Asia/Ashgabat
+Dunedin;;NZ;Oceania;Pacific/Auckland
+Kankan;;GN;Africa;Africa/Conakry
+Praia;;CV;Africa;Atlantic/Cape_Verde
+Rouen;;FR;Europe;Europe/Paris
+Kandy;;LK;Asia;Asia/Colombo
+Daugavpils;;LV;Europe;Europe/Riga
+Mulhouse;;FR;Europe;Europe/Paris
+Beau Bassin-Rose Hill;;MU;Africa;Indian/Mauritius
+Perpignan;;FR;Europe;Europe/Paris
+Caen;;FR;Europe;Europe/Paris
+Manzini;;SZ;Africa;Africa/Mbabane
+Tauranga;;NZ;Oceania;Pacific/Auckland
+Bender;;MD;Europe;Europe/Chisinau
+Gabès;;TN;Africa;Africa/Tunis
+Vacoas;;MU;Africa;Indian/Mauritius
+Port-Gentil;;GA;Africa;Africa/Libreville
+Matagalpa;;NI;Americas;America/Managua
+Moncton;;CA;Americas;America/Moncton
+Mopti;;ML;Africa;Africa/Bamako
+Sohar;;OM;Asia;Asia/Muscat
+Mitrovicë;;XK;Europe;Europe/Belgrade
+Coimbra;;PT;Europe;Europe/Lisbon
+Namur;;BE;Europe;Europe/Brussels
+Sydney;;CA;Americas;America/Glace_Bay
+Nancy;;FR;Europe;Europe/Paris
+Mostar;;BA;Europe;Europe/Sarajevo
+Kara;;TG;Africa;Africa/Porto-Novo
+Dolisie;;CG;Africa;Africa/Brazzaville
+Malé;;MV;Asia;Indian/Maldives
+Portmore;;JM;Americas;America/Jamaica
+Sarh;;TD;Africa;Africa/Ndjamena
+Olomouc;;CZ;Europe;Europe/Prague
+Lower Hutt;;NZ;Oceania;Pacific/Auckland
+Vanadzor;;AM;Asia;Asia/Yerevan
+Tartu;;EE;Europe;Europe/Tallinn
+Elbasan;;AL;Europe;Europe/Tirane
+Funchal;;PT;Europe;Atlantic/Madeira
+El Progreso;;HN;Americas;America/Tegucigalpa
+Juan Díaz;;PA;Americas;America/Panama
+Salto;;UY;Americas;America/Montevideo
+Koutiala;;ML;Africa;Africa/Bamako
+Saint-Paul;;RE;Africa;Indian/Reunion
+St. John's;Saint-Jean de Terre-Neuve;CA;Americas;America/St_Johns
+Thimphu;Thimphou;BT;Asia;Asia/Thimphu
+Bridgetown;;BB;Americas;America/Barbados
+Mbarara;;UG;Africa;Africa/Kampala
+Al Muharraq;;BH;Asia;Asia/Bahrain
+Pattaya;;TH;Asia;Asia/Bangkok
+San Carlos de Bariloche;;AR;Americas;America/Argentina/Salta
+Magadan;;RU;Asia;Asia/Magadan
+Maribor;;SI;Europe;Europe/Ljubljana
+Aqaba;;JO;Asia;Asia/Riyadh
+Frederiksberg;;DK;Europe;Europe/Copenhagen
+Prešov;;SK;Europe;Europe/Bratislava
+Stellenbosch;;ZA;Africa;Africa/Johannesburg
+Gjakovë;;XK;Europe;Europe/Belgrade
+Jinja;;UG;Africa;Africa/Kampala
+Nouméa;;NC;Oceania;Pacific/Noumea
+Leuven;;BE;Europe;Europe/Brussels
+Ségou;;ML;Africa;Africa/Bamako
+Winterthur;;CH;Europe;Europe/Zurich
+Mons;;BE;Europe;Europe/Brussels
+Drammen;;NO;Europe;Europe/Oslo
+Luimneach;;IE;Europe;Europe/Dublin
+Fort-de-France;;MQ;Americas;America/Martinique
+Francistown;;BW;Africa;Africa/Gaborone
+Avignon;;FR;Europe;Europe/Paris
+Butare;;RW;Africa;Africa/Kigali
+Vlorë;;AL;Europe;Europe/Tirane
+Phuket;;TH;Asia;Asia/Bangkok
+Alaghsas;;NE;Africa;Africa/Niamey
+Pakse;;LA;Asia;Asia/Vientiane
+Shkodër;;AL;Europe;Europe/Tirane
+Osijek;;HR;Europe;Europe/Zagreb
+Koidu;;SL;Africa;Africa/Freetown
+Balkanabat;;TM;Asia;Asia/Ashgabat
+Makeni;;SL;Africa;Africa/Freetown
+Gitarama;;RW;Africa;Africa/Kigali
+Koudougou;;BF;Africa;Africa/Ouagadougou
+Caguas;;PR;Americas;America/Puerto_Rico
+Musanze;;RW;Africa;Africa/Kigali
+Bitola;;MK;Europe;Europe/Skopje
+Al Farwānīyah;;KW;Asia;Asia/Kuwait
+Nitra;;SK;Europe;Europe/Bratislava
+Žilina;;SK;Europe;Europe/Bratislava
+Poitiers;;FR;Europe;Europe/Paris
+Río Gallegos;;AR;Americas;America/Argentina/Rio_Gallegos
+Liepāja;;LV;Europe;Europe/Riga
+Thakhèk;;LA;Asia;Asia/Vientiane
+Curepipe;;MU;Africa;Indian/Mauritius
+Santa Fe;;US;Americas;America/Denver
+Gisenyi;;RW;Africa;Africa/Kigali
+Montego Bay;;JM;Americas;America/Jamaica
+Pau;;FR;Europe;Europe/Paris
+David;;PA;Americas;America/Panama
+Sokhumi;;GE;Asia;Asia/Tbilisi
+Quatre Bornes;;MU;Africa;Indian/Mauritius
+Zomba;;MW;Africa;Africa/Blantyre
+Atakpamé;;TG;Africa;Africa/Lome
+Erdenet;;MN;Asia;Asia/Ulaanbaatar
+Ar Rifā‘;;BH;Asia;Asia/Bahrain
+Kŭlob;;TJ;Asia;Asia/Dushanbe
+Ceuta;;ES;Europe;Africa/Ceuta
+Brikama;;GM;Africa;Africa/Banjul
+Suva;;FJ;Oceania;Pacific/Fiji
+Pisa;;IT;Europe;Europe/Rome
+Arraiján;;PA;Americas;America/Panama
+La Rochelle;;FR;Europe;Europe/Paris
+Luxembourg;;LU;Europe;Europe/Luxembourg
+Saint-Pierre;;RE;Africa;Indian/Reunion
+Kumanovo;;MK;Europe;Europe/Skopje
+Lae;;PG;Oceania;Pacific/Port_Moresby
+Mbabane;;SZ;Africa;Africa/Mbabane
+Jalal-Abad;;KG;Asia;Asia/Bishkek
+Kpalimé;;TG;Africa;Africa/Lome
+Dakhla;;EH;Africa;Africa/El_Aaiun
+Keren;;ER;Africa;Africa/Asmera
+Darhan;;MN;Asia;Asia/Ulaanbaatar
+Abéché;;TD;Africa;Africa/Ndjamena
+Prilep;;MK;Europe;Europe/Skopje
+Paysandú;;UY;Americas;America/Montevideo
+Zugdidi;;GE;Asia;Asia/Tbilisi
+Tetovo;;MK;Europe;Europe/Skopje
+Nouadhibou;;MR;Africa;Africa/Nouakchott
+Suva Reka;;XK;Europe;Europe/Belgrade
+Larnaca;;CY;Europe;Asia/Nicosia
+Dunkerque;;FR;Europe;Europe/Paris
+Zadar;;HR;Europe;Europe/Zagreb
+Muyinga;;BI;Africa;Africa/Bujumbura
+Gaillimh;;IE;Europe;Europe/Dublin
+Essaouira;;MA;Africa;Africa/Casablanca
+Mindelo;;CV;Africa;Atlantic/Cape_Verde
+Sankt Gallen;;CH;Europe;Europe/Zurich
+Karakol;;KG;Asia;Asia/Bishkek
+Cannes;;FR;Europe;Europe/Paris
+Le Tampon;;RE;Africa;Indian/Reunion
+Las Piedras;;UY;Americas;America/Montevideo
+Al Faḩāḩīl;;KW;Asia;Asia/Kuwait
+Stróvolos;;CY;Europe;Asia/Nicosia
+Chaguanas;;TT;Americas;America/Port_of_Spain
+Mbaïki;;CF;Africa;Africa/Bangui
+Narva;;EE;Europe;Europe/Tallinn
+Savannakhet;;LA;Asia;Asia/Vientiane
+Panaji;;IN;Asia;Asia/Calcutta
+Dār Kulayb;;BH;Asia;Asia/Bahrain
+Qŭrghonteppa;;TJ;Asia;Asia/Dushanbe
+Rivera;;UY;Americas;America/Montevideo
+Bandar Seri Begawan;;BN;Asia;Asia/Brunei
+Tallaght;;IE;Europe;Europe/Dublin
+Molepolole;;BW;Africa;Africa/Gaborone
+Limón;;CR;Americas;America/Costa_Rica
+Les Abymes;;GP;Americas;America/Guadeloupe
+Tokmok;;KG;Asia;Asia/Bishkek
+Lugano;;CH;Europe;Europe/Zurich
+Berbérati;;CF;Africa;Africa/Bangui
+Jelgava;;LV;Europe;Europe/Riga
+Cayenne;;GF;Americas;America/Cayenne
+Belize City;;BZ;Americas;America/Belize
+Ouahigouya;;BF;Africa;Africa/Ouagadougou
+Banfora;;BF;Africa;Africa/Ouagadougou
+Kuwait City;Koweït;KW;Asia;Asia/Kuwait
+Néma;;MR;Africa;Africa/Nouakchott
+Kayes;;CG;Africa;Africa/Brazzaville
+Nikšić;;ME;Europe;Europe/Podgorica
+Rundu;;NA;Africa;Africa/Luanda
+Ushuaia;;AR;Americas;America/Punta_Arenas
+Lucerne;;CH;Europe;Europe/Zurich
+Mafeteng;;LS;Africa;Africa/Maseru
+Kaga Bandoro;;CF;Africa;Africa/Bangui
+Mon Repos;;TT;Americas;America/Port_of_Spain
+Honiara;;SB;Oceania;Pacific/Guadalcanal
+San Francisco;;CR;Americas;America/Costa_Rica
+Rîbniţa;;MD;Europe;Europe/Chisinau
+San Fernando;;TT;Americas;America/Port_of_Spain
+Kaédi;;MR;Africa;Africa/Dakar
+Ali Sabieh;;DJ;Africa;Africa/Addis_Ababa
+Mamoudzou;;YT;Africa;Indian/Mayotte
+Ajaccio;;FR;Europe;Europe/Paris
+Jūrmala;;LV;Europe;Europe/Riga
+Selebi-Phikwe;;BW;Africa;Africa/Gaborone
+São Tomé;;ST;Africa;Africa/Sao_Tome
+Istaravshan;;TJ;Asia;Asia/Dushanbe
+Madīnat Ḩamad;;BH;Asia;Asia/Bahrain
+Río Grande;;AR;Americas;America/Argentina/Ushuaia
+Lautoka;;FJ;Oceania;Pacific/Fiji
+Tromsø;;NO;Europe;Europe/Oslo
+Walvis Bay;;NA;Africa;Africa/Windhoek
+Venice;Venise;IT;Europe;Europe/Rome
+Saint Croix;;VI;Americas;America/St_Thomas
+Maun;;BW;Africa;Africa/Gaborone
+Annecy;;FR;Europe;Europe/Paris
+Port of Spain;Port-d’Espagne;TT;Americas;America/Port_of_Spain
+Pajok;;SS;Africa;Africa/Juba
+Rosso;;MR;Africa;Africa/Dakar
+Ibiza;;ES;Europe;Europe/Madrid
+Saint-André;;RE;Africa;Indian/Reunion
+Biel/Bienne;;CH;Europe;Europe/Zurich
+Saipan;;MP;Oceania;Pacific/Saipan
+Leribe;;LS;Africa;Africa/Maseru
+Alajuela;;CR;Americas;America/Costa_Rica
+Luang Prabang;;LA;Asia;Asia/Vientiane
+Mandeville;;JM;Americas;America/Jamaica
+Inverness;;GB;Europe;Europe/London
+Vagharshapat;;AM;Asia;Asia/Yerevan
+Lucaya;;BS;Americas;America/Nassau
+Kohtla-Järve;;EE;Europe;Europe/Tallinn
+Gbarnga;;LR;Africa;Africa/Monrovia
+Coyhaique;;CL;Americas;America/Coyhaique
+Eilat;;IL;Asia;Asia/Jerusalem
+Liberia;;CR;Americas;America/Costa_Rica
+Tung Chung;;HK;Asia;Asia/Hong_Kong
+Dededo Village;;GU;Oceania;Pacific/Guam
+Linden;;GY;Americas;America/Guyana
+Bayonne;;FR;Europe;Europe/Paris
+Pärnu;;EE;Europe;Europe/Tallinn
+Bakau;;GM;Africa;Africa/Banjul
+Franceville;;GA;Africa;Africa/Libreville
+Moroni;;KM;Africa;Indian/Comoro
+Siena;;IT;Europe;Europe/Rome
+Kasungu;;MW;Africa;Africa/Blantyre
+Kelo;;TD;Africa;Africa/Ndjamena
+Famagusta;Famagouste;CY;Europe;Asia/Famagusta
+Nadi;;FJ;Oceania;Pacific/Fiji
+Faro;;PT;Europe;Europe/Lisbon
+Bastia;;FR;Europe;Europe/Paris
+Gitega;;BI;Africa;Africa/Bujumbura
+Hrazdan;;AM;Asia;Asia/Yerevan
+Apia;;WS;Oceania;Pacific/Apia
+Tarawa;;KI;Oceania;Pacific/Tarawa
+Arawa;;PG;Oceania;Pacific/Bougainville
+Bodrum;;TR;Asia;Europe/Istanbul
+Le Lamentin;;MQ;Americas;America/Martinique
+Ruyigi;;BI;Africa;Africa/Bujumbura
+Celje;;SI;Europe;Europe/Ljubljana
+Kranj;;SI;Europe;Europe/Ljubljana
+Port-Vila;;VU;Oceania;Pacific/Efate
+Rio Claro;;TT;Americas;America/Port_of_Spain
+New Amsterdam;;GY;Americas;America/Guyana
+Rovaniemi;;FI;Europe;Europe/Helsinki
+Banjul;;GM;Africa;Africa/Banjul
+Kakata;;LR;Africa;Africa/Monrovia
+Mount Hagen;;PG;Oceania;Pacific/Port_Moresby
+Oshakati;;NA;Africa;Africa/Windhoek
+Bensonville;;LR;Africa;Africa/Monrovia
+Monaco;;MC;Europe;Europe/Monaco
+Fribourg;;CH;Europe;Europe/Zurich
+Juneau;;US;Americas;America/Juneau
+Harper;;LR;Africa;Africa/Monrovia
+Maputsoe;;LS;Africa;Africa/Johannesburg
+Kópavogur;;IS;Europe;Atlantic/Reykjavik
+Neuchâtel;;CH;Europe;Europe/Zurich
+Kuala Belait;;BN;Asia;Asia/Brunei
+Oyem;;GA;Africa;Africa/Libreville
+Baie-Mahault;;GP;Americas;America/Guadeloupe
+Khovd;;MN;Asia;Asia/Hovd
+Moanda;;GA;Africa;Africa/Libreville
+Seria;;BN;Asia;Asia/Brunei
+Oranjestad;;AW;Americas;America/Aruba
+Faaa;;PF;Oceania;Pacific/Tahiti
+Leticia;;CO;Americas;America/Eirunepe
+George Town;;KY;Americas;America/Cayman
+Dubrovnik;;HR;Europe;Europe/Zagreb
+Esch-sur-Alzette;;LU;Europe;Europe/Luxembourg
+Saint Helier;;JE;Europe;Europe/Jersey
+Gibraltar;;GI;Europe;Europe/Gibraltar
+Papeete;;PF;Oceania;Pacific/Tahiti
+Matoury;;GF;Americas;America/Cayenne
+Douglas;;IM;Europe;Europe/Isle_of_Man
+Majuro;;MH;Oceania;Pacific/Majuro
+Alice Springs;;AU;Oceania;Australia/Darwin
+Mont-Dore;;NC;Oceania;Pacific/Noumea
+Kingstown;;VC;Americas;America/St_Vincent
+St. John's;Saint John's;AG;Americas;America/Antigua
+Moutsamoudou;;KM;Africa;Indian/Comoro
+Whitehorse;;CA;Americas;America/Whitehorse
+Montreux;;CH;Europe;Europe/Zurich
+Victoria;;SC;Africa;Indian/Mahe
+Manuel Ojinaga;;MX;Americas;America/Ojinaga
+Bafatá;;GW;Africa;Africa/Bissau
+Nuku'alofa;;TO;Oceania;Pacific/Tongatapu
+Maliana;;TL;Oceania;Asia/Makassar
+Birkirkara;;MT;Europe;Europe/Malta
+Tanki Leendert;;AW;Americas;America/Aruba
+Punākha;;BT;Asia;Asia/Thimphu
+Mandan;;US;Americas;America/North_Dakota/New_Salem
+Yigo Village;;GU;Oceania;Pacific/Guam
+Andorra la Vella;;AD;Europe;Europe/Andorra
+Mezcales;;MX;Americas;America/Bahia_Banderas
+Ponta Delgada;;PT;Europe;Atlantic/Azores
+Castries;;LC;Americas;America/St_Vincent
+Charlotte Amalie;;VI;Americas;America/St_Thomas
+North Battleford;;CA;Americas;America/Swift_Current
+Qormi;;MT;Europe;Europe/Malta
+Lelydorp;;SR;Americas;America/Paramaribo
+Koungou;;YT;Africa;Indian/Mayotte
+Broken Hill;;AU;Oceania;Australia/Broken_Hill
+Vincennes;Vincennes [Indiana];US;Americas;America/Indiana/Vincennes
+Akureyri;;IS;Europe;Atlantic/Reykjavik
+Fort St. John;;CA;Americas;America/Dawson_Creek
+Lospalos;;TL;Oceania;Asia/Dili
+Kiruna;;SE;Europe;Europe/Stockholm
+San Ignacio;;BZ;Americas;America/Guatemala
+Roseau;;DM;Americas;America/Dominica
+Saint Peter Port;;GG;Europe;Europe/Guernsey
+les Escaldes;;AD;Europe;Europe/Andorra
+Ebaye;;MH;Oceania;Pacific/Majuro
+San Jose Village;;MP;Oceania;Pacific/Guam
+Nuuk;;GL;Americas;America/Godthab
+Koror;;PW;Oceania;Pacific/Palau
+Weno;;FM;Oceania;Pacific/Truk
+Luganville;;VU;Oceania;Pacific/Efate
+Belmopan;;BZ;Americas;America/Belize
+Avarua;;CK;Oceania;Pacific/Rarotonga
+Tórshavn;;FO;Europe;Atlantic/Faeroe
+Bisee;;LC;Americas;America/St_Vincent
+Basseterre;;KN;Americas;America/St_Kitts
+Koror Town;;PW;Oceania;Pacific/Palau
+Betio Village;;KI;Oceania;Pacific/Tarawa
+Sharm el-Sheikh;;EG;Africa;Africa/Cairo
+Pago Pago;;AS;Oceania;Pacific/Apia
+Basse-Terre;;GP;Americas;America/Guadeloupe
+West Bay;;KY;Americas;America/Cayman
+Fuvahmulah;;MV;Asia;Indian/Maldives
+Tāfuna;;AS;Oceania;Pacific/Apia
+Mariehamn;;AX;Europe;Europe/Mariehamn
+Malango;;SB;Oceania;Pacific/Guadalcanal
+Queenstown;;NZ;Oceania;Pacific/Auckland
+Anadyr;;RU;Asia;Asia/Anadyr
+Labrador City;;CA;Americas;America/Goose_Bay
+Tofol;;FM;Oceania;Pacific/Kosrae
+Serravalle;;SM;Europe;Europe/San_Marino
+Ust-Nera;;RU;Asia;Asia/Ust-Nera
+Puerto Ayora;;EC;Americas;Pacific/Galapagos
+Sitka;;US;Americas;America/Sitka
+Cul de Sac;;SX;Americas;America/Lower_Princes
+Road Town;;VG;Americas;America/Tortola
+Menominee;;US;Americas;America/Menominee
+Lower Prince’s Quarter;;SX;Americas;America/Lower_Princes
+Lapaha;;TO;Oceania;Pacific/Tongatapu
+Banff;;CA;Americas;America/Edmonton
+Saint George's;;GD;Americas;America/St_Vincent
+Ramsey;;IM;Europe;Europe/Isle_of_Man
+Tell City;Tell City [Indiana];US;Americas;America/Indiana/Tell_City
+Khandyga;;RU;Asia;Asia/Khandyga
+Valletta;;MT;Europe;Europe/Malta
+Asau;;WS;Oceania;Pacific/Apia
+Bethel;;US;Americas;America/Nome
+Borgo Maggiore;;SM;Europe;Europe/San_Marino
+Saint-Pierre;;PM;Americas;America/St_Johns
+Iqaluit;;CA;Americas;America/Iqaluit
+Monticello;Monticello [Kentucky];US;Americas;America/Kentucky/Monticello
+Kolonia;;FM;Oceania;Pacific/Ponape
+Gustavia;;BL;Americas;America/St_Barthelemy
+Schaan;;LI;Europe;Europe/Vaduz
+Marigot;;MF;Americas;America/Marigot
+Sisimiut;;GL;Americas;America/Godthab
+Vaduz;;LI;Europe;Europe/Vaduz
+Sint Michiel Liber;;CW;Americas;America/Curacao
+Creston;;CA;Americas;America/Creston
+Klaksvík;;FO;Europe;Atlantic/Faeroe
+Fort Nelson;;CA;Americas;America/Fort_Nelson
+San Marino;Saint-Marin;SM;Europe;Europe/San_Marino
+Funafuti;;TV;Oceania;Pacific/Funafuti
+Anse Boileau;;SC;Africa;Indian/Mahe
+Saint-Augustin;;CA;Americas;America/Blanc-Sablon
+Mykonos;;GR;Europe;Europe/Athens
+Cockburn Town;;TC;Americas;America/Santo_Domingo
+Jomala;;AX;Europe;Europe/Mariehamn
+Speightstown;;BB;Americas;America/Barbados
+Portsmouth;;DM;Americas;America/Dominica
+Zyryanka;;RU;Asia;Asia/Srednekolymsk
+Knox;Knox [Indiana];US;Americas;America/Indiana/Knox
+Micoud;;LC;Americas;America/St_Lucia
+Beulah;Beulah (Dakota du Nord);US;Americas;America/North_Dakota/Beulah
+Gouyave;;GD;Americas;America/St_Vincent
+Hanga Roa;;CL;Americas;Pacific/Easter
+Kralendijk;;BQ;Americas;America/Caracas
+Inuvik;;CA;Americas;America/Inuvik
+Fernando de Noronha (Distrito Estadual);;BR;Americas;America/Noronha
+Dorp Antriol;;BQ;Americas;America/Caracas
+Fig Tree;;KN;Americas;America/St_Kitts
+Upper Hell's Gate;;BQ;Americas;America/Kralendijk
+All Saints;;AG;Americas;America/Antigua
+Oakland City;;US;Americas;America/Indiana/Petersburg
+Winamac;Winamac [Indiana];US;Americas;America/Indiana/Winamac
+Arijejen;;NR;Oceania;Pacific/Nauru
+Rankin Inlet;;CA;Americas;America/Rankin_Inlet
+Stanley;;FK;Americas;Atlantic/Stanley
+Longyearbyen;;SJ;Europe;Arctic/Longyearbyen
+The Valley;;AI;Americas;America/Anguilla
+Saint George;;BM;Americas;Atlantic/Bermuda
+Tabwakea Village;;KI;Oceania;Pacific/Kiritimati
+Denigomodu;;NR;Oceania;Pacific/Nauru
+Atuona;;PF;Oceania;Pacific/Marquesas
+Georgetown;;VC;Americas;America/St_Vincent
+Büsingen;;DE;Europe;Europe/Busingen
+Philipsburg;;SX;Americas;America/Lower_Princes
+Dawson City;;CA;Americas;America/Dawson
+Kugluktuk;;CA;Americas;America/Cambridge_Bay
+McMurdo Station;;AQ;Oceania;Antarctica/McMurdo
+Mata-Utu;;WF;Oceania;Pacific/Wallis
+Santo António;;ST;Africa;Africa/Sao_Tome
+Miquelon;;PM;Americas;America/St_Johns
+Rikitea;;PF;Oceania;Pacific/Gambier
+Yaren;;NR;Oceania;Pacific/Nauru
+Hagåtña;;GU;Oceania;Pacific/Guam
+Brades;;MS;Americas;America/Montserrat
+Blowing Point Village;;AI;Americas;America/Anguilla
+Hamilton;;BM;Americas;Atlantic/Bermuda
+Kingston;;NF;Oceania;Pacific/Norfolk
+Ta`ū;;AS;Oceania;Pacific/Pago_Pago
+Vatican City;Vatican;VA;Europe;Europe/Rome
+Jamestown;;SH;Africa;Atlantic/St_Helena
+English;;US;Americas;America/Indiana/Marengo
+Alofi;;NU;Oceania;Pacific/Niue
+Savave Village;;TV;Oceania;Pacific/Funafuti
+Georgetown;;SH;Africa;Atlantic/St_Helena
+Atafu Village;;TK;Oceania;Pacific/Fakaofo
+Leava;;WF;Oceania;Pacific/Wallis
+Nukunonu;;TK;Oceania;Pacific/Fakaofo
+Waitangi;;NZ;Oceania;Pacific/Chatham
+Abraham’s Bay;;BS;Americas;America/Grand_Turk
+West Island;;CC;Asia;Indian/Cocos
+Adamstown;;PN;Oceania;Pacific/Pitcairn
+Port-aux-Français;;TF;Oceania;Indian/Kerguelen
+Rongelap;;MH;Oceania;Pacific/Kwajalein
+Olonkinbyen;;SJ;Europe;Europe/Oslo
+Grytviken;;GS;Oceania;Atlantic/South_Georgia
+Palikir;;FM;Oceania;Pacific/Ponape
+Torteval;;GG;Europe;Europe/Guernsey
+Le Hocq;;JE;Europe;Europe/Jersey
+Saint Peters;;MS;Americas;America/Montserrat
+Plymouth;;MS;Americas;America/Montserrat
+Ngerulmud;;PW;Oceania;Pacific/Palau

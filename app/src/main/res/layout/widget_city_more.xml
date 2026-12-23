@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "+3", for the cities that do not fit. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/city"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:fontFamily="sans-serif-medium"
+    android:gravity="center_vertical"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:textColor="@color/widget_primary" />

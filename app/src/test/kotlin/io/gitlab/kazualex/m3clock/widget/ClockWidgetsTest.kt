@@ -4,17 +4,20 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Context
+import android.os.Bundle
 import android.os.UserManager
+import android.util.SizeF
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.core.content.getSystemService
+import androidx.core.view.children
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.AppState
-import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.ui.clockTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -57,12 +60,64 @@ class ClockWidgetsTest {
     @Test
     fun withoutAlarm_itSaysSo() = assertEquals("No alarm", show(NextAlarmWidget(), AppState()).text(R.id.label))
 
+    /** The texts on display, from top to bottom. */
+    private fun View.texts(): List<String> = when {
+        visibility != View.VISIBLE -> emptyList()
+        this is ViewGroup -> children.flatMap { it.texts() }.toList()
+        this is TextView -> listOf(text.toString())
+        else -> emptyList()
+    }
+
+    private fun showCities(width: Float, height: Float, vararg cities: String) = ClockWidgets
+        .views(context, CitiesWidget(), AppState(cities = cities.toList()), now, SizeF(width, height))
+        .apply(context, FrameLayout(context))
+        .texts()
+
     @Test
-    fun cities_leaveUnusedPlacesEmpty() {
-        val widget = show(CitiesWidget(), AppState(cities = setOf(City.Paris, City.Tokyo)))
-        assertEquals("Tokyo", widget.text(R.id.name1))
-        assertEquals("Paris", widget.text(R.id.name2))
-        assertEquals(View.INVISIBLE, widget.findViewById<View>(R.id.city3).visibility)
+    fun cities_areInTheChosenOrder() {
+        val names = listOf("Paris", "Tokyo", "New York")
+        val texts = showCities(372f, 178f, "Paris FR", "Tokyo JP", "New York US")
+        assertEquals(names, texts.filter { it in names })
+        assertTrue("$texts", texts[1].matches(Regex("""\d\d:\d\d""")))
+    }
+
+    @Test
+    fun cities_thatDoNotFitAreCounted() {
+        val texts = showCities(81f, 81f, "Paris FR", "Tokyo JP", "New York US")
+        assertEquals("Paris", texts.first())
+        assertEquals("+2", texts.last())
+    }
+
+    @Test
+    fun cities_areReplacedWhenTheWidgetIsUpdated() {
+        val widget = show(CitiesWidget(), AppState(cities = listOf("Paris FR", "Tokyo JP")))
+        ClockWidgets.views(context, CitiesWidget(), AppState(cities = listOf("Dakar SN")), now).reapply(context, widget)
+        assertEquals(listOf("Dakar"), widget.texts().filter { it in setOf("Paris", "Tokyo", "Dakar") })
+    }
+
+    @Test
+    fun withoutCities_itOffersToAddOne() {
+        assertEquals(listOf("No clocks yet", "+"), showCities(178f, 178f))
+        assertEquals(listOf("+"), showCities(81f, 81f))
+    }
+
+    @Test
+    fun cities_followTheSizeOfEachWidget() {
+        val manager = AppWidgetManager.getInstance(context)
+        val info = AppWidgetProviderInfo().apply { provider = ComponentName(context, CitiesWidget::class.java) }
+        listOf(1 to 81, 2 to 372).forEach { (id, size) ->
+            shadowOf(manager).addBoundWidget(id, info)
+            val options = Bundle().apply {
+                putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, size)
+                putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, size)
+                putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, size)
+                putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, size)
+            }
+            manager.updateAppWidgetOptions(id, options)
+        }
+        ClockWidgets.update(context, AppState(), now)
+        assertEquals("+3", shadowOf(manager).getViewFor(1).texts().last())
+        assertTrue("Nouméa" in shadowOf(manager).getViewFor(2).texts())
     }
 
     @Test

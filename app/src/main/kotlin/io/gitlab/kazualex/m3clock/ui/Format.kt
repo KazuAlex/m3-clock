@@ -9,6 +9,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlin.math.abs
 
 private const val MINUTE = 60_000L
 private const val HOUR_MINUTES = 60
@@ -75,6 +76,33 @@ fun DayOfWeek.fullName(locale: Locale) = getDisplayName(TextStyle.FULL_STANDALON
 
 fun String.capitalized(locale: Locale) = replaceFirstChar { it.titlecase(locale) }
 
-fun City.hourAt(millis: Long) = Instant.ofEpochMilli(millis).atZone(ZoneId.of(zone)).hour
+fun City.isDaytimeAt(millis: Long) = timeAt(millis).hour in 7..18
 
-fun isDaytime(hour: Int) = hour in 7..18
+/** "+13 h" or "+4 h 30": how far this zone is ahead of or behind [local]. */
+fun Context.offsetText(zone: ZoneId, now: Long, local: ZoneId = ZoneId.systemDefault()): String {
+    val instant = Instant.ofEpochMilli(now)
+    val minutes = (zone.rules.getOffset(instant).totalSeconds - local.rules.getOffset(instant).totalSeconds) / 60
+    return if (minutes == 0) getString(R.string.same_time) else signedDuration(minutes)
+}
+
+/** "+13 h, tomorrow". */
+fun Context.offsetAndDayText(zone: ZoneId, now: Long, local: ZoneId = ZoneId.systemDefault()): String {
+    val offset = offsetText(zone, now, local)
+    val instant = Instant.ofEpochMilli(now)
+    val there = instant.atZone(zone).toLocalDate()
+    val here = instant.atZone(local).toLocalDate()
+    return when {
+        there > here -> getString(R.string.offset_tomorrow, offset)
+        there < here -> getString(R.string.offset_yesterday, offset)
+        else -> offset
+    }
+}
+
+private fun signedDuration(minutes: Int) = (if (minutes > 0) "+" else "−") + formatDuration(abs(minutes))
+
+/** "UTC+3" or "UTC−4:30", from minutes ahead of UTC. */
+fun formatUtcOffset(minutes: Int): String {
+    val sign = if (minutes < 0) "−" else "+"
+    val rest = abs(minutes) % HOUR_MINUTES
+    return "UTC$sign${abs(minutes) / HOUR_MINUTES}" + if (rest == 0) "" else ":${twoDigits(rest)}"
+}

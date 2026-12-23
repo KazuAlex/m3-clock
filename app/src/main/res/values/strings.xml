@@ -138,24 +138,48 @@
 
     <!-- World clock -->
     <string name="local_time">Local time</string>
-    <string name="choose_cities">Choose cities</string>
-    <string name="cities">Cities</string>
+    <string name="add_city">Add a city</string>
+    <string name="edit_clocks">Edit clocks</string>
+    <string name="edit_clocks_text">Drag to reorder. The widget shows the first cities in this list.</string>
+    <string name="search_cities">City, country or UTC+3</string>
+    <string name="clear">Clear</string>
+    <string name="region">Region</string>
+    <string name="region_all">All</string>
+    <string name="region_africa">Africa</string>
+    <string name="region_americas">Americas</string>
+    <string name="region_asia">Asia</string>
+    <string name="region_europe">Europe</string>
+    <string name="region_oceania">Oceania</string>
+    <string name="no_city_found">No city found</string>
+    <string name="no_city_found_text">Try a country, or a larger city nearby.</string>
+    <string name="no_clocks">No clocks yet</string>
+    <string name="no_clocks_text">Add the cities you want to follow.</string>
+    <string name="move_city">Move %1$s</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="remove_city">Remove %1$s</string>
+    <string name="city_removed">%1$s removed</string>
+    <string name="undo">Undo</string>
+    <plurals name="cities_found">
+        <item quantity="one">%1$,d city</item>
+        <item quantity="other">%1$,d cities</item>
+    </plurals>
+    <plurals name="clocks_count">
+        <item quantity="one">%1$d clock</item>
+        <item quantity="other">%1$d clocks</item>
+    </plurals>
+    <plurals name="more_cities">
+        <item quantity="one">%1$d more city</item>
+        <item quantity="other">%1$d more cities</item>
+    </plurals>
     <string name="same_time">Same time</string>
-    <string name="hours_ahead">+%1$s</string>
-    <string name="hours_behind">−%1$s</string>
-    <string name="offset_hours">%1$d h</string>
     <string name="offset_tomorrow">%1$s, tomorrow</string>
     <string name="offset_yesterday">%1$s, yesterday</string>
+    <!-- For the preview of the widget. The app reads the names from raw/cities.txt. -->
     <string name="city_montreal">Montreal</string>
     <string name="city_dakar">Dakar</string>
     <string name="city_tokyo">Tokyo</string>
     <string name="city_noumea">Nouméa</string>
-    <string name="city_paris">Paris</string>
-    <string name="city_london">London</string>
-    <string name="city_new_york">New York</string>
-    <string name="city_mumbai">Mumbai</string>
-    <string name="city_sydney">Sydney</string>
-    <string name="city_sao_paulo">São Paulo</string>
 
     <!-- Timer -->
     <string name="unit_hours">h</string>

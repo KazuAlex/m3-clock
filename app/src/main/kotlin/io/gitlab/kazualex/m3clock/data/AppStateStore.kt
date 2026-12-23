@@ -31,7 +31,7 @@ internal object AppStateSerializer : Serializer<AppState> {
     override val defaultValue = AppState()
 
     override suspend fun readFrom(input: InputStream): AppState = try {
-        json.decodeFromString(input.readBytes().decodeToString())
+        json.decodeFromString<AppState>(input.readBytes().decodeToString()).withCurrentCities()
     } catch (e: SerializationException) {
         throw CorruptionException("Unreadable state", e)
     }
@@ -39,4 +39,25 @@ internal object AppStateSerializer : Serializer<AppState> {
     override suspend fun writeTo(t: AppState, output: OutputStream) {
         output.write(json.encodeToString(t).encodeToByteArray())
     }
+}
+
+/** The only cities of the first versions, and what they are called now. */
+private val FIRST_CITIES = mapOf(
+    "Montreal" to "Montreal CA",
+    "Dakar" to "Dakar SN",
+    "Tokyo" to "Tokyo JP",
+    "Noumea" to "Nouméa NC",
+    "Paris" to "Paris FR",
+    "London" to "London GB",
+    "NewYork" to "New York US",
+    "Mumbai" to "Mumbai IN",
+    "Sydney" to "Sydney AU",
+    "SaoPaulo" to "São Paulo BR"
+)
+
+/** They were always shown in the same order. */
+private fun AppState.withCurrentCities() = if (cities.any { it in FIRST_CITIES }) {
+    copy(cities = FIRST_CITIES.filterKeys { it in cities }.values.toList())
+} else {
+    this
 }

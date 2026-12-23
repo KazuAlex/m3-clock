@@ -3,7 +3,6 @@ package io.gitlab.kazualex.m3clock.ui
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import io.gitlab.kazualex.m3clock.ui.world.offsetText
 import java.time.DayOfWeek
 import java.time.DayOfWeek.FRIDAY
 import java.time.DayOfWeek.MONDAY
@@ -57,11 +56,19 @@ class FormatTest {
     fun cityOffsets() {
         val evening = Instant.parse("2026-01-15T22:00:00Z").toEpochMilli()
         val paris = ZoneId.of("Europe/Paris")
-        fun offset(zone: String) = context.offsetText(ZoneId.of(zone), paris, evening)
+        fun offset(zone: String) = context.offsetAndDayText(ZoneId.of(zone), evening, paris)
 
         assertEquals("+8 h, tomorrow", offset("Asia/Tokyo"))
-        assertEquals("+4 h 30 min, tomorrow", offset("Asia/Kolkata"))
+        assertEquals("+4 h 30, tomorrow", offset("Asia/Kolkata"))
         assertEquals("−6 h", offset("America/New_York"))
         assertEquals("Same time", offset("Europe/Madrid"))
+        assertEquals("+8 h", context.offsetText(ZoneId.of("Asia/Tokyo"), evening, paris))
+    }
+
+    @Test
+    fun utcOffsets() {
+        assertEquals("UTC+3", formatUtcOffset(180))
+        assertEquals("UTC−3:30", formatUtcOffset(-210))
+        assertEquals("UTC+0", formatUtcOffset(0))
     }
 }

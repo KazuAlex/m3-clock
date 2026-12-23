@@ -12,7 +12,8 @@ data class AppState(
     /** Sorted by time of day. */
     val alarms: List<Alarm> = emptyList(),
     val active: List<ActiveAlarm> = emptyList(),
-    val cities: Set<City> = setOf(City.Montreal, City.Dakar, City.Tokyo, City.Noumea),
+    /** The [ids][City.id] of the cities of the world clock, in the chosen order. */
+    val cities: List<String> = listOf("Montreal CA", "Dakar SN", "Tokyo JP", "Nouméa NC"),
     val timer: CountdownTimer = CountdownTimer(),
     val stopwatch: Stopwatch = Stopwatch(),
     val bedtime: Bedtime = Bedtime(),
@@ -57,6 +58,15 @@ data class AppState(
 
     fun dismiss(id: Int) = copy(active = active.filter { it.alarm.id != id })
 
+    /** Adds a city at the end, unless it is already there. */
+    fun addCity(id: String) = copy(cities = cities - id + id)
+
+    fun removeCity(id: String) = copy(cities = cities - id)
+
+    /** Puts back a city that was removed from [index]. */
+    fun restoreCity(id: String, index: Int) =
+        copy(cities = (cities - id).toMutableList().apply { add(index.coerceAtMost(size), id) })
+
     fun withBedtime(bedtime: Bedtime, now: Long, zone: ZoneId) =
         copy(bedtime = bedtime.copy(remindAt = bedtime.nextReminder(now, zone)))
 
@@ -92,17 +102,4 @@ enum class ThemeColor {
     LightGreen,
     Amber,
     DeepOrange
-}
-
-enum class City(val zone: String) {
-    Montreal("America/Toronto"),
-    Dakar("Africa/Dakar"),
-    Tokyo("Asia/Tokyo"),
-    Noumea("Pacific/Noumea"),
-    Paris("Europe/Paris"),
-    London("Europe/London"),
-    NewYork("America/New_York"),
-    Mumbai("Asia/Kolkata"),
-    Sydney("Australia/Sydney"),
-    SaoPaulo("America/Sao_Paulo")
 }

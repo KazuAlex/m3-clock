@@ -1,0 +1,115 @@
+package io.gitlab.kazualex.m3clock.model
+
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3clock.M3ClockApplication
+import java.time.Instant
+import java.util.Locale
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class CityCatalogTest {
+    private val catalog = ApplicationProvider.getApplicationContext<M3ClockApplication>().cityCatalog
+    private val now = Instant.parse("2026-01-15T12:00:00Z").toEpochMilli()
+
+    private fun find(query: String, region: Region? = null, locale: Locale = Locale.ENGLISH) =
+        catalog.find(query, region, locale, now)
+
+    private fun names(query: String, locale: Locale = Locale.ENGLISH) =
+        find(query, locale = locale).map { it.nameIn(locale) }
+
+    @Test
+    fun everyCity_hasItsOwnIdAndCountry() {
+        assertTrue(catalog.cities.size > 1_400)
+        assertEquals(catalog.cities.size, catalog.cities.distinctBy { it.id }.size)
+        catalog.cities.forEach { assertTrue(it.id, it.countryIn(Locale.ENGLISH) != it.country) }
+    }
+
+    @Test
+    fun defaultCities_exist() {
+        val ids = AppState().cities
+        assertEquals(ids, catalog.withIds(ids).map { it.id })
+    }
+
+    @Test
+    fun withoutSearch_citiesAreInAlphabeticalOrder() {
+        val all = find("").map { it.nameIn(Locale.ENGLISH) }
+        assertEquals(catalog.cities.size, all.size)
+        assertTrue(all.indexOf("Århus") < all.indexOf("Berlin"))
+        assertTrue(all.indexOf("Łódź") in all.indexOf("Lima")..all.indexOf("Madrid"))
+    }
+
+    @Test
+    fun names_areFoundInBothLanguagesWithoutAccents() {
+        assertEquals("London", names("londres").first())
+        assertEquals("Londres", names("lond", Locale.FRENCH).first())
+        assertEquals("São Paulo", names("sao p").first())
+        assertEquals("Łódź", names("lodz").first())
+        assertEquals("Xi'an", names("xian").first())
+    }
+
+    @Test
+    fun bestMatches_comeFirst() {
+        // The whole name, then the start of a name, then any word, and larger cities first.
+        assertEquals("Santiago CL", find("san").first().id)
+        assertEquals("Paris FR", find("paris").first().id)
+        assertEquals("London GB", find("london").first().id)
+        assertTrue(names("york").contains("New York"))
+    }
+
+    @Test
+    fun countries_areFoundInBothLanguages() {
+        assertTrue(names("suisse").contains("Zurich"))
+        assertTrue(names("switzerland").contains("Zurich"))
+        assertTrue(find("suisse").all { it.country == "CH" })
+    }
+
+    @Test
+    fun timeDifferences_areFound() {
+        assertTrue(names("UTC+3").contains("Nairobi"))
+        assertEquals(find("+3").map { it.id }, find("gmt +3:00").map { it.id })
+        assertTrue(names("+5:30").contains("Mumbai"))
+        assertTrue(names("-5").contains("New York"))
+    }
+
+    @Test
+    fun region_narrowsTheSearch() {
+        assertEquals(listOf("Sydney CA"), find("sydney", Region.Americas).map { it.id })
+        assertTrue(find("", Region.Oceania).all { it.region == Region.Oceania })
+    }
+
+    @Test
+    fun unknownCity_isNotFound() {
+        assertEquals(emptyList<City>(), find("qwertyuiop"))
+        assertEquals(emptyList<City>(), find("!?"))
+    }
+
+    @Test
+    fun offsets_areRead() {
+        assertEquals(180, parseOffset("UTC+3"))
+        assertEquals(-210, parseOffset(" −3:30 "))
+        assertEquals(330, parseOffset("gmt +0530"))
+        assertNull(parseOffset("3"))
+        assertNull(parseOffset("paris"))
+    }
+
+    @Test
+    fun zonesUnknownToThePhone_areLeftOut() {
+        val catalog =
+            CityCatalog(sequenceOf("# Comment", "Here;;FR;Europe;Europe/Paris", "There;;FR;Europe;Europe/Nowhere"))
+        assertEquals(listOf("Here FR"), catalog.cities.map { it.id })
+    }
+
+    @Test
+    fun removedCity_goesBackToItsPlace() {
+        val state = AppState(cities = listOf("a", "b", "c"))
+        assertEquals(state, state.removeCity("b").restoreCity("b", 1))
+        assertEquals(listOf("b"), AppState(cities = emptyList()).restoreCity("b", 1).cities)
+        assertEquals(state, state.addCity("c"))
+        assertEquals(listOf("a", "b", "c", "d"), state.addCity("d").cities)
+    }
+}
