@@ -30,6 +30,11 @@ android {
         compose = true
     }
 
+    dependenciesInfo {
+        // F-Droid refuses this block, which only Google can read. App bundles keep it for the Play Console.
+        includeInApk = false
+    }
+
     androidResources {
         // Lists the translated languages in the phone's per-app language settings.
         generateLocaleConfig = true
