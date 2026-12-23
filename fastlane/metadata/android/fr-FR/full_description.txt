@@ -1,0 +1,24 @@
+M3 Clock est une horloge open source au design Material 3. Elle n'a ni publicité, ni pistage, ni accès à Internet.
+
+Alarmes
+• Elles s'affichent sur l'écran de verrouillage et sonnent après un redémarrage, même avant de déverrouiller le téléphone
+• Pour arrêter une alarme, vous pouvez choisir de résoudre des calculs ou de scanner un QR code, comme celui de votre shampoing
+• Chaque alarme a son propre son, son volume et sa vibration : prenez un son d'alarme du téléphone ou votre propre fichier
+• Le volume peut monter doucement, et vous choisissez combien de fois l'alarme peut être repoussée
+
+Et aussi
+• Horloges mondiales, avec une recherche de villes qui marche hors connexion
+• Minuteur, avec des durées prêtes pour le thé, les pâtes et la sieste
+• Chrono, avec le tour le plus rapide et le plus lent
+• Coucher, avec un rappel et le mode Ne pas déranger
+• Sept widgets et un économiseur d'écran
+
+Vos couleurs
+• Douze couleurs, avec un thème clair et un thème sombre
+• L'icône de l'application peut prendre la couleur choisie
+
+Autorisations
+• Appareil photo : seulement pour scanner le QR code d'une alarme
+• Ne pas déranger : seulement si vous l'activez pour la nuit
+
+M3 Clock est disponible en français et en anglais.

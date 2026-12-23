@@ -1,0 +1,24 @@
+M3 Clock is an open source clock with Material 3 design. It has no ads, no tracking and no access to the Internet.
+
+Alarms
+• They show on the lock screen, and ring after a restart even before the phone is unlocked
+• To dismiss an alarm, you can choose to solve sums or to scan a QR code, like the one on your shampoo bottle
+• Each alarm has its own sound, volume and vibration: use the alarm sounds of the phone or your own file
+• The volume can rise slowly, and you choose how many times you can snooze
+
+And also
+• World clock, with a city search that works offline
+• Timer, with presets for tea, pasta and naps
+• Stopwatch, with the fastest and slowest laps
+• Bedtime, with a reminder and Do Not Disturb
+• Seven widgets and a screen saver
+
+Your colors
+• Twelve colors, with a light and a dark theme
+• The app icon can match the color you picked
+
+Permissions
+• Camera: only to scan the QR code of an alarm
+• Do Not Disturb: only if you turn it on for the night
+
+M3 Clock is available in English and French.
