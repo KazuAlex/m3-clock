@@ -84,6 +84,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier
 ) {
     var isSoundOpen by rememberSaveable { mutableStateOf(false) }
+    var isAboutOpen by rememberSaveable { mutableStateOf(false) }
     val scroll = rememberScrollState()
     if (isSoundOpen) {
         AlertScreen(
@@ -93,6 +94,10 @@ fun SettingsScreen(
             onClose = { isSoundOpen = false },
             modifier = modifier
         )
+        return
+    }
+    if (isAboutOpen) {
+        AboutScreen(onClose = { isAboutOpen = false }, modifier)
         return
     }
     BackHandler(onBack = onBack)
@@ -165,7 +170,7 @@ fun SettingsScreen(
                 )
                 LanguageRow(groupShape(2, 3))
             }
-            About()
+            About(onOpen = { isAboutOpen = true })
         }
     }
 }
@@ -285,15 +290,15 @@ private fun LanguageRow(shape: Shape) {
 }
 
 @Composable
-private fun About() {
-    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+private fun About(onOpen: () -> Unit) {
+    Surface(onClick = onOpen, shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Logo(Modifier.size(48.dp))
-            Column {
+            Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = stringResource(R.string.about_text) + "\n" + stringResource(R.string.about_license),
@@ -301,13 +306,18 @@ private fun About() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+            Icon(
+                painter = painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
 
 /** The app's logo in the chosen colors, at three o'clock like on the launch screen. */
 @Composable
-private fun Logo(modifier: Modifier = Modifier) {
+internal fun Logo(modifier: Modifier = Modifier) {
     Box(modifier) {
         val colors = MaterialTheme.colorScheme
         Icon(painterResource(R.drawable.widget_logo_dial), null, tint = colors.primary)

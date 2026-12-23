@@ -276,6 +276,22 @@
     <string name="about_text">Open source. Material design.\nMade for your time.</string>
     <string name="about_license">Licensed under AGPL v3 or later</string>
 
+    <!-- About -->
+    <string name="about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="warranty_text">You may use, study, change and share this app. It comes with no warranty.</string>
+    <string name="source_code">Source code</string>
+    <string name="report_problem">Report a problem</string>
+    <string name="report_problem_text">On GitLab</string>
+    <string name="license">License</string>
+    <string name="credits">Credits</string>
+    <string name="credit_cities">City list</string>
+    <string name="credit_cities_text">GeoNames, shortened to the main cities</string>
+    <string name="credit_cities_license">License of the city list</string>
+    <string name="credit_icons">Icons</string>
+    <string name="libraries">Open source libraries</string>
+    <string name="opens_in_browser">Opens in the browser</string>
+
     <!-- Notifications -->
     <string name="channel_ringing">Alarms and timers</string>
     <string name="channel_ongoing">Running timer and stopwatch</string>

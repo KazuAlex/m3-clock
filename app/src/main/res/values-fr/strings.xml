@@ -283,6 +283,22 @@
     <string name="about_text">Open source. Material Design.\nFait pour votre temps.</string>
     <string name="about_license">Licence AGPL v3 ou ultérieure</string>
 
+    <!-- About -->
+    <string name="about">À propos</string>
+    <string name="version">Version %1$s</string>
+    <string name="warranty_text">Vous pouvez utiliser, étudier, modifier et partager cette application. Elle est fournie sans garantie.</string>
+    <string name="source_code">Code source</string>
+    <string name="report_problem">Signaler un problème</string>
+    <string name="report_problem_text">Sur GitLab</string>
+    <string name="license">Licence</string>
+    <string name="credits">Crédits</string>
+    <string name="credit_cities">Liste des villes</string>
+    <string name="credit_cities_text">GeoNames, réduite aux villes principales</string>
+    <string name="credit_cities_license">Licence de la liste des villes</string>
+    <string name="credit_icons">Icônes</string>
+    <string name="libraries">Bibliothèques open source</string>
+    <string name="opens_in_browser">S\'ouvre dans le navigateur</string>
+
     <!-- Notifications -->
     <string name="channel_ringing">Alarmes et minuteurs</string>
     <string name="channel_ongoing">Minuteur et chronomètre en cours</string>

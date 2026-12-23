@@ -41,6 +41,7 @@ import io.gitlab.kazualex.m3clock.clockApplication
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.Sound
 import io.gitlab.kazualex.m3clock.system.SoundFiles
+import io.gitlab.kazualex.m3clock.ui.components.Page
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import kotlinx.coroutines.Dispatchers
@@ -77,7 +78,7 @@ internal fun SoundListScreen(
         }
     }
 
-    SoundPage(stringResource(R.string.choose_sound), onClose, modifier) {
+    Page(stringResource(R.string.choose_sound), onClose, modifier) {
         Column(
             Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)

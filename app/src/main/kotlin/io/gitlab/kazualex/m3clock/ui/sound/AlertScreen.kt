@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.Buzz
+import io.gitlab.kazualex.m3clock.ui.components.Page
 import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
 import io.gitlab.kazualex.m3clock.ui.components.TitleAndSubtitle
@@ -79,7 +80,7 @@ fun AlertScreen(
         return
     }
     BackHandler(onBack = onClose)
-    SoundPage(title, onClose, modifier) {
+    Page(title, onClose, modifier) {
         Column(
             Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -95,35 +96,6 @@ fun AlertScreen(
             LimitsCard(alert, onChange)
             if (alert.isMute) MuteWarning()
         }
-    }
-}
-
-/** A page with a title and a way back, that scrolls. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun SoundPage(
-    title: String,
-    onClose: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit
-) {
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = {
-                    IconButton(onClose) {
-                        Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
-                    }
-                }
-            )
-        }
-    ) { innerPadding ->
-        Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(innerPadding),
-            content = content
-        )
     }
 }
 
