@@ -16,6 +16,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.gitlab.kazualex.m3clock.system.RingService
 import io.gitlab.kazualex.m3clock.ui.ring.AlarmFlow
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 
@@ -40,6 +41,9 @@ class AlarmActivity : AppCompatActivity() {
                     // Dismissed, snoozed or given up, from here or from the notification.
                     LaunchedEffect(Unit) { finish() }
                 } else {
+                    if (active.isRinging) {
+                        LaunchedEffect(active.ringingSince) { RingService.seenAlarm.value = active.ringingSince }
+                    }
                     M3ClockTheme(state.look, state.color) {
                         key(active.alarm.id, active.ringingSince) {
                             AlarmFlow(

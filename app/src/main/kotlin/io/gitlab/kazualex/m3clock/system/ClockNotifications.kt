@@ -55,10 +55,10 @@ class ClockNotifications(private val app: Context) {
     }
 
     /** The notification that keeps [RingService] running. */
-    fun foreground(state: AppState, now: Long): Pair<Int, Notification>? {
+    fun foreground(state: AppState, now: Long, isAlarmSeen: Boolean = false): Pair<Int, Notification>? {
         val alarm = state.ringingAlarm
         return when {
-            alarm != null -> ALARM to alarm(state, alarm, now)
+            alarm != null -> (if (isAlarmSeen) SEEN_ALARM else ALARM) to alarm(state, alarm, now, isAlarmSeen)
             state.timer.ringingSince != null -> TIMER_DONE to timerDone(state)
             else -> timer(state, now)?.let { TIMER to it }
         }
@@ -67,10 +67,11 @@ class ClockNotifications(private val app: Context) {
     fun placeholder(): Pair<Int, Notification> = PLACEHOLDER to
         builder(ONGOING_CHANNEL, AppState()).setContentTitle(context.getString(R.string.app_name)).build()
 
-    private fun alarm(state: AppState, active: ActiveAlarm, now: Long): Notification {
+    private fun alarm(state: AppState, active: ActiveAlarm, now: Long, isSeen: Boolean): Notification {
         val id = active.alarm.id
         val open = AlarmActivity.pendingIntent(app)
-        val builder = builder(RINGING_CHANNEL, state)
+        // Once on the screen, the alarm must not be covered by its own notification.
+        val builder = builder(if (isSeen) ONGOING_CHANNEL else RINGING_CHANNEL, state)
             .setSmallIcon(R.drawable.ic_alarm_filled)
             .setContentTitle(context.nameOf(active.alarm))
             .setContentText(clockTime(now))
@@ -78,7 +79,7 @@ class ClockNotifications(private val app: Context) {
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setOngoing(true)
             .setContentIntent(open)
-            .setFullScreenIntent(open, true)
+        if (!isSeen) builder.setFullScreenIntent(open, true)
         if (active.canSnooze) {
             builder.addAction(0, context.getString(R.string.snooze), ClockAction.SnoozeAlarm.pendingIntent(app, id))
         }
@@ -300,6 +301,9 @@ class ClockNotifications(private val app: Context) {
 
         private const val PLACEHOLDER = 1
         private const val ALARM = 2
+
+        // Another number, as Android keeps a floating notification on the screen when it only changes.
+        private const val SEEN_ALARM = 20
         private const val TIMER = 3
         private const val TIMER_DONE = 4
         private const val STOPWATCH = 5

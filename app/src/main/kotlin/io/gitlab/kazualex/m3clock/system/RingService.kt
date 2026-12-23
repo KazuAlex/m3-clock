@@ -16,7 +16,9 @@ import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.RING_LIMIT
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /** Runs while an alarm or a timer rings, or a timer counts down. It follows the saved state. */
@@ -32,7 +34,9 @@ class RingService : LifecycleService() {
         super.onCreate()
         isRunning = true
         lifecycleScope.launch {
-            clockApplication.repository.states.collectLatest(::follow)
+            combine(clockApplication.repository.states, seenAlarm, ::Pair).collectLatest { (state) ->
+                follow(state)
+            }
         }
     }
 
@@ -41,7 +45,7 @@ class RingService : LifecycleService() {
         lastStartId = startId
         // Android wants a notification right away, before the state is read.
         val state = clockApplication.repository.latest.value ?: AppState()
-        val (id, notification) = notifications.foreground(state, System.currentTimeMillis())
+        val (id, notification) = notifications.foreground(state, System.currentTimeMillis(), isAlarmSeen(state))
             ?: notifications.placeholder()
         enterForeground(id, notification)
         return START_STICKY
@@ -65,7 +69,7 @@ class RingService : LifecycleService() {
             player.stop()
             if (wakeLock.isHeld) wakeLock.release()
         }
-        notifications.foreground(state, System.currentTimeMillis())?.let { (id, notification) ->
+        notifications.foreground(state, System.currentTimeMillis(), isAlarmSeen(state))?.let { (id, notification) ->
             enterForeground(id, notification)
         }
         notifications.show(state, System.currentTimeMillis())
@@ -73,6 +77,11 @@ class RingService : LifecycleService() {
             delay((state.timer.total / PROGRESS_STEPS).coerceAtLeast(MIN_PROGRESS_DELAY))
             notifications.showTimer(state, System.currentTimeMillis())
         }
+    }
+
+    private fun isAlarmSeen(state: AppState): Boolean {
+        val ringingSince = state.ringingAlarm?.ringingSince ?: return false
+        return ringingSince == seenAlarm.value
     }
 
     private fun enterForeground(id: Int, notification: Notification) {
@@ -105,6 +114,9 @@ class RingService : LifecycleService() {
         @Volatile
         var isRunning = false
             private set
+
+        /** When the alarm already shown on the whole screen started to ring. */
+        val seenAlarm = MutableStateFlow<Long?>(null)
 
         fun isNeeded(state: AppState) = state.isRinging || state.timer.phase == CountdownTimer.Phase.Running
 

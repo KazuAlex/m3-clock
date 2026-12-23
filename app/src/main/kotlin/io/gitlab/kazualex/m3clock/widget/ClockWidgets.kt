@@ -18,6 +18,7 @@ import androidx.annotation.LayoutRes
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.core.app.LocaleManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import io.gitlab.kazualex.m3clock.MainActivity
@@ -170,7 +171,8 @@ class WidgetScope(val context: Context, val views: RemoteViews, val state: AppSt
 
     /** In the phone's language, because the launcher writes the date. */
     fun dateFormat(id: Int, skeleton: String) {
-        val format = DateFormat.getBestDateTimePattern(Resources.getSystem().configuration.locales[0], skeleton)
+        val locale = LocaleManagerCompat.getSystemLocales(context)[0]
+        val format = DateFormat.getBestDateTimePattern(locale, skeleton)
         views.setCharSequence(id, "setFormat12Hour", format)
         views.setCharSequence(id, "setFormat24Hour", format)
     }

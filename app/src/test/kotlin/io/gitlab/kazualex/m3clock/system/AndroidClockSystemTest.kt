@@ -78,6 +78,15 @@ class AndroidClockSystemTest {
     }
 
     @Test
+    fun alarmAlreadyOnTheScreen_isNotCoveredByItsNotification() {
+        val state = AppState().previewAlarm(Alarm(), now)
+        val (_, notification) = ClockNotifications(context).foreground(state, now, isAlarmSeen = true)!!
+        assertNull(notification.fullScreenIntent)
+        val channel = context.getSystemService<NotificationManager>()!!.getNotificationChannel(notification.channelId)
+        assertTrue(channel.importance < NotificationManager.IMPORTANCE_HIGH)
+    }
+
+    @Test
     fun ringingAlarmWithChallenge_cannotBeDismissedFromTheNotification() {
         val notification = ringing(Alarm(challenge = Challenge(ChallengeType.Math)))
         assertEquals(listOf("Snooze", "Solve to dismiss"), actions(notification))
