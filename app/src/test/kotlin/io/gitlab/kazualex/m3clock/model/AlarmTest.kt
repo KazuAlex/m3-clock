@@ -1,0 +1,157 @@
+package io.gitlab.kazualex.m3clock.model
+
+import java.time.DayOfWeek.FRIDAY
+import java.time.DayOfWeek.MONDAY
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class AlarmTest {
+    private val now = at("2026-12-21T06:00")
+    private val alarm = Alarm(hour = 6, minute = 45)
+
+    private fun ringing(alarm: Alarm = this.alarm) =
+        AppState().saveAlarm(alarm, now, PARIS).advance(at("2026-12-21T06:45"), PARIS).state
+
+    @Test
+    fun onceAlarm_ringsTodayOrTomorrow() {
+        assertEquals(at("2026-12-21T06:45"), alarm.nextAfter(now, PARIS))
+        assertEquals(at("2026-12-22T06:45"), alarm.nextAfter(at("2026-12-21T06:45"), PARIS))
+    }
+
+    @Test
+    fun repeatingAlarm_ringsOnItsDays() {
+        val alarm = alarm.copy(days = setOf(MONDAY, FRIDAY))
+        assertEquals(at("2026-12-25T06:45"), alarm.nextAfter(at("2026-12-21T07:00"), PARIS))
+        assertEquals(at("2026-12-28T06:45"), alarm.copy(days = setOf(MONDAY)).nextAfter(at("2026-12-21T07:00"), PARIS))
+    }
+
+    @Test
+    fun alarmKeepsItsTimeAcrossDaylightSaving() {
+        // Clocks go forward on 2027-03-28 in Paris.
+        assertEquals(at("2027-03-28T06:45"), alarm.nextAfter(at("2027-03-27T20:00"), PARIS))
+        // 02:30 does not exist that night: the alarm still rings, an hour later.
+        assertEquals(at("2027-03-28T03:30"), Alarm(hour = 2, minute = 30).nextAfter(at("2027-03-27T20:00"), PARIS))
+    }
+
+    @Test
+    fun saving_givesNewIdsAndSortsByTime() {
+        val state = AppState()
+            .saveAlarm(Alarm(hour = 9), now, PARIS)
+            .saveAlarm(Alarm(hour = 7), now, PARIS)
+            .saveAlarm(Alarm(id = 1, hour = 5), now, PARIS)
+
+        assertEquals(listOf(1 to 5, 2 to 7), state.alarms.map { it.id to it.hour })
+    }
+
+    @Test
+    fun beforeItsTime_nothingRings() {
+        val state = AppState().saveAlarm(alarm, now, PARIS)
+        assertEquals(state, state.advance(at("2026-12-21T06:44"), PARIS).state)
+    }
+
+    @Test
+    fun onceAlarm_ringsThenTurnsOff() {
+        val state = ringing()
+        assertEquals(1, state.ringingAlarm?.alarm?.id)
+        assertFalse(state.alarms.single().enabled)
+        assertNull(state.alarms.single().nextAt)
+    }
+
+    @Test
+    fun repeatingAlarm_ringsAndStaysOn() {
+        val state = ringing(alarm.copy(days = setOf(MONDAY)))
+        assertTrue(state.isRinging)
+        assertTrue(state.alarms.single().enabled)
+        assertEquals(at("2026-12-28T06:45"), state.alarms.single().nextAt)
+    }
+
+    @Test
+    fun simultaneousAlarms_ringOneAfterTheOther() {
+        val state = AppState().saveAlarm(alarm, now, PARIS).saveAlarm(alarm, now, PARIS)
+            .advance(at("2026-12-21T06:45"), PARIS).state
+
+        assertEquals(1, state.ringingAlarm?.alarm?.id)
+        assertEquals(2, state.dismiss(1).ringingAlarm?.alarm?.id)
+        assertFalse(state.dismiss(1).dismiss(2).isRinging)
+    }
+
+    @Test
+    fun alarmLongPast_isReportedAsMissed() {
+        val result = AppState().saveAlarm(alarm, now, PARIS).advance(at("2026-12-21T09:00"), PARIS)
+        assertFalse(result.state.isRinging)
+        assertEquals(listOf(1), result.missed.map { it.id })
+    }
+
+    @Test
+    fun snooze_ringsAgainUntilTheLimit() {
+        var state = ringing(alarm.copy(snooze = Snooze(minutes = 5, maxTimes = 1)))
+        state = state.snooze(1, at("2026-12-21T06:46"))
+        assertFalse(state.isRinging)
+        assertEquals(at("2026-12-21T06:51"), state.nextAlarmAt)
+
+        state = state.advance(at("2026-12-21T06:51"), PARIS).state
+        assertTrue(state.isRinging)
+        assertFalse(state.ringingAlarm!!.canSnooze)
+        assertEquals("a snooze that is not allowed does nothing", state, state.snooze(1, at("2026-12-21T06:52")))
+    }
+
+    @Test
+    fun unlimitedSnooze_neverRunsOut() {
+        var state = ringing(alarm.copy(snooze = Snooze(maxTimes = null)))
+        repeat(20) { i ->
+            val time = at("2026-12-21T07:00") + i * 20 * MINUTE
+            state = state.snooze(1, time).advance(time + 10 * MINUTE, PARIS).state
+            assertTrue(state.isRinging)
+        }
+    }
+
+    @Test
+    fun ringingForTooLong_snoozesThenIsMissed() {
+        val snoozed = ringing(alarm.copy(snooze = Snooze(maxTimes = 1))).advance(at("2026-12-21T06:55"), PARIS)
+        assertFalse(snoozed.state.isRinging)
+        assertEquals(at("2026-12-21T07:05"), snoozed.state.nextAlarmAt)
+        assertTrue(snoozed.missed.isEmpty())
+
+        val again = snoozed.state.advance(at("2026-12-21T07:05"), PARIS).state
+        val missed = again.advance(at("2026-12-21T07:15"), PARIS)
+        assertTrue(missed.state.active.isEmpty())
+        assertEquals(listOf(1), missed.missed.map { it.id })
+    }
+
+    @Test
+    fun deletingOrEditing_doesNotEscapeTheChallenge() {
+        val state = ringing(alarm.copy(challenge = Challenge(ChallengeType.Math)))
+        assertTrue(state.deleteAlarm(1).isRinging)
+        assertEquals(
+            ChallengeType.Math,
+            state.saveAlarm(alarm.copy(id = 1), now, PARIS).ringingAlarm?.alarm?.challenge?.type
+        )
+    }
+
+    @Test
+    fun restartingThePhone_doesNotStopTheAlarm() {
+        val now = at("2026-12-21T06:47")
+        val restarted = ringing().restarted(now)
+        assertEquals("rings through a new system alarm", now, restarted.nextAlarmAt)
+        assertTrue(restarted.advance(now, PARIS).state.isRinging)
+    }
+
+    @Test
+    fun changingTimeZone_movesAlarms() {
+        val state = AppState().saveAlarm(alarm, now, PARIS).rescheduled(now, java.time.ZoneId.of("Asia/Tokyo"))
+        // 06:00 in Paris is 14:00 in Tokyo, where the next 06:45 is 16 h 45 min away.
+        assertEquals(now + (16 * 60 + 45) * MINUTE, state.nextAlarmAt)
+    }
+
+    @Test
+    fun preview_ringsWithoutTouchingTheList() {
+        val state = AppState().previewAlarm(alarm, now)
+        assertTrue(state.ringingAlarm!!.alarm.isPreview)
+        assertTrue(state.alarms.isEmpty())
+        val end = state.copy(active = state.active.map { it.copy(snoozesLeft = 0) }).advance(now + RING_LIMIT, PARIS)
+        assertTrue("a preview is never missed", end.missed.isEmpty() && end.state.active.isEmpty())
+    }
+}

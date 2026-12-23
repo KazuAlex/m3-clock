@@ -1,0 +1,20 @@
+package io.gitlab.kazualex.m3clock.system
+
+import io.gitlab.kazualex.m3clock.model.Alarm
+import io.gitlab.kazualex.m3clock.model.AppState
+import io.gitlab.kazualex.m3clock.model.Bedtime
+import java.time.ZoneId
+
+/** What the app asks of the phone. */
+interface ClockSystem {
+    /** Brings the planned wake-ups, the sounds, the notifications and the widgets in line with [state]. */
+    fun apply(state: AppState, now: Long, zone: ZoneId)
+
+    fun notifyMissed(alarm: Alarm)
+
+    fun notifyBedtimeSoon(bedtime: Bedtime)
+
+    fun canSetDoNotDisturb(): Boolean
+
+    fun setDoNotDisturb(on: Boolean)
+}

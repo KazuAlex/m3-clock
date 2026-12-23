@@ -1,0 +1,97 @@
+package io.gitlab.kazualex.m3clock.model
+
+import java.time.ZoneId
+import kotlinx.serialization.Serializable
+
+/** Everything the app remembers. Screens, notifications and system alarms are all derived from it. */
+@Serializable
+data class AppState(
+    /** Sorted by time of day. */
+    val alarms: List<Alarm> = emptyList(),
+    val active: List<ActiveAlarm> = emptyList(),
+    val cities: Set<City> = setOf(City.Montreal, City.Dakar, City.Tokyo, City.Noumea),
+    val timer: CountdownTimer = CountdownTimer(),
+    val stopwatch: Stopwatch = Stopwatch(),
+    val bedtime: Bedtime = Bedtime(),
+    /** When the bedtime mode going on ends. Null when it is off: the app then leaves Do Not Disturb alone. */
+    val bedtimeModeUntil: Long? = null,
+    val look: Look = Look.System,
+    val color: ThemeColor = ThemeColor.LightGreen
+) {
+    val ringingAlarm get() = active.firstOrNull { it.isRinging }
+    val isRinging get() = ringingAlarm != null || timer.ringingSince != null
+
+    /** When the next alarm rings, whether scheduled or snoozed. */
+    val nextAlarmAt get() = (alarms.mapNotNull { it.nextAt } + active.mapNotNull { it.snoozedUntil }).minOrNull()
+
+    fun saveAlarm(alarm: Alarm, now: Long, zone: ZoneId): AppState {
+        val id = if (alarm.id == Alarm.NEW_ID) (alarms.maxOfOrNull { it.id } ?: 0) + 1 else alarm.id
+        val saved = alarm.copy(id = id, enabled = true, nextAt = alarm.nextAfter(now, zone))
+        return copy(alarms = (alarms.filter { it.id != id } + saved).sortedBy { it.hour * 60 + it.minute })
+    }
+
+    fun deleteAlarm(id: Int) = copy(alarms = alarms.filter { it.id != id })
+
+    fun setAlarmEnabled(id: Int, enabled: Boolean, now: Long, zone: ZoneId) = copy(
+        alarms = alarms.map {
+            if (it.id == id) it.copy(enabled = enabled, nextAt = if (enabled) it.nextAfter(now, zone) else null) else it
+        }
+    )
+
+    fun previewAlarm(alarm: Alarm, now: Long) = ring(alarm.copy(id = Alarm.PREVIEW_ID), now)
+
+    fun snooze(id: Int, now: Long) = copy(
+        active = active.map { if (it.alarm.id == id && it.isRinging && it.canSnooze) it.snoozed(now) else it }
+    )
+
+    fun dismiss(id: Int) = copy(active = active.filter { it.alarm.id != id })
+
+    fun withBedtime(bedtime: Bedtime, now: Long, zone: ZoneId) =
+        copy(bedtime = bedtime.copy(remindAt = bedtime.nextReminder(now, zone)))
+
+    /** Recomputes what depends on the wall clock, after the time or the time zone changed. */
+    fun rescheduled(now: Long, zone: ZoneId) = copy(
+        alarms = alarms.map { if (it.enabled) it.copy(nextAt = it.nextAfter(now, zone)) else it }
+    ).withBedtime(bedtime, now, zone)
+
+    /**
+     * After a restart, whatever was ringing has to ring again. It goes through the system alarm like
+     * any other, because Android mutes sounds started by a boot receiver.
+     */
+    fun restarted(now: Long) = copy(active = active.map { if (it.isRinging) it.copy(snoozedUntil = now) else it })
+
+    internal fun ring(alarm: Alarm, now: Long) = copy(
+        active =
+            active.filter { it.alarm.id != alarm.id } + ActiveAlarm(alarm, now)
+    )
+}
+
+enum class Look { Light, Dark, System }
+
+enum class ThemeColor {
+    Red,
+    Pink,
+    Purple,
+    DeepPurple,
+    Indigo,
+    Blue,
+    Cyan,
+    Teal,
+    Green,
+    LightGreen,
+    Amber,
+    DeepOrange
+}
+
+enum class City(val zone: String) {
+    Montreal("America/Toronto"),
+    Dakar("Africa/Dakar"),
+    Tokyo("Asia/Tokyo"),
+    Noumea("Pacific/Noumea"),
+    Paris("Europe/Paris"),
+    London("Europe/London"),
+    NewYork("America/New_York"),
+    Mumbai("Asia/Kolkata"),
+    Sydney("Australia/Sydney"),
+    SaoPaulo("America/Sao_Paulo")
+}
