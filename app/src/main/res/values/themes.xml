@@ -6,8 +6,26 @@
 
     <style name="Theme.M3Clock.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="splashLogo">@color/splash_logo</item>
+        <item name="splashLogoHourHand">@color/splash_logo_hour_hand</item>
+        <item name="splashLogoMinuteHand">@color/splash_logo_minute_hand</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
         <item name="postSplashScreenTheme">@style/Theme.M3Clock</item>
+    </style>
+
+    <!-- For a theme chosen in the app that is not the phone's. -->
+    <style name="Theme.M3Clock.Splash.Light">
+        <item name="windowSplashScreenBackground">@color/splash_light_background</item>
+        <item name="splashLogo">@color/splash_light_logo</item>
+        <item name="splashLogoHourHand">@color/splash_light_logo_hour_hand</item>
+        <item name="splashLogoMinuteHand">@color/splash_light_logo_minute_hand</item>
+    </style>
+
+    <style name="Theme.M3Clock.Splash.Dark">
+        <item name="windowSplashScreenBackground">@color/splash_dark_background</item>
+        <item name="splashLogo">@color/splash_dark_logo</item>
+        <item name="splashLogoHourHand">@color/splash_dark_logo_hour_hand</item>
+        <item name="splashLogoMinuteHand">@color/splash_dark_logo_minute_hand</item>
     </style>
 
     <style name="NotificationCount" parent="TextAppearance.Compat.Notification.Title">

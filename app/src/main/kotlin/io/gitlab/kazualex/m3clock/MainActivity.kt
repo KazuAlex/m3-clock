@@ -1,9 +1,9 @@
 package io.gitlab.kazualex.m3clock
 
 import android.app.PendingIntent
-import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.core.content.getSystemService
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,7 +39,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         if (savedInstanceState == null) readIntent()
         showRingingAlarm()
-        applyLookToSystem()
+        applyLookToSplash()
         setContent {
             val state by repository.latest.collectAsStateWithLifecycle()
             state?.let {
@@ -82,17 +81,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** So that the launch screen of the system also follows the theme chosen in the app. */
-    private fun applyLookToSystem() {
+    /**
+     * So that the launch screen of the system also follows the theme chosen in the app. Not with
+     * UiModeManager.setApplicationNightMode(), which makes Android forget the app's language at restart.
+     */
+    private fun applyLookToSplash() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        val manager = getSystemService<UiModeManager>() ?: return
         lifecycleScope.launch {
             clockApplication.repository.states.map { it.look }.distinctUntilChanged().collect { look ->
-                manager.setApplicationNightMode(
+                splashScreen.setSplashScreenTheme(
                     when (look) {
-                        Look.Light -> UiModeManager.MODE_NIGHT_NO
-                        Look.Dark -> UiModeManager.MODE_NIGHT_YES
-                        Look.System -> UiModeManager.MODE_NIGHT_AUTO
+                        Look.Light -> R.style.Theme_M3Clock_Splash_Light
+                        Look.Dark -> R.style.Theme_M3Clock_Splash_Dark
+                        Look.System -> Resources.ID_NULL
                     }
                 )
             }

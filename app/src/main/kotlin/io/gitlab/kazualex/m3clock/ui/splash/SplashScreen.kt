@@ -1,5 +1,6 @@
 package io.gitlab.kazualex.m3clock.ui.splash
 
+import android.view.ContextThemeWrapper
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -21,6 +23,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -58,13 +62,17 @@ private fun SplashContent(textAlpha: () -> Float) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface)
     ) {
-        Image(
-            painter = painterResource(R.drawable.ic_splash),
-            contentDescription = null,
-            modifier = Modifier
-                .align(Alignment.Center)
-                .requiredSize(288.dp)
-        )
+        val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+        val theme = if (isDark) R.style.Theme_M3Clock_Splash_Dark else R.style.Theme_M3Clock_Splash_Light
+        CompositionLocalProvider(LocalContext provides ContextThemeWrapper(LocalContext.current, theme)) {
+            Image(
+                painter = painterResource(R.drawable.ic_splash),
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .requiredSize(288.dp)
+            )
+        }
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)

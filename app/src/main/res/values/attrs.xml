@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colors of the logo on the launch screen. -->
+    <attr name="splashLogo" format="color" />
+    <attr name="splashLogoHourHand" format="color" />
+    <attr name="splashLogoMinuteHand" format="color" />
+</resources>

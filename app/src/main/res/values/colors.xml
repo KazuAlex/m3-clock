@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Colors needed before Compose starts. Keep in sync with ui/theme/Color.kt. -->
+<!-- Colors needed before Compose starts. Keep in sync with ui/theme/ThemeColors.kt. -->
 <resources>
     <color name="launcher_background">#CCEDA4</color>
 
-    <color name="splash_background">#F9FAEF</color>
-    <color name="splash_logo">#3E6A00</color>
-    <color name="splash_logo_hour_hand">#CCEDA4</color>
-    <color name="splash_logo_minute_hand">#FFFFFF</color>
+    <!-- The light and dark launch screens, then the one that follows the phone. -->
+    <color name="splash_light_background">#F9FAEF</color>
+    <color name="splash_light_logo">#3E6A00</color>
+    <color name="splash_light_logo_hour_hand">#CCEDA4</color>
+    <color name="splash_light_logo_minute_hand">#FFFFFF</color>
+    <color name="splash_dark_background">#12140E</color>
+    <color name="splash_dark_logo">#9ED75B</color>
+    <color name="splash_dark_logo_hour_hand">#344E16</color>
+    <color name="splash_dark_logo_minute_hand">#1E3700</color>
+    <color name="splash_background">@color/splash_light_background</color>
+    <color name="splash_logo">@color/splash_light_logo</color>
+    <color name="splash_logo_hour_hand">@color/splash_light_logo_hour_hand</color>
+    <color name="splash_logo_minute_hand">@color/splash_light_logo_minute_hand</color>
 
     <!-- Widgets before they are filled in, for the previews. -->
     <color name="widget_primary">#3E6A00</color>

@@ -1,6 +1,8 @@
 package io.gitlab.kazualex.m3clock.widget
 
 import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
+import android.content.ComponentName
 import android.content.Context
 import android.os.UserManager
 import android.view.View
@@ -65,16 +67,22 @@ class ClockWidgetsTest {
 
     @Test
     fun widgets_areLeftAloneUntilThePhoneIsFirstUnlocked() {
-        val manager = shadowOf(AppWidgetManager.getInstance(context))
-        val id = manager.createWidget(NextAlarmWidget::class.java, R.layout.widget_next_alarm)
-        val before = manager.getViewFor(id).text(R.id.time)
+        val manager = AppWidgetManager.getInstance(context)
+        // Without calling the widget itself, which would update it from the saved state meanwhile.
+        shadowOf(manager).addBoundWidget(
+            1,
+            AppWidgetProviderInfo().apply {
+                provider = ComponentName(context, NextAlarmWidget::class.java)
+            }
+        )
+        manager.updateAppWidget(1, ClockWidgets.views(context, NextAlarmWidget(), AppState(), now))
 
         shadowOf(context.getSystemService<UserManager>()).setUserUnlocked(false)
         ClockWidgets.update(context, state, now)
-        assertEquals(before, manager.getViewFor(id).text(R.id.time))
+        assertEquals("No alarm", shadowOf(manager).getViewFor(1).text(R.id.label))
 
         shadowOf(context.getSystemService<UserManager>()).setUserUnlocked(true)
         ClockWidgets.update(context, state, now)
-        assertEquals(clockTime(nextAt), manager.getViewFor(id).text(R.id.time))
+        assertEquals("Work", shadowOf(manager).getViewFor(1).text(R.id.label))
     }
 }
