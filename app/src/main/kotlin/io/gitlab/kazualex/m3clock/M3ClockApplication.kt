@@ -2,6 +2,9 @@ package io.gitlab.kazualex.m3clock
 
 import android.app.Application
 import android.content.Context
+import androidx.camera.camera2.Camera2Config
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.CameraXConfig
 import io.gitlab.kazualex.m3clock.data.ClockRepository
 import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.data.createAppStateStore
@@ -11,13 +14,21 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-class M3ClockApplication : Application() {
+class M3ClockApplication :
+    Application(),
+    CameraXConfig.Provider {
     /** For work that must finish even if the screen that started it closes. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val repository by lazy {
         ClockRepository(createAppStateStore(this, scope), AndroidClockSystem(this), scope)
     }
+
+    /** Starts the QR code scanner faster, by looking for the back camera only. */
+    override fun getCameraXConfig(): CameraXConfig = CameraXConfig.Builder
+        .fromConfig(Camera2Config.defaultConfig())
+        .setAvailableCamerasLimiter(CameraSelector.DEFAULT_BACK_CAMERA)
+        .build()
 }
 
 val Context.clockApplication get() = applicationContext as M3ClockApplication

@@ -115,11 +115,7 @@ fun ScanScreen(
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (hasPermission) Frame() else CameraRequest(onAllow = { hasPermission = true })
             }
-            if (onCannotScan !=
-                null
-            ) {
-                DarkButton(R.drawable.ic_calculate, stringResource(R.string.cannot_scan), onCannotScan)
-            }
+            onCannotScan?.let { DarkButton(R.drawable.ic_calculate, stringResource(R.string.cannot_scan), it) }
             Spacer(Modifier.height(32.dp))
         }
     }
