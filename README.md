@@ -1,0 +1,68 @@
+# M3 Clock
+
+An open source clock for Android, with Material 3 design: alarms, world clock, timer, stopwatch and bedtime.
+
+No ads, no tracking, and no access to the Internet.
+
+| Alarms | Editor | Ringing | Math challenge |
+|:---:|:---:|:---:|:---:|
+| ![List of alarms](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Alarm editor with its dial](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Alarm ringing](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Sum to solve to dismiss the alarm](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+| **World clock** | **Timer** | **Bedtime, dark theme** | **Widgets** |
+| ![Time in four cities](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Timer running](fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Bedtime and wake-up time](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Two of the seven widgets](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
+
+## Features
+
+- **Alarms** that show on the lock screen and ring after a restart, even before the phone is unlocked
+- **Challenges** to dismiss an alarm: solve sums, or scan a QR code you chose
+- **Sound and vibration** for each alarm: the phone's alarm sounds or your own file, rising volume, four vibrations
+- **World clock** with a city search that works offline
+- **Timer** with presets, and **stopwatch** with the fastest and slowest laps
+- **Bedtime** with a reminder and Do Not Disturb
+- **Seven widgets** and a screen saver
+- **Twelve colors**, light and dark themes, and an app icon that can match
+- In **English** and **French**
+
+## Install
+
+M3 Clock needs Android 8.0 or later. It is not in an app store yet, so for now you have to build it.
+
+You need JDK 21 and the Android SDK. With a phone connected and USB debugging on:
+
+```sh
+git clone https://gitlab.com/KazuAlex/m3-clock.git
+cd m3-clock
+./gradlew installDebug
+```
+
+## Develop
+
+The app is written in Kotlin with Jetpack Compose.
+
+| Command | What it does |
+|---|---|
+| `./gradlew testDebugUnitTest` | Runs the tests, without a phone |
+| `./gradlew spotlessApply` | Formats the code |
+| `./gradlew spotlessCheck lintDebug` | Checks the format and runs Android Lint |
+| `./gradlew assembleRelease` | Builds the release APK, unsigned |
+
+The code is in `app/src/main/kotlin/io/gitlab/kazualex/m3clock`:
+
+- `model`: the rules of the clock, without anything from Android
+- `data`: saves the state of the app
+- `system`: alarms, sounds, notifications and services
+- `ui`: the screens
+- `widget`: the home screen widgets
+
+To add a language, translate `app/src/main/res/values/strings.xml` into a new `values-xx` folder, then add it to `LANGUAGES` in `SettingsScreen.kt`.
+
+Found a problem? [Open an issue](https://gitlab.com/KazuAlex/m3-clock/-/issues).
+
+## License
+
+Copyright © 2026 KazuAlex
+
+M3 Clock is free software under the [GNU Affero General Public License](LICENSE), version 3 or later. It comes with no warranty.
+
+- The city list comes from [GeoNames](https://www.geonames.org), shortened to the main cities, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The icons are [Material Symbols](https://fonts.google.com/icons) by Google, under Apache 2.0.
+- The app's About page lists the libraries it uses, with their licenses.
