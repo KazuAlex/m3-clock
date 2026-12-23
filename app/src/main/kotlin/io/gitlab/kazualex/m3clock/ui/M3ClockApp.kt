@@ -178,12 +178,14 @@ fun M3ClockApp(
                     snackbarHost = { SnackbarHost(snackbar) }
                 )
 
-                Screen.Settings -> {
-                    BackHandler { screen = Screen.Home }
-                    SettingsScreen(state.look, state.color, state.matchIcon, onChange, onBack = {
-                        screen = Screen.Home
-                    })
-                }
+                Screen.Settings -> SettingsScreen(
+                    look = state.look,
+                    color = state.color,
+                    matchIcon = state.matchIcon,
+                    defaultAlert = state.defaultAlert,
+                    onChange = onChange,
+                    onBack = { screen = Screen.Home }
+                )
 
                 Screen.AddCity -> {
                     BackHandler { screen = Screen.Home }
@@ -285,7 +287,9 @@ private fun HomeScreen(
         floatingActionButton = {
             when {
                 currentTab == Tab.Alarm ->
-                    AddButton(stringResource(R.string.add_alarm), onClick = { onEdit(Alarm()) })
+                    AddButton(stringResource(R.string.add_alarm), onClick = {
+                        onEdit(Alarm(alert = state.defaultAlert))
+                    })
 
                 hasClocks && !isEditingClocks -> AddButton(stringResource(R.string.add_city), onAddCity)
             }

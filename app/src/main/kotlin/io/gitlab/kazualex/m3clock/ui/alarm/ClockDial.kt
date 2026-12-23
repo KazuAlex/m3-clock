@@ -92,7 +92,7 @@ private fun hourAt(position: Float, isOuter: Boolean): Int {
 fun MinuteDial(minute: Int, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
     Dial(
         value = minute,
-        hand = DialHand(minute / 5f, start = 68f, end = OUTER_RADIUS.value),
+        hand = DialHand(minute / 5f, start = 66f, end = OUTER_RADIUS.value),
         valueAt = { position, _ -> (position * 5).roundToInt() % 60 },
         onTurn = onPick,
         onRelease = onPick,
@@ -215,12 +215,12 @@ private fun Number(
     }
 }
 
-private val OUTER_RADIUS = 126.dp
-private val INNER_RADIUS = 82.dp
-private val DIAL_SIZE = 304.dp
+private val OUTER_RADIUS = 114.dp
+private val INNER_RADIUS = 72.dp
+private val DIAL_SIZE = 280.dp
 
 /** Halfway between the two circles. */
-private const val RING_LIMIT = 104f
+private const val RING_LIMIT = 93f
 
 @PreviewLightDark
 @Composable

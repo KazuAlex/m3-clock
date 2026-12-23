@@ -1,5 +1,6 @@
 package io.gitlab.kazualex.m3clock.ui.settings
 
+import androidx.activity.compose.BackHandler
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -52,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.data.StateChange
+import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.DEFAULT_COLOR
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.ThemeColor
@@ -63,6 +65,9 @@ import io.gitlab.kazualex.m3clock.ui.components.SwitchRow
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameRes
+import io.gitlab.kazualex.m3clock.ui.sound.AlertScreen
+import io.gitlab.kazualex.m3clock.ui.sound.alertText
+import io.gitlab.kazualex.m3clock.ui.sound.icon
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.theme.seed
 
@@ -72,10 +77,24 @@ fun SettingsScreen(
     look: Look,
     color: ThemeColor,
     matchIcon: Boolean,
+    defaultAlert: Alert,
     onChange: (StateChange) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var isSoundOpen by rememberSaveable { mutableStateOf(false) }
+    val scroll = rememberScrollState()
+    if (isSoundOpen) {
+        AlertScreen(
+            title = stringResource(R.string.default_sound),
+            alert = defaultAlert,
+            onChange = { onChange { _, _ -> copy(defaultAlert = it) } },
+            onClose = { isSoundOpen = false },
+            modifier = modifier
+        )
+        return
+    }
+    BackHandler(onBack = onBack)
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -92,10 +111,10 @@ fun SettingsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(innerPadding)
-                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             ThemePreview()
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -115,20 +134,35 @@ fun SettingsScreen(
                     text = stringResource(R.string.main_color_text),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 12.dp)
+                    modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)
                 )
                 ColorPicker(color, onSelect = { onChange { _, _ -> copy(color = it) } })
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                OptionRow(
+                    icon = defaultAlert.icon,
+                    title = stringResource(R.string.default_sound),
+                    subtitle = alertText(defaultAlert),
+                    shape = groupShape(0, 3),
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .clickable { isSoundOpen = true }
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
                 SwitchRow(
                     icon = R.drawable.ic_palette,
                     title = stringResource(R.string.match_icon),
                     subtitle = stringResource(R.string.match_icon_text),
                     checked = matchIcon,
                     onChange = { onChange { _, _ -> copy(matchIcon = it) } },
-                    shape = groupShape(0, 2)
+                    shape = groupShape(1, 3)
                 )
-                LanguageRow(groupShape(1, 2))
+                LanguageRow(groupShape(2, 3))
             }
             About()
         }
@@ -139,7 +173,7 @@ fun SettingsScreen(
 private fun ThemePreview() {
     Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.primaryContainer) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -158,7 +192,7 @@ private fun ThemePreview() {
 
 @Composable
 private fun ColorPicker(selected: ThemeColor, onSelect: (ThemeColor) -> Unit) {
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         ThemeColor.entries.chunked(COLORS_PER_ROW).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { Swatch(it, it == selected, onClick = { onSelect(it) }, modifier = Modifier.weight(1f)) }
@@ -290,5 +324,5 @@ private const val LIGHT_SEED = 0.3f
 @PreviewLightDark
 @Composable
 private fun SettingsPreview() {
-    M3ClockTheme { SettingsScreen(Look.System, DEFAULT_COLOR, matchIcon = false, onChange = {}, onBack = {}) }
+    M3ClockTheme { SettingsScreen(Look.System, DEFAULT_COLOR, matchIcon = false, Alert(), onChange = {}, onBack = {}) }
 }

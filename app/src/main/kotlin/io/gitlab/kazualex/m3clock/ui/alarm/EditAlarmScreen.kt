@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,13 +61,16 @@ import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.ring.ScanScreen
+import io.gitlab.kazualex.m3clock.ui.sound.AlertScreen
+import io.gitlab.kazualex.m3clock.ui.sound.alertText
+import io.gitlab.kazualex.m3clock.ui.sound.icon
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import kotlinx.serialization.json.Json
 
 val AlarmSaver = Saver<Alarm, String>({ Json.encodeToString(it) }, { Json.decodeFromString<Alarm>(it) })
 
 /** What is open over the editor. */
-private enum class EditPart { None, Challenge, Snooze, Scan }
+private enum class EditPart { None, Sound, Challenge, Snooze, Scan }
 
 @Composable
 fun EditAlarmScreen(
@@ -81,6 +85,8 @@ fun EditAlarmScreen(
     // To go back to it when the sheet is closed before a QR code is scanned.
     var before by rememberSaveable(stateSaver = AlarmSaver) { mutableStateOf(alarm) }
     var part by rememberSaveable { mutableStateOf(EditPart.None) }
+    // To find it as it was, scrolled at the same place, after a page that covers it.
+    val editor = rememberSaveableStateHolder()
 
     if (part == EditPart.Scan) {
         BackHandler { part = EditPart.Challenge }
@@ -97,25 +103,38 @@ fun EditAlarmScreen(
         return
     }
 
+    if (part == EditPart.Sound) {
+        AlertScreen(
+            title = stringResource(R.string.sound_and_vibration),
+            alert = draft.alert,
+            onChange = { draft = draft.copy(alert = it) },
+            onClose = { part = EditPart.None },
+            modifier = modifier
+        )
+        return
+    }
+
     BackHandler(onBack = onClose)
-    EditAlarm(
-        draft = draft,
-        onChange = { draft = it },
-        onOpen = {
-            before = draft
-            part = it
-        },
-        onPreview = { onPreview(draft) },
-        modifier = modifier,
-        topBar = {
-            EditTopBar(
-                isNew = draft.id == Alarm.NEW_ID,
-                onSave = { onSave(draft.copy(label = draft.label.trim())) },
-                onDelete = { onDelete(draft) },
-                onClose = onClose
-            )
-        }
-    )
+    editor.SaveableStateProvider("editor") {
+        EditAlarm(
+            draft = draft,
+            onChange = { draft = it },
+            onOpen = {
+                before = draft
+                part = it
+            },
+            onPreview = { onPreview(draft) },
+            modifier = modifier,
+            topBar = {
+                EditTopBar(
+                    isNew = draft.id == Alarm.NEW_ID,
+                    onSave = { onSave(draft.copy(label = draft.label.trim())) },
+                    onDelete = { onDelete(draft) },
+                    onClose = onClose
+                )
+            }
+        )
+    }
 
     when (part) {
         EditPart.Challenge -> ChallengeSheet(
@@ -214,17 +233,24 @@ private fun EditAlarm(
             DayPicker(draft.days, onChange = { onChange(draft.copy(days = it)) })
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 OpenRow(
+                    icon = draft.alert.icon,
+                    title = stringResource(R.string.sound),
+                    subtitle = alertText(draft.alert),
+                    index = 0,
+                    onClick = { onOpen(EditPart.Sound) }
+                )
+                OpenRow(
                     icon = draft.challenge.type.icon,
                     title = stringResource(R.string.challenge),
                     subtitle = challengeText(draft.challenge),
-                    index = 0,
+                    index = 1,
                     onClick = { onOpen(EditPart.Challenge) }
                 )
                 OpenRow(
                     icon = R.drawable.ic_snooze,
                     title = stringResource(R.string.snooze),
                     subtitle = snoozeText(draft.snooze),
-                    index = 1,
+                    index = 2,
                     onClick = { onOpen(EditPart.Snooze) }
                 )
             }
@@ -271,7 +297,8 @@ private fun OpenRow(icon: Int, title: String, subtitle: String, index: Int, onCl
         icon = icon,
         title = title,
         subtitle = subtitle,
-        shape = groupShape(index, 2),
+        shape = groupShape(index, 3),
+        minHeight = 60.dp,
         modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer).clickable(onClick = onClick)
     ) {
         Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)

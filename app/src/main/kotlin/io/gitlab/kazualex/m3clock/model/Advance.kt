@@ -2,7 +2,7 @@ package io.gitlab.kazualex.m3clock.model
 
 import java.time.ZoneId
 
-/** How long an alarm or timer rings before giving up. */
+/** How long a timer rings before giving up. An alarm has its own [limit][Alert.stopAfterMinutes]. */
 const val RING_LIMIT = 10 * MINUTE
 
 /** Past this delay, when the phone was off for example, an alarm is reported as missed instead of ringing. */
@@ -16,9 +16,7 @@ fun AppState.advance(now: Long, zone: ZoneId): Advanced {
 
     val stillActive = active.mapNotNull { item ->
         when {
-            item.isRinging && now - item.ringingSince < RING_LIMIT -> item
-
-            item.isRinging && item.canSnooze && now - item.ringingSince < LATE_LIMIT -> item.snoozed(now)
+            item.isRinging && now < (item.missedAt ?: Long.MAX_VALUE) -> item
 
             item.snoozedUntil != null && item.snoozedUntil > now -> item
 
@@ -70,7 +68,7 @@ private fun CountdownTimer.advance(now: Long): CountdownTimer = when {
 
 /** The next time [advance] has something to do, other than [AppState.nextAlarmAt]. */
 fun AppState.nextOtherEventAt(now: Long, zone: ZoneId): Long? = listOfNotNull(
-    active.filter { it.isRinging }.minOfOrNull { it.ringingSince + RING_LIMIT },
+    active.mapNotNull { it.missedAt }.minOrNull(),
     timer.endAt.takeIf { timer.phase == CountdownTimer.Phase.Running },
     timer.ringingSince?.plus(RING_LIMIT),
     bedtime.remindAt,

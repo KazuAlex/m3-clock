@@ -18,9 +18,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import io.gitlab.kazualex.m3clock.model.Look
+import io.gitlab.kazualex.m3clock.system.SoundFiles
 import io.gitlab.kazualex.m3clock.system.setLauncherIcon
 import io.gitlab.kazualex.m3clock.ui.M3ClockApp
 import io.gitlab.kazualex.m3clock.ui.Tab
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -39,7 +41,12 @@ class MainActivity : AppCompatActivity() {
         }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (savedInstanceState == null) readIntent()
+        if (savedInstanceState == null) {
+            readIntent()
+            clockApplication.scope.launch(Dispatchers.IO) {
+                SoundFiles(clockApplication).clean(repository.states.first(), System.currentTimeMillis())
+            }
+        }
         showRingingAlarm()
         applyLookToSplash()
         setContent {

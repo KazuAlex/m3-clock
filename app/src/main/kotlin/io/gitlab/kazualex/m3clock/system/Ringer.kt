@@ -1,0 +1,81 @@
+package io.gitlab.kazualex.m3clock.system
+
+import android.app.NotificationManager
+import android.content.Context
+import android.media.AudioManager
+import android.media.RingtoneManager
+import androidx.core.content.getSystemService
+import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.model.Alert
+import io.gitlab.kazualex.m3clock.model.AppState
+import io.gitlab.kazualex.m3clock.model.Buzz
+import io.gitlab.kazualex.m3clock.model.SECOND
+import io.gitlab.kazualex.m3clock.model.Sound
+import io.gitlab.kazualex.m3clock.model.Tune
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** Makes the phone ring for the alarm or the timer that is due. */
+class Ringer(private val context: Context, private val scope: CoroutineScope) {
+    private val player = AlertPlayer(context)
+    private var rise: Job? = null
+
+    /** What rings, and since when. */
+    private var current: Pair<Int?, Long>? = null
+
+    /** Can be called again at any time: what already rings goes on. */
+    fun follow(state: AppState) {
+        val active = state.ringingAlarm
+        val since = active?.ringingSince ?: state.timer.ringingSince ?: return stop()
+        val next = active?.alarm?.id to since
+        if (next == current) return
+        stop()
+        current = next
+        if (active != null) ring(active.alarm.alert, since) else ringForTimer()
+    }
+
+    private fun ring(alert: Alert, since: Long) {
+        if (alert.vibrates) player.vibrate(alert.buzz, isRepeated = true)
+        val sound = alert.sound ?: return
+        if (!alert.ringsInSilentMode && isPhoneSilent()) return
+        // The file of the user can be missing, on a new phone for example.
+        val sounds = listOf(sound, Sound.BuiltIn(Tune.Daybreak)).distinct().map { it.uri(context) }
+        fun gain() = alert.gainAt(System.currentTimeMillis() - since)
+        player.play(sounds, gain())
+        if (!alert.isGradual) return
+        rise = scope.launch {
+            while (System.currentTimeMillis() - since < alert.riseSeconds * SECOND) {
+                delay(RISE_STEP)
+                player.setGain(gain())
+            }
+        }
+    }
+
+    private fun ringForTimer() {
+        // The phone's sound can be missing, or unreadable until the phone is first unlocked.
+        val chosen = RingtoneManager.getActualDefaultRingtoneUri(context, RingtoneManager.TYPE_ALARM)
+        player.play(listOfNotNull(chosen, context.rawUri(R.raw.sound_digital)), gain = 1f)
+        player.vibrate(Buzz.Pulse, isRepeated = true)
+    }
+
+    private fun isPhoneSilent(): Boolean {
+        val ringerMode = context.getSystemService<AudioManager>()!!.ringerMode
+        val filter = context.getSystemService<NotificationManager>()!!.currentInterruptionFilter
+        val isDisturbable = filter == NotificationManager.INTERRUPTION_FILTER_ALL ||
+            filter == NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+        return ringerMode != AudioManager.RINGER_MODE_NORMAL || !isDisturbable
+    }
+
+    fun stop() {
+        if (current == null) return
+        current = null
+        rise?.cancel()
+        player.stop()
+    }
+
+    private companion object {
+        const val RISE_STEP = 100L
+    }
+}

@@ -3,8 +3,13 @@ package io.gitlab.kazualex.m3clock.data
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3clock.model.Alarm
+import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.AppState
+import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.model.Look
+import io.gitlab.kazualex.m3clock.model.Sound
+import io.gitlab.kazualex.m3clock.model.Tune
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -31,6 +36,25 @@ class AppStateStoreTest {
         val saved = """{"cities":["Paris","SaoPaulo","Noumea"]}"""
         val state = AppStateSerializer.readFrom(saved.byteInputStream())
         assertEquals(listOf("Nouméa NC", "Paris FR", "São Paulo BR"), state.cities)
+    }
+
+    @Test
+    fun alarmsOfTheFirstVersions_getTheDefaultSound() = runTest {
+        val saved = """{"alarms":[{"id":1,"hour":6}]}"""
+        assertEquals(Alert(), AppStateSerializer.readFrom(saved.byteInputStream()).alarms.single().alert)
+    }
+
+    @Test
+    fun sounds_areSaved() = runTest {
+        val alerts = listOf(
+            Alert(sound = null, stopAfterMinutes = null),
+            Alert(sound = Sound.BuiltIn(Tune.Piano), volume = 45),
+            Alert(sound = Sound.File("1234", "My song"), buzz = Buzz.Strong)
+        )
+        val state = AppState(alerts.mapIndexed { index, alert -> Alarm(id = index + 1, alert = alert) })
+        val output = ByteArrayOutputStream()
+        AppStateSerializer.writeTo(state, output)
+        assertEquals(state, AppStateSerializer.readFrom(output.toByteArray().inputStream()))
     }
 
     @Test

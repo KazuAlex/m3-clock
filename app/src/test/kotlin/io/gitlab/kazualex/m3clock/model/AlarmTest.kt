@@ -109,16 +109,20 @@ class AlarmTest {
     }
 
     @Test
-    fun ringingForTooLong_snoozesThenIsMissed() {
-        val snoozed = ringing(alarm.copy(snooze = Snooze(maxTimes = 1))).advance(at("2026-12-21T06:55"), PARIS)
-        assertFalse(snoozed.state.isRinging)
-        assertEquals(at("2026-12-21T07:05"), snoozed.state.nextAlarmAt)
-        assertTrue(snoozed.missed.isEmpty())
+    fun ringingForTooLong_isMissed() {
+        val state = ringing(alarm.copy(alert = Alert(stopAfterMinutes = 5)))
+        assertEquals(at("2026-12-21T06:50"), state.nextOtherEventAt(at("2026-12-21T06:46"), PARIS))
+        assertTrue(state.advance(at("2026-12-21T06:49"), PARIS).state.isRinging)
 
-        val again = snoozed.state.advance(at("2026-12-21T07:05"), PARIS).state
-        val missed = again.advance(at("2026-12-21T07:15"), PARIS)
+        val missed = state.advance(at("2026-12-21T06:50"), PARIS)
         assertTrue(missed.state.active.isEmpty())
         assertEquals(listOf(1), missed.missed.map { it.id })
+    }
+
+    @Test
+    fun withoutLimit_ringsUntilDismissed() {
+        val state = ringing(alarm.copy(alert = Alert(stopAfterMinutes = null)))
+        assertTrue(state.advance(at("2026-12-21T12:00"), PARIS).state.isRinging)
     }
 
     @Test

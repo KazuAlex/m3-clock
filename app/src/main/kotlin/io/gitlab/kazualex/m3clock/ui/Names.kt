@@ -3,13 +3,16 @@ package io.gitlab.kazualex.m3clock.ui
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.MathLevel
+import io.gitlab.kazualex.m3clock.model.Mood
 import io.gitlab.kazualex.m3clock.model.Region
 import io.gitlab.kazualex.m3clock.model.ThemeColor
 import io.gitlab.kazualex.m3clock.model.TimerPreset
+import io.gitlab.kazualex.m3clock.model.Tune
 
 @get:StringRes
 val CountdownTimer.nameRes get() = preset?.nameRes ?: R.string.tab_timer
@@ -62,6 +65,39 @@ val MathLevel.nameRes
         MathLevel.Easy -> R.string.level_easy
         MathLevel.Medium -> R.string.level_medium
         MathLevel.Hard -> R.string.level_hard
+    }
+
+@get:StringRes
+val Tune.nameRes
+    get() = when (this) {
+        Tune.Daybreak -> R.string.tune_daybreak
+        Tune.Tide -> R.string.tune_tide
+        Tune.Birdsong -> R.string.tune_birdsong
+        Tune.MusicBox -> R.string.tune_music_box
+        Tune.Marimba -> R.string.tune_marimba
+        Tune.Piano -> R.string.tune_piano
+        Tune.Pulse -> R.string.tune_pulse
+        Tune.LiftOff -> R.string.tune_lift_off
+        Tune.OldClock -> R.string.tune_old_clock
+        Tune.Digital -> R.string.tune_digital
+    }
+
+@get:StringRes
+val Mood.nameRes
+    get() = when (this) {
+        Mood.Gentle -> R.string.mood_gentle
+        Mood.Melodic -> R.string.mood_melodic
+        Mood.Energetic -> R.string.mood_energetic
+        Mood.Classic -> R.string.mood_classic
+    }
+
+@get:StringRes
+val Buzz.nameRes
+    get() = when (this) {
+        Buzz.Soft -> R.string.buzz_soft
+        Buzz.Pulse -> R.string.buzz_pulse
+        Buzz.Heartbeat -> R.string.buzz_heartbeat
+        Buzz.Strong -> R.string.buzz_strong
     }
 
 @get:StringRes

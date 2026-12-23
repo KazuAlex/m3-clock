@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Audio files could go over the 25 MB limit, and nothing at all would be saved. -->
+        <exclude
+            domain="device_file"
+            path="sounds/" />
+    </cloud-backup>
+</data-extraction-rules>

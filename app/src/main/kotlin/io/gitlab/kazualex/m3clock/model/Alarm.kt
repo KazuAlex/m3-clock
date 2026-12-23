@@ -17,6 +17,7 @@ data class Alarm(
     val enabled: Boolean = true,
     val challenge: Challenge = Challenge(),
     val snooze: Snooze = Snooze(),
+    val alert: Alert = Alert(),
     /** When it rings next, in epoch milliseconds. Null when it is off. */
     val nextAt: Long? = null
 ) {
@@ -80,6 +81,9 @@ data class ActiveAlarm(
     val snoozesLeft: Int? = alarm.snooze.maxTimes
 ) {
     val isRinging get() = snoozedUntil == null
+
+    /** When it gives up. Null when it rings until it is dismissed. */
+    val missedAt get() = if (isRinging) alarm.alert.stopAfterMinutes?.let { ringingSince + it * MINUTE } else null
     val canSnooze get() = alarm.snooze.enabled && (snoozesLeft == null || snoozesLeft > 0)
 
     fun snoozed(now: Long) = copy(

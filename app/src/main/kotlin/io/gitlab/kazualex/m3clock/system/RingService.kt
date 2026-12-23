@@ -14,7 +14,6 @@ import androidx.lifecycle.lifecycleScope
 import io.gitlab.kazualex.m3clock.clockApplication
 import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
-import io.gitlab.kazualex.m3clock.model.RING_LIMIT
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -24,7 +23,7 @@ import kotlinx.coroutines.launch
 /** Runs while an alarm or a timer rings, or a timer counts down. It follows the saved state. */
 class RingService : LifecycleService() {
     private val notifications by lazy { ClockNotifications(this) }
-    private val player by lazy { RingPlayer(this) }
+    private val ringer by lazy { Ringer(this, lifecycleScope) }
     private val wakeLock by lazy {
         getSystemService<PowerManager>()!!.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "M3Clock:ring")
     }
@@ -54,7 +53,7 @@ class RingService : LifecycleService() {
     private suspend fun follow(state: AppState) {
         if (!isNeeded(state)) {
             isRunning = false
-            player.stop()
+            ringer.stop()
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             // The notification of a paused timer was removed with the service.
             notifications.show(state, System.currentTimeMillis())
@@ -62,12 +61,11 @@ class RingService : LifecycleService() {
             return
         }
         isRunning = true
+        ringer.follow(state)
         if (state.isRinging) {
-            if (!wakeLock.isHeld) wakeLock.acquire(RING_LIMIT + WAKE_LOCK_MARGIN)
-            player.start()
-        } else {
-            player.stop()
-            if (wakeLock.isHeld) wakeLock.release()
+            if (!wakeLock.isHeld) wakeLock.acquire(WAKE_LOCK_LIMIT)
+        } else if (wakeLock.isHeld) {
+            wakeLock.release()
         }
         notifications.foreground(state, System.currentTimeMillis(), isAlarmSeen(state))?.let { (id, notification) ->
             enterForeground(id, notification)
@@ -100,14 +98,16 @@ class RingService : LifecycleService() {
 
     override fun onDestroy() {
         isRunning = false
-        player.stop()
+        ringer.stop()
         if (wakeLock.isHeld) wakeLock.release()
         super.onDestroy()
     }
 
     companion object {
         private const val TAG = "M3Clock"
-        private const val WAKE_LOCK_MARGIN = 60_000L
+
+        /** Only a safety net: an alarm can be set to ring until it is dismissed. */
+        private const val WAKE_LOCK_LIMIT = 24 * 60 * 60_000L
         private const val PROGRESS_STEPS = 200
         private const val MIN_PROGRESS_DELAY = 1_000L
 

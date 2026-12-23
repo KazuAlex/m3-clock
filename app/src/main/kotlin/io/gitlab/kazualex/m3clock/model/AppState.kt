@@ -12,6 +12,8 @@ data class AppState(
     /** Sorted by time of day. */
     val alarms: List<Alarm> = emptyList(),
     val active: List<ActiveAlarm> = emptyList(),
+    /** What a new alarm starts with. */
+    val defaultAlert: Alert = Alert(),
     /** The [ids][City.id] of the cities of the world clock, in the chosen order. */
     val cities: List<String> = listOf("Montreal CA", "Dakar SN", "Tokyo JP", "Nouméa NC"),
     val timer: CountdownTimer = CountdownTimer(),

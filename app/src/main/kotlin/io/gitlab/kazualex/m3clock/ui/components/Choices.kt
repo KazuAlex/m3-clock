@@ -36,6 +36,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.ui.fullName
 import java.time.DayOfWeek
@@ -137,6 +138,7 @@ fun OptionRow(
     subtitle: String,
     shape: Shape,
     modifier: Modifier = Modifier,
+    minHeight: Dp = 68.dp,
     end: @Composable () -> Unit = {}
 ) {
     Row(
@@ -144,7 +146,7 @@ fun OptionRow(
             .fillMaxWidth()
             .clip(shape)
             .then(modifier)
-            .heightIn(min = 68.dp)
+            .heightIn(min = minHeight)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically

@@ -70,6 +70,53 @@
     <string name="label">Label</string>
     <string name="preview_alarm">Preview alarm</string>
 
+    <!-- Sound and vibration -->
+    <string name="sound">Sound</string>
+    <string name="default_sound">Default alarm sound</string>
+    <string name="sound_and_vibration">Sound and vibration</string>
+    <string name="choose_sound">Alarm sound</string>
+    <string name="no_sound">No sound</string>
+    <string name="vibration_only">Vibration only</string>
+    <string name="no_sound_no_vibration">No sound, no vibration</string>
+    <string name="choose_file">Choose an audio file</string>
+    <string name="choose_file_text">From your phone</string>
+    <string name="unreadable_file">This file cannot be played</string>
+    <string name="volume">Volume</string>
+    <string name="percent">%1$d%%</string>
+    <string name="sound_summary">%1$s, %2$d%%</string>
+    <string name="sound_summary_gradual">%1$s, %2$d%%, gradual</string>
+    <string name="gradual_volume">Gradual volume</string>
+    <string name="gradual_volume_on">Rises to %1$d%% in %2$s</string>
+    <string name="gradual_volume_off">Starts at full volume</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_off">Off</string>
+    <string name="buzz_soft">Soft</string>
+    <string name="buzz_pulse">Pulse</string>
+    <string name="buzz_heartbeat">Heartbeat</string>
+    <string name="buzz_strong">Strong</string>
+    <string name="ring_in_silent_mode">Ring in silent mode</string>
+    <string name="ring_in_silent_mode_text">Also during Do Not Disturb</string>
+    <string name="stop_ringing_after">Stop ringing after (min)</string>
+    <string name="never">Never</string>
+    <string name="mute_warning">No sound and no vibration: this alarm will not wake you.</string>
+    <string name="play_sound">Play %1$s</string>
+    <string name="stop_sound">Stop the sound</string>
+    <string name="mood_gentle">Gentle</string>
+    <string name="mood_melodic">Melodic</string>
+    <string name="mood_energetic">Energetic</string>
+    <string name="mood_classic">Classic</string>
+    <string name="tune_daybreak">Daybreak</string>
+    <string name="tune_tide">Tide</string>
+    <string name="tune_birdsong">Birdsong</string>
+    <string name="tune_music_box">Music box</string>
+    <string name="tune_marimba">Marimba</string>
+    <string name="tune_piano">Piano</string>
+    <string name="tune_pulse">Pulse</string>
+    <string name="tune_lift_off">Lift-off</string>
+    <string name="tune_old_clock">Old clock</string>
+    <string name="tune_digital">Digital</string>
+
     <!-- Challenge -->
     <string name="challenge">Challenge</string>
     <string name="challenge_none">None</string>
