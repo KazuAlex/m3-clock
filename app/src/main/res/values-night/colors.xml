@@ -6,11 +6,11 @@
     <color name="splash_logo_minute_hand">@color/splash_dark_logo_minute_hand</color>
 
     <!-- Widgets before they are filled in, for the previews. -->
-    <color name="widget_primary">#9ED75B</color>
-    <color name="widget_on_primary">#1E3700</color>
-    <color name="widget_primary_container">#344E16</color>
-    <color name="widget_on_primary_container">#CCEDA4</color>
-    <color name="widget_surface">#12140E</color>
-    <color name="widget_on_surface">#E2E3D8</color>
-    <color name="widget_on_surface_variant">#C5C8BA</color>
+    <color name="widget_primary">#BAC3FF</color>
+    <color name="widget_on_primary">#08218A</color>
+    <color name="widget_primary_container">#394379</color>
+    <color name="widget_on_primary_container">#DEE0FF</color>
+    <color name="widget_surface">#121318</color>
+    <color name="widget_on_surface">#E4E1E9</color>
+    <color name="widget_on_surface_variant">#C7C5D0</color>
 </resources>

@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
-import io.gitlab.kazualex.m3clock.model.ThemeColor
+import io.gitlab.kazualex.m3clock.model.DEFAULT_COLOR
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,15 +20,32 @@ class SplashColorsTest {
 
     @Test
     fun lightSplash_matchesTheme() {
-        assertSplashMatches(ThemeColor.LightGreen.lightScheme, R.style.Theme_M3Clock_Splash)
-        assertSplashMatches(ThemeColor.LightGreen.darkScheme, R.style.Theme_M3Clock_Splash_Dark)
+        assertSplashMatches(DEFAULT_COLOR.lightScheme, R.style.Theme_M3Clock_Splash)
+        assertSplashMatches(DEFAULT_COLOR.darkScheme, R.style.Theme_M3Clock_Splash_Dark)
     }
 
     @Test
     @Config(qualifiers = "night")
     fun darkSplash_matchesTheme() {
-        assertSplashMatches(ThemeColor.LightGreen.darkScheme, R.style.Theme_M3Clock_Splash)
-        assertSplashMatches(ThemeColor.LightGreen.lightScheme, R.style.Theme_M3Clock_Splash_Light)
+        assertSplashMatches(DEFAULT_COLOR.darkScheme, R.style.Theme_M3Clock_Splash)
+        assertSplashMatches(DEFAULT_COLOR.lightScheme, R.style.Theme_M3Clock_Splash_Light)
+    }
+
+    @Test
+    fun lightWidgetPreviews_matchTheme() = assertWidgetsMatch(DEFAULT_COLOR.lightScheme)
+
+    @Test
+    @Config(qualifiers = "night")
+    fun darkWidgetPreviews_matchTheme() = assertWidgetsMatch(DEFAULT_COLOR.darkScheme)
+
+    private fun assertWidgetsMatch(scheme: ColorScheme) {
+        assertEquals(scheme.primary.toArgb(), context.getColor(R.color.widget_primary))
+        assertEquals(scheme.onPrimary.toArgb(), context.getColor(R.color.widget_on_primary))
+        assertEquals(scheme.primaryContainer.toArgb(), context.getColor(R.color.widget_primary_container))
+        assertEquals(scheme.onPrimaryContainer.toArgb(), context.getColor(R.color.widget_on_primary_container))
+        assertEquals(scheme.surface.toArgb(), context.getColor(R.color.widget_surface))
+        assertEquals(scheme.onSurface.toArgb(), context.getColor(R.color.widget_on_surface))
+        assertEquals(scheme.onSurfaceVariant.toArgb(), context.getColor(R.color.widget_on_surface_variant))
     }
 
     private fun assertSplashMatches(scheme: ColorScheme, style: Int) {

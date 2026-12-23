@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.data.StateChange
+import io.gitlab.kazualex.m3clock.model.DEFAULT_COLOR
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.ThemeColor
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
@@ -289,5 +290,5 @@ private const val LIGHT_SEED = 0.3f
 @PreviewLightDark
 @Composable
 private fun SettingsPreview() {
-    M3ClockTheme { SettingsScreen(Look.System, ThemeColor.LightGreen, matchIcon = false, onChange = {}, onBack = {}) }
+    M3ClockTheme { SettingsScreen(Look.System, DEFAULT_COLOR, matchIcon = false, onChange = {}, onBack = {}) }
 }

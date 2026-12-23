@@ -5,16 +5,16 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="@color/icon_indigo_logo"
+        android:fillColor="@color/icon_light_green_logo"
         android:pathData="@string/logo_outline" />
     <path
         android:pathData="M54 54H65"
         android:strokeWidth="5.4"
-        android:strokeColor="@color/icon_indigo_hour_hand"
+        android:strokeColor="@color/icon_light_green_hour_hand"
         android:strokeLineCap="round" />
     <path
         android:pathData="M54 54V38.5"
         android:strokeWidth="5.4"
-        android:strokeColor="@color/icon_indigo_minute_hand"
+        android:strokeColor="@color/icon_light_green_minute_hand"
         android:strokeLineCap="round" />
 </vector>

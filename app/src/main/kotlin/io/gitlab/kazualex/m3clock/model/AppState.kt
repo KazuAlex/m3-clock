@@ -4,7 +4,7 @@ import java.time.ZoneId
 import kotlinx.serialization.Serializable
 
 /** Also the color of the icon turned on in the manifest. */
-val DEFAULT_COLOR = ThemeColor.LightGreen
+val DEFAULT_COLOR = ThemeColor.Indigo
 
 /** Everything the app remembers. Screens, notifications and system alarms are all derived from it. */
 @Serializable

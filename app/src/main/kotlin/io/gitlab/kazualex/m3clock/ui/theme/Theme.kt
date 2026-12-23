@@ -11,11 +11,12 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.text.TextStyle
+import io.gitlab.kazualex.m3clock.model.DEFAULT_COLOR
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.ThemeColor
 
 @Composable
-fun M3ClockTheme(look: Look = Look.System, color: ThemeColor = ThemeColor.LightGreen, content: @Composable () -> Unit) {
+fun M3ClockTheme(look: Look = Look.System, color: ThemeColor = DEFAULT_COLOR, content: @Composable () -> Unit) {
     val isDark = when (look) {
         Look.Light -> false
         Look.Dark -> true
