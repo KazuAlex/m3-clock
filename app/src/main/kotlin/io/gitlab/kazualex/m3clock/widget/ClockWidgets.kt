@@ -10,6 +10,7 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
+import android.os.UserManager
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.RemoteViews
@@ -187,14 +188,16 @@ object ClockWidgets {
     )
 
     fun update(context: Context, state: AppState, now: Long) {
+        // After a restart, Android refuses any access to widgets until the phone is unlocked.
+        if (!context.getSystemService<UserManager>()!!.isUserUnlocked) return
         // Absent from phones that have no home screen widgets.
         val manager = AppWidgetManager.getInstance(context) ?: return
         val localized = ContextCompat.getContextForLanguage(context)
-        val used = all.filter { manager.getAppWidgetIds(ComponentName(context, it.javaClass)).isNotEmpty() }
-        used.forEach { widget ->
-            manager.updateAppWidget(ComponentName(context, widget.javaClass), views(localized, widget, state, now))
-        }
-        val hasCountdown = used.any { it is NextAlarmWidget } && state.nextAlarmAt != null
+        val used = all
+            .associateWith { manager.getAppWidgetIds(ComponentName(context, it.javaClass)) }
+            .filterValues { it.isNotEmpty() }
+        used.forEach { (widget, ids) -> manager.updateAppWidget(ids, views(localized, widget, state, now)) }
+        val hasCountdown = used.keys.any { it is NextAlarmWidget } && state.nextAlarmAt != null
         planRefresh(context, if (hasCountdown) now - now % MINUTE + MINUTE else null)
     }
 

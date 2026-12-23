@@ -6,7 +6,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.Serializer
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import androidx.datastore.dataStoreFile
 import io.gitlab.kazualex.m3clock.model.AppState
 import java.io.InputStream
 import java.io.OutputStream
@@ -16,12 +15,13 @@ import kotlinx.serialization.json.Json
 
 /** Kept in device-protected storage, so that alarms still ring after a restart, before the first unlock. */
 fun createAppStateStore(context: Context, scope: CoroutineScope): DataStore<AppState> {
-    val storage = context.createDeviceProtectedStorageContext()
+    // Not dataStoreFile(), which goes back to the usual storage, unreadable until then.
+    val file = context.createDeviceProtectedStorageContext().filesDir.resolve("state.json")
     return DataStoreFactory.create(
         serializer = AppStateSerializer,
         corruptionHandler = ReplaceFileCorruptionHandler { AppState() },
         scope = scope,
-        produceFile = { storage.dataStoreFile("state.json") }
+        produceFile = { file }
     )
 }
 

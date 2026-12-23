@@ -1,9 +1,12 @@
 package io.gitlab.kazualex.m3clock.widget
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
+import android.os.UserManager
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.core.content.getSystemService
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
@@ -15,6 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
@@ -57,5 +61,20 @@ class ClockWidgetsTest {
         assertEquals("Tokyo", widget.text(R.id.name1))
         assertEquals("Paris", widget.text(R.id.name2))
         assertEquals(View.INVISIBLE, widget.findViewById<View>(R.id.city3).visibility)
+    }
+
+    @Test
+    fun widgets_areLeftAloneUntilThePhoneIsFirstUnlocked() {
+        val manager = shadowOf(AppWidgetManager.getInstance(context))
+        val id = manager.createWidget(NextAlarmWidget::class.java, R.layout.widget_next_alarm)
+        val before = manager.getViewFor(id).text(R.id.time)
+
+        shadowOf(context.getSystemService<UserManager>()).setUserUnlocked(false)
+        ClockWidgets.update(context, state, now)
+        assertEquals(before, manager.getViewFor(id).text(R.id.time))
+
+        shadowOf(context.getSystemService<UserManager>()).setUserUnlocked(true)
+        ClockWidgets.update(context, state, now)
+        assertEquals(clockTime(nextAt), manager.getViewFor(id).text(R.id.time))
     }
 }

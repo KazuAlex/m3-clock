@@ -268,15 +268,17 @@ class ClockNotifications(private val app: Context) {
             NotificationChannelCompat.Builder(id, importance).setName(context.getString(name))
         manager.createNotificationChannelsCompat(
             listOf(
-                // Silent: RingPlayer plays the sound, so that it loops and stops with the alarm.
+                // No sound: RingPlayer plays it, so that it loops and stops with the alarm.
                 channel(RINGING_CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH, R.string.channel_ringing)
-                    .setSound(null, null).setVibrationEnabled(false).build(),
-                channel(ONGOING_CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW, R.string.channel_ongoing).build(),
-                channel(
-                    REMINDERS_CHANNEL,
-                    NotificationManagerCompat.IMPORTANCE_DEFAULT,
-                    R.string.channel_reminders
-                ).build()
+                    .setSound(null, null)
+                    .setVibrationEnabled(false)
+                    .build(),
+                // No sound either, but not "low": Android can hide those from the lock screen.
+                channel(ONGOING_CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT, R.string.channel_ongoing)
+                    .setSound(null, null)
+                    .build(),
+                channel(REMINDERS_CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT, R.string.channel_reminders)
+                    .build()
             )
         )
     }
