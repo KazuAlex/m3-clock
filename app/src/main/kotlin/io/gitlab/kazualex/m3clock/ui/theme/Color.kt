@@ -1,0 +1,83 @@
+package io.gitlab.kazualex.m3clock.ui.theme
+
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+// "Light green", the default color of the design.
+
+internal val LightGreenLight = lightColorScheme(
+    primary = Color(0xFF3E6A00),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFCCEDA4),
+    onPrimaryContainer = Color(0xFF2E4F00),
+    inversePrimary = Color(0xFF9ED75B),
+    secondary = Color(0xFF586249),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFDBE7C8),
+    onSecondaryContainer = Color(0xFF404A33),
+    tertiary = Color(0xFF386663),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFBBECE8),
+    onTertiaryContainer = Color(0xFF1F4E4B),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF93000A),
+    background = Color(0xFFF9FAEF),
+    onBackground = Color(0xFF1A1C16),
+    surface = Color(0xFFF9FAEF),
+    onSurface = Color(0xFF1A1C16),
+    surfaceVariant = Color(0xFFE1E4D5),
+    onSurfaceVariant = Color(0xFF44483D),
+    surfaceTint = Color(0xFF3E6A00),
+    inverseSurface = Color(0xFF2F312A),
+    inverseOnSurface = Color(0xFFF0F2E6),
+    outline = Color(0xFF75796C),
+    outlineVariant = Color(0xFFC5C8BA),
+    surfaceBright = Color(0xFFF9FAEF),
+    surfaceDim = Color(0xFFDADBD0),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF3F4E9),
+    surfaceContainer = Color(0xFFEEEFE4),
+    surfaceContainerHigh = Color(0xFFE8E9DE),
+    surfaceContainerHighest = Color(0xFFE2E3D8)
+)
+
+internal val LightGreenDark = darkColorScheme(
+    primary = Color(0xFF9ED75B),
+    onPrimary = Color(0xFF1E3700),
+    primaryContainer = Color(0xFF344E16),
+    onPrimaryContainer = Color(0xFFCCEDA4),
+    inversePrimary = Color(0xFF3E6A00),
+    secondary = Color(0xFFBFCBAD),
+    onSecondary = Color(0xFF2A331E),
+    secondaryContainer = Color(0xFF404A33),
+    onSecondaryContainer = Color(0xFFDBE7C8),
+    tertiary = Color(0xFFA0D0CC),
+    onTertiary = Color(0xFF003735),
+    tertiaryContainer = Color(0xFF1F4E4B),
+    onTertiaryContainer = Color(0xFFBBECE8),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    background = Color(0xFF12140E),
+    onBackground = Color(0xFFE2E3D8),
+    surface = Color(0xFF12140E),
+    onSurface = Color(0xFFE2E3D8),
+    surfaceVariant = Color(0xFF44483D),
+    onSurfaceVariant = Color(0xFFC5C8BA),
+    surfaceTint = Color(0xFF9ED75B),
+    inverseSurface = Color(0xFFE2E3D8),
+    inverseOnSurface = Color(0xFF2F312A),
+    outline = Color(0xFF8E9285),
+    outlineVariant = Color(0xFF44483D),
+    surfaceBright = Color(0xFF383A32),
+    surfaceDim = Color(0xFF12140E),
+    surfaceContainerLowest = Color(0xFF0C0F09),
+    surfaceContainerLow = Color(0xFF1A1C16),
+    surfaceContainer = Color(0xFF1E201A),
+    surfaceContainerHigh = Color(0xFF282B24),
+    surfaceContainerHighest = Color(0xFF33362E)
+)

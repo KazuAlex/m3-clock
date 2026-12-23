@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Open source. Material Design. Fait pour votre temps.</string>
+
+    <string name="tab_alarm">Alarme</string>
+    <string name="tab_world">Monde</string>
+    <string name="tab_timer">Minuteur</string>
+    <string name="tab_stopwatch">Chronomètre</string>
+    <string name="tab_bedtime">Coucher</string>
+
+    <string name="title_world">Horloge mondiale</string>
+
+    <string name="placeholder">Bientôt disponible</string>
+</resources>

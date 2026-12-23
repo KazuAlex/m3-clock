@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_background">#12140E</color>
+    <color name="splash_logo">#9ED75B</color>
+    <color name="splash_logo_hour_hand">#344E16</color>
+    <color name="splash_logo_minute_hand">#1E3700</color>
+</resources>

@@ -1,0 +1,41 @@
+package io.gitlab.kazualex.m3clock
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.xmlpull.v1.XmlPullParser
+
+@RunWith(AndroidJUnit4::class)
+class AppLanguagesTest {
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    @Test
+    fun systemSettings_offerEnglishAndFrench() {
+        val languages = mutableSetOf<String>()
+        context.resources.getXml(R.xml._generated_res_locale_config).use { xml ->
+            while (xml.next() != XmlPullParser.END_DOCUMENT) {
+                if (xml.eventType == XmlPullParser.START_TAG && xml.name == "locale") {
+                    languages += xml.getAttributeValue(ANDROID_NAMESPACE, "name")
+                }
+            }
+        }
+
+        assertEquals(setOf("en", "fr"), languages)
+    }
+
+    @Test
+    @Config(qualifiers = "fr-rCA")
+    fun frenchPhone_getsFrench() = assertEquals("Alarme", context.getString(R.string.tab_alarm))
+
+    @Test
+    @Config(qualifiers = "ja")
+    fun unsupportedLanguage_fallsBackToEnglish() = assertEquals("Alarm", context.getString(R.string.tab_alarm))
+
+    private companion object {
+        const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
+    }
+}

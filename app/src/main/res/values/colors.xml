@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors needed before Compose starts. Keep in sync with ui/theme/Color.kt. -->
+<resources>
+    <color name="launcher_background">#CCEDA4</color>
+
+    <color name="splash_background">#F9FAEF</color>
+    <color name="splash_logo">#3E6A00</color>
+    <color name="splash_logo_hour_hand">#CCEDA4</color>
+    <color name="splash_logo_minute_hand">#FFFFFF</color>
+</resources>

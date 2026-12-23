@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">M3 Clock</string>
+    <string name="app_tagline">Open source. Material design. Made for your time.</string>
+
+    <string name="tab_alarm">Alarm</string>
+    <string name="tab_world">World</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+    <string name="tab_bedtime">Bedtime</string>
+
+    <string name="title_world">World clock</string>
+
+    <string name="placeholder">Coming soon</string>
+</resources>
