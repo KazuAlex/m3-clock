@@ -58,8 +58,12 @@ test:
       when: manual
       # So that the pipeline is green without a release.
       allow_failure: true
+  variables: &release-variables
+    # GitHub refuses to receive a repository without its whole history.
+    GIT_DEPTH: 0
+    GITHUB_REPOSITORY: KazuAlex/m3-clock
   script:
-    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -qq -y git > /dev/null
+    - &install-tools apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -qq -y git jq > /dev/null
     - scripts/release.sh "$KIND"
   cache:
     policy: pull
@@ -81,3 +85,17 @@ release-major:
   extends: .release
   variables:
     KIND: major
+
+# Only useful when a release could not copy itself to GitHub.
+github-release:
+  stage: release
+  image: eclipse-temurin:21-jdk
+  resource_group: release
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+  variables: *release-variables
+  script:
+    - *install-tools
+    - scripts/github-release.sh

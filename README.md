@@ -85,6 +85,14 @@ Keep the file and its password somewhere safe: without them, the app can no long
 - `RELEASE_KEYSTORE`: what the second command printed
 - `RELEASE_KEYSTORE_PASSWORD`: the password of the key
 
+#### GitHub
+
+[GitHub](https://github.com/KazuAlex/m3-clock) is a copy: everything happens on GitLab. A push mirror copies the code, and the release jobs copy the release with its APK. For this, they need a third variable, masked and protected:
+
+- `GITHUB_TOKEN`: a fine-grained token limited to the repository, with read and write access to its contents
+
+If GitHub was unavailable during a release, start the `github-release` job. It copies the latest release.
+
 Found a problem? [Open an issue](https://gitlab.com/KazuAlex/m3-clock/-/issues).
 
 ## License

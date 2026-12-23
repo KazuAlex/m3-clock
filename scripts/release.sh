@@ -100,3 +100,9 @@ call_api --fail-with-body -H "Content-Type: application/json" "$API/releases" --
 }
 EOF
 echo "Released $version"
+
+# The app is released by now: a problem with GitHub must not look like a failed release, which would be started again.
+if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    scripts/github-release.sh ||
+        echo "WARNING: the release is on GitLab, but not on GitHub. Start the job github-release to copy it." >&2
+fi
