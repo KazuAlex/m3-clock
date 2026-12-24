@@ -3,6 +3,7 @@ package io.gitlab.kazualex.m3clock.ui.world
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -59,6 +60,54 @@ class WorldTest {
         app.click(R.string.done)
         assertEquals(listOf(TOKYO, PARIS), app.state.cities)
         rule.onNodeWithText("Paris").assertIsDisplayed()
+    }
+
+    /** The names must be those of cities on the screen. */
+    private fun assertInOrder(vararg names: String) {
+        val tops = names.map { rule.onNode(hasText(it) and isToggleable()).fetchSemanticsNode().positionInRoot.y }
+        assertEquals(names.toList(), names.sortedBy { tops[names.indexOf(it)] })
+    }
+
+    @Test
+    fun chosenCities_comeFirst() {
+        val app = open(TOKYO, PARIS, DAKAR)
+        app.click(R.string.add_city)
+        waitFor("Aalborg")
+        assertInOrder("Tokyo", "Paris", "Dakar", "Aalborg")
+
+        app.click("Europe")
+        rule.waitUntil(5_000) {
+            rule.mainClock.advanceTimeByFrame()
+            rule.onAllNodes(hasText("Tokyo")).fetchSemanticsNodes().isEmpty()
+        }
+        assertInOrder("Paris", "Aalborg")
+    }
+
+    @Test
+    fun chosenCities_comeFirstInSearchResults() {
+        val app = open(TOKYO, "Lyon FR")
+        app.click(R.string.add_city)
+        rule.onNode(hasSetTextAction()).performTextInput("franc")
+        waitFor("Paris")
+        assertInOrder("Lyon", "Paris")
+        rule.onAllNodes(hasText("Tokyo")).assertCountEquals(0)
+    }
+
+    @Test
+    fun tappedCity_staysInPlaceUntilTheSearchChanges() {
+        val app = open(TOKYO)
+        app.click(R.string.add_city)
+        waitFor("Aalborg")
+        app.click("Aberdeen")
+        app.click("Tokyo")
+        assertInOrder("Tokyo", "Aalborg", "Aberdeen")
+
+        app.click("Europe")
+        rule.waitUntil(5_000) {
+            rule.mainClock.advanceTimeByFrame()
+            rule.onAllNodes(hasText("Tokyo")).fetchSemanticsNodes().isEmpty()
+        }
+        assertInOrder("Aberdeen", "Aalborg")
     }
 
     @Test

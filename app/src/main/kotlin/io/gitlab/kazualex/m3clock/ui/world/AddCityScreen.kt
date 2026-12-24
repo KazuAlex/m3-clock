@@ -34,6 +34,7 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -95,7 +96,7 @@ fun AddCityScreen(
 ) {
     val query = rememberTextFieldState()
     var region by rememberSaveable { mutableStateOf<Region?>(null) }
-    val found by foundCities(query.text.toString(), region)
+    val found by foundCities(query.text.toString(), region, chosen)
 
     Scaffold(
         modifier = modifier,
@@ -111,17 +112,26 @@ fun AddCityScreen(
     }
 }
 
-/** Keeps the search along with its results, which come a little later. */
-private class Search(val query: String, val region: Region?, val cities: List<City>)
+/**
+ * Keeps the search along with its results, which come a little later.
+ * The first [chosenCount] cities were already in the world clock.
+ */
+private class Search(val query: String, val region: Region?, val cities: List<City>, val chosenCount: Int)
 
-/** Null until the first results. */
+/**
+ * Null until the first results. The [chosen] cities come first, as they were when the search changed:
+ * a city must not move away when it is tapped.
+ */
 @Composable
-private fun foundCities(query: String, region: Region?): State<Search?> {
+private fun foundCities(query: String, region: Region?, chosen: List<String>): State<Search?> {
     val application = LocalContext.current.clockApplication
     val locale = LocalConfiguration.current.locales[0]
     return produceState<Search?>(null, query, region, locale) {
         value = withContext(Dispatchers.Default) {
-            Search(query, region, application.cityCatalog.find(query, region, locale, System.currentTimeMillis()))
+            val catalog = application.cityCatalog
+            val found = catalog.find(query, region, locale, System.currentTimeMillis())
+            val (first, others) = found.partition { it.id in chosen }
+            Search(query, region, first.sortedBy { chosen.indexOf(it.id) } + others, first.size)
         }
     }
 }
@@ -206,6 +216,8 @@ private fun CityList(
         } else {
             LazyColumn(Modifier.fillMaxSize(), list) {
                 itemsIndexed(cities, key = { _, city -> city.id }) { index, city ->
+                    val isFirstOther = index == search.chosenCount
+                    if (isFirstOther && index > 0) HorizontalDivider()
                     CityChoice(
                         city = city,
                         now = now,
@@ -214,7 +226,8 @@ private fun CityList(
                         onChoose = { onChoose(city, it) },
                         search = search,
                         initial = city.initialIn(locale).takeIf {
-                            index == 0 || it != cities[index - 1].initialIn(locale)
+                            isFirstOther ||
+                                (index > search.chosenCount && it != cities[index - 1].initialIn(locale))
                         }
                     )
                 }
@@ -225,7 +238,7 @@ private fun CityList(
 
 private fun City.initialIn(locale: Locale) = searchable(nameIn(locale)).take(1).uppercase(Locale.ROOT)
 
-/** The [initial] is shown on the left of the first city that has it. */
+/** The [initial] is shown on the left of the first city that has it, in the alphabetical part of the list. */
 @Composable
 private fun CityChoice(
     city: City,
