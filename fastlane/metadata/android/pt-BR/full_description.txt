@@ -1,0 +1,24 @@
+M3 Clock é um relógio de código aberto com design Material 3. Ele não tem anúncios, nem rastreamento, nem acesso à Internet.
+
+Alarmes
+• Eles aparecem na tela de bloqueio e tocam depois de uma reinicialização, mesmo antes de desbloquear o celular
+• Para desligar um alarme, você pode escolher resolver contas ou escanear um QR code, como o do seu xampu
+• Cada alarme tem seu próprio som, volume e vibração: use os sons de alarme do celular ou seu próprio arquivo
+• O volume pode subir aos poucos, e você escolhe quantas vezes pode usar a soneca
+
+E também
+• Relógio mundial, com uma busca de cidades que funciona sem conexão
+• Timer, com tempos prontos para chá, massa e cochilo
+• Cronômetro, com a volta mais rápida e a mais lenta
+• Hora de dormir, com um lembrete e o modo Não perturbe
+• Sete widgets e um protetor de tela
+
+Suas cores
+• Doze cores, com um tema claro e um escuro
+• O ícone do app pode ter a cor que você escolheu
+
+Permissões
+• Câmera: só para escanear o QR code de um alarme
+• Não perturbe: só se você ativar para a noite
+
+M3 Clock está disponível em alemão, espanhol, francês, inglês e português.

@@ -8,7 +8,9 @@ val LANGUAGES = mapOf(
     "en" to "English",
     "de" to "Deutsch",
     "es" to "Español",
-    "fr" to "Français"
+    "fr" to "Français",
+    "pt-BR" to "Português (Brasil)",
+    "pt-PT" to "Português (Portugal)"
 )
 
 /** The code of the language the app shows its texts in, on a phone set to this one. */

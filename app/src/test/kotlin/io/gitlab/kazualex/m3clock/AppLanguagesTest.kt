@@ -5,6 +5,8 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.model.LANGUAGES
+import io.gitlab.kazualex.m3clock.model.appLanguage
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,6 +34,17 @@ class AppLanguagesTest {
     @Test
     @Config(qualifiers = "fr-rCA")
     fun frenchPhone_getsFrench() = assertEquals("Alarme", context.getString(R.string.tab_alarm))
+
+    @Test
+    @Config(qualifiers = "pt-rBR")
+    fun brazilianPhone_getsBrazilianPortuguese() = assertEquals("Configurações", context.getString(R.string.settings))
+
+    @Test
+    @Config(qualifiers = "pt-rAO")
+    fun otherPortuguesePhone_getsEuropeanPortuguese() {
+        assertEquals("Definições", context.getString(R.string.settings))
+        assertEquals("pt-PT", Locale.forLanguageTag("pt-AO").appLanguage)
+    }
 
     @Test
     @Config(qualifiers = "ja")

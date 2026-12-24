@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Código aberto. Material Design. Feito para o seu tempo.</string>
+
+    <!-- Shared -->
+    <string name="back">Voltar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="done">Concluído</string>
+    <string name="settings">Definições</string>
+    <string name="delete_digit">Apagar o último algarismo</string>
+    <plurals name="duration_days">
+        <item quantity="one">%1$d dia %2$d h</item>
+        <item quantity="many">%1$d dias %2$d h</item>
+        <item quantity="other">%1$d dias %2$d h</item>
+    </plurals>
+    <string name="duration_hours">%1$d h %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+
+    <!-- Tabs -->
+    <string name="tab_alarm">Alarme</string>
+    <string name="tab_world">Mundo</string>
+    <string name="tab_timer">Temporizador</string>
+    <string name="tab_stopwatch">Cronómetro</string>
+    <string name="tab_bedtime">Dormir</string>
+    <string name="title_world">Relógio mundial</string>
+    <string name="title_stopwatch">Cronómetro</string>
+
+    <!-- Alarm list -->
+    <string name="next_alarm_in">Próximo alarme dentro de %1$s</string>
+    <string name="no_upcoming_alarm">Nenhum alarme programado</string>
+    <string name="add_alarm">Adicionar alarme</string>
+    <string name="edit_alarm_named">Editar %1$s, %2$s</string>
+    <string name="turn_on_alarm">Ativar %1$s</string>
+    <string name="alarm_set_for">O alarme vai tocar dentro de %1$s</string>
+    <string name="alarm_deleted">Alarme eliminado</string>
+    <string name="alarm_dismissed">Alarme desligado</string>
+    <string name="rings_again_at">Volta a tocar às %1$s</string>
+    <string name="repeat_once">Uma vez</string>
+    <string name="repeat_every_day">Todos os dias</string>
+    <string name="repeat_weekdays">De segunda a sexta</string>
+    <string name="repeat_weekends">Fim de semana</string>
+
+    <!-- Missing permissions -->
+    <string name="allow">Permitir</string>
+    <string name="notifications_off_title">As notificações estão desativadas</string>
+    <string name="notifications_off_text">Os alarmes tocam, mas não podem aparecer no ecrã.</string>
+    <string name="full_screen_off_title">A apresentação no ecrã de bloqueio está desativada</string>
+    <string name="full_screen_off_text">Os alarmes não podem abrir com o ecrã bloqueado.</string>
+    <string name="exact_alarms_off_title">Os alarmes exatos estão desativados</string>
+    <string name="exact_alarms_off_text">Os alarmes podem tocar com atraso.</string>
+
+    <!-- Alarm editor -->
+    <string name="edit_alarm">Editar alarme</string>
+    <string name="new_alarm">Novo alarme</string>
+    <string name="close_without_saving">Fechar sem guardar</string>
+    <string name="delete_alarm">Eliminar alarme</string>
+    <string name="save">Guardar</string>
+    <string name="set_hour">Definir a hora, %1$s</string>
+    <string name="set_minutes">Definir os minutos, %1$s</string>
+    <plurals name="hours_value">
+        <item quantity="one">%1$d hora</item>
+        <item quantity="many">%1$d horas</item>
+        <item quantity="other">%1$d horas</item>
+    </plurals>
+    <plurals name="minutes_value">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <string name="minute_less">Menos um minuto</string>
+    <string name="minute_more">Mais um minuto</string>
+    <string name="label">Nome</string>
+    <string name="preview_alarm">Testar o alarme</string>
+
+    <!-- Sound and vibration -->
+    <string name="sound">Som</string>
+    <string name="default_sound">Som predefinido dos alarmes</string>
+    <string name="sound_and_vibration">Som e vibração</string>
+    <string name="choose_sound">Som do alarme</string>
+    <string name="no_sound">Sem som</string>
+    <string name="vibration_only">Só vibração</string>
+    <string name="no_sound_no_vibration">Sem som e sem vibração</string>
+    <string name="choose_file">Escolher um ficheiro de áudio</string>
+    <string name="choose_file_text">Do seu telemóvel</string>
+    <string name="unreadable_file">Não é possível reproduzir este ficheiro</string>
+    <string name="volume">Volume</string>
+    <string name="percent">%1$d%%</string>
+    <string name="sound_summary">%1$s, %2$d%%</string>
+    <string name="sound_summary_gradual">%1$s, %2$d%%, gradual</string>
+    <string name="gradual_volume">Volume gradual</string>
+    <string name="gradual_volume_on">Sobe até %1$d%% em %2$s</string>
+    <string name="gradual_volume_off">Começa no volume máximo</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="vibration">Vibração</string>
+    <string name="vibration_off">Desativada</string>
+    <string name="buzz_soft">Suave</string>
+    <string name="buzz_pulse">Pulsos</string>
+    <string name="buzz_heartbeat">Coração</string>
+    <string name="buzz_strong">Forte</string>
+    <string name="ring_in_silent_mode">Tocar no modo silencioso</string>
+    <string name="ring_in_silent_mode_text">Também no modo Não incomodar</string>
+    <string name="stop_ringing_after">Parar de tocar depois de (min)</string>
+    <string name="never">Nunca</string>
+    <string name="mute_warning">Sem som e sem vibração: este alarme não o vai acordar.</string>
+    <string name="play_sound">Ouvir %1$s</string>
+    <string name="stop_sound">Parar o som</string>
+
+    <!-- Challenge -->
+    <string name="challenge">Desafio</string>
+    <string name="challenge_none">Nenhum</string>
+    <string name="challenge_none_text">Desligar com um toque</string>
+    <string name="challenge_math">Contas</string>
+    <string name="challenge_math_text">Resolver contas para desligar</string>
+    <string name="challenge_qr">Código QR</string>
+    <string name="challenge_qr_text">Ler o código guardado para desligar</string>
+    <plurals name="sums_with_level">
+        <item quantity="one">%1$d conta, %2$s</item>
+        <item quantity="many">%1$d contas, %2$s</item>
+        <item quantity="other">%1$d contas, %2$s</item>
+    </plurals>
+    <string name="difficulty">Dificuldade</string>
+    <string name="level_easy">Fácil</string>
+    <string name="level_medium">Média</string>
+    <string name="level_hard">Difícil</string>
+    <string name="example">Exemplo</string>
+    <string name="number_of_sums">Número de contas</string>
+    <string name="fewer_sums">Menos contas</string>
+    <string name="more_sums">Mais contas</string>
+    <string name="code_none">Nenhum código guardado</string>
+    <string name="code_saved">Código guardado</string>
+    <string name="code_scan">Ler código</string>
+    <string name="code_change">Trocar</string>
+    <string name="code_hint">Qualquer código QR serve, como o de um champô ou de uma caixa de cereais.</string>
+
+    <!-- Snooze -->
+    <string name="snooze">Suspender</string>
+    <string name="snooze_text">Adiar o alarme alguns minutos</string>
+    <string name="snooze_off">Desativado</string>
+    <string name="snooze_no_limit">%1$d min, sem limite</string>
+    <plurals name="snooze_up_to">
+        <item quantity="one">%1$d min, até %2$d vez</item>
+        <item quantity="many">%1$d min, até %2$d vezes</item>
+        <item quantity="other">%1$d min, até %2$d vezes</item>
+    </plurals>
+    <string name="snooze_duration">Duração (min)</string>
+    <string name="snooze_max_times">Número máximo de vezes</string>
+    <string name="no_limit">Sem limite</string>
+
+    <!-- Ringing alarm -->
+    <string name="snooze_for">Suspender %1$d min</string>
+    <plurals name="snoozes_left">
+        <item quantity="one">Resta %1$d vez</item>
+        <item quantity="many">Restam %1$d vezes</item>
+        <item quantity="other">Restam %1$d vezes</item>
+    </plurals>
+    <string name="dismiss">Desligar</string>
+    <string name="solve_to_dismiss">Resolver para desligar</string>
+    <string name="scan_to_dismiss">Ler código para desligar</string>
+    <string name="are_you_awake">Já acordou?</string>
+    <string name="solve_this">Resolva esta conta para desligar o alarme.</string>
+    <string name="wrong_answer">Não é bem isso. Tente novamente.</string>
+    <string name="right_answer">Certo. A seguinte.</string>
+    <string name="sum_progress">%1$d de %2$d</string>
+    <string name="check_answer">Verificar a resposta</string>
+
+    <!-- QR code scanner -->
+    <string name="scan_your_code">Leia o seu código</string>
+    <string name="scan_your_code_text">Aponte a câmara para o código QR que guardou.</string>
+    <string name="scan_wrong_code">Este não é o código que guardou.</string>
+    <string name="save_a_code">Guardar um código</string>
+    <string name="save_a_code_text">Aponte a câmara para o código QR que quer usar.</string>
+    <string name="cannot_scan">Não consegue ler o código? Resolva contas</string>
+    <string name="flashlight">Lanterna</string>
+    <string name="camera_needed">A câmara é necessária para ler o código.</string>
+    <string name="allow_camera">Permitir a câmara</string>
+
+    <!-- World clock -->
+    <string name="local_time">Hora local</string>
+    <string name="add_city">Adicionar uma cidade</string>
+    <string name="edit_clocks">Editar os relógios</string>
+    <string name="edit_clocks_text">Arraste para mudar a ordem. O widget mostra as primeiras cidades desta lista.</string>
+    <string name="search_cities">Cidade, país ou UTC+3</string>
+    <string name="clear">Limpar</string>
+    <string name="region">Região</string>
+    <string name="region_all">Todas</string>
+    <string name="region_africa">África</string>
+    <string name="region_americas">Américas</string>
+    <string name="region_asia">Ásia</string>
+    <string name="region_europe">Europa</string>
+    <string name="region_oceania">Oceania</string>
+    <string name="no_city_found">Nenhuma cidade encontrada</string>
+    <string name="no_city_found_text">Experimente um país ou uma cidade maior nas proximidades.</string>
+    <string name="no_clocks">Ainda não há relógios</string>
+    <string name="no_clocks_text">Adicione as cidades que quer acompanhar.</string>
+    <string name="move_city">Mover %1$s</string>
+    <string name="move_up">Mover para cima</string>
+    <string name="move_down">Mover para baixo</string>
+    <string name="remove_city">Remover %1$s</string>
+    <string name="city_removed">Cidade removida: %1$s</string>
+    <string name="undo">Anular</string>
+    <plurals name="cities_found">
+        <item quantity="one">%1$,d cidade</item>
+        <item quantity="many">%1$,d cidades</item>
+        <item quantity="other">%1$,d cidades</item>
+    </plurals>
+    <plurals name="clocks_count">
+        <item quantity="one">%1$d relógio</item>
+        <item quantity="many">%1$d relógios</item>
+        <item quantity="other">%1$d relógios</item>
+    </plurals>
+    <plurals name="more_cities">
+        <item quantity="one">Mais %1$d cidade</item>
+        <item quantity="many">Mais %1$d cidades</item>
+        <item quantity="other">Mais %1$d cidades</item>
+    </plurals>
+    <string name="same_time">Mesma hora</string>
+    <string name="offset_tomorrow">%1$s, amanhã</string>
+    <string name="offset_yesterday">%1$s, ontem</string>
+    <!-- For the preview of the widget. The app reads the names from raw/cities.txt. -->
+    <string name="city_montreal">Montreal</string>
+    <string name="city_dakar">Dacar</string>
+    <string name="city_tokyo">Tóquio</string>
+    <string name="city_noumea">Nouméa</string>
+
+    <!-- Timer -->
+    <string name="unit_hours">h</string>
+    <string name="unit_minutes">m</string>
+    <string name="unit_seconds">s</string>
+    <string name="preset_tea">Chá</string>
+    <string name="preset_pasta">Massa</string>
+    <string name="preset_nap">Sesta</string>
+    <string name="preset_with_minutes">%1$s %2$d min</string>
+    <string name="start">Iniciar</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Retomar</string>
+    <string name="restart">Reiniciar</string>
+    <string name="reset_timer">Repor o temporizador</string>
+    <string name="add_minute">Adicionar um minuto</string>
+    <string name="time_is_up">Tempo esgotado</string>
+    <string name="paused">Em pausa</string>
+    <string name="ends_at">Termina às %1$s</string>
+
+    <!-- Stopwatch -->
+    <string name="reset_stopwatch">Repor o cronómetro</string>
+    <string name="lap">Volta</string>
+    <string name="lap_number">Volta %1$d</string>
+    <string name="fastest">Mais rápida</string>
+    <string name="slowest">Mais lenta</string>
+
+    <!-- Bedtime -->
+    <string name="of_sleep">de sono</string>
+    <string name="wake_up">Acordar</string>
+    <string name="minutes_earlier">%1$s 15 minutos mais cedo</string>
+    <string name="minutes_later">%1$s 15 minutos mais tarde</string>
+    <string name="bedtime_reminder">Lembrete da hora de dormir</string>
+    <string name="bedtime_reminder_text">30 min antes</string>
+    <string name="do_not_disturb">Não incomodar</string>
+    <string name="do_not_disturb_text">Enquanto dorme</string>
+
+    <!-- Settings -->
+    <string name="preview">Pré-visualização</string>
+    <string name="theme">Tema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="main_color">Cor principal</string>
+    <string name="main_color_text">Toda a aplicação se adapta à cor que escolher.</string>
+    <string name="color_red">Vermelho</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_purple">Roxo</string>
+    <string name="color_deep_purple">Roxo-escuro</string>
+    <string name="color_indigo">Índigo</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_cyan">Ciano</string>
+    <string name="color_teal">Turquesa</string>
+    <string name="color_green">Verde</string>
+    <string name="color_light_green">Verde-claro</string>
+    <string name="color_amber">Âmbar</string>
+    <string name="color_deep_orange">Laranja</string>
+    <string name="match_icon">Ícone da aplicação nesta cor</string>
+    <string name="match_icon_text">Muda quando sai da aplicação. O atalho no ecrã principal pode mudar de lugar ou desaparecer.</string>
+    <string name="language">Idioma</string>
+    <string name="about_text">Código aberto. Material Design.\nFeito para o seu tempo.</string>
+    <string name="about_license">Licença AGPL v3 ou posterior</string>
+
+    <!-- About -->
+    <string name="about">Acerca de</string>
+    <string name="version">Versão %1$s</string>
+    <string name="warranty_text">Pode usar, estudar, modificar e partilhar esta aplicação. É fornecida sem garantia.</string>
+    <string name="source_code">Código-fonte</string>
+    <string name="report_problem">Comunicar um problema</string>
+    <string name="report_problem_text">No GitLab</string>
+    <string name="license">Licença</string>
+    <string name="credits">Créditos</string>
+    <string name="credit_cities">Lista de cidades</string>
+    <string name="credit_cities_text">GeoNames, reduzida às principais cidades</string>
+    <string name="credit_cities_license">Licença da lista de cidades</string>
+    <string name="credit_city_names">Nomes das cidades</string>
+    <string name="credit_icons">Ícones</string>
+    <string name="libraries">Bibliotecas de código aberto</string>
+    <string name="opens_in_browser">Abre no navegador</string>
+
+    <!-- Notifications -->
+    <string name="channel_ringing">Alarmes e temporizadores</string>
+    <string name="channel_ongoing">Temporizador e cronómetro em curso</string>
+    <string name="channel_reminders">Hora de dormir e alarmes perdidos</string>
+    <string name="missed_alarm">Alarme perdido</string>
+    <string name="alarm_and_time">%1$s, %2$s</string>
+    <string name="stop">Parar</string>
+    <string name="reset">Repor</string>
+    <string name="add_one_min">+1 min</string>
+    <string name="running">Em curso</string>
+    <string name="bedtime_soon">Hora de dormir dentro de 30 min</string>
+    <string name="bedtime_soon_text">%1$s de sono, acorda às %2$s</string>
+    <string name="bedtime_start_now">Começar agora</string>
+    <string name="bedtime_skip">Esta noite não</string>
+    <string name="bedtime_on">O modo dormir está ativado</string>
+    <string name="bedtime_on_text">Não incomodar até às %1$s</string>
+    <string name="turn_off">Desativar</string>
+
+    <!-- Widgets and night clock -->
+    <string name="no_alarm">Nenhum alarme</string>
+    <string name="in_duration">dentro de %1$s</string>
+    <string name="open_clock">Abrir o relógio</string>
+    <string name="open_alarms">Abrir os alarmes</string>
+    <string name="widget_large">Relógio grande</string>
+    <string name="widget_logo">Relógio com logótipo</string>
+    <string name="widget_stacked">Relógio empilhado</string>
+    <string name="widget_pill">Hora e data</string>
+    <string name="widget_dial">Relógio com mostrador</string>
+    <string name="widget_next_alarm">Próximo alarme</string>
+    <string name="widget_cities">Relógio mundial</string>
+    <string name="night_clock">Relógio noturno</string>
+</resources>
