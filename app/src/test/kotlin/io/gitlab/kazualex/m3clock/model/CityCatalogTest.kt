@@ -36,6 +36,28 @@ class CityCatalogTest {
         assertEquals(ids, catalog.withIds(ids).map { it.id })
     }
 
+    /** Each of them once had the time of a neighboring country or county. */
+    @Test
+    fun citiesNearABorder_haveTheirOwnTime() {
+        val july = Instant.parse("2026-07-15T12:00:00Z").toEpochMilli()
+        mapOf(
+            "Jaigaon IN" to ("+05:30" to "+05:30"),
+            "Dili TL" to ("+09:00" to "+09:00"),
+            "Maliana TL" to ("+09:00" to "+09:00"),
+            "Kara TG" to ("Z" to "Z"),
+            "Rundu NA" to ("+02:00" to "+02:00"),
+            "Pago Pago AS" to ("-11:00" to "-11:00"),
+            "Tāfuna AS" to ("-11:00" to "-11:00"),
+            "Saint-Pierre PM" to ("-03:00" to "-02:00"),
+            "Miquelon PM" to ("-03:00" to "-02:00"),
+            "Cockburn Town TC" to ("-05:00" to "-04:00"),
+            "Oakland City US" to ("-06:00" to "-05:00")
+        ).forEach { (id, offsets) ->
+            val city = catalog.withIds(listOf(id)).single()
+            assertEquals(id, offsets, city.timeAt(now).offset.id to city.timeAt(july).offset.id)
+        }
+    }
+
     @Test
     fun withoutSearch_citiesAreInAlphabeticalOrder() {
         val all = find("").map { it.nameIn(Locale.ENGLISH) }
