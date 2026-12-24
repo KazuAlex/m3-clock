@@ -40,14 +40,14 @@ class CityCatalog(lines: Sequence<String>) {
 
     /**
      * Cities whose name, country or time difference matches [query], best matches first.
-     * The names are searched in the languages of the app and in the one of the phone, [locale].
+     * The names are searched in English and in the language of the phone, [locale]. Without any result, they are
+     * searched in all the languages of the app. All at once, "san" would find Sankt Petersburg in English.
      * All of them in alphabetical order when it is blank.
      */
     fun find(query: String, region: Region?, locale: Locale, now: Long): List<City> {
         val candidates = if (region == null) cities else cities.filter { it.region == region }
         val text = searchable(query)
         val offset = parseOffset(query)
-        val languages = LANGUAGES.keys + locale.nameLanguage
         return when {
             offset != null -> candidates.filter { it.timeAt(now).offset.totalSeconds == offset * 60 }
 
@@ -58,12 +58,17 @@ class CityCatalog(lines: Sequence<String>) {
 
             text.isEmpty() -> emptyList()
 
-            // Keeps the largest cities first among equal matches.
-            else -> candidates.mapNotNull { city -> city.match(text, languages)?.let { it to city } }
-                .sortedBy { (match, _) -> match }
-                .map { (_, city) -> city }
+            else ->
+                candidates.matching(text, setOf(City.ENGLISH, locale.nameLanguage))
+                    .ifEmpty { candidates.matching(text, LANGUAGES.keys) }
         }
     }
+
+    /** Keeps the largest cities first among equal matches. */
+    private fun List<City>.matching(text: String, languages: Set<String>) =
+        mapNotNull { city -> city.match(text, languages)?.let { it to city } }
+            .sortedBy { (match, _) -> match }
+            .map { (_, city) -> city }
 }
 
 private val OTHER_COLUMNS = setOf("country", "region", "zone")

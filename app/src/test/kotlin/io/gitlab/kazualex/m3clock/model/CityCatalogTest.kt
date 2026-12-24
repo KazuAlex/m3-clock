@@ -45,8 +45,9 @@ class CityCatalogTest {
     }
 
     @Test
-    fun names_areFoundInBothLanguagesWithoutAccents() {
+    fun names_areFoundInEveryLanguageOfTheAppWithoutAccents() {
         assertEquals("London", names("londres").first())
+        assertEquals("Munich", names("munchen").first())
         assertEquals("Londres", names("lond", Locale.FRENCH).first())
         assertEquals("São Paulo", names("sao p").first())
         assertEquals("Łódź", names("lodz").first())
@@ -55,7 +56,6 @@ class CityCatalogTest {
 
     @Test
     fun names_areFoundInTheLanguageOfThePhone() {
-        // The app is not translated into these languages, so it still shows the English name.
         mapOf(
             "de" to "münchen",
             "es" to "munich",
@@ -69,13 +69,23 @@ class CityCatalogTest {
             "ar" to "ميونخ",
             "hi" to "म्यूनिख"
         ).forEach { (language, name) ->
-            assertEquals(language, "Munich", names(name, Locale.forLanguageTag(language)).first())
+            assertEquals(language, "Munich DE", find(name, locale = Locale.forLanguageTag(language)).first().id)
         }
         assertTrue(find("schweiz", locale = Locale.GERMAN).any { it.id == "Zurich CH" })
         assertEquals(emptyList<City>(), find("мюнхен"))
         // Each Portuguese has its own names.
-        assertEquals("Moscow", names("moscovo", Locale.forLanguageTag("pt-PT")).first())
-        assertEquals("Moscow", names("moscou", Locale.forLanguageTag("pt-BR")).first())
+        assertEquals("Moscow RU", find("moscovo", locale = Locale.forLanguageTag("pt-PT")).first().id)
+        assertEquals("Moscow RU", find("moscou", locale = Locale.forLanguageTag("pt-BR")).first().id)
+    }
+
+    @Test
+    fun names_areShownInTheLanguagesOfTheApp() {
+        val munich = catalog.withIds(listOf("Munich DE")).single()
+        assertEquals("München", munich.nameIn(Locale.GERMANY))
+        assertEquals("Deutschland", munich.countryIn(Locale.GERMANY))
+        // The app is not translated into Japanese.
+        assertEquals("Munich", munich.nameIn(Locale.JAPAN))
+        assertEquals("Germany", munich.countryIn(Locale.JAPAN))
     }
 
     @Test
@@ -88,7 +98,7 @@ class CityCatalogTest {
     }
 
     @Test
-    fun countries_areFoundInBothLanguages() {
+    fun countries_areFoundInEveryLanguageOfTheApp() {
         assertTrue(names("suisse").contains("Zurich"))
         assertTrue(names("switzerland").contains("Zurich"))
         assertTrue(find("suisse").all { it.country == "CH" })

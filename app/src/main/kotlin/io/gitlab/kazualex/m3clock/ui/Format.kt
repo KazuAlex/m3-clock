@@ -69,9 +69,13 @@ fun Context.repeatText(days: Set<DayOfWeek>, locale: Locale): String {
         DayOfWeek.entries.toSet() -> getString(R.string.repeat_every_day)
         DayOfWeek.entries.toSet() - weekend -> getString(R.string.repeat_weekdays)
         weekend -> getString(R.string.repeat_weekends)
-        else -> days.sorted().joinToString { it.fullName(locale).take(3) }
+        else -> days.sorted().joinToString { it.shortName(locale) }
     }
 }
+
+/** "Mon", or "Mo" in German. */
+private fun DayOfWeek.shortName(locale: Locale) =
+    getDisplayName(TextStyle.SHORT_STANDALONE, locale).take(3).removeSuffix(".").capitalized(locale)
 
 fun DayOfWeek.fullName(locale: Locale) = getDisplayName(TextStyle.FULL_STANDALONE, locale).capitalized(locale)
 

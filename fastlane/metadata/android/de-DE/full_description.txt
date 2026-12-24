@@ -1,0 +1,24 @@
+M3 Clock ist eine Open-Source-Uhr im Material-3-Design. Sie hat keine Werbung, kein Tracking und keinen Zugriff auf das Internet.
+
+Wecker
+• Sie erscheinen auf dem Sperrbildschirm und klingeln nach einem Neustart, noch bevor das Smartphone entsperrt wird
+• Um einen Wecker auszuschalten, kannst du auf Wunsch Rechenaufgaben lösen oder einen QR-Code scannen, zum Beispiel den auf deiner Shampooflasche
+• Jeder Wecker hat seinen eigenen Ton, seine eigene Lautstärke und Vibration: Nimm die Wecktöne des Smartphones oder eine eigene Datei
+• Die Lautstärke kann langsam ansteigen, und du bestimmst, wie oft du schlummern kannst
+
+Und außerdem
+• Weltuhr mit einer Städtesuche, die offline funktioniert
+• Timer mit fertigen Zeiten für Tee, Nudeln und Nickerchen
+• Stoppuhr mit der schnellsten und der langsamsten Runde
+• Schlafenszeit mit Erinnerung und „Bitte nicht stören“
+• Sieben Widgets und ein Bildschirmschoner
+
+Deine Farben
+• Zwölf Farben, mit hellem und dunklem Design
+• Das App-Symbol kann die gewählte Farbe annehmen
+
+Berechtigungen
+• Kamera: nur um den QR-Code eines Weckers zu scannen
+• Bitte nicht stören: nur wenn du es für die Nacht einschaltest
+
+M3 Clock gibt es auf Deutsch, Englisch und Französisch.

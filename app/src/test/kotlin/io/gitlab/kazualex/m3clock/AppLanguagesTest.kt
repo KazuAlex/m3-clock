@@ -4,6 +4,7 @@ package io.gitlab.kazualex.m3clock
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3clock.model.LANGUAGES
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,7 +16,7 @@ class AppLanguagesTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
     @Test
-    fun systemSettings_offerEnglishAndFrench() {
+    fun systemSettings_offerTheSameLanguagesAsTheApp() {
         val languages = mutableSetOf<String>()
         context.resources.getXml(R.xml._generated_res_locale_config).use { xml ->
             while (xml.next() != XmlPullParser.END_DOCUMENT) {
@@ -25,7 +26,7 @@ class AppLanguagesTest {
             }
         }
 
-        assertEquals(setOf("en", "fr"), languages)
+        assertEquals(LANGUAGES.keys, languages)
     }
 
     @Test

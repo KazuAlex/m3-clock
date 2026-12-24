@@ -4,7 +4,11 @@ package io.gitlab.kazualex.m3clock.model
 import java.util.Locale
 
 /** The languages the app is translated into, by code. The first one is for the phones in any other language. */
-val LANGUAGES = mapOf("en" to "English", "fr" to "Français")
+val LANGUAGES = mapOf(
+    "en" to "English",
+    "de" to "Deutsch",
+    "fr" to "Français"
+)
 
 /** The code of the language the app shows its texts in, on a phone set to this one. */
 val Locale.appLanguage get() = nameLanguage.takeIf { it in LANGUAGES } ?: LANGUAGES.keys.first()

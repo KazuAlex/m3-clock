@@ -21,4 +21,4 @@ Permissions
 • Camera: only to scan the QR code of an alarm
 • Do Not Disturb: only if you turn it on for the night
 
-M3 Clock is available in English and French.
+M3 Clock is available in English, French and German.

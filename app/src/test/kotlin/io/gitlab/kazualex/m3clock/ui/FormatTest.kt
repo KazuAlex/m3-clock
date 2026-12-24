@@ -54,6 +54,10 @@ class FormatTest {
     fun repeats_inFrench() = assertEquals("Lun, Ven", context.repeatText(setOf(MONDAY, FRIDAY), Locale.FRENCH))
 
     @Test
+    @Config(qualifiers = "de")
+    fun repeats_inGerman() = assertEquals("Mo, Fr", context.repeatText(setOf(MONDAY, FRIDAY), Locale.GERMAN))
+
+    @Test
     fun cityOffsets() {
         val evening = Instant.parse("2026-01-15T22:00:00Z").toEpochMilli()
         val paris = ZoneId.of("Europe/Paris")
