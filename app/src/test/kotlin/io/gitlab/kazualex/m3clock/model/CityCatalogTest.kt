@@ -36,7 +36,7 @@ class CityCatalogTest {
         assertEquals(ids, catalog.withIds(ids).map { it.id })
     }
 
-    /** Each of them once had the time of a neighboring country or county. */
+    /** Each of them once had the time of another place nearby. */
     @Test
     fun citiesNearABorder_haveTheirOwnTime() {
         val july = Instant.parse("2026-07-15T12:00:00Z").toEpochMilli()
@@ -51,7 +51,9 @@ class CityCatalogTest {
             "Saint-Pierre PM" to ("-03:00" to "-02:00"),
             "Miquelon PM" to ("-03:00" to "-02:00"),
             "Cockburn Town TC" to ("-05:00" to "-04:00"),
-            "Oakland City US" to ("-06:00" to "-05:00")
+            "Oakland City US" to ("-06:00" to "-05:00"),
+            // Abkhazia keeps the time of Moscow, not that of Tbilisi.
+            "Sokhumi GE" to ("+03:00" to "+03:00")
         ).forEach { (id, offsets) ->
             val city = catalog.withIds(listOf(id)).single()
             assertEquals(id, offsets, city.timeAt(now).offset.id to city.timeAt(july).offset.id)

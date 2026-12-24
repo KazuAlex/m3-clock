@@ -1125,7 +1125,7 @@ Gisenyi;RW;Africa;Africa/Kigali;;;;;;;;Гисеньи;吉塞尼;ギセニ;جيس
 Montego Bay;JM;Americas;America/Jamaica;;;Bahía Montego;;;;;Монтего-Бей;蒙特哥贝;モンテゴ・ベイ;مونتيغو باي;मोंटेगो बे
 Pau;FR;Europe;Europe/Paris;;;;;;;;По;波城;ポー;بو;पाउ
 David;PA;Americas;America/Panama;;;;;;;;Давид;戴维;ダビッド;داويد;दाबिद
-Sokhumi;GE;Asia;Asia/Tbilisi;;Sochumi;Sujumi;;;Sukhumi;Suchumi;Сухуми;苏呼米;スフミ;سوخومي;सोखुमी
+Sokhumi;GE;Asia;Europe/Moscow;;Sochumi;Sujumi;;;Sukhumi;Suchumi;Сухуми;苏呼米;スフミ;سوخومي;सोखुमी
 Quatre Bornes;MU;Africa;Indian/Mauritius;;;;;;;;Катре-Борне;卡特勒博尔纳;カトル・ボルヌ;;कात्र बॉर्न
 Zomba;MW;Africa;Africa/Blantyre;;;;;;;;Зомба;松巴;ゾンバ;زومبا;ज़ोम्बा
 Atakpamé;TG;Africa;Africa/Lome;;;;;;;;Атакпаме;阿塔帕梅;アタクパメ;اتكابامي;अटपाम्बे
