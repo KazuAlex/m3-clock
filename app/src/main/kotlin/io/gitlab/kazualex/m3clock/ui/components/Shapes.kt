@@ -18,19 +18,29 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
+import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.sin
 
 /** A circle whose edge goes in and out [waves] times. Starts at the top and turns clockwise. */
 fun wavyCircle(center: Offset, radius: Float, amplitude: Float, waves: Int) = Path().apply {
-    for (degree in 0 until 360) {
-        val angle = degree * PI / 180
-        val distance = radius + amplitude * cos(waves * angle)
+    wavyArc(center, radius, amplitude, waves, sweep = 359f)
+    close()
+}
+
+/**
+ * Replaces this path with the first [sweep] degrees of a [wavyCircle]. The waves are moved clockwise by [shift],
+ * where 1 is the length of a wave, while both ends of the line stay at the same angle.
+ */
+fun Path.wavyArc(center: Offset, radius: Float, amplitude: Float, waves: Int, sweep: Float, shift: Float = 0f) {
+    rewind()
+    for (step in 0..ceil(sweep).toInt()) {
+        val angle = minOf(step.toFloat(), sweep) * PI / 180
+        val distance = radius + amplitude * cos(waves * angle - shift * 2 * PI)
         val x = center.x + (distance * sin(angle)).toFloat()
         val y = center.y - (distance * cos(angle)).toFloat()
-        if (degree == 0) moveTo(x, y) else lineTo(x, y)
+        if (step == 0) moveTo(x, y) else lineTo(x, y)
     }
-    close()
 }
 
 /** The corners of an item in a group: large outside, small between two items. */

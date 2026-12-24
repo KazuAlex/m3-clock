@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -24,7 +25,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
@@ -55,9 +55,10 @@ import io.gitlab.kazualex.m3clock.ui.components.Keypad
 import io.gitlab.kazualex.m3clock.ui.components.ScaledBox
 import io.gitlab.kazualex.m3clock.ui.components.SideButton
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
+import io.gitlab.kazualex.m3clock.ui.components.areAnimationsOn
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.components.frameMillis
-import io.gitlab.kazualex.m3clock.ui.components.wavyCircle
+import io.gitlab.kazualex.m3clock.ui.components.wavyArc
 import io.gitlab.kazualex.m3clock.ui.formatCountdown
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
@@ -202,25 +203,22 @@ private fun TimerTexts(timer: CountdownTimer, scale: DesignScale) {
     }
 }
 
-/** What is left, as a wavy line, and what is over, as a plain one. */
+/** What is left, as a wavy line that moves while the timer runs, and what is over, as a plain one. */
 @Composable
 private fun BoxScope.TimerRing(timer: CountdownTimer, scale: DesignScale) {
     val now by frameMillis(timer.phase == Phase.Running)
+    val isWaving = remember { areAnimationsOn() }
     val leftColor = MaterialTheme.colorScheme.primary
     val overColor = MaterialTheme.colorScheme.secondaryContainer
     Spacer(
         Modifier.matchParentSize().drawWithCache {
             val radius = 156.dp.toPx() * scale.factor
             val stroke = Stroke(10.dp.toPx() * scale.factor, cap = StrokeCap.Round)
-            val wave = PathMeasure().apply {
-                setPath(
-                    wavyCircle(size.center, radius, amplitude = 4.dp.toPx() * scale.factor, waves = 20),
-                    forceClosed = false
-                )
-            }
+            val amplitude = 4.dp.toPx() * scale.factor
             val leftPath = Path()
             onDrawBehind {
-                val left = if (timer.total == 0L) 0f else timer.leftAt(now).toFloat() / timer.total
+                val leftMillis = timer.leftAt(now)
+                val left = if (timer.total == 0L) 0f else leftMillis.toFloat() / timer.total
                 if (left < 1 - 2 * RING_GAP) {
                     drawArc(
                         color = overColor,
@@ -232,13 +230,28 @@ private fun BoxScope.TimerRing(timer: CountdownTimer, scale: DesignScale) {
                         style = stroke
                     )
                 }
-                leftPath.reset()
-                wave.getSegment(0f, wave.length * left.coerceIn(MIN_LEFT, 1f), leftPath, startWithMoveTo = true)
+                leftPath.wavyArc(
+                    size.center,
+                    radius,
+                    amplitude,
+                    waves = 20,
+                    sweep = 360 * left.coerceIn(MIN_LEFT, 1f),
+                    shift = if (isWaving) waveShift(leftMillis) else 0f
+                )
                 drawPath(leftPath, leftColor, style = stroke)
             }
         }
     )
 }
+
+/**
+ * How far the waves have moved, from 0 to 1 wave. It depends on the time left only, so that they stop during a pause
+ * and go on from the same place. Adding a minute does not make them jump either.
+ */
+internal fun waveShift(left: Long) = (-left).mod(WAVE_MILLIS) / WAVE_MILLIS.toFloat()
+
+/** The time to move by one wave. A minute must be a multiple of it. */
+private const val WAVE_MILLIS = 1_000L
 
 private const val HOUR = 3_600_000L
 
