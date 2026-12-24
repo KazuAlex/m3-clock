@@ -21,4 +21,4 @@ Berechtigungen
 • Kamera: nur um den QR-Code eines Weckers zu scannen
 • Bitte nicht stören: nur wenn du es für die Nacht einschaltest
 
-M3 Clock gibt es auf Deutsch, Englisch, Französisch, Portugiesisch und Spanisch.
+M3 Clock gibt es auf Deutsch, Englisch, Französisch, Italienisch, Portugiesisch und Spanisch.

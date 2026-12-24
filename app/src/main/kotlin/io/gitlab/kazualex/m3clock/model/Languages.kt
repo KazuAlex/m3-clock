@@ -9,6 +9,7 @@ val LANGUAGES = mapOf(
     "de" to "Deutsch",
     "es" to "Español",
     "fr" to "Français",
+    "it" to "Italiano",
     "pt-BR" to "Português (Brasil)",
     "pt-PT" to "Português (Portugal)"
 )

@@ -21,4 +21,4 @@ Autorisations
 • Appareil photo : seulement pour scanner le QR code d'une alarme
 • Ne pas déranger : seulement si vous l'activez pour la nuit
 
-M3 Clock est disponible en français, en anglais, en allemand, en espagnol et en portugais.
+M3 Clock est disponible en français, en anglais, en allemand, en espagnol, en italien et en portugais.

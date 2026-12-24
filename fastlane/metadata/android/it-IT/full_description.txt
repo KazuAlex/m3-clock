@@ -1,0 +1,24 @@
+M3 Clock è un orologio open source con design Material 3. Non ha pubblicità, né tracciamento, né accesso a Internet.
+
+Sveglie
+• Appaiono sulla schermata di blocco e suonano dopo un riavvio, anche prima di sbloccare il telefono
+• Per disattivare una sveglia, puoi scegliere di risolvere dei calcoli o di scansionare un codice QR, come quello del tuo shampoo
+• Ogni sveglia ha il suo suono, il suo volume e la sua vibrazione: usa i suoni di sveglia del telefono o un tuo file
+• Il volume può salire lentamente, e scegli tu quante volte si può posticipare
+
+E inoltre
+• Orologio mondiale, con una ricerca delle città che funziona offline
+• Timer, con tempi pronti per tè, pasta e pisolino
+• Cronometro, con il giro più veloce e il più lento
+• Sonno, con un promemoria e la modalità Non disturbare
+• Sette widget e un salvaschermo
+
+I tuoi colori
+• Dodici colori, con un tema chiaro e uno scuro
+• L'icona dell'app può avere il colore scelto
+
+Autorizzazioni
+• Fotocamera: solo per scansionare il codice QR di una sveglia
+• Non disturbare: solo se la attivi per la notte
+
+M3 Clock è disponibile in francese, inglese, italiano, portoghese, spagnolo e tedesco.

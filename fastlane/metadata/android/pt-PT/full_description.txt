@@ -21,4 +21,4 @@ Permissões
 • Câmara: só para ler o código QR de um alarme
 • Não incomodar: só se o ativar para a noite
 
-M3 Clock está disponível em alemão, espanhol, francês, inglês e português.
+M3 Clock está disponível em alemão, espanhol, francês, inglês, italiano e português.

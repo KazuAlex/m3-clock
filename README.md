@@ -20,7 +20,7 @@ No ads, no tracking, and no access to the Internet.
 - **Bedtime** with a reminder and Do Not Disturb
 - **Seven widgets** and a screen saver
 - **Twelve colors**, light and dark themes, and an app icon that can match
-- In **English**, **French**, **German**, **Portuguese** (Brazil and Portugal) and **Spanish**
+- In **English**, **French**, **German**, **Italian**, **Portuguese** (Brazil and Portugal) and **Spanish**
 
 ## Install
 
