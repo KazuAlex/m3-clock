@@ -224,3 +224,91 @@ Rājshāhi BD;hi;राजशाही
 Jeju City KR;hi;जेजु
 Gijón ES;hi;खीशोन
 Puebla MX;hi;प्वेब्ला
+# Found by later reviews
+Abraham’s Bay BS;ar;أبراهامز باي
+Ceuta ES;ar;سبتة
+Francistown BW;ar;فرانسيستاون
+Gaziantep TR;ar;غازي عنتاب
+Ho Chi Minh City VN;ar;هو تشي منه
+Lobito AO;ar;لوبيتو
+Maceió BR;ar;ماسايو
+Moncton CA;ar;مونكتون
+Mount Hagen PG;ar;ماونت هاغن
+Nuuk GL;ar;نوك
+Phoenix US;ar;فينيكس
+Río Gallegos AR;ar;ريو غاليغوس
+Saint Peters MS;ar;سانت بيترز
+Saint-Paul RE;ar;سان بول
+Santa Ana SV;ar;سانتا آنا
+Santo António ST;ar;سانتو أنطونيو
+Santo Domingo Este DO;ar;سانتو دومينغو إيستي
+Seeb OM;ar;السيب
+Sohar OM;ar;صحار
+Valletta MT;ar;فاليتا
+West Bay KY;ar;ويست باي
+Xuchang CN;ar;شوتشانغ
+Yaren NR;ar;يارين
+Şabāḩ as Sālim KW;ar;صباح السالم
+Battambang KH;es;Battambang
+Granada ES;es;Granada
+Grytviken GS;es;Grytviken
+Montego Bay JM;es;Montego Bay
+Saint Peters MS;es;Saint Peters
+Saint-Pierre PM;es;Saint-Pierre
+Savave Village TV;es;Savave
+Vigo ES;es;Vigo
+Abraham’s Bay BS;hi;अब्राहम्स बे
+Antsirabe MG;hi;अंत्सिराबे
+Bern CH;hi;बर्न
+Chimoio MZ;hi;शिमोयो
+Davao PH;hi;दावाओ
+Djougou BJ;hi;जूगू
+Eindhoven NL;hi;आइंडहोवन
+Franceville GA;hi;फ्रांसविल
+Kara TG;hi;कारा
+Maceió BR;hi;मासिओ
+Mbarara UG;hi;म्बरारा
+Mbuji-Mayi CD;hi;म्बुजी-मायी
+Muyinga BI;hi;मुयिंगा
+Mzuzu MW;hi;म्ज़ुज़ु
+N’dalatando AO;hi;न्दालातांदो
+Pikine SN;hi;पिकीन
+Pointe-Noire CG;hi;पॉइंट-नुआर
+Poitiers FR;hi;प्वातिए
+Saint Peters MS;hi;सेंट पीटर्स
+Sunderland GB;hi;संडरलैंड
+Tangerang ID;hi;तांगेरांग
+Tangier MA;hi;टैंजियर
+Ushuaia AR;hi;उशुवाया
+Ust-Nera RU;hi;उस्त-नेरा
+Valladolid ES;hi;वायादोलिद
+Xianyang CN;hi;शियानयांग
+Xuchang CN;hi;शूचांग
+Zanzibar TZ;hi;ज़ंज़ीबार
+Zhengzhou CN;hi;झेंगझोऊ
+Chiang Mai TH;ja;チェンマイ
+Hŭngnam KP;ja;興南
+Kaga Bandoro CF;ja;カガ＝バンドロ
+Monticello US;ja;モンティチェロ
+Phuket TH;ja;プーケット
+Saint Peters MS;ja;セント・ピーターズ
+Udon Thani TH;ja;ウドーンターニー
+Ar Rifā‘ BH;pl;Ar-Rifa
+Koror PW;pl;Koror
+Abraham’s Bay BS;pt-BR;Abraham’s Bay
+Saint Peters MS;pt-BR;Saint Peters
+San Jose US;pt-BR;San Jose
+les Escaldes AD;pt-BR;Les Escaldes
+Abraham’s Bay BS;pt-PT;Abraham’s Bay
+Ambon ID;pt-PT;Ambon
+Davao PH;pt-PT;Davao
+Saint Peters MS;pt-PT;Saint Peters
+San Jose US;pt-PT;San Jose
+Shenyang CN;pt-PT;Shenyang
+les Escaldes AD;pt-PT;Les Escaldes
+Abraham’s Bay BS;ru;Абрахамс-Бей
+Baie-Mahault GP;ru;Бе-Мао
+Beulah US;ru;Бьюла
+Juan Díaz PA;ru;Хуан-Диас
+Saint Peters MS;ru;Сент-Питерс
+San Jose Village MP;ru;Сан-Хосе

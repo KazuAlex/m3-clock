@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.model
 
+import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.M3ClockApplication
+import io.gitlab.kazualex.m3clock.R
+import java.lang.Character.UnicodeScript
 import java.time.Instant
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -16,6 +19,9 @@ import org.junit.runner.RunWith
 class CityCatalogTest {
     private val catalog = ApplicationProvider.getApplicationContext<M3ClockApplication>().cityCatalog
     private val now = Instant.parse("2026-01-15T12:00:00Z").toEpochMilli()
+
+    // Spaces, hyphens, and marks that several alphabets share.
+    private val neutral = setOf(UnicodeScript.COMMON, UnicodeScript.INHERITED)
 
     private fun find(query: String, region: Region? = null, locale: Locale = Locale.ENGLISH) =
         catalog.find(query, region, locale, now)
@@ -34,6 +40,30 @@ class CityCatalogTest {
     fun defaultCities_exist() {
         val ids = AppState().cities
         assertEquals(ids, catalog.withIds(ids).map { it.id })
+    }
+
+    /** Some letters look alike, so that a Cyrillic one can hide in an Arabic name. */
+    @Test
+    fun names_doNotMixAlphabets() {
+        val alphabets = mapOf(
+            "ru" to setOf(UnicodeScript.CYRILLIC),
+            "zh" to setOf(UnicodeScript.HAN),
+            "ar" to setOf(UnicodeScript.ARABIC),
+            "hi" to setOf(UnicodeScript.DEVANAGARI),
+            // Washington D.C. keeps two Latin letters.
+            "ja" to setOf(UnicodeScript.HAN, UnicodeScript.HIRAGANA, UnicodeScript.KATAKANA, UnicodeScript.LATIN)
+        )
+        val rows = ApplicationProvider.getApplicationContext<Context>().resources.openRawResource(R.raw.cities)
+            .bufferedReader().readLines().filterNot { it.startsWith("#") }.map { it.split(";") }
+        val columns = rows.first()
+        rows.drop(1).forEach { row ->
+            columns.zip(row).filter { (column, _) -> column !in setOf("country", "region", "zone") }
+                .forEach { (language, name) ->
+                    val used = name.codePoints().toArray().map(UnicodeScript::of).toSet() - neutral
+                    val expected = alphabets[language] ?: setOf(UnicodeScript.LATIN)
+                    assertTrue("$language $name", expected.containsAll(used))
+                }
+        }
     }
 
     /** Each of them once had the time of another place nearby. */
