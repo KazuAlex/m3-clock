@@ -7,6 +7,7 @@ import java.util.Locale
 val LANGUAGES = mapOf(
     "en" to "English",
     "de" to "Deutsch",
+    "es" to "Español",
     "fr" to "Français"
 )
 
