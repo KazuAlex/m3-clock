@@ -295,6 +295,7 @@
     <string name="credit_cities">Liste des villes</string>
     <string name="credit_cities_text">GeoNames, réduite aux villes principales</string>
     <string name="credit_cities_license">Licence de la liste des villes</string>
+    <string name="credit_city_names">Noms des villes</string>
     <string name="credit_icons">Icônes</string>
     <string name="libraries">Bibliothèques open source</string>
     <string name="opens_in_browser">S\'ouvre dans le navigateur</string>

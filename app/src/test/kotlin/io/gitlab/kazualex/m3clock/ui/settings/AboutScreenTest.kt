@@ -58,6 +58,13 @@ class AboutScreenTest {
     }
 
     @Test
+    fun unicodeLicense_isInTheApp() {
+        val app = openAbout()
+        app.scrollAndClick("Unicode CLDR, Unicode License v3")
+        app.node(hasText("COPYRIGHT AND PERMISSION NOTICE")).assertIsDisplayed()
+    }
+
+    @Test
     fun licenseInTheApp_isTheOneOfTheProject() {
         val inApp = context.resources.openRawResource(R.raw.license_agpl).bufferedReader().readText()
         assertEquals(File("../LICENSE").readText(), inApp)

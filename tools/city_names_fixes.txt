@@ -1,0 +1,226 @@
+# Names that are wrong or unusual in the other sources: city and country;language;name
+# German
+Kobe JP;de;Kobe
+Kyoto JP;de;Kyoto
+Kitakyushu JP;de;Kitakyushu
+Davao PH;de;Davao
+Benin City NG;de;Benin-Stadt
+Da Nang VN;de;Da Nang
+Málaga ES;de;Málaga
+Gijón ES;de;Gijón
+Vigo ES;de;Vigo
+Alicante ES;de;Alicante
+Brescia IT;de;Brescia
+Port Sudan SD;de;Port Sudan
+Karagandy KZ;de;Karaganda
+Zanzibar TZ;de;Sansibar
+Jeju City KR;de;Jeju
+Jalal-Abad KG;de;Dschalalabat
+Kranj SI;de;Kranj
+Jelgava LV;de;Jelgava
+Liepāja LV;de;Liepāja
+Mulhouse FR;de;Mülhausen
+Fribourg CH;de;Freiburg im Üechtland
+Blowing Point Village AI;de;Blowing Point
+Savave Village TV;de;Savave
+Atafu Village TK;de;Atafu
+Saint Peters MS;de;Saint Peters
+# Spanish
+Hyderabad IN;es;Hyderabad
+Jilin CN;es;Jilin
+Ludhiana IN;es;Ludhiana
+Kobe JP;es;Kobe
+Kitakyushu JP;es;Kitakyushu
+Puebla MX;es;Puebla
+León de los Aldama MX;es;León
+Seville ES;es;Sevilla
+Murcia ES;es;Murcia
+Bilbao ES;es;Bilbao
+Valladolid ES;es;Valladolid
+Alicante ES;es;Alicante
+Banqiao TW;es;Banqiao
+Frankfurt DE;es;Fráncfort
+Coimbra PT;es;Coimbra
+Savannakhet LA;es;Savannakhet
+Port Elizabeth ZA;es;Port Elizabeth
+Dakhla EH;es;Dajla
+Shkodër AL;es;Shkodër
+Atafu Village TK;es;Atafu
+West Island CC;es;West Island
+# Brazilian Portuguese: the other sources often have rare or European names
+Mumbai IN;pt-BR;Mumbai
+Delhi IN;pt-BR;Délhi
+New Delhi IN;pt-BR;Nova Délhi
+Xi'an CN;pt-BR;Xi'an
+Lahore PK;pt-BR;Lahore
+Chattogram BD;pt-BR;Chittagong
+Ibadan NG;pt-BR;Ibadan
+Surat IN;pt-BR;Surat
+Jeddah SA;pt-BR;Jidá
+Quezon City PH;pt-BR;Quezon City
+Basrah IQ;pt-BR;Basra
+Izmir TR;pt-BR;Izmir
+Cali CO;pt-BR;Cali
+Surabaya ID;pt-BR;Surabaya
+Mashhad IR;pt-BR;Mashhad
+Nagoya JP;pt-BR;Nagoya
+Kobe JP;pt-BR;Kobe
+Kyoto JP;pt-BR;Kyoto
+Palembang ID;pt-BR;Palembang
+Puebla MX;pt-BR;Puebla
+Kharkiv UA;pt-BR;Kharkiv
+Barranquilla CO;pt-BR;Barranquilla
+Khulna BD;pt-BR;Khulna
+Sharjah AE;pt-BR;Sharjah
+Yaoundé CM;pt-BR;Yaoundé
+Thāne IN;pt-BR;Thane
+Shiraz IR;pt-BR;Shiraz
+León de los Aldama MX;pt-BR;León
+Peshawar PK;pt-BR;Peshawar
+Davao PH;pt-BR;Davao
+Fuzhou CN;pt-BR;Fuzhou
+Lijiang CN;pt-BR;Lijiang
+Benin City NG;pt-BR;Benin City
+Kazan RU;pt-BR;Kazan
+Gaziantep TR;pt-BR;Gaziantep
+Port Elizabeth ZA;pt-BR;Port Elizabeth
+Mbuji-Mayi CD;pt-BR;Mbuji-Mayi
+Callao PE;pt-BR;Callao
+Denpasar ID;pt-BR;Denpasar
+Marrakesh MA;pt-BR;Marrakech
+Johor Bahru MY;pt-BR;Johor Bahru
+Mombasa KE;pt-BR;Mombasa
+Homs SY;pt-BR;Homs
+Rājshāhi BD;pt-BR;Rajshahi
+Benghazi LY;pt-BR;Benghazi
+Frankfurt DE;pt-BR;Frankfurt
+Seville ES;pt-BR;Sevilha
+Lilongwe MW;pt-BR;Lilongwe
+Stuttgart DE;pt-BR;Stuttgart
+Genoa IT;pt-BR;Gênova
+Poznań PL;pt-BR;Poznań
+Nyala SD;pt-BR;Nyala
+Kisangani CD;pt-BR;Kisangani
+Hanover DE;pt-BR;Hannover
+Duisburg DE;pt-BR;Duisburg
+Nuremberg DE;pt-BR;Nuremberg
+Port Sudan SD;pt-BR;Port Sudan
+Gdańsk PL;pt-BR;Gdańsk
+Karagandy KZ;pt-BR;Karaganda
+Palma ES;pt-BR;Palma de Mallorca
+New Orleans US;pt-BR;Nova Orleans
+Abomey-Calavi BJ;pt-BR;Abomey-Calavi
+Bilbao ES;pt-BR;Bilbao
+Alicante ES;pt-BR;Alicante
+Córdoba ES;pt-BR;Córdoba
+Bonn DE;pt-BR;Bonn
+Ambon ID;pt-BR;Ambon
+Savannakhet LA;pt-BR;Savannakhet
+San Miguel SV;pt-BR;San Miguel
+San Ignacio BZ;pt-BR;San Ignacio
+Rouen FR;pt-BR;Rouen
+St. John's AG;pt-BR;Saint John's
+Savave Village TV;pt-BR;Savave
+Atafu Village TK;pt-BR;Atafu
+# European Portuguese
+Xi'an CN;pt-PT;Xi'an
+Izmir TR;pt-PT;Esmirna
+Puebla MX;pt-PT;Puebla
+León de los Aldama MX;pt-PT;León
+Kobe JP;pt-PT;Kobe
+Mashhad IR;pt-PT;Mashhad
+Lijiang CN;pt-PT;Lijiang
+Fuzhou CN;pt-PT;Fuzhou
+Kazan RU;pt-PT;Kazan
+Benin City NG;pt-PT;Benin City
+Gaziantep TR;pt-PT;Gaziantep
+Mbuji-Mayi CD;pt-PT;Mbuji-Mayi
+Callao PE;pt-PT;Callao
+Denpasar ID;pt-PT;Denpasar
+Homs SY;pt-PT;Homs
+Rājshāhi BD;pt-PT;Rajshahi
+Seville ES;pt-PT;Sevilha
+Frankfurt DE;pt-PT;Frankfurt
+Alicante ES;pt-PT;Alicante
+Bonn DE;pt-PT;Bona
+Savannakhet LA;pt-PT;Savannakhet
+San Miguel SV;pt-PT;San Miguel
+San Ignacio BZ;pt-PT;San Ignacio
+Rouen FR;pt-PT;Ruão
+St. John's AG;pt-PT;Saint John's
+Savave Village TV;pt-PT;Savave
+Atafu Village TK;pt-PT;Atafu
+# Italian
+Tianjin CN;it;Tianjin
+Hyderabad IN;it;Hyderabad
+Kobe JP;it;Kobe
+Kitakyushu JP;it;Kitakyushu
+Puebla MX;it;Puebla
+Kazan RU;it;Kazan
+Donetsk UA;it;Donetsk
+Antalya TR;it;Antalya
+Seville ES;it;Siviglia
+Frankfurt DE;it;Francoforte
+Ajman City AE;it;Ajman
+Latakia SY;it;Latakia
+Logan City AU;it;Logan City
+Brescia IT;it;Brescia
+Al Khums LY;it;Khums
+Khujand TJ;it;Khujand
+Irákleion GR;it;Heraklion
+Savannakhet LA;it;Savannakhet
+Dubrovnik HR;it;Dubrovnik
+Belize City BZ;it;Belize City
+Kuwait City KW;it;Kuwait City
+# Polish
+Daejeon KR;pl;Daejeon
+Incheon KR;pl;Incheon
+Busan KR;pl;Busan
+Jeju City KR;pl;Jeju
+Chennai IN;pl;Chennai
+Chattogram BD;pl;Chittagong
+Benin City NG;pl;Benin City
+Asau WS;pl;Asau
+# Russian
+Puebla MX;ru;Пуэбла
+Freiburg DE;ru;Фрайбург
+# Simplified Chinese
+Puyang CN;zh;濮阳
+Changshu City CN;zh;常熟
+Banqiao TW;zh;板桥
+Washington US;zh;华盛顿
+Frankfurt DE;zh;法兰克福
+Saitama JP;zh;埼玉
+Guatemala City GT;zh;危地马拉城
+Seongnam-si KR;zh;城南
+Tangier MA;zh;丹吉尔
+Natal BR;zh;纳塔尔
+Guarulhos BR;zh;瓜鲁柳斯
+Port Elizabeth ZA;zh;伊丽莎白港
+Vladivostok RU;zh;符拉迪沃斯托克
+# Japanese
+Cali CO;ja;カリ
+Puyang CN;ja;濮陽
+Tianshui CN;ja;天水
+Bayan Nur CN;ja;バヤンノール
+Huainan CN;ja;淮南
+Changshu City CN;ja;常熟
+Banqiao TW;ja;板橋
+Seongnam-si KR;ja;城南
+Guarulhos BR;ja;グアルーリョス
+Yono JP;ja;与野
+Naucalpan de Juárez MX;ja;ナウカルパン
+Frankfurt DE;ja;フランクフルト
+Washington US;ja;ワシントンD.C.
+Panama City PA;ja;パナマシティ
+Zanzibar TZ;ja;ザンジバル
+Pakse LA;ja;パークセー
+Thakhèk LA;ja;ターケーク
+Luang Prabang LA;ja;ルアンパバーン
+Savannakhet LA;ja;サワンナケート
+# Hindi
+Seville ES;hi;सेविले
+Rājshāhi BD;hi;राजशाही
+Jeju City KR;hi;जेजु
+Gijón ES;hi;खीशोन
+Puebla MX;hi;प्वेब्ला

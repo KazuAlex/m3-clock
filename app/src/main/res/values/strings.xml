@@ -288,6 +288,7 @@
     <string name="credit_cities">City list</string>
     <string name="credit_cities_text">GeoNames, shortened to the main cities</string>
     <string name="credit_cities_license">License of the city list</string>
+    <string name="credit_city_names">Names of the cities</string>
     <string name="credit_icons">Icons</string>
     <string name="libraries">Open source libraries</string>
     <string name="opens_in_browser">Opens in the browser</string>

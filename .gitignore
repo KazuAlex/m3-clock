@@ -9,3 +9,4 @@ captures/
 *.jks
 *.keystore
 .ci/
+__pycache__/

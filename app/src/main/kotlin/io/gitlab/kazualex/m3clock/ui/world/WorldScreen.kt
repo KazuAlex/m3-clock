@@ -184,9 +184,9 @@ private fun NoClocks(onAdd: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 internal val previewCities = listOf(
-    City("Montreal", "Montréal", "CA", Region.Americas, "America/Toronto"),
-    City("Dakar", "Dakar", "SN", Region.Africa, "Africa/Dakar"),
-    City("Tokyo", "Tokyo", "JP", Region.Asia, "Asia/Tokyo")
+    City(mapOf("en" to "Montreal"), "CA", Region.Americas, "America/Toronto"),
+    City(mapOf("en" to "Dakar"), "SN", Region.Africa, "Africa/Dakar"),
+    City(mapOf("en" to "Tokyo"), "JP", Region.Asia, "Asia/Tokyo")
 )
 
 @PreviewLightDark

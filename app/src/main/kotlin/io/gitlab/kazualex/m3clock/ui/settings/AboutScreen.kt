@@ -44,7 +44,8 @@ import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 internal enum class License(val title: String, @RawRes val text: Int) {
     Agpl("GNU AGPL v3", R.raw.license_agpl),
     Apache("Apache 2.0", R.raw.license_apache),
-    LibYuv("BSD", R.raw.license_libyuv)
+    LibYuv("BSD", R.raw.license_libyuv),
+    Unicode("Unicode License v3", R.raw.license_unicode)
 }
 
 private class Library(val name: String, val authors: String, val license: License)
@@ -97,21 +98,34 @@ internal fun AboutScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
                     title = R.string.credit_cities,
                     subtitle = stringResource(R.string.credit_cities_text),
                     url = "https://www.geonames.org",
-                    shape = groupShape(0, 3)
+                    shape = groupShape(0, 5)
                 )
                 LinkRow(
                     icon = R.drawable.ic_description,
                     title = R.string.credit_cities_license,
                     subtitle = "Creative Commons BY 4.0",
                     url = "https://creativecommons.org/licenses/by/4.0/",
-                    shape = groupShape(1, 3)
+                    shape = groupShape(1, 5)
+                )
+                LicenseRow(
+                    title = stringResource(R.string.credit_city_names),
+                    subtitle = "Unicode CLDR, ${License.Unicode.title}",
+                    shape = groupShape(2, 5),
+                    onOpen = { license = License.Unicode }
+                )
+                LinkRow(
+                    icon = R.drawable.ic_translate,
+                    title = R.string.credit_city_names,
+                    subtitle = "Wikidata, CC0",
+                    url = "https://www.wikidata.org",
+                    shape = groupShape(3, 5)
                 )
                 LinkRow(
                     icon = R.drawable.ic_palette,
                     title = R.string.credit_icons,
                     subtitle = "Material Symbols, Google, Apache 2.0",
                     url = "https://fonts.google.com/icons",
-                    shape = groupShape(2, 3)
+                    shape = groupShape(4, 5)
                 )
             }
             Group(R.string.libraries) {

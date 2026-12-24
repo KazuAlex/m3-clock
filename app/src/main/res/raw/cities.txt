@@ -1,1464 +1,1466 @@
 # Every capital and the largest cities, from the largest to the smallest.
 # From GeoNames (https://www.geonames.org), under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-# English name;French name if different;country;region;time zone
-Shanghai;;CN;Asia;Asia/Shanghai
-Istanbul;;TR;Asia;Europe/Istanbul
-Buenos Aires;;AR;Americas;America/Buenos_Aires
-Mumbai;;IN;Asia;Asia/Calcutta
-Mexico City;Mexico;MX;Americas;America/Mexico_City
-Beijing;Pékin;CN;Asia;Asia/Shanghai
-Karachi;;PK;Asia;Asia/Karachi
-Tianjin;;CN;Asia;Asia/Shanghai
-Guangzhou;Canton;CN;Asia;Asia/Shanghai
-Delhi;;IN;Asia;Asia/Calcutta
-Moscow;Moscou;RU;Asia;Europe/Moscow
-Shenzhen;;CN;Asia;Asia/Shanghai
-Dhaka;Dacca;BD;Asia;Asia/Dhaka
-Seoul;Séoul;KR;Asia;Asia/Seoul
-São Paulo;;BR;Americas;America/Sao_Paulo
-Wuhan;;CN;Asia;Asia/Shanghai
-Lagos;;NG;Africa;Africa/Lagos
-Jakarta;;ID;Asia;Asia/Jakarta
-Tokyo;;JP;Asia;Asia/Tokyo
-New York;;US;Americas;America/New_York
-Dongguan;;CN;Asia;Asia/Shanghai
-Taipei;;TW;Asia;Asia/Taipei
-Kinshasa;;CD;Africa;Africa/Kinshasa
-Lima;;PE;Americas;America/Lima
-Cairo;Le Caire;EG;Africa;Africa/Cairo
-Bogotá;Bogota;CO;Americas;America/Bogota
-London;Londres;GB;Europe;Europe/London
-Chongqing;;CN;Asia;Asia/Shanghai
-Chengdu;;CN;Asia;Asia/Shanghai
-Baghdad;Bagdad;IQ;Asia;Asia/Baghdad
-Nanjing;;CN;Asia;Asia/Shanghai
-Tehran;Téhéran;IR;Asia;Asia/Tehran
-Nanchong;;CN;Asia;Asia/Shanghai
-Hong Kong;;HK;Asia;Asia/Hong_Kong
-Xi'an;;CN;Asia;Asia/Shanghai
-Lahore;;PK;Asia;Asia/Karachi
-Shenyang;;CN;Asia;Asia/Shanghai
-Hangzhou;;CN;Asia;Asia/Shanghai
-Rio de Janeiro;;BR;Americas;America/Sao_Paulo
-Harbin;;CN;Asia;Asia/Shanghai
-Tai'an;;CN;Asia;Asia/Shanghai
-Suzhou;;CN;Asia;Asia/Shanghai
-Shantou;;CN;Asia;Asia/Shanghai
-Bangkok;;TH;Asia;Asia/Bangkok
-Bengaluru;;IN;Asia;Asia/Calcutta
-Saint Petersburg;Saint-Pétersbourg;RU;Asia;Europe/Moscow
-Santiago;;CL;Americas;America/Santiago
-Kolkata;Calcutta;IN;Asia;Asia/Calcutta
-Sydney;;AU;Oceania;Australia/Sydney
-Yangon;Rangoun;MM;Asia;Asia/Rangoon
-Jinan;;CN;Asia;Asia/Shanghai
-Chennai;;IN;Asia;Asia/Calcutta
-Zhengzhou;;CN;Asia;Asia/Shanghai
-Melbourne;;AU;Oceania;Australia/Melbourne
-Riyadh;Riyad;SA;Asia;Asia/Riyadh
-Changchun;;CN;Asia;Asia/Shanghai
-Dalian;;CN;Asia;Asia/Shanghai
-Los Angeles;;US;Americas;America/Los_Angeles
-Chattogram;;BD;Asia;Asia/Dhaka
-Kunming;;CN;Asia;Asia/Shanghai
-Alexandria;Alexandrie;EG;Africa;Africa/Cairo
-Ahmedabad;;IN;Asia;Asia/Calcutta
-Qingdao;;CN;Asia;Asia/Shanghai
-Busan;;KR;Asia;Asia/Seoul
-Abidjan;;CI;Africa;Africa/Abidjan
-Kano;;NG;Africa;Africa/Lagos
-Foshan;;CN;Asia;Asia/Shanghai
-Hyderabad;;IN;Asia;Asia/Calcutta
-Puyang;;CN;Asia;Asia/Shanghai
-Yokohama;;JP;Asia;Asia/Tokyo
-Ibadan;;NG;Africa;Africa/Lagos
-Singapore;Singapour;SG;Asia;Asia/Singapore
-Wuxi;;CN;Asia;Asia/Shanghai
-Xiamen;;CN;Asia;Asia/Shanghai
-Ankara;;TR;Asia;Europe/Istanbul
-Tianshui;;CN;Asia;Asia/Shanghai
-Ningbo;;CN;Asia;Asia/Shanghai
-Ho Chi Minh City;Hô-Chi-Minh-Ville;VN;Asia;Asia/Saigon
-Shiyan;;CN;Asia;Asia/Shanghai
-Cape Town;Le Cap;ZA;Africa;Africa/Johannesburg
-Taiyuan;;CN;Asia;Asia/Shanghai
-Berlin;;DE;Europe;Europe/Berlin
-Tangshan;;CN;Asia;Asia/Shanghai
-Hefei;;CN;Asia;Asia/Shanghai
-Madrid;;ES;Europe;Europe/Madrid
-Pyongyang;;KP;Asia;Asia/Pyongyang
-Casablanca;;MA;Africa;Africa/Casablanca
-Zibo;;CN;Asia;Asia/Shanghai
-Zhongshan;;CN;Asia;Asia/Shanghai
-Durban;;ZA;Africa;Africa/Johannesburg
-Changsha;;CN;Asia;Asia/Shanghai
-Kabul;Kaboul;AF;Asia;Asia/Kabul
-Ürümqi;;CN;Asia;Asia/Urumqi
-Caracas;;VE;Americas;America/Caracas
-Dubai;Dubaï;AE;Asia;Asia/Dubai
-Pune;;IN;Asia;Asia/Calcutta
-Surat;;IN;Asia;Asia/Calcutta
-Jeddah;Djeddah;SA;Asia;Asia/Riyadh
-Shijiazhuang;;CN;Asia;Asia/Shanghai
-Kanpur;;IN;Asia;Asia/Calcutta
-Kyiv;Kiev;UA;Europe;Europe/Kiev
-Luanda;;AO;Africa;Africa/Luanda
-Quezon City;;PH;Asia;Asia/Manila
-Addis Ababa;Addis-Abeba;ET;Africa;Africa/Addis_Ababa
-Nairobi;;KE;Africa;Africa/Nairobi
-Chicago;;US;Americas;America/Chicago
-Salvador;;BR;Americas;America/Bahia
-Jaipur;;IN;Asia;Asia/Calcutta
-Dar es Salaam;;TZ;Africa;Africa/Dar_es_Salaam
-Lanzhou;;CN;Asia;Asia/Shanghai
-Incheon;;KR;Asia;Asia/Seoul
-Yunfu;;CN;Asia;Asia/Shanghai
-Toronto;;CA;Americas;America/Toronto
-Basrah;Bassorah;IQ;Asia;Asia/Baghdad
-Osaka;;JP;Asia;Asia/Tokyo
-Mogadishu;Mogadiscio;SO;Africa;Africa/Mogadishu
-Daegu;;KR;Asia;Asia/Seoul
-Faisalabad;;PK;Asia;Asia/Karachi
-Izmir;;TR;Asia;Europe/Istanbul
-Dakar;;SN;Africa;Africa/Dakar
-Lucknow;;IN;Asia;Asia/Calcutta
-Giza;Gizeh;EG;Africa;Africa/Cairo
-Fortaleza;;BR;Americas;America/Fortaleza
-Cali;;CO;Americas;America/Bogota
-Surabaya;;ID;Asia;Asia/Jakarta
-Belo Horizonte;;BR;Americas;America/Sao_Paulo
-Nanchang;;CN;Asia;Asia/Shanghai
-Rome;;IT;Europe;Europe/Rome
-Mashhad;;IR;Asia;Asia/Tehran
-Houston;;US;Americas;America/Chicago
-Nagpur;;IN;Asia;Asia/Calcutta
-Maracaibo;;VE;Americas;America/Caracas
-Brasília;;BR;Americas;America/Sao_Paulo
-Santo Domingo;Saint-Domingue;DO;Americas;America/Santo_Domingo
-Nagoya;;JP;Asia;Asia/Tokyo
-Brisbane;;AU;Oceania;Australia/Brisbane
-Havana;La Havane;CU;Americas;America/Havana
-Paris;;FR;Europe;Europe/Paris
-Johannesburg;;ZA;Africa;Africa/Johannesburg
-Almaty;Alma Ata;KZ;Asia;Asia/Almaty
-Medellín;;CO;Americas;America/Bogota
-Tashkent;Tachkent;UZ;Asia;Asia/Tashkent
-Algiers;Alger;DZ;Africa;Africa/Algiers
-Khartoum;;SD;Africa;Africa/Khartoum
-Accra;;GH;Africa;Africa/Accra
-Guayaquil;;EC;Americas;America/Guayaquil
-Ordos;;CN;Asia;Asia/Shanghai
-Sanaa;;YE;Asia;Asia/Aden
-Beirut;Beyrouth;LB;Asia;Asia/Beirut
-Perth;;AU;Oceania;Australia/Perth
-Sapporo;;JP;Asia;Asia/Tokyo
-Jilin;;CN;Asia;Asia/Shanghai
-Bucharest;Bucarest;RO;Europe;Europe/Bucharest
-Indore;;IN;Asia;Asia/Calcutta
-Conakry;;GN;Africa;Africa/Conakry
-Bayan Nur;;CN;Asia;Asia/Shanghai
-Maracay;;VE;Americas;America/Caracas
-Medan;;ID;Asia;Asia/Jakarta
-Rawalpindi;;PK;Asia;Asia/Karachi
-Minsk;;BY;Europe;Europe/Minsk
-Budapest;;HU;Europe;Europe/Budapest
-Mosul;Mossoul;IQ;Asia;Asia/Baghdad
-Hamburg;Hambourg;DE;Europe;Europe/Berlin
-Curitiba;;BR;Americas;America/Sao_Paulo
-Warsaw;Varsovie;PL;Europe;Europe/Warsaw
-Bandung;;ID;Asia;Asia/Jakarta
-Vienna;Vienne;AT;Europe;Europe/Vienna
-Rabat;;MA;Africa;Africa/Casablanca
-Ecatepec de Morelos;;MX;Americas;America/Mexico_City
-Barcelona;Barcelone;ES;Europe;Europe/Madrid
-Pretoria;;ZA;Africa;Africa/Johannesburg
-Aleppo;Alep;SY;Asia;Asia/Damascus
-Montreal;Montréal;CA;Americas;America/Toronto
-Manila;Manille;PH;Asia;Asia/Manila
-Kunshan;;CN;Asia;Asia/Shanghai
-Patna;;IN;Asia;Asia/Calcutta
-Bhopal;;IN;Asia;Asia/Calcutta
-Manaus;Manaos;BR;Americas;America/Manaus
-Xinyang;;CN;Asia;Asia/Shanghai
-Kaduna;;NG;Africa;Africa/Lagos
-Phnom Penh;;KH;Asia;Asia/Phnom_Penh
-Damascus;Damas;SY;Asia;Asia/Damascus
-Philadelphia;Philadelphie;US;Americas;America/New_York
-Phoenix;;US;Americas;America/Phoenix
-Isfahan;Ispahan;IR;Asia;Asia/Tehran
-Ludhiana;;IN;Asia;Asia/Calcutta
-Harare;;ZW;Africa;Africa/Harare
-Kobe;;JP;Asia;Asia/Tokyo
-Bekasi;;ID;Asia;Asia/Jakarta
-Kaohsiung;;TW;Asia;Asia/Taipei
-Stockholm;;SE;Europe;Europe/Stockholm
-Caloocan City;;PH;Asia;Asia/Manila
-Guadalajara;;MX;Americas;America/Mexico_City
-Asunción;;PY;Americas;America/Asuncion
-Recife;;BR;Americas;America/Recife
-Daejeon;;KR;Asia;Asia/Seoul
-San Antonio;;US;Americas;America/Chicago
-Kumasi;;GH;Africa;Africa/Accra
-Kota Bharu;;MY;Asia;Asia/Kuala_Lumpur
-Kyoto;;JP;Asia;Asia/Tokyo
-Kuala Lumpur;;MY;Asia;Asia/Kuala_Lumpur
-Karaj;;IR;Asia;Asia/Tehran
-Kathmandu;Katmandou;NP;Asia;Asia/Katmandu
-Palembang;;ID;Asia;Asia/Jakarta
-Multan;;PK;Asia;Asia/Karachi
-Tirunelveli;;IN;Asia;Asia/Calcutta
-Puebla;;MX;Americas;America/Mexico_City
-Hanoi;Hanoï;VN;Asia;Asia/Bangkok
-Kharkiv;;UA;Europe;Europe/Kiev
-Agra;;IN;Asia;Asia/Calcutta
-Córdoba;;AR;Americas;America/Cordoba
-Tabriz;;IR;Asia;Asia/Tehran
-Novosibirsk;Novossibirsk;RU;Asia;Asia/Novosibirsk
-Gwangju;;KR;Asia;Asia/Seoul
-Bursa;;TR;Asia;Europe/Istanbul
-Vadodara;;IN;Asia;Asia/Calcutta
-Belém;;BR;Americas;America/Belem
-Fushun;;CN;Asia;Asia/Shanghai
-Quito;;EC;Americas;America/Guayaquil
-San Diego;;US;Americas;America/Los_Angeles
-Fukuoka;;JP;Asia;Asia/Tokyo
-Antananarivo;;MG;Africa;Indian/Antananarivo
-Luoyang;;CN;Asia;Asia/Shanghai
-Hyderabad;;PK;Asia;Asia/Karachi
-Valencia;;VE;Americas;America/Caracas
-Gujranwala;;PK;Asia;Asia/Karachi
-Barranquilla;;CO;Americas;America/Bogota
-Lubumbashi;;CD;Africa;Africa/Lubumbashi
-Porto Alegre;;BR;Americas;America/Sao_Paulo
-Tangerang;;ID;Asia;Asia/Jakarta
-Santa Cruz de la Sierra;;BO;Americas;America/La_Paz
-Handan;;CN;Asia;Asia/Shanghai
-Kampala;;UG;Africa;Africa/Kampala
-Yekaterinburg;Iekaterinbourg;RU;Asia;Asia/Yekaterinburg
-Khulna;;BD;Asia;Asia/Dhaka
-Douala;;CM;Africa;Africa/Douala
-Gorakhpur;;IN;Asia;Asia/Calcutta
-Sharjah;;AE;Asia;Asia/Dubai
-Mecca;La Mecque;SA;Asia;Asia/Riyadh
-Makassar;Macassar;ID;Asia;Asia/Makassar
-Ciudad Juárez;;MX;Americas;America/Ciudad_Juarez
-Kawasaki;;JP;Asia;Asia/Tokyo
-South Tangerang;;ID;Asia;Asia/Jakarta
-Baotou;;CN;Asia;Asia/Shanghai
-Tijuana;;MX;Americas;America/Tijuana
-Dallas;;US;Americas;America/Chicago
-Medina;Médine;SA;Asia;Asia/Riyadh
-Yaoundé;;CM;Africa;Africa/Douala
-Bamako;;ML;Africa;Africa/Bamako
-Nashik;;IN;Asia;Asia/Calcutta
-Semarang;;ID;Asia;Asia/Jakarta
-Brazzaville;;CG;Africa;Africa/Brazzaville
-Pimpri;;IN;Asia;Asia/Calcutta
-Nizhniy Novgorod;;RU;Asia;Europe/Moscow
-Amman;;JO;Asia;Asia/Amman
-Budta;;PH;Asia;Asia/Manila
-Belgrade;;RS;Europe;Europe/Belgrade
-Montevideo;;UY;Americas;America/Montevideo
-Lusaka;;ZM;Africa;Africa/Lusaka
-Xuchang;;CN;Asia;Asia/Shanghai
-Kalyān;;IN;Asia;Asia/Calcutta
-Thāne;;IN;Asia;Asia/Calcutta
-Munich;;DE;Europe;Europe/Berlin
-Shiraz;;IR;Asia;Asia/Tehran
-Adana;;TR;Asia;Europe/Istanbul
-Suwon;;KR;Asia;Asia/Seoul
-León de los Aldama;;MX;Americas;America/Mexico_City
-Milan;;IT;Europe;Europe/Rome
-Port-au-Prince;;HT;Americas;America/Port-au-Prince
-Adelaide;Adélaïde;AU;Oceania;Australia/Adelaide
-Meerut;;IN;Asia;Asia/Calcutta
-Nowrangapur;;IN;Asia;Asia/Calcutta
-Faridabad;;IN;Asia;Asia/Calcutta
-Peshawar;;PK;Asia;Asia/Karachi
-Davao;;PH;Asia;Asia/Manila
-Mandalay;;MM;Asia;Asia/Rangoon
-Santiago de los Caballeros;;DO;Americas;America/Santo_Domingo
-Omdurman;;SD;Africa;Africa/Khartoum
-Yueyang;;CN;Asia;Asia/Shanghai
-Anshan;;CN;Asia;Asia/Shanghai
-Tongshan;;CN;Asia;Asia/Shanghai
-Ghāziābād;;IN;Asia;Asia/Calcutta
-Depok;;ID;Asia;Asia/Jakarta
-Saitama;;JP;Asia;Asia/Tokyo
-Dombivli;;IN;Asia;Asia/Calcutta
-Maputo;;MZ;Africa;Africa/Maputo
-Gustavo Adolfo Madero;;MX;Americas;America/Mexico_City
-Fuzhou;;CN;Asia;Asia/Shanghai
-Rājkot;;IN;Asia;Asia/Calcutta
-Rosario;;AR;Americas;America/Cordoba
-Guiyang;;CN;Asia;Asia/Shanghai
-Goiânia;;BR;Americas;America/Sao_Paulo
-Guarulhos;;BR;Americas;America/Sao_Paulo
-Prague;;CZ;Europe;Europe/Prague
-Varanasi;;IN;Asia;Asia/Calcutta
-Batam;;ID;Asia;Asia/Jakarta
-Copenhagen;Copenhague;DK;Europe;Europe/Copenhagen
-Sofia;;BG;Europe;Europe/Sofia
-Tripoli;;LY;Africa;Africa/Tripoli
-Port Harcourt;;NG;Africa;Africa/Lagos
-Hiroshima;;JP;Asia;Asia/Tokyo
-Zapopan;;MX;Americas;America/Mexico_City
-Lijiang;;CN;Asia;Asia/Shanghai
-Monterrey;;MX;Americas;America/Monterrey
-Samara;;RU;Asia;Europe/Samara
-Omsk;;RU;Asia;Asia/Omsk
-Benin City;;NG;Africa;Africa/Lagos
-Malingao;;PH;Asia;Asia/Manila
-Baku;Bakou;AZ;Asia;Asia/Baku
-Maiduguri;;NG;Africa;Africa/Lagos
-Kazan;;RU;Asia;Europe/Moscow
-Ciudad Nezahualcoyotl;;MX;Americas;America/Mexico_City
-Yerevan;Erevan;AM;Asia;Asia/Yerevan
-Amritsar;;IN;Asia;Asia/Calcutta
-Ouagadougou;;BF;Africa;Africa/Ouagadougou
-Yono;;JP;Asia;Asia/Tokyo
-Rostov-na-Donu;;RU;Asia;Europe/Moscow
-Allahābād;;IN;Asia;Asia/Calcutta
-Goyang-si;;KR;Asia;Asia/Seoul
-Gaziantep;;TR;Asia;Europe/Istanbul
-Visakhapatnam;;IN;Asia;Asia/Calcutta
-Sendai;;JP;Asia;Asia/Tokyo
-Chelyabinsk;;RU;Asia;Asia/Yekaterinburg
-Datong;;CN;Asia;Asia/Shanghai
-Tbilisi;Tbilissi;GE;Asia;Asia/Tbilisi
-Changshu City;;CN;Asia;Asia/Shanghai
-Taichung;;TW;Asia;Asia/Taipei
-Xianyang;;CN;Asia;Asia/Shanghai
-Ufa;;RU;Asia;Asia/Yekaterinburg
-Dnipro;;UA;Europe;Europe/Kiev
-Seongnam-si;;KR;Asia;Asia/Seoul
-Campinas;;BR;Americas;America/Sao_Paulo
-Jabalpur;;IN;Asia;Asia/Calcutta
-Hāora;;IN;Asia;Asia/Calcutta
-Huainan;;CN;Asia;Asia/Shanghai
-San Jose;;US;Americas;America/Los_Angeles
-Donetsk;;UA;Europe;Europe/Kiev
-Dublin;;IE;Europe;Europe/Dublin
-Calgary;;CA;Americas;America/Edmonton
-Brussels;Bruxelles;BE;Europe;Europe/Brussels
-Aurangabad;;IN;Asia;Asia/Calcutta
-Volgograd;;RU;Asia;Europe/Volgograd
-Nova Iguaçu;;BR;Americas;America/Sao_Paulo
-Jieyang;;CN;Asia;Asia/Shanghai
-Odessa;;UA;Europe;Europe/Kiev
-Zhu Cheng City;;CN;Asia;Asia/Shanghai
-Kitakyushu;;JP;Asia;Asia/Tokyo
-Solāpur;;IN;Asia;Asia/Calcutta
-Guatemala City;Guatemala;GT;Americas;America/Guatemala
-Birmingham;;GB;Europe;Europe/London
-Managua;;NI;Americas;America/Managua
-Port Elizabeth;;ZA;Africa;Africa/Johannesburg
-Fès;;MA;Africa;Africa/Casablanca
-Cologne;;DE;Europe;Europe/Berlin
-Naples;;IT;Europe;Europe/Rome
-Maceió;;BR;Americas;America/Maceio
-Cartagena;;CO;Americas;America/Bogota
-Sulţānah;;SA;Asia;Asia/Riyadh
-Monrovia;;LR;Africa;Africa/Monrovia
-Kingston;;JM;Americas;America/Jamaica
-Erbil;;IQ;Asia;Asia/Baghdad
-Austin;;US;Americas;America/Chicago
-Krasnoyarsk;Krasnoïarsk;RU;Asia;Asia/Krasnoyarsk
-Nay Pyi Taw;Naypyidaw;MM;Asia;Asia/Rangoon
-Chiba;;JP;Asia;Asia/Tokyo
-São Luís;;BR;Americas;America/Fortaleza
-Sale;;MA;Africa;Africa/Casablanca
-Cochabamba;;BO;Americas;America/La_Paz
-Abū Ghurayb;;IQ;Asia;Asia/Baghdad
-Bishkek;Bichkek;KG;Asia;Asia/Bishkek
-Klang;;MY;Asia;Asia/Kuala_Lumpur
-Mendoza;;AR;Americas;America/Mendoza
-Mbuji-Mayi;;CD;Africa;Africa/Lubumbashi
-Pikine;;SN;Africa;Africa/Dakar
-Turin;;IT;Europe;Europe/Rome
-Jacksonville;;US;Americas;America/New_York
-San Francisco;;US;Americas;America/Los_Angeles
-Liverpool;;GB;Europe;Europe/London
-Saratov;;RU;Asia;Europe/Saratov
-Tegucigalpa;;HN;Americas;America/Tegucigalpa
-Columbus;;US;Americas;America/New_York
-Ulaanbaatar;Oulan-Bator;MN;Asia;Asia/Ulaanbaatar
-Takeo;;KH;Asia;Asia/Phnom_Penh
-Arequipa;;PE;Americas;America/Lima
-Marrakesh;Marrakech;MA;Africa;Africa/Casablanca
-Denpasar;;ID;Asia;Asia/Makassar
-Kampung Baru Subang;;MY;Asia;Asia/Kuala_Lumpur
-Fort Worth;;US;Americas;America/Chicago
-Indianapolis;;US;Americas;America/Indianapolis
-Charlotte;;US;Americas;America/New_York
-Duque de Caxias;;BR;Americas;America/Sao_Paulo
-Valencia;Valence;ES;Europe;Europe/Madrid
-Callao;;PE;Americas;America/Lima
-La Paz;;BO;Americas;America/La_Paz
-Ottawa;;CA;Americas;America/Toronto
-Barquisimeto;;VE;Americas;America/Caracas
-Chihuahua;;MX;Americas;America/Chihuahua
-Freetown;;SL;Africa;Africa/Freetown
-Johor Bahru;;MY;Asia;Asia/Kuala_Lumpur
-Jerusalem;Jérusalem;IL;Asia;Asia/Jerusalem
-Mombasa;;KE;Africa;Africa/Nairobi
-Muscat;Mascate;OM;Asia;Asia/Muscat
-Marseille;;FR;Europe;Europe/Paris
-Zarqa;;JO;Asia;Asia/Amman
-Naucalpan de Juárez;;MX;Americas;America/Mexico_City
-Boumerdas;;DZ;Africa;Africa/Algiers
-San Miguel de Tucumán;;AR;Americas;America/Argentina/Tucuman
-Cotonou;;BJ;Africa;Africa/Porto-Novo
-Mérida;;MX;Americas;America/Merida
-Homs;;SY;Asia;Asia/Damascus
-Niamey;;NE;Africa;Africa/Niamey
-Tainan;;TW;Asia;Asia/Taipei
-Łódź;;PL;Europe;Europe/Warsaw
-Dammam;;SA;Asia;Asia/Riyadh
-Natal;;BR;Americas;America/Fortaleza
-Antalya;;TR;Asia;Europe/Istanbul
-Krakow;Cracovie;PL;Europe;Europe/Warsaw
-Da Nang;;VN;Asia;Asia/Saigon
-Pietermaritzburg;;ZA;Africa;Africa/Johannesburg
-Lomé;;TG;Africa;Africa/Lome
-Trujillo;;PE;Americas;America/Lima
-Kigali;;RW;Africa;Africa/Kigali
-Teresina;;BR;Americas;America/Fortaleza
-Riga;;LV;Europe;Europe/Riga
-Amsterdam;;NL;Europe;Europe/Amsterdam
-Nottingham;;GB;Europe;Europe/London
-Campo Grande;;BR;Americas;America/Campo_Grande
-Ashgabat;Achgabat;TM;Asia;Asia/Ashgabat
-N'Djamena;N'Djaména;TD;Africa;Africa/Ndjamena
-Hermosillo;;MX;Americas;America/Hermosillo
-Edmonton;;CA;Americas;America/Edmonton
-Seville;Séville;ES;Europe;Europe/Madrid
-Santo Domingo Oeste;;DO;Americas;America/Santo_Domingo
-Rājshāhi;;BD;Asia;Asia/Dhaka
-Santo Domingo Este;;DO;Americas;America/Santo_Domingo
-Bulawayo;;ZW;Africa;Africa/Harare
-Zagreb;;HR;Europe;Europe/Zagreb
-Agadir;;MA;Africa;Africa/Casablanca
-Sarajevo;;BA;Europe;Europe/Sarajevo
-Tunis;;TN;Africa;Africa/Tunis
-Tangier;Tanger;MA;Africa;Africa/Casablanca
-Sheffield;;GB;Europe;Europe/London
-Seattle;;US;Americas;America/Los_Angeles
-Denver;;US;Americas;America/Denver
-El Paso;;US;Americas;America/Denver
-Dushanbe;Douchanbé;TJ;Asia;Asia/Dushanbe
-Detroit;Détroit;US;Americas;America/Detroit
-Culiacán;;MX;Americas;America/Mazatlan
-Matola;;MZ;Africa;Africa/Maputo
-Zaragoza;Saragosse;ES;Europe;Europe/Madrid
-Mississauga;;CA;Americas;America/Toronto
-Boston;;US;Americas;America/New_York
-Athens;Athènes;GR;Europe;Europe/Athens
-Nouakchott;;MR;Africa;Africa/Nouakchott
-Pointe-Noire;;CG;Africa;Africa/Brazzaville
-Memphis;;US;Americas;America/Chicago
-Benghazi;;LY;Africa;Africa/Tripoli
-Frankfurt;Francfort;DE;Europe;Europe/Berlin
-Palermo;Palerme;IT;Europe;Europe/Rome
-Colombo;;LK;Asia;Asia/Colombo
-Lilongwe;;MW;Africa;Africa/Blantyre
-Oran;;DZ;Africa;Africa/Algiers
-Ulyanovsk;Oulianovsk;RU;Asia;Europe/Ulyanovsk
-Al Aḩmadī;;KW;Asia;Asia/Kuwait
-North York;;CA;Americas;America/Toronto
-Chisinau;Chișinău;MD;Europe;Europe/Chisinau
-Wrocław;;PL;Europe;Europe/Warsaw
-Tébessa;;DZ;Africa;Africa/Algiers
-Portland;;US;Americas;America/Los_Angeles
-Winnipeg;;CA;Americas;America/Winnipeg
-Oklahoma City;;US;Americas;America/Chicago
-Cancún;;MX;Americas;America/Cancun
-Djibouti;;DJ;Africa;Africa/Djibouti
-Las Vegas;;US;Americas;America/Los_Angeles
-Baltimore;;US;Americas;America/New_York
-Al Ḩudaydah;;YE;Asia;Asia/Aden
-Bristol;;GB;Europe;Europe/London
-Ta‘izz;;YE;Asia;Asia/Aden
-Benoni;;ZA;Africa;Africa/Johannesburg
-Abu Dhabi;Abou Dabi;AE;Asia;Asia/Dubai
-Haiphong;;VN;Asia;Asia/Bangkok
-Washington;;US;Americas;America/New_York
-Islamabad;;PK;Asia;Asia/Karachi
-Milwaukee;;US;Americas;America/Chicago
-Vancouver;;CA;Americas;America/Vancouver
-Scarborough;;CA;Americas;America/Toronto
-Barnaul;;RU;Asia;Asia/Barnaul
-Rotterdam;;NL;Europe;Europe/Amsterdam
-Essen;;DE;Europe;Europe/Berlin
-Glasgow;;GB;Europe;Europe/London
-Gold Coast;;AU;Oceania;Australia/Brisbane
-Abuja;;NG;Africa;Africa/Lagos
-Stuttgart;;DE;Europe;Europe/Berlin
-Reynosa;;MX;Americas;America/Matamoros
-Dortmund;;DE;Europe;Europe/Berlin
-Vladivostok;;RU;Asia;Asia/Vladivostok
-Irkutsk;Irkoutsk;RU;Asia;Asia/Irkutsk
-Blantyre;;MW;Africa;Africa/Blantyre
-Genoa;Gênes;IT;Europe;Europe/Rome
-Oslo;;NO;Europe;Europe/Oslo
-Libreville;;GA;Africa;Africa/Libreville
-Chiclayo;;PE;Americas;America/Lima
-Düsseldorf;;DE;Europe;Europe/Berlin
-Göteborg;;SE;Europe;Europe/Stockholm
-Kuching;;MY;Asia;Asia/Kuching
-Poznań;;PL;Europe;Europe/Warsaw
-Málaga;;ES;Europe;Europe/Madrid
-Bouaké;;CI;Africa;Africa/Abidjan
-Nyala;;SD;Africa;Africa/Khartoum
-Asmara;;ER;Africa;Africa/Asmera
-Albuquerque;;US;Americas;America/Denver
-Hamhŭng;;KP;Asia;Asia/Pyongyang
-Helsinki;;FI;Europe;Europe/Helsinki
-Santiago de Cuba;;CU;Americas;America/Havana
-Aden;;YE;Asia;Asia/Aden
-Pristina;;XK;Europe;Europe/Belgrade
-Bremen;Brême;DE;Europe;Europe/Berlin
-Meknès;;MA;Africa;Africa/Casablanca
-Banqiao;;TW;Asia;Asia/Taipei
-Bangui;;CF;Africa;Africa/Bangui
-Vilnius;;LT;Europe;Europe/Vilnius
-Novokuznetsk;;RU;Asia;Asia/Novokuznetsk
-Kisangani;;CD;Africa;Africa/Lubumbashi
-Port Said;;EG;Africa;Africa/Cairo
-Tucson;;US;Americas;America/Phoenix
-Nashville;;US;Americas;America/Chicago
-Beira;;MZ;Africa;Africa/Maputo
-Touba;;SN;Africa;Africa/Dakar
-Quebec City;Québec;CA;Americas;America/Toronto
-San Salvador;;SV;Americas;America/El_Salvador
-Cuiabá;;BR;Americas;America/Cuiaba
-Macao;;MO;Asia;Asia/Macau
-Fresno;;US;Americas;America/Los_Angeles
-Hamilton;;CA;Americas;America/Toronto
-Lisbon;Lisbonne;PT;Europe;Europe/Lisbon
-Hanover;Hanovre;DE;Europe;Europe/Berlin
-Salta;;AR;Americas;America/Argentina/Salta
-Puente Alto;;CL;Americas;America/Santiago
-Leicester;;GB;Europe;Europe/London
-Leipzig;;DE;Europe;Europe/Berlin
-Duisburg;;DE;Europe;Europe/Berlin
-Astrakhan;;RU;Asia;Europe/Astrakhan
-Nuremberg;;DE;Europe;Europe/Berlin
-Sacramento;;US;Americas;America/Los_Angeles
-Ajman City;;AE;Asia;Asia/Dubai
-Port Sudan;;SD;Africa;Africa/Khartoum
-San Pedro Sula;;HN;Americas;America/Tegucigalpa
-Suez;;EG;Africa;Africa/Cairo
-Dresden;Dresde;DE;Europe;Europe/Berlin
-Tomsk;;RU;Asia;Asia/Tomsk
-Masina;;CD;Africa;Africa/Kinshasa
-Homyel';;BY;Europe;Europe/Minsk
-Hargeysa;;SO;Africa;Africa/Mogadishu
-Kansas City;;US;Americas;America/Chicago
-Skopje;;MK;Europe;Europe/Skopje
-The Hague;La Haye;NL;Europe;Europe/Amsterdam
-Long Beach;;US;Americas;America/Los_Angeles
-Mixco;;GT;Americas;America/Guatemala
-Lyon;;FR;Europe;Europe/Paris
-Mesa;;US;Americas;America/Phoenix
-Edinburgh;Édimbourg;GB;Europe;Europe/London
-Atlanta;;US;Americas;America/New_York
-Gdańsk;;PL;Europe;Europe/Warsaw
-Ḩamāh;;SY;Asia;Asia/Damascus
-Antwerp;Anvers;BE;Europe;Europe/Brussels
-Kanazawa;;JP;Asia;Asia/Tokyo
-Kirov;;RU;Asia;Europe/Kirov
-Colorado Springs;;US;Americas;America/Denver
-Pontianak;;ID;Asia;Asia/Pontianak
-Leeds;;GB;Europe;Europe/London
-Namp’o;;KP;Asia;Asia/Pyongyang
-Virginia Beach;;US;Americas;America/New_York
-Karagandy;;KZ;Asia;Asia/Almaty
-Raleigh;;US;Americas;America/New_York
-Constantine;;DZ;Africa;Africa/Algiers
-Juba;;SS;Africa;Africa/Juba
-Cardiff;;GB;Europe;Europe/London
-San Juan;;AR;Americas;America/Argentina/San_Juan
-Omaha;;US;Americas;America/Chicago
-Miami;;US;Americas;America/New_York
-Mawlamyine;;MM;Asia;Asia/Rangoon
-Sunch’ŏn;;KP;Asia;Asia/Pyongyang
-Garoua;;CM;Africa;Africa/Douala
-Murcia;Murcie;ES;Europe;Europe/Madrid
-Mwanza;;TZ;Africa;Africa/Dar_es_Salaam
-Kousséri;;CM;Africa;Africa/Douala
-Kaliningrad;;RU;Asia;Europe/Kaliningrad
-Brampton;;CA;Americas;America/Toronto
-Toulouse;;FR;Europe;Europe/Paris
-Tel Aviv;;IL;Asia;Asia/Jerusalem
-Namangan;;UZ;Asia;Asia/Tashkent
-Bratislava;;SK;Europe;Europe/Bratislava
-Luxor;;EG;Africa;Africa/Cairo
-Oakland;;US;Americas;America/Los_Angeles
-San Juan;;PR;Americas;America/Puerto_Rico
-Auckland;;NZ;Oceania;Pacific/Auckland
-Sevastopol;;UA;Europe;Europe/Simferopol
-Shymkent;;KZ;Asia;Asia/Almaty
-Florianópolis;;BR;Americas;America/Sao_Paulo
-Minneapolis;;US;Americas;America/Chicago
-Gaza;;PS;Asia;Asia/Gaza
-Jeju City;;KR;Asia;Asia/Seoul
-Panama City;Panama;PA;Americas;America/Panama
-Biên Hòa;;VN;Asia;Asia/Saigon
-Villa Nueva;;GT;Americas;America/Guatemala
-Oujda-Angad;;MA;Africa;Africa/Casablanca
-Zanzibar;;TZ;Africa;Africa/Dar_es_Salaam
-Tulsa;;US;Americas;America/Chicago
-Kassala;;SD;Africa;Africa/Khartoum
-Palma;;ES;Europe;Europe/Madrid
-Kitwe;;ZM;Africa;Africa/Lusaka
-Al Hoceïma;;MA;Africa;Africa/Casablanca
-Manchester;;GB;Europe;Europe/London
-Surrey;;CA;Americas;America/Vancouver
-Ndola;;ZM;Africa;Africa/Lusaka
-Tallinn;;EE;Europe;Europe/Tallinn
-Bamenda;;CM;Africa;Africa/Douala
-Kandahār;;AF;Asia;Asia/Kabul
-Wichita;;US;Americas;America/Chicago
-New Orleans;La Nouvelle-Orléans;US;Americas;America/Chicago
-Comilla;;BD;Asia;Asia/Dhaka
-Samut Prakan;;TH;Asia;Asia/Bangkok
-Nampula;;MZ;Africa;Africa/Maputo
-Arlington;;US;Americas;America/Chicago
-Cleveland;;US;Americas;America/New_York
-Bissau;;GW;Africa;Africa/Bissau
-Mişrātah;;LY;Africa;Africa/Tripoli
-Abomey-Calavi;;BJ;Africa;Africa/Porto-Novo
-N’dalatando;;AO;Africa;Africa/Luanda
-Delmas 73;;HT;Americas;America/Port-au-Prince
-Wellington;;NZ;Oceania;Pacific/Auckland
-Las Palmas de Gran Canaria;;ES;Europe;Atlantic/Canary
-Laval;;CA;Americas;America/Toronto
-Tirana;;AL;Europe;Europe/Tirane
-Kaunas;;LT;Europe;Europe/Vilnius
-Bakersfield;;US;Americas;America/Los_Angeles
-Stoke-on-Trent;;GB;Europe;Europe/London
-Honolulu;;US;Americas;Pacific/Honolulu
-Brno;;CZ;Europe;Europe/Prague
-Mahilyow;;BY;Europe;Europe/Minsk
-Tampa;;US;Americas;America/New_York
-Canberra;;AU;Oceania;Australia/Sydney
-Bologna;Bologne;IT;Europe;Europe/Rome
-Christchurch;;NZ;Oceania;Pacific/Auckland
-Manukau City;;NZ;Oceania;Pacific/Auckland
-Tamale;;GH;Africa;Africa/Accra
-Bobo-Dioulasso;;BF;Africa;Africa/Ouagadougou
-Aurora;;US;Americas;America/Denver
-Coventry;;GB;Europe;Europe/London
-Halifax;;CA;Americas;America/Halifax
-Taraz;;KZ;Asia;Asia/Almaty
-Ambon;;ID;Asia;Asia/Jayapura
-Bilbao;;ES;Europe;Europe/Madrid
-Thessaloniki;Thessalonique;GR;Europe;Europe/Athens
-Ras Al Khaimah City;;AE;Asia;Asia/Dubai
-Anaheim;;US;Americas;America/Los_Angeles
-Florence;;IT;Europe;Europe/Rome
-Etobicoke;;CA;Americas;America/Toronto
-Camagüey;;CU;Americas;America/Havana
-London;;CA;Americas;America/Toronto
-Hŭngnam;;KP;Asia;Asia/Pyongyang
-Astana;;KZ;Asia;Asia/Almaty
-Doha;;QA;Asia;Asia/Qatar
-Vitebsk;;BY;Europe;Europe/Minsk
-Zurich;;CH;Europe;Europe/Zurich
-Arusha;;TZ;Africa;Africa/Dar_es_Salaam
-Plovdiv;;BG;Europe;Europe/Sofia
-Chitungwiza;;ZW;Africa;Africa/Harare
-Latakia;;SY;Asia;Asia/Damascus
-Serekunda;;GM;Africa;Africa/Banjul
-Nice;;FR;Europe;Europe/Paris
-Sunderland;;GB;Europe;Europe/London
-San José;;CR;Americas;America/Costa_Rica
-Alicante;;ES;Europe;Europe/Madrid
-Bujumbura;;BI;Africa;Africa/Bujumbura
-Soyapango;;SV;Americas;America/El_Salvador
-Córdoba;Cordoue;ES;Europe;Europe/Madrid
-San Miguelito;;PA;Americas;America/Panama
-Ciudad del Este;;PY;Americas;America/Asuncion
-Thiès;;SN;Africa;Africa/Dakar
-Samarkand;Samarcande;UZ;Asia;Asia/Samarkand
-Holguín;;CU;Americas;America/Nassau
-Andijon;;UZ;Asia;Asia/Tashkent
-Iaşi;;RO;Europe;Europe/Bucharest
-Valladolid;;ES;Europe;Europe/Madrid
-New Delhi;;IN;Asia;Asia/Calcutta
-Hrodna;;BY;Europe;Europe/Minsk
-Cluj-Napoca;;RO;Europe;Europe/Bucharest
-Timişoara;;RO;Europe;Europe/Bucharest
-Ganja;;AZ;Asia;Asia/Baku
-Bonn;;DE;Europe;Europe/Berlin
-Ostrava;;CZ;Europe;Europe/Prague
-Varna;;BG;Europe;Europe/Sofia
-Cusco;;PE;Americas;America/Lima
-Antofagasta;;CL;Americas;America/Santiago
-Oshawa;;CA;Americas;America/Toronto
-Chita;Tchita;RU;Asia;Asia/Chita
-Newcastle;;AU;Oceania;Australia/Sydney
-Biskra;;DZ;Africa;Africa/Algiers
-Irbid;;JO;Asia;Asia/Amman
-Porto Velho;;BR;Americas;America/Porto_Velho
-San Salvador de Jujuy;;AR;Americas;America/Jujuy
-Pittsburgh;;US;Americas;America/New_York
-Craiova;;RO;Europe;Europe/Bucharest
-Mazār-e Sharīf;;AF;Asia;Asia/Kabul
-Malmö;;SE;Europe;Europe/Stockholm
-Naha;;JP;Asia;Asia/Tokyo
-Winejok;;SS;Africa;Africa/Juba
-Kyzylorda;;KZ;Asia;Asia/Qyzylorda
-Anchorage;;US;Americas;America/Anchorage
-Vigo;;ES;Europe;Europe/Madrid
-Cincinnati;;US;Americas;America/New_York
-Viña del Mar;;CL;Americas;America/Santiago
-Foz do Iguaçu;;BR;Americas;America/Sao_Paulo
-Wollongong;;AU;Oceania;Australia/Sydney
-Mbeya;;TZ;Africa;Africa/Dar_es_Salaam
-Mueang Nonthaburi;;TH;Asia;Asia/Bangkok
-Catania;;IT;Europe;Europe/Rome
-Utrecht;;NL;Europe;Europe/Amsterdam
-Victoria;;CA;Americas;America/Vancouver
-Tsuen Wan;;HK;Asia;Asia/Hong_Kong
-Sétif;;DZ;Africa;Africa/Algiers
-Huế;;VN;Asia;Asia/Saigon
-Port Moresby;;PG;Oceania;Pacific/Port_Moresby
-Pétionville;;HT;Americas;America/Port-au-Prince
-Logan City;;AU;Oceania;Australia/Brisbane
-Valparaíso;;CL;Americas;America/Santiago
-Batna;;DZ;Africa;Africa/Algiers
-Windsor;;CA;Americas;America/Toronto
-Gijón;;ES;Europe;Europe/Madrid
-Bari;;IT;Europe;Europe/Rome
-Sfax;;TN;Africa;Africa/Tunis
-Nantes;;FR;Europe;Europe/Paris
-Cuenca;;EC;Americas;America/Guayaquil
-Bab Ezzouar;;DZ;Africa;Africa/Algiers
-Strasbourg;;FR;Europe;Europe/Paris
-Belfast;;GB;Europe;Europe/London
-Herāt;;AF;Asia;Asia/Kabul
-Guantánamo;;CU;Americas;America/Havana
-Ar Rayyān;;QA;Asia;Asia/Qatar
-Ljubljana;;SI;Europe;Europe/Ljubljana
-Orlando;;US;Americas;America/New_York
-Russeifa;;JO;Asia;Asia/Amman
-Windhoek;;NA;Africa;Africa/Windhoek
-Haifa;;IL;Asia;Asia/Jerusalem
-Sumqayıt;;AZ;Asia;Asia/Baku
-Aktobe;;KZ;Asia;Asia/Aqtobe
-Markham;;CA;Americas;America/Toronto
-Nakuru;;KE;Africa;Africa/Nairobi
-Mukalla;;YE;Asia;Asia/Aden
-Buffalo;;US;Americas;America/New_York
-Rio Branco;;BR;Americas;America/Rio_Branco
-Chimoio;;MZ;Africa;Africa/Maputo
-Espoo;;FI;Europe;Europe/Helsinki
-Oaxaca;;MX;Americas;America/Mexico_City
-Woodlands;;SG;Asia;Asia/Singapore
-Thiès Nones;;SN;Africa;Africa/Dakar
-Dire Dawa;;ET;Africa;Africa/Addis_Ababa
-Port-de-Paix;;HT;Americas;America/Port-au-Prince
-Niš;;RS;Europe;Europe/Belgrade
-Porto;;PT;Europe;Europe/Lisbon
-Montpellier;;FR;Europe;Europe/Paris
-Bukhara;;UZ;Asia;Asia/Samarkand
-Udon Thani;;TH;Asia;Asia/Bangkok
-Kyain Seikgyi Township;;MM;Asia;Asia/Rangoon
-Louisville;;US;Americas;America/Louisville
-Berbera;;SO;Africa;Africa/Mogadishu
-Gatineau;;CA;Americas;America/Toronto
-Reno;;US;Americas;America/Los_Angeles
-Aswan;;EG;Africa;Africa/Cairo
-Lankaran;;AZ;Asia;Asia/Baku
-Vaughan;;CA;Americas;America/Toronto
-Seeb;;OM;Asia;Asia/Muscat
-Århus;;DK;Europe;Europe/Copenhagen
-Djougou;;BJ;Africa;Africa/Porto-Novo
-Košice;;SK;Europe;Europe/Bratislava
-Yakutsk;Iakoutsk;RU;Asia;Asia/Yakutsk
-Boa Vista;;BR;Americas;America/Boa_Vista
-Georgetown;;GY;Americas;America/Guyana
-Kismayo;;SO;Africa;Africa/Mogadishu
-Türkmenabat;;TM;Asia;Asia/Ashgabat
-Granada;;ES;Europe;Europe/Madrid
-Porto-Novo;;BJ;Africa;Africa/Porto-Novo
-Kitchener;;CA;Americas;America/Toronto
-Takoradi;;GH;Africa;Africa/Accra
-Bordeaux;;FR;Europe;Europe/Paris
-Ghent;Gand;BE;Europe;Europe/Brussels
-Marka;;SO;Africa;Africa/Mogadishu
-Tripoli;;LB;Asia;Asia/Beirut
-Croix-des-Bouquets;;HT;Americas;America/Port-au-Prince
-Lille;;FR;Europe;Europe/Paris
-Nassau;;BS;Americas;America/Nassau
-San Lorenzo;;PY;Americas;America/Asuncion
-Huambo;;AO;Africa;Africa/Luanda
-Geelong;;AU;Oceania;Australia/Melbourne
-Sucre;;BO;Americas;America/La_Paz
-Ashdod;;IL;Asia;Asia/Jerusalem
-Paramaribo;;SR;Americas;America/Paramaribo
-Santa Cruz de Tenerife;;ES;Europe;Atlantic/Canary
-Graz;;AT;Europe;Europe/Vienna
-Banja Luka;;BA;Europe;Europe/Sarajevo
-Rishon LeẔiyyon;;IL;Asia;Asia/Jerusalem
-Messina;;IT;Europe;Europe/Rome
-Dehiwala-Mount Lavinia;;LK;Asia;Asia/Colombo
-Chon Buri;;TH;Asia;Asia/Bangkok
-Verona;Vérone;IT;Europe;Europe/Rome
-Eldoret;;KE;Africa;Africa/Nairobi
-San Pedro de Macorís;;DO;Americas;America/Santo_Domingo
-Hobart;;AU;Oceania;Australia/Hobart
-Kisumu;;KE;Africa;Africa/Nairobi
-Freiburg;;DE;Europe;Europe/Berlin
-Daloa;;CI;Africa;Africa/Abidjan
-Mek'ele;;ET;Africa;Africa/Addis_Ababa
-Novi Sad;;RS;Europe;Europe/Belgrade
-Nazrēt;;ET;Africa;Africa/Addis_Ababa
-Bergen;;NO;Europe;Europe/Oslo
-Spokane;;US;Americas;America/Los_Angeles
-Tarhuna;;LY;Africa;Africa/Tripoli
-Kostanay;;KZ;Asia;Asia/Qostanay
-Eindhoven;;NL;Europe;Europe/Amsterdam
-Rennes;;FR;Europe;Europe/Paris
-Oruro;;BO;Americas;America/La_Paz
-Gaborone;;BW;Africa;Africa/Gaborone
-Lobito;;AO;Africa;Africa/Luanda
-Annaba;;DZ;Africa;Africa/Algiers
-Toamasina;;MG;Africa;Indian/Antananarivo
-Linz;;AT;Europe;Europe/Vienna
-Debrecen;;HU;Europe;Europe/Budapest
-Padua;Padoue;IT;Europe;Europe/Rome
-Bayamón;;PR;Americas;America/Puerto_Rico
-Atsiaman;;GH;Africa;Africa/Accra
-Tampere;;FI;Europe;Europe/Helsinki
-Al Khums;;LY;Africa;Africa/Tripoli
-Chiang Mai;;TH;Asia;Asia/Bangkok
-Nicosia;Nicosie;CY;Europe;Asia/Famagusta
-Santo Domingo de los Colorados;;EC;Americas;America/Guayaquil
-Jalālābād;;AF;Asia;Asia/Kabul
-Charleroi;;BE;Europe;Europe/Brussels
-Osh;;KG;Asia;Asia/Bishkek
-Pokhara;;NP;Asia;Asia/Katmandu
-Oral;Ouralsk;KZ;Asia;Asia/Oral
-Tilburg;;NL;Europe;Europe/Amsterdam
-Saskatoon;;CA;Americas;America/Regina
-Capiatá;;PY;Americas;America/Asuncion
-Machala;;EC;Americas;America/Guayaquil
-San-Pédro;;CI;Africa;Africa/Abidjan
-Vientiane;;LA;Asia;Asia/Vientiane
-Aberdeen;;GB;Europe;Europe/London
-Reims;;FR;Europe;Europe/Paris
-Laayoune;;EH;Africa;Africa/El_Aaiun
-Palmas;;BR;Americas;America/Araguaina
-Burgas;;BG;Europe;Europe/Sofia
-Yamoussoukro;;CI;Africa;Africa/Abidjan
-Salt Lake City;;US;Americas;America/Denver
-Klaipėda;;LT;Europe;Europe/Vilnius
-Zinder;;NE;Africa;Africa/Niamey
-Cork;;IE;Europe;Europe/Dublin
-Vantaa;;FI;Europe;Europe/Helsinki
-Santarém;;BR;Americas;America/Santarem
-Kabwe;;ZM;Africa;Africa/Lusaka
-San Fernando del Valle de Catamarca;;AR;Americas;America/Catamarca
-Petropavlovsk-Kamchatsky;;RU;Asia;Asia/Kamchatka
-Trieste;;IT;Europe;Europe/Rome
-Antsirabe;;MG;Africa;Indian/Antananarivo
-Le Havre;;FR;Europe;Europe/Paris
-Moratuwa;;LK;Asia;Asia/Colombo
-Brescia;;IT;Europe;Europe/Rome
-Mutare;;ZW;Africa;Africa/Harare
-San Luis;;AR;Americas;America/Argentina/San_Luis
-Geneva;Genève;CH;Europe;Europe/Zurich
-Cergy-Pontoise;;FR;Europe;Europe/Paris
-Pātan;;NP;Asia;Asia/Katmandu
-Liège;;BE;Europe;Europe/Brussels
-Biratnagar;;NP;Asia;Asia/Katmandu
-Wādī as Sīr;;JO;Asia;Asia/Amman
-Groningen;;NL;Europe;Europe/Amsterdam
-Dodoma;;TZ;Africa;Africa/Dar_es_Salaam
-Atyrau;Atyraou;KZ;Asia;Asia/Atyrau
-Amadora;;PT;Europe;Europe/Lisbon
-Kutaisi;;GE;Asia;Asia/Tbilisi
-Santa Ana;;SV;Americas;America/El_Salvador
-Yuzhno-Sakhalinsk;;RU;Asia;Asia/Sakhalin
-Almere Stad;;NL;Europe;Europe/Amsterdam
-Split;;HR;Europe;Europe/Zagreb
-Saint-Étienne;;FR;Europe;Europe/Paris
-Saint-Louis;;SN;Africa;Africa/Dakar
-Turku;;FI;Europe;Europe/Helsinki
-Mzuzu;;MW;Africa;Africa/Blantyre
-Bo;;SL;Africa;Africa/Freetown
-Khān Yūnis;;PS;Asia;Asia/Gaza
-Bata;;GQ;Africa;Africa/Malabo
-Miskolc;;HU;Europe;Europe/Budapest
-Prizren;;XK;Europe;Europe/Belgrade
-Oxford;;GB;Europe;Europe/London
-Carolina;;PR;Americas;America/Puerto_Rico
-Jaffna;;LK;Asia;Asia/Colombo
-Bahir Dar;;ET;Africa;Africa/Addis_Ababa
-Toulon;;FR;Europe;Europe/Paris
-Jabālyā;;PS;Asia;Asia/Gaza
-Angers;;FR;Europe;Europe/Paris
-Pátra;;GR;Europe;Europe/Athens
-Fianarantsoa;;MG;Africa;Indian/Antananarivo
-Daşoguz;;TM;Asia;Asia/Ashgabat
-Szeged;;HU;Europe;Europe/Budapest
-Basel;Bâle;CH;Europe;Europe/Zurich
-Zenica;;BA;Europe;Europe/Sarajevo
-Ḩawallī;;KW;Asia;Asia/Kuwait
-Pilsen;;CZ;Europe;Europe/Prague
-Sousse;;TN;Africa;Africa/Tunis
-Parakou;;BJ;Africa;Africa/Porto-Novo
-Piraeus;;GR;Europe;Europe/Athens
-Sidon;;LB;Asia;Asia/Beirut
-Maradi;;NE;Africa;Africa/Niamey
-Şalālah;;OM;Asia;Asia/Muscat
-La Rioja;;AR;Americas;America/Argentina/La_Rioja
-San Miguel;;SV;Americas;America/El_Salvador
-Malakal;;SS;Africa;Africa/Khartoum
-Hebron;Hébron;PS;Asia;Asia/Hebron
-Mejicanos;;SV;Americas;America/El_Salvador
-Bawshar;;OM;Asia;Asia/Muscat
-Jaigaon;;IN;Asia;Asia/Thimphu
-Grenoble;;FR;Europe;Europe/Paris
-Cambridge;;GB;Europe;Europe/London
-Tiraspol;;MD;Europe;Europe/Chisinau
-Sihanoukville;;KH;Asia;Asia/Phnom_Penh
-Pécs;;HU;Europe;Europe/Budapest
-Ruse;;BG;Europe;Europe/Sofia
-Malabo;;GQ;Africa;Africa/Malabo
-Zemun;;RS;Europe;Europe/Belgrade
-Port Louis;;MU;Africa;Indian/Mauritius
-Mahajanga;;MG;Africa;Indian/Antananarivo
-Limassol;;CY;Europe;Asia/Nicosia
-Salzburg;Salzbourg;AT;Europe;Europe/Vienna
-Cairns;;AU;Oceania;Australia/Brisbane
-Hamilton;;NZ;Oceania;Pacific/Auckland
-Ponce;;PR;Americas;America/Puerto_Rico
-Benguela;;AO;Africa;Africa/Luanda
-Battambang;;KH;Asia;Asia/Phnom_Penh
-Dili;;TL;Oceania;Asia/Makassar
-Dijon;;FR;Europe;Europe/Paris
-Cagliari;;IT;Europe;Europe/Rome
-Uppsala;;SE;Europe;Europe/Stockholm
-Chingola;;ZM;Africa;Africa/Lusaka
-Gyumri;;AM;Asia;Asia/Yerevan
-Nîmes;;FR;Europe;Europe/Paris
-Kragujevac;;RS;Europe;Europe/Belgrade
-Aktau;;KZ;Asia;Asia/Aqtau
-Trondheim;;NO;Europe;Europe/Oslo
-Manama;;BH;Asia;Asia/Bahrain
-Gulu;;UG;Africa;Africa/Kampala
-Aix-en-Provence;;FR;Europe;Europe/Paris
-Saint-Quentin-en-Yvelines;;FR;Europe;Europe/Paris
-Gweru;;ZW;Africa;Africa/Harare
-Boise;;US;Americas;America/Boise
-Odense;;DK;Europe;Europe/Copenhagen
-Savannah;;US;Americas;America/New_York
-Spanish Town;;JM;Americas;America/Jamaica
-Brest;;FR;Europe;Europe/Paris
-Khujand;;TJ;Asia;Asia/Dushanbe
-Sikasso;;ML;Africa;Africa/Bamako
-Lárisa;;GR;Europe;Europe/Athens
-León;;NI;Americas;America/Managua
-Le Mans;;FR;Europe;Europe/Paris
-Saguenay;;CA;Americas;America/Toronto
-Heidelberg;;DE;Europe;Europe/Berlin
-Kenema;;SL;Africa;Africa/Freetown
-Amiens;;FR;Europe;Europe/Paris
-Tuzla;;BA;Europe;Europe/Sarajevo
-Yuen Long Kau Hui;;HK;Asia;Asia/Hong_Kong
-Tours;;FR;Europe;Europe/Paris
-Petapa;;GT;Americas;America/Guatemala
-Limoges;;FR;Europe;Europe/Paris
-Rijeka;;HR;Europe;Europe/Zagreb
-Sollentuna;;SE;Europe;Europe/Stockholm
-Siem Reap;;KH;Asia;Asia/Phnom_Penh
-Şabāḩ as Sālim;;KW;Asia;Asia/Kuwait
-Choloma;;HN;Americas;America/Tegucigalpa
-Brighton;;GB;Europe;Europe/London
-Clermont-Ferrand;;FR;Europe;Europe/Paris
-Negombo;;LK;Asia;Asia/Colombo
-Saint-Denis;;RE;Africa;Indian/Reunion
-Irákleion;;GR;Europe;Europe/Athens
-San Juan Sacatepéquez;;GT;Americas;America/Guatemala
-Podgorica;;ME;Europe;Europe/Podgorica
-Tyre;;LB;Asia;Asia/Beirut
-Moundou;;TD;Africa;Africa/Ndjamena
-Birgañj;;NP;Asia;Asia/Katmandu
-Nzérékoré;;GN;Africa;Africa/Conakry
-Innsbruck;;AT;Europe;Europe/Vienna
-Šiauliai;;LT;Europe;Europe/Vilnius
-Nablus;;PS;Asia;Asia/Hebron
-La Ceiba;;HN;Americas;America/Tegucigalpa
-Masaya;;NI;Americas;America/Managua
-Bimbo;;CF;Africa;Africa/Bangui
-Sherbrooke;;CA;Americas;America/Toronto
-Darwin;;AU;Oceania;Australia/Darwin
-Besançon;;FR;Europe;Europe/Paris
-Yevlakh;;AZ;Asia;Asia/Baku
-Wau;;SS;Africa;Africa/Juba
-Chinandega;;NI;Americas;America/Managua
-Lambaré;;PY;Americas;America/Asuncion
-Willemstad;;CW;Americas;America/Curacao
-Bălţi;;MD;Europe;Europe/Chisinau
-Agadez;;NE;Africa;Africa/Niamey
-Orléans;;FR;Europe;Europe/Paris
-Metz;;FR;Europe;Europe/Paris
-Aalborg;;DK;Europe;Europe/Copenhagen
-Durrës;;AL;Europe;Europe/Tirane
-Batumi;;GE;Asia;Asia/Tbilisi
-Bern;Berne;CH;Europe;Europe/Zurich
-Stavanger;;NO;Europe;Europe/Oslo
-Braga;;PT;Europe;Europe/Lisbon
-Nabatîyé et Tahta;;LB;Asia;Asia/Beirut
-Kairouan;;TN;Africa;Africa/Tunis
-Trois-Rivières;;CA;Americas;America/Toronto
-Lira;;UG;Africa;Africa/Kampala
-Reykjavík;Reykjavik;IS;Europe;Atlantic/Reykjavik
-Maseru;;LS;Africa;Africa/Maseru
-Sokodé;;TG;Africa;Africa/Lome
-Punta Arenas;;CL;Americas;America/Punta_Arenas
-Panevėžys;;LT;Europe;Europe/Vilnius
-Setúbal;;PT;Europe;Europe/Lisbon
-Kindia;;GN;Africa;Africa/Conakry
-Lausanne;;CH;Europe;Europe/Zurich
-Bruges;;BE;Europe;Europe/Brussels
-Bizerte;;TN;Africa;Africa/Tunis
-Mary;;TM;Asia;Asia/Ashgabat
-Dunedin;;NZ;Oceania;Pacific/Auckland
-Kankan;;GN;Africa;Africa/Conakry
-Praia;;CV;Africa;Atlantic/Cape_Verde
-Rouen;;FR;Europe;Europe/Paris
-Kandy;;LK;Asia;Asia/Colombo
-Daugavpils;;LV;Europe;Europe/Riga
-Mulhouse;;FR;Europe;Europe/Paris
-Beau Bassin-Rose Hill;;MU;Africa;Indian/Mauritius
-Perpignan;;FR;Europe;Europe/Paris
-Caen;;FR;Europe;Europe/Paris
-Manzini;;SZ;Africa;Africa/Mbabane
-Tauranga;;NZ;Oceania;Pacific/Auckland
-Bender;;MD;Europe;Europe/Chisinau
-Gabès;;TN;Africa;Africa/Tunis
-Vacoas;;MU;Africa;Indian/Mauritius
-Port-Gentil;;GA;Africa;Africa/Libreville
-Matagalpa;;NI;Americas;America/Managua
-Moncton;;CA;Americas;America/Moncton
-Mopti;;ML;Africa;Africa/Bamako
-Sohar;;OM;Asia;Asia/Muscat
-Mitrovicë;;XK;Europe;Europe/Belgrade
-Coimbra;;PT;Europe;Europe/Lisbon
-Namur;;BE;Europe;Europe/Brussels
-Sydney;;CA;Americas;America/Glace_Bay
-Nancy;;FR;Europe;Europe/Paris
-Mostar;;BA;Europe;Europe/Sarajevo
-Kara;;TG;Africa;Africa/Porto-Novo
-Dolisie;;CG;Africa;Africa/Brazzaville
-Malé;;MV;Asia;Indian/Maldives
-Portmore;;JM;Americas;America/Jamaica
-Sarh;;TD;Africa;Africa/Ndjamena
-Olomouc;;CZ;Europe;Europe/Prague
-Lower Hutt;;NZ;Oceania;Pacific/Auckland
-Vanadzor;;AM;Asia;Asia/Yerevan
-Tartu;;EE;Europe;Europe/Tallinn
-Elbasan;;AL;Europe;Europe/Tirane
-Funchal;;PT;Europe;Atlantic/Madeira
-El Progreso;;HN;Americas;America/Tegucigalpa
-Juan Díaz;;PA;Americas;America/Panama
-Salto;;UY;Americas;America/Montevideo
-Koutiala;;ML;Africa;Africa/Bamako
-Saint-Paul;;RE;Africa;Indian/Reunion
-St. John's;Saint-Jean de Terre-Neuve;CA;Americas;America/St_Johns
-Thimphu;Thimphou;BT;Asia;Asia/Thimphu
-Bridgetown;;BB;Americas;America/Barbados
-Mbarara;;UG;Africa;Africa/Kampala
-Al Muharraq;;BH;Asia;Asia/Bahrain
-Pattaya;;TH;Asia;Asia/Bangkok
-San Carlos de Bariloche;;AR;Americas;America/Argentina/Salta
-Magadan;;RU;Asia;Asia/Magadan
-Maribor;;SI;Europe;Europe/Ljubljana
-Aqaba;;JO;Asia;Asia/Riyadh
-Frederiksberg;;DK;Europe;Europe/Copenhagen
-Prešov;;SK;Europe;Europe/Bratislava
-Stellenbosch;;ZA;Africa;Africa/Johannesburg
-Gjakovë;;XK;Europe;Europe/Belgrade
-Jinja;;UG;Africa;Africa/Kampala
-Nouméa;;NC;Oceania;Pacific/Noumea
-Leuven;;BE;Europe;Europe/Brussels
-Ségou;;ML;Africa;Africa/Bamako
-Winterthur;;CH;Europe;Europe/Zurich
-Mons;;BE;Europe;Europe/Brussels
-Drammen;;NO;Europe;Europe/Oslo
-Luimneach;;IE;Europe;Europe/Dublin
-Fort-de-France;;MQ;Americas;America/Martinique
-Francistown;;BW;Africa;Africa/Gaborone
-Avignon;;FR;Europe;Europe/Paris
-Butare;;RW;Africa;Africa/Kigali
-Vlorë;;AL;Europe;Europe/Tirane
-Phuket;;TH;Asia;Asia/Bangkok
-Alaghsas;;NE;Africa;Africa/Niamey
-Pakse;;LA;Asia;Asia/Vientiane
-Shkodër;;AL;Europe;Europe/Tirane
-Osijek;;HR;Europe;Europe/Zagreb
-Koidu;;SL;Africa;Africa/Freetown
-Balkanabat;;TM;Asia;Asia/Ashgabat
-Makeni;;SL;Africa;Africa/Freetown
-Gitarama;;RW;Africa;Africa/Kigali
-Koudougou;;BF;Africa;Africa/Ouagadougou
-Caguas;;PR;Americas;America/Puerto_Rico
-Musanze;;RW;Africa;Africa/Kigali
-Bitola;;MK;Europe;Europe/Skopje
-Al Farwānīyah;;KW;Asia;Asia/Kuwait
-Nitra;;SK;Europe;Europe/Bratislava
-Žilina;;SK;Europe;Europe/Bratislava
-Poitiers;;FR;Europe;Europe/Paris
-Río Gallegos;;AR;Americas;America/Argentina/Rio_Gallegos
-Liepāja;;LV;Europe;Europe/Riga
-Thakhèk;;LA;Asia;Asia/Vientiane
-Curepipe;;MU;Africa;Indian/Mauritius
-Santa Fe;;US;Americas;America/Denver
-Gisenyi;;RW;Africa;Africa/Kigali
-Montego Bay;;JM;Americas;America/Jamaica
-Pau;;FR;Europe;Europe/Paris
-David;;PA;Americas;America/Panama
-Sokhumi;;GE;Asia;Asia/Tbilisi
-Quatre Bornes;;MU;Africa;Indian/Mauritius
-Zomba;;MW;Africa;Africa/Blantyre
-Atakpamé;;TG;Africa;Africa/Lome
-Erdenet;;MN;Asia;Asia/Ulaanbaatar
-Ar Rifā‘;;BH;Asia;Asia/Bahrain
-Kŭlob;;TJ;Asia;Asia/Dushanbe
-Ceuta;;ES;Europe;Africa/Ceuta
-Brikama;;GM;Africa;Africa/Banjul
-Suva;;FJ;Oceania;Pacific/Fiji
-Pisa;;IT;Europe;Europe/Rome
-Arraiján;;PA;Americas;America/Panama
-La Rochelle;;FR;Europe;Europe/Paris
-Luxembourg;;LU;Europe;Europe/Luxembourg
-Saint-Pierre;;RE;Africa;Indian/Reunion
-Kumanovo;;MK;Europe;Europe/Skopje
-Lae;;PG;Oceania;Pacific/Port_Moresby
-Mbabane;;SZ;Africa;Africa/Mbabane
-Jalal-Abad;;KG;Asia;Asia/Bishkek
-Kpalimé;;TG;Africa;Africa/Lome
-Dakhla;;EH;Africa;Africa/El_Aaiun
-Keren;;ER;Africa;Africa/Asmera
-Darhan;;MN;Asia;Asia/Ulaanbaatar
-Abéché;;TD;Africa;Africa/Ndjamena
-Prilep;;MK;Europe;Europe/Skopje
-Paysandú;;UY;Americas;America/Montevideo
-Zugdidi;;GE;Asia;Asia/Tbilisi
-Tetovo;;MK;Europe;Europe/Skopje
-Nouadhibou;;MR;Africa;Africa/Nouakchott
-Suva Reka;;XK;Europe;Europe/Belgrade
-Larnaca;;CY;Europe;Asia/Nicosia
-Dunkerque;;FR;Europe;Europe/Paris
-Zadar;;HR;Europe;Europe/Zagreb
-Muyinga;;BI;Africa;Africa/Bujumbura
-Gaillimh;;IE;Europe;Europe/Dublin
-Essaouira;;MA;Africa;Africa/Casablanca
-Mindelo;;CV;Africa;Atlantic/Cape_Verde
-Sankt Gallen;;CH;Europe;Europe/Zurich
-Karakol;;KG;Asia;Asia/Bishkek
-Cannes;;FR;Europe;Europe/Paris
-Le Tampon;;RE;Africa;Indian/Reunion
-Las Piedras;;UY;Americas;America/Montevideo
-Al Faḩāḩīl;;KW;Asia;Asia/Kuwait
-Stróvolos;;CY;Europe;Asia/Nicosia
-Chaguanas;;TT;Americas;America/Port_of_Spain
-Mbaïki;;CF;Africa;Africa/Bangui
-Narva;;EE;Europe;Europe/Tallinn
-Savannakhet;;LA;Asia;Asia/Vientiane
-Panaji;;IN;Asia;Asia/Calcutta
-Dār Kulayb;;BH;Asia;Asia/Bahrain
-Qŭrghonteppa;;TJ;Asia;Asia/Dushanbe
-Rivera;;UY;Americas;America/Montevideo
-Bandar Seri Begawan;;BN;Asia;Asia/Brunei
-Tallaght;;IE;Europe;Europe/Dublin
-Molepolole;;BW;Africa;Africa/Gaborone
-Limón;;CR;Americas;America/Costa_Rica
-Les Abymes;;GP;Americas;America/Guadeloupe
-Tokmok;;KG;Asia;Asia/Bishkek
-Lugano;;CH;Europe;Europe/Zurich
-Berbérati;;CF;Africa;Africa/Bangui
-Jelgava;;LV;Europe;Europe/Riga
-Cayenne;;GF;Americas;America/Cayenne
-Belize City;;BZ;Americas;America/Belize
-Ouahigouya;;BF;Africa;Africa/Ouagadougou
-Banfora;;BF;Africa;Africa/Ouagadougou
-Kuwait City;Koweït;KW;Asia;Asia/Kuwait
-Néma;;MR;Africa;Africa/Nouakchott
-Kayes;;CG;Africa;Africa/Brazzaville
-Nikšić;;ME;Europe;Europe/Podgorica
-Rundu;;NA;Africa;Africa/Luanda
-Ushuaia;;AR;Americas;America/Punta_Arenas
-Lucerne;;CH;Europe;Europe/Zurich
-Mafeteng;;LS;Africa;Africa/Maseru
-Kaga Bandoro;;CF;Africa;Africa/Bangui
-Mon Repos;;TT;Americas;America/Port_of_Spain
-Honiara;;SB;Oceania;Pacific/Guadalcanal
-San Francisco;;CR;Americas;America/Costa_Rica
-Rîbniţa;;MD;Europe;Europe/Chisinau
-San Fernando;;TT;Americas;America/Port_of_Spain
-Kaédi;;MR;Africa;Africa/Dakar
-Ali Sabieh;;DJ;Africa;Africa/Addis_Ababa
-Mamoudzou;;YT;Africa;Indian/Mayotte
-Ajaccio;;FR;Europe;Europe/Paris
-Jūrmala;;LV;Europe;Europe/Riga
-Selebi-Phikwe;;BW;Africa;Africa/Gaborone
-São Tomé;;ST;Africa;Africa/Sao_Tome
-Istaravshan;;TJ;Asia;Asia/Dushanbe
-Madīnat Ḩamad;;BH;Asia;Asia/Bahrain
-Río Grande;;AR;Americas;America/Argentina/Ushuaia
-Lautoka;;FJ;Oceania;Pacific/Fiji
-Tromsø;;NO;Europe;Europe/Oslo
-Walvis Bay;;NA;Africa;Africa/Windhoek
-Venice;Venise;IT;Europe;Europe/Rome
-Saint Croix;;VI;Americas;America/St_Thomas
-Maun;;BW;Africa;Africa/Gaborone
-Annecy;;FR;Europe;Europe/Paris
-Port of Spain;Port-d’Espagne;TT;Americas;America/Port_of_Spain
-Pajok;;SS;Africa;Africa/Juba
-Rosso;;MR;Africa;Africa/Dakar
-Ibiza;;ES;Europe;Europe/Madrid
-Saint-André;;RE;Africa;Indian/Reunion
-Biel/Bienne;;CH;Europe;Europe/Zurich
-Saipan;;MP;Oceania;Pacific/Saipan
-Leribe;;LS;Africa;Africa/Maseru
-Alajuela;;CR;Americas;America/Costa_Rica
-Luang Prabang;;LA;Asia;Asia/Vientiane
-Mandeville;;JM;Americas;America/Jamaica
-Inverness;;GB;Europe;Europe/London
-Vagharshapat;;AM;Asia;Asia/Yerevan
-Lucaya;;BS;Americas;America/Nassau
-Kohtla-Järve;;EE;Europe;Europe/Tallinn
-Gbarnga;;LR;Africa;Africa/Monrovia
-Coyhaique;;CL;Americas;America/Coyhaique
-Eilat;;IL;Asia;Asia/Jerusalem
-Liberia;;CR;Americas;America/Costa_Rica
-Tung Chung;;HK;Asia;Asia/Hong_Kong
-Dededo Village;;GU;Oceania;Pacific/Guam
-Linden;;GY;Americas;America/Guyana
-Bayonne;;FR;Europe;Europe/Paris
-Pärnu;;EE;Europe;Europe/Tallinn
-Bakau;;GM;Africa;Africa/Banjul
-Franceville;;GA;Africa;Africa/Libreville
-Moroni;;KM;Africa;Indian/Comoro
-Siena;;IT;Europe;Europe/Rome
-Kasungu;;MW;Africa;Africa/Blantyre
-Kelo;;TD;Africa;Africa/Ndjamena
-Famagusta;Famagouste;CY;Europe;Asia/Famagusta
-Nadi;;FJ;Oceania;Pacific/Fiji
-Faro;;PT;Europe;Europe/Lisbon
-Bastia;;FR;Europe;Europe/Paris
-Gitega;;BI;Africa;Africa/Bujumbura
-Hrazdan;;AM;Asia;Asia/Yerevan
-Apia;;WS;Oceania;Pacific/Apia
-Tarawa;;KI;Oceania;Pacific/Tarawa
-Arawa;;PG;Oceania;Pacific/Bougainville
-Bodrum;;TR;Asia;Europe/Istanbul
-Le Lamentin;;MQ;Americas;America/Martinique
-Ruyigi;;BI;Africa;Africa/Bujumbura
-Celje;;SI;Europe;Europe/Ljubljana
-Kranj;;SI;Europe;Europe/Ljubljana
-Port-Vila;;VU;Oceania;Pacific/Efate
-Rio Claro;;TT;Americas;America/Port_of_Spain
-New Amsterdam;;GY;Americas;America/Guyana
-Rovaniemi;;FI;Europe;Europe/Helsinki
-Banjul;;GM;Africa;Africa/Banjul
-Kakata;;LR;Africa;Africa/Monrovia
-Mount Hagen;;PG;Oceania;Pacific/Port_Moresby
-Oshakati;;NA;Africa;Africa/Windhoek
-Bensonville;;LR;Africa;Africa/Monrovia
-Monaco;;MC;Europe;Europe/Monaco
-Fribourg;;CH;Europe;Europe/Zurich
-Juneau;;US;Americas;America/Juneau
-Harper;;LR;Africa;Africa/Monrovia
-Maputsoe;;LS;Africa;Africa/Johannesburg
-Kópavogur;;IS;Europe;Atlantic/Reykjavik
-Neuchâtel;;CH;Europe;Europe/Zurich
-Kuala Belait;;BN;Asia;Asia/Brunei
-Oyem;;GA;Africa;Africa/Libreville
-Baie-Mahault;;GP;Americas;America/Guadeloupe
-Khovd;;MN;Asia;Asia/Hovd
-Moanda;;GA;Africa;Africa/Libreville
-Seria;;BN;Asia;Asia/Brunei
-Oranjestad;;AW;Americas;America/Aruba
-Faaa;;PF;Oceania;Pacific/Tahiti
-Leticia;;CO;Americas;America/Eirunepe
-George Town;;KY;Americas;America/Cayman
-Dubrovnik;;HR;Europe;Europe/Zagreb
-Esch-sur-Alzette;;LU;Europe;Europe/Luxembourg
-Saint Helier;;JE;Europe;Europe/Jersey
-Gibraltar;;GI;Europe;Europe/Gibraltar
-Papeete;;PF;Oceania;Pacific/Tahiti
-Matoury;;GF;Americas;America/Cayenne
-Douglas;;IM;Europe;Europe/Isle_of_Man
-Majuro;;MH;Oceania;Pacific/Majuro
-Alice Springs;;AU;Oceania;Australia/Darwin
-Mont-Dore;;NC;Oceania;Pacific/Noumea
-Kingstown;;VC;Americas;America/St_Vincent
-St. John's;Saint John's;AG;Americas;America/Antigua
-Moutsamoudou;;KM;Africa;Indian/Comoro
-Whitehorse;;CA;Americas;America/Whitehorse
-Montreux;;CH;Europe;Europe/Zurich
-Victoria;;SC;Africa;Indian/Mahe
-Manuel Ojinaga;;MX;Americas;America/Ojinaga
-Bafatá;;GW;Africa;Africa/Bissau
-Nuku'alofa;;TO;Oceania;Pacific/Tongatapu
-Maliana;;TL;Oceania;Asia/Makassar
-Birkirkara;;MT;Europe;Europe/Malta
-Tanki Leendert;;AW;Americas;America/Aruba
-Punākha;;BT;Asia;Asia/Thimphu
-Mandan;;US;Americas;America/North_Dakota/New_Salem
-Yigo Village;;GU;Oceania;Pacific/Guam
-Andorra la Vella;;AD;Europe;Europe/Andorra
-Mezcales;;MX;Americas;America/Bahia_Banderas
-Ponta Delgada;;PT;Europe;Atlantic/Azores
-Castries;;LC;Americas;America/St_Vincent
-Charlotte Amalie;;VI;Americas;America/St_Thomas
-North Battleford;;CA;Americas;America/Swift_Current
-Qormi;;MT;Europe;Europe/Malta
-Lelydorp;;SR;Americas;America/Paramaribo
-Koungou;;YT;Africa;Indian/Mayotte
-Broken Hill;;AU;Oceania;Australia/Broken_Hill
-Vincennes;Vincennes [Indiana];US;Americas;America/Indiana/Vincennes
-Akureyri;;IS;Europe;Atlantic/Reykjavik
-Fort St. John;;CA;Americas;America/Dawson_Creek
-Lospalos;;TL;Oceania;Asia/Dili
-Kiruna;;SE;Europe;Europe/Stockholm
-San Ignacio;;BZ;Americas;America/Guatemala
-Roseau;;DM;Americas;America/Dominica
-Saint Peter Port;;GG;Europe;Europe/Guernsey
-les Escaldes;;AD;Europe;Europe/Andorra
-Ebaye;;MH;Oceania;Pacific/Majuro
-San Jose Village;;MP;Oceania;Pacific/Guam
-Nuuk;;GL;Americas;America/Godthab
-Koror;;PW;Oceania;Pacific/Palau
-Weno;;FM;Oceania;Pacific/Truk
-Luganville;;VU;Oceania;Pacific/Efate
-Belmopan;;BZ;Americas;America/Belize
-Avarua;;CK;Oceania;Pacific/Rarotonga
-Tórshavn;;FO;Europe;Atlantic/Faeroe
-Bisee;;LC;Americas;America/St_Vincent
-Basseterre;;KN;Americas;America/St_Kitts
-Koror Town;;PW;Oceania;Pacific/Palau
-Betio Village;;KI;Oceania;Pacific/Tarawa
-Sharm el-Sheikh;;EG;Africa;Africa/Cairo
-Pago Pago;;AS;Oceania;Pacific/Apia
-Basse-Terre;;GP;Americas;America/Guadeloupe
-West Bay;;KY;Americas;America/Cayman
-Fuvahmulah;;MV;Asia;Indian/Maldives
-Tāfuna;;AS;Oceania;Pacific/Apia
-Mariehamn;;AX;Europe;Europe/Mariehamn
-Malango;;SB;Oceania;Pacific/Guadalcanal
-Queenstown;;NZ;Oceania;Pacific/Auckland
-Anadyr;;RU;Asia;Asia/Anadyr
-Labrador City;;CA;Americas;America/Goose_Bay
-Tofol;;FM;Oceania;Pacific/Kosrae
-Serravalle;;SM;Europe;Europe/San_Marino
-Ust-Nera;;RU;Asia;Asia/Ust-Nera
-Puerto Ayora;;EC;Americas;Pacific/Galapagos
-Sitka;;US;Americas;America/Sitka
-Cul de Sac;;SX;Americas;America/Lower_Princes
-Road Town;;VG;Americas;America/Tortola
-Menominee;;US;Americas;America/Menominee
-Lower Prince’s Quarter;;SX;Americas;America/Lower_Princes
-Lapaha;;TO;Oceania;Pacific/Tongatapu
-Banff;;CA;Americas;America/Edmonton
-Saint George's;;GD;Americas;America/St_Vincent
-Ramsey;;IM;Europe;Europe/Isle_of_Man
-Tell City;Tell City [Indiana];US;Americas;America/Indiana/Tell_City
-Khandyga;;RU;Asia;Asia/Khandyga
-Valletta;;MT;Europe;Europe/Malta
-Asau;;WS;Oceania;Pacific/Apia
-Bethel;;US;Americas;America/Nome
-Borgo Maggiore;;SM;Europe;Europe/San_Marino
-Saint-Pierre;;PM;Americas;America/St_Johns
-Iqaluit;;CA;Americas;America/Iqaluit
-Monticello;Monticello [Kentucky];US;Americas;America/Kentucky/Monticello
-Kolonia;;FM;Oceania;Pacific/Ponape
-Gustavia;;BL;Americas;America/St_Barthelemy
-Schaan;;LI;Europe;Europe/Vaduz
-Marigot;;MF;Americas;America/Marigot
-Sisimiut;;GL;Americas;America/Godthab
-Vaduz;;LI;Europe;Europe/Vaduz
-Sint Michiel Liber;;CW;Americas;America/Curacao
-Creston;;CA;Americas;America/Creston
-Klaksvík;;FO;Europe;Atlantic/Faeroe
-Fort Nelson;;CA;Americas;America/Fort_Nelson
-San Marino;Saint-Marin;SM;Europe;Europe/San_Marino
-Funafuti;;TV;Oceania;Pacific/Funafuti
-Anse Boileau;;SC;Africa;Indian/Mahe
-Saint-Augustin;;CA;Americas;America/Blanc-Sablon
-Mykonos;;GR;Europe;Europe/Athens
-Cockburn Town;;TC;Americas;America/Santo_Domingo
-Jomala;;AX;Europe;Europe/Mariehamn
-Speightstown;;BB;Americas;America/Barbados
-Portsmouth;;DM;Americas;America/Dominica
-Zyryanka;;RU;Asia;Asia/Srednekolymsk
-Knox;Knox [Indiana];US;Americas;America/Indiana/Knox
-Micoud;;LC;Americas;America/St_Lucia
-Beulah;Beulah (Dakota du Nord);US;Americas;America/North_Dakota/Beulah
-Gouyave;;GD;Americas;America/St_Vincent
-Hanga Roa;;CL;Americas;Pacific/Easter
-Kralendijk;;BQ;Americas;America/Caracas
-Inuvik;;CA;Americas;America/Inuvik
-Fernando de Noronha (Distrito Estadual);;BR;Americas;America/Noronha
-Dorp Antriol;;BQ;Americas;America/Caracas
-Fig Tree;;KN;Americas;America/St_Kitts
-Upper Hell's Gate;;BQ;Americas;America/Kralendijk
-All Saints;;AG;Americas;America/Antigua
-Oakland City;;US;Americas;America/Indiana/Petersburg
-Winamac;Winamac [Indiana];US;Americas;America/Indiana/Winamac
-Arijejen;;NR;Oceania;Pacific/Nauru
-Rankin Inlet;;CA;Americas;America/Rankin_Inlet
-Stanley;;FK;Americas;Atlantic/Stanley
-Longyearbyen;;SJ;Europe;Arctic/Longyearbyen
-The Valley;;AI;Americas;America/Anguilla
-Saint George;;BM;Americas;Atlantic/Bermuda
-Tabwakea Village;;KI;Oceania;Pacific/Kiritimati
-Denigomodu;;NR;Oceania;Pacific/Nauru
-Atuona;;PF;Oceania;Pacific/Marquesas
-Georgetown;;VC;Americas;America/St_Vincent
-Büsingen;;DE;Europe;Europe/Busingen
-Philipsburg;;SX;Americas;America/Lower_Princes
-Dawson City;;CA;Americas;America/Dawson
-Kugluktuk;;CA;Americas;America/Cambridge_Bay
-McMurdo Station;;AQ;Oceania;Antarctica/McMurdo
-Mata-Utu;;WF;Oceania;Pacific/Wallis
-Santo António;;ST;Africa;Africa/Sao_Tome
-Miquelon;;PM;Americas;America/St_Johns
-Rikitea;;PF;Oceania;Pacific/Gambier
-Yaren;;NR;Oceania;Pacific/Nauru
-Hagåtña;;GU;Oceania;Pacific/Guam
-Brades;;MS;Americas;America/Montserrat
-Blowing Point Village;;AI;Americas;America/Anguilla
-Hamilton;;BM;Americas;Atlantic/Bermuda
-Kingston;;NF;Oceania;Pacific/Norfolk
-Ta`ū;;AS;Oceania;Pacific/Pago_Pago
-Vatican City;Vatican;VA;Europe;Europe/Rome
-Jamestown;;SH;Africa;Atlantic/St_Helena
-English;;US;Americas;America/Indiana/Marengo
-Alofi;;NU;Oceania;Pacific/Niue
-Savave Village;;TV;Oceania;Pacific/Funafuti
-Georgetown;;SH;Africa;Atlantic/St_Helena
-Atafu Village;;TK;Oceania;Pacific/Fakaofo
-Leava;;WF;Oceania;Pacific/Wallis
-Nukunonu;;TK;Oceania;Pacific/Fakaofo
-Waitangi;;NZ;Oceania;Pacific/Chatham
-Abraham’s Bay;;BS;Americas;America/Grand_Turk
-West Island;;CC;Asia;Indian/Cocos
-Adamstown;;PN;Oceania;Pacific/Pitcairn
-Port-aux-Français;;TF;Oceania;Indian/Kerguelen
-Rongelap;;MH;Oceania;Pacific/Kwajalein
-Olonkinbyen;;SJ;Europe;Europe/Oslo
-Grytviken;;GS;Oceania;Atlantic/South_Georgia
-Palikir;;FM;Oceania;Pacific/Ponape
-Torteval;;GG;Europe;Europe/Guernsey
-Le Hocq;;JE;Europe;Europe/Jersey
-Saint Peters;;MS;Americas;America/Montserrat
-Plymouth;;MS;Americas;America/Montserrat
-Ngerulmud;;PW;Oceania;Pacific/Palau
+# The names in other languages are completed by tools/city_names.py, from Unicode CLDR, Wikidata and GeoNames.
+# A name is empty when it is the same as in English.
+en;country;region;zone;fr;de;es;pt-PT;pt-BR;it;pl;ru;zh;ja;ar;hi
+Shanghai;CN;Asia;Asia/Shanghai;;;Shanghái;Xangai;Xangai;;Szanghaj;Шанхай;上海;上海;شنغهاي;शंघाई
+Istanbul;TR;Asia;Europe/Istanbul;;;Estambul;Istambul;Istambul;;Stambuł;Стамбул;伊斯坦布尔;イスタンブール;إسطنبول;इस्तांबुल
+Buenos Aires;AR;Americas;America/Buenos_Aires;;;;;;;;Буэнос-Айрес;布宜诺斯艾利斯;ブエノスアイレス;بوينوس أيرس;ब्यूनस आयरस
+Mumbai;IN;Asia;Asia/Calcutta;;;Bombay;Bombaim;;;Mumbaj;Мумбаи;孟买;ムンバイ;مومباي;मुम्बई
+Mexico City;MX;Americas;America/Mexico_City;Mexico;Mexiko-Stadt;Ciudad de México;Cidade do México;Cidade do México;Città del Messico;Meksyk;Мехико;墨西哥城;メキシコシティー;مكسيكو سيتي;मेक्सिको सिटी
+Beijing;CN;Asia;Asia/Shanghai;Pékin;Peking;Pekín;Pequim;Pequim;Pechino;Pekin;Пекин;北京;北京;بكين;बीजिंग
+Karachi;PK;Asia;Asia/Karachi;;Karatschi;;Carachi;;;Karaczi;Карачи;卡拉奇;カラチ;كراتشي;कराची
+Tianjin;CN;Asia;Asia/Shanghai;;;;;;;Tiencin;Тяньцзинь;天津;天津;تيانجين;तिएनजिन
+Guangzhou;CN;Asia;Asia/Shanghai;Canton;;Cantón;Cantão;Cantão;Canton;Kanton;Гуанчжоу;广州;広州;غوانزو;ग्वांगचोउ
+Delhi;IN;Asia;Asia/Calcutta;;;;Deli;Délhi;;;Дели;德里;デリー;دلهي;दिल्ली
+Moscow;RU;Asia;Europe/Moscow;Moscou;Moskau;Moscú;Moscovo;Moscou;Mosca;Moskwa;Москва;莫斯科;モスクワ;موسكو;मॉस्को
+Shenzhen;CN;Asia;Asia/Shanghai;;;;;;;;Шэньчжэнь;深圳;深圳;شينزين;शेनचेन
+Dhaka;BD;Asia;Asia/Dhaka;Dacca;;Daca;Daca;Dacca;Dacca;;Дакка;达卡;ダッカ;دكا;ढाका
+Seoul;KR;Asia;Asia/Seoul;Séoul;;Seúl;Seul;Seul;Seul;Seul;Сеул;首尔;ソウル;سول;सिओल
+São Paulo;BR;Americas;America/Sao_Paulo;;;;;;San Paolo;;Сан-Паулу;圣保罗;サンパウロ;ساو باولو;साओ पाउलो
+Wuhan;CN;Asia;Asia/Shanghai;;;;;;;;Ухань;武汉;武漢;ووهان;वूहान
+Lagos;NG;Africa;Africa/Lagos;;;;;;;;Лагос;拉各斯;ラゴス;لاغوس;लागोस
+Jakarta;ID;Asia;Asia/Jakarta;;;Yakarta;Jacarta;Jacarta;Giacarta;Dżakarta;Джакарта;雅加达;ジャカルタ;جاكرتا;जकार्ता
+Tokyo;JP;Asia;Asia/Tokyo;;Tokio;Tokio;Tóquio;Tóquio;;Tokio;Токио;东京;東京;طوكيو;टोक्यो
+New York;US;Americas;America/New_York;;;Nueva York;Nova Iorque;Nova York;;Nowy Jork;Нью-Йорк;纽约;ニューヨーク;نيويورك;न्यूयॉर्क
+Dongguan;CN;Asia;Asia/Shanghai;;;;;;;;Дунгуань;东莞;東莞;دونغ غوان;डोंग्गूआन
+Taipei;TW;Asia;Asia/Taipei;;Taipeh;Taipéi;Taipé;;;Tajpej;Тайбэй;台北;台北;تايبيه;ताईपेई
+Kinshasa;CD;Africa;Africa/Kinshasa;;;;;;;Kinszasa;Киншаса;金沙萨;キンシャサ;كينشاسا;किंशासा
+Lima;PE;Americas;America/Lima;;;;;;;;Лима;利马;リマ;ليما;लीमा
+Cairo;EG;Africa;Africa/Cairo;Le Caire;Kairo;El Cairo;;;Il Cairo;Kair;Каир;开罗;カイロ;القاهرة;कायरो
+Bogotá;CO;Americas;America/Bogota;Bogota;;;;;;;Богота;波哥大;ボゴタ;بوغوتا;बोगोटा
+London;GB;Europe;Europe/London;Londres;;Londres;Londres;Londres;Londra;Londyn;Лондон;伦敦;ロンドン;لندن;लंदन
+Chongqing;CN;Asia;Asia/Shanghai;;;;;;;;Чунцин;重庆;重慶;تشونغتشينغ;चोंगचिंग
+Chengdu;CN;Asia;Asia/Shanghai;;;;;;;;Чэнду;成都;成都;تشنغدو;चेंगदू
+Baghdad;IQ;Asia;Asia/Baghdad;Bagdad;Bagdad;Bagdad;Bagdade;Bagdá;;Bagdad;Багдад;巴格达;バグダッド;بغداد;बगदाद
+Nanjing;CN;Asia;Asia/Shanghai;;;Nankín;Nanquim;Nanquim;Nanchino;Nankin;Нанкин;南京;南京;نانجينغ;नानजिंग
+Tehran;IR;Asia;Asia/Tehran;Téhéran;Teheran;Teherán;Teerão;Teerã;Teheran;Teheran;Тегеран;德黑兰;テヘラン;طهران;तेहरान
+Nanchong;CN;Asia;Asia/Shanghai;;;;;;;;Наньчун;南充;南充;نانتشونغ;नान्चॉन्ग
+Hong Kong;HK;Asia;Asia/Hong_Kong;;Hongkong;;;;;Hongkong;Гонконг;香港;香港;هونغ كونغ;हाँग काँग
+Xi'an;CN;Asia;Asia/Shanghai;;Xi’an;;;;;Xi’an;Сиань;西安;西安;شيان;शिआन
+Lahore;PK;Asia;Asia/Karachi;;;;Laore;;;Lahaur;Лахор;拉合尔;ラホール;لاهور;लाहौर
+Shenyang;CN;Asia;Asia/Shanghai;;;;Cheniangue;;;;Шэньян;沈阳;瀋陽;شنيانغ;शेनयांग
+Hangzhou;CN;Asia;Asia/Shanghai;;;;;;;;Ханчжоу;杭州;杭州;هانغتشو;हांगचोउ
+Rio de Janeiro;BR;Americas;America/Sao_Paulo;;;Río de Janeiro;;;;;Рио-де-Жанейро;里约热内卢;リオデジャネイロ;ريو دي جانيرو;रियो डि जेनेरो
+Harbin;CN;Asia;Asia/Shanghai;;;;;;;;Харбин;哈尔滨;ハルビン;هاربن;हारबिन
+Tai'an;CN;Asia;Asia/Shanghai;;;;;;;;Тайань;泰安;泰安;تايآن;ताईआन
+Suzhou;CN;Asia;Asia/Shanghai;;;;;;;;Сучжоу;苏州;蘇州;سوجو;सुचोउ
+Shantou;CN;Asia;Asia/Shanghai;;;;;;;;Шаньтоу;汕头;汕頭;شانتو;शांतोऊ
+Bangkok;TH;Asia;Asia/Bangkok;;;;Banguecoque;;;;Бангкок;曼谷;バンコク;بانكوك;बैंकॉक
+Bengaluru;IN;Asia;Asia/Calcutta;;;Bangalore;Bangalore;Bangalore;Bangalore;;Бангалор;班加罗尔;ベンガルール;بنغالور;बेंगलुरु
+Saint Petersburg;RU;Asia;Europe/Moscow;Saint-Pétersbourg;Sankt Petersburg;San Petersburgo;São Petersburgo;São Petersburgo;San Pietroburgo;Petersburg;Санкт-Петербург;圣彼得堡;サンクトペテルブルク;سانت بطرسبرغ;सेंट पीटर्सबर्ग
+Santiago;CL;Americas;America/Santiago;;;Santiago de Chile;;;;;Сантьяго;圣地亚哥;サンチアゴ;سانتياغو;सैंटियागो
+Kolkata;IN;Asia;Asia/Calcutta;Calcutta;Kalkutta;Calcuta;Calcutá;Calcutá;Calcutta;Kalkuta;Калькутта;加尔各答;コルカタ;كالكتا;कोलकाता
+Sydney;AU;Oceania;Australia/Sydney;;;Sídney;;;;;Сидней;悉尼;シドニー;سيدني;सिडनी
+Yangon;MM;Asia;Asia/Rangoon;Rangoun;Rangun;Yangón;;Rangum;Rangoon;Rangun;Янгон;仰光;ヤンゴン;رانغون;रंगून
+Jinan;CN;Asia;Asia/Shanghai;;;;;;;;Цзинань;济南;済南;جينان;जीनान
+Chennai;IN;Asia;Asia/Calcutta;;;;;;;;Ченнаи;金奈;チェンナイ;تشيناي;चेन्नई
+Zhengzhou;CN;Asia;Asia/Shanghai;;;;;;;;Чжэнчжоу;郑州;鄭州;تشنغتشو;चेंगचोउ
+Melbourne;AU;Oceania;Australia/Melbourne;;;;;;;;Мельбурн;墨尔本;メルボルン;ميلبورن;मेलबोर्न
+Riyadh;SA;Asia;Asia/Riyadh;Riyad;Riad;Riad;Riade;Riade;Riyad;Rijad;Эр-Рияд;利雅得;リヤド;الرياض;रियाद
+Changchun;CN;Asia;Asia/Shanghai;;;;;;;;Чанчунь;长春;長春;تشانغتشون;चांगचून
+Dalian;CN;Asia;Asia/Shanghai;;;;;;;;Далянь;大连;大連;داليان;डालियान
+Los Angeles;US;Americas;America/Los_Angeles;;;Los Ángeles;;;;;Лос-Анджелес;洛杉矶;ロサンゼルス;لوس انجلوس;लॉस एंजिल्स
+Chattogram;BD;Asia;Asia/Dhaka;;Chittagong;Chitagón;Chatigão;Chittagong;Chittagong;Chittagong;Читтагонг;吉大港;チッタゴン;جاتجام;चट्टग्राम
+Kunming;CN;Asia;Asia/Shanghai;;;;;;;;Куньмин;昆明;昆明;كونمينغ;कुनमिंग
+Alexandria;EG;Africa;Africa/Cairo;Alexandrie;;Alejandría;;;Alessandria d'Egitto;Aleksandria;Александрия;亚历山大;アレクサンドリア;الإسكندرية;सिकन्दरिया
+Ahmedabad;IN;Asia;Asia/Calcutta;;;;;;;Ahmadabad;Ахмадабад;艾哈迈达巴德;アフマダーバード;أحمد آباد;अहमदाबाद
+Qingdao;CN;Asia;Asia/Shanghai;;;;;;;;Циндао;青岛;青島;تشينغداو;चिंगदाओ
+Busan;KR;Asia;Asia/Seoul;;;;;;;;Пусан;釜山;釜山;بوسان;बुसान
+Abidjan;CI;Africa;Africa/Abidjan;;;Abiyán;;;;Abidżan;Абиджан;阿比让;アビジャン;أبيدجان;अबिदजान
+Kano;NG;Africa;Africa/Lagos;;;;;;;;Кано;卡诺;カノ;كانو;कानो
+Foshan;CN;Asia;Asia/Shanghai;;;;;;;;Фошань;佛山;仏山;فوشان;फोशान
+Hyderabad;IN;Asia;Asia/Calcutta;;;;;;;Hajdarabad;Хайдарабад;海得拉巴;ハイデラバード;حيدر آباد;हैदराबाद
+Puyang;CN;Asia;Asia/Shanghai;;;;;;;;Пуян;濮阳;濮陽;;
+Yokohama;JP;Asia;Asia/Tokyo;;;;;;;Jokohama;Иокогама;横滨;横浜;يوكوهاما;योकोहामा
+Ibadan;NG;Africa;Africa/Lagos;;;Ibadán;Ibadã;;;;Ибадан;伊巴丹;イバダン;إبادان;इबादन
+Singapore;SG;Asia;Asia/Singapore;Singapour;Singapur;Singapur;Singapura;Singapura;;Singapur;Сингапур;新加坡;シンガポール;سنغافورة;सिंगापुर
+Wuxi;CN;Asia;Asia/Shanghai;;;;;;;;Уси;无锡;無錫;ووشي;वुशी
+Xiamen;CN;Asia;Asia/Shanghai;;;;;;;;Сямынь;厦门;廈門;شيامن;शियामेन
+Ankara;TR;Asia;Europe/Istanbul;;;;Ancara;Ancara;;;Анкара;安卡拉;アンカラ;أنقرة;अंकारा
+Tianshui;CN;Asia;Asia/Shanghai;;;;;;;;Тяньшуй;天水;天水;;
+Ningbo;CN;Asia;Asia/Shanghai;;;;;;;;Нинбо;宁波;寧波;نينغبو;निंग्बो
+Ho Chi Minh City;VN;Asia;Asia/Saigon;Hô-Chi-Minh-Ville;Ho-Chi-Minh-Stadt;Ciudad Ho Chi Minh;Cidade de Ho Chi Minh;Cidade de Ho Chi Minh;Ho Chi Minh;Ho Chi Minh;Хошимин;胡志明;ホーチミン;هو تشي منة;हो ची मिन्ह सिटी
+Shiyan;CN;Asia;Asia/Shanghai;;;;;;;;Шиянь;十堰;十堰;شيان;शियान
+Cape Town;ZA;Africa;Africa/Johannesburg;Le Cap;Kapstadt;Ciudad del Cabo;Cidade do Cabo;Cidade do Cabo;Città del Capo;Kapsztad;Кейптаун;开普敦;ケープタウン;كيب تاون;केप टाउन
+Taiyuan;CN;Asia;Asia/Shanghai;;;;;;;;Тайюань;太原;太原;تاي يوان;ताइयुआन
+Berlin;DE;Europe;Europe/Berlin;;;Berlín;Berlim;Berlim;Berlino;;Берлин;柏林;ベルリン;برلين;बर्लिन
+Tangshan;CN;Asia;Asia/Shanghai;;;;;;;;Таншань;唐山;唐山;تانغشان;तांगशान
+Hefei;CN;Asia;Asia/Shanghai;;;;;;;;Хэфэй;合肥;合肥;خفي;हेफ़ेई
+Madrid;ES;Europe;Europe/Madrid;;;;;Madri;;Madryt;Мадрид;马德里;マドリード;مدريد;मैड्रिड
+Pyongyang;KP;Asia;Asia/Pyongyang;;Pjöngjang;;;;;Pjongjang;Пхеньян;平壤;平壌;بيونغ يانغ;प्योंगयांग
+Casablanca;MA;Africa;Africa/Casablanca;;;;;;;;Касабланка;卡萨布兰卡;カサブランカ;الدار البيضاء;कासाब्लांका
+Zibo;CN;Asia;Asia/Shanghai;;;;;;;;Цзыбо;淄博;淄博;زيبو;जीबो
+Zhongshan;CN;Asia;Asia/Shanghai;;;;;;;;Чжуншань;中山;中山;زونغشان;झोंगशान
+Durban;ZA;Africa;Africa/Johannesburg;;;;;;;;Дурбан;德班;ダーバン;ديربان;डर्बन
+Changsha;CN;Asia;Asia/Shanghai;;;;;;;;Чанша;长沙;長沙;تشانغشا;चांगशा
+Kabul;AF;Asia;Asia/Kabul;Kaboul;;;Cabul;Cabul;;;Кабул;喀布尔;カブール;كابول;काबुल
+Ürümqi;CN;Asia;Asia/Urumqi;;;;;;;Urumczi;Урумчи;乌鲁木齐;ウルムチ;أرومكي;उरूम्की
+Caracas;VE;Americas;America/Caracas;;;;;;;;Каракас;加拉加斯;カラカス;كاراكاس;काराकस
+Dubai;AE;Asia;Asia/Dubai;Dubaï;;Dubái;;;;Dubaj;Дубай;迪拜;ドバイ;دبي;दुबई
+Pune;IN;Asia;Asia/Calcutta;;;;;;;;Пуна;浦那;プネー;بونه;पुणे
+Surat;IN;Asia;Asia/Calcutta;;;;Surate;;;;Сурат;苏拉特;スーラト;سورت;सूरत
+Jeddah;SA;Asia;Asia/Riyadh;Djeddah;Dschidda;Yeda;Jidá;Jidá;Gedda;Dżudda;Джидда;吉达;ジッダ;جدة;जेद्दाह
+Shijiazhuang;CN;Asia;Asia/Shanghai;;;;;;;;Шицзячжуан;石家庄;石家荘;شيجياتشوانغ;शिजियाझुआंग
+Kanpur;IN;Asia;Asia/Calcutta;;;;;;;;Канпур;坎普尔;カーンプル;كانبور;कानपुर
+Kyiv;UA;Europe;Europe/Kiev;Kiev;Kiew;Kiev;Kiev;Kiev;Kiev;Kijów;Киев;基辅;キーウ;كييف;कीव
+Luanda;AO;Africa;Africa/Luanda;;;;;;;;Луанда;罗安达;ルアンダ;لواندا;लुआंडा
+Quezon City;PH;Asia;Asia/Manila;;Quezon-Stadt;Ciudad Quezon;Cidade Quezon;;;;Кесон-Сити;奎松;ケソン;كيزون;केसोन नगर
+Addis Ababa;ET;Africa;Africa/Addis_Ababa;Addis-Abeba;Addis Abeba;Adís Abeba;Adis-Abeba;Adis Abeba;Addis Abeba;Addis Abeba;Аддис-Абеба;亚的斯亚贝巴;アジスアベバ;أديس أبابا;अदीस अबाबा
+Nairobi;KE;Africa;Africa/Nairobi;;;;;Nairóbi;;;Найроби;内罗毕;ナイロビ;نيروبي;नैरोबी
+Chicago;US;Americas;America/Chicago;;;;;;;;Чикаго;芝加哥;シカゴ;شيكاغو;शिकागो
+Salvador;BR;Americas;America/Bahia;;;;;;;;Салвадор;萨尔瓦多;サルヴァドール;سالفادور;साल्वाडोर
+Jaipur;IN;Asia;Asia/Calcutta;;;;;;;;Джайпур;斋浦尔;ジャイプル;جيبور;जयपुर
+Dar es Salaam;TZ;Africa;Africa/Dar_es_Salaam;;Daressalam;Dar es-Salam;;;;;Дар-эс-Салам;达累斯萨拉姆;ダルエスサラーム;دار السلام;दार अस सलाम
+Lanzhou;CN;Asia;Asia/Shanghai;;;;;;;;Ланьчжоу;兰州;蘭州;لانتشو;लानचोउ
+Incheon;KR;Asia;Asia/Seoul;;;;;;;;Инчхон;仁川;仁川;إنتشون;इंचियोन
+Yunfu;CN;Asia;Asia/Shanghai;;;;;;;;Юньфу;云浮;雲浮;يانفو;
+Toronto;CA;Americas;America/Toronto;;;;;;;;Торонто;多伦多;トロント;تورونتو;टोरंटो
+Basrah;IQ;Asia;Asia/Baghdad;Bassorah;Basra;Basora;Baçorá;Basra;Bassora;Basra;Басра;巴士拉;バスラ;البصرة;बसरा
+Osaka;JP;Asia;Asia/Tokyo;;;;;;;;Осака;大阪;大阪;أوساكا;ओसाका
+Mogadishu;SO;Africa;Africa/Mogadishu;Mogadiscio;Mogadischu;Mogadiscio;Mogadíscio;Mogadíscio;Mogadiscio;Mogadiszu;Могадишо;摩加迪沙;モガディシオ;مقديشيو;मोगादिशु
+Daegu;KR;Asia;Asia/Seoul;;;;;;;;Тэгу;大邱;大邱;دايغو;दाएगू
+Faisalabad;PK;Asia;Asia/Karachi;;;;;;;Fajsalabad;Фейсалабад;费萨拉巴德;ファイサラーバード;فيصل آباد;फैसलाबाद
+Izmir;TR;Asia;Europe/Istanbul;;;Esmirna;Esmirna;;Smirne;;Измир;伊兹密尔;イズミル;إزمير;इज़मिर
+Dakar;SN;Africa;Africa/Dakar;;;;Dacar;;;;Дакар;达喀尔;ダカール;داكار;डकार
+Lucknow;IN;Asia;Asia/Calcutta;;;;;;;;Лакхнау;勒克瑙;ラクナウ;لكنو;लखनऊ
+Giza;EG;Africa;Africa/Cairo;Gizeh;Gizeh;Guiza;Gizé;Gizé;;;Эль-Гиза;吉萨;ギーザ;الجيزة;गीज़ा
+Fortaleza;BR;Americas;America/Fortaleza;;;;;;;;Форталеза;福塔雷萨;フォルタレザ;فورتاليزا;फ़ोर्टालेज़ा
+Cali;CO;Americas;America/Bogota;;;;Cáli;;;;Кали;卡利;カリ;كالي;काली
+Surabaya;ID;Asia;Asia/Jakarta;;;;Surabaia;;;Surabaja;Сурабая;泗水;スラバヤ;سورابايا;सुराबया
+Belo Horizonte;BR;Americas;America/Sao_Paulo;;;;;;;;Белу-Оризонти;贝洛奥里藏特;ベロオリゾンテ;بيلو هوريزونتي;बेलो होरिज़ोंटे
+Nanchang;CN;Asia;Asia/Shanghai;;;;;;;;Наньчан;南昌;南昌;نانتشانغ;नानचांग
+Rome;IT;Europe;Europe/Rome;;Rom;Roma;Roma;Roma;Roma;Rzym;Рим;罗马;ローマ;روما;रोम
+Mashhad;IR;Asia;Asia/Tehran;;Maschhad;;;;;Meszhed;Мешхед;马什哈德;マシュハド;مشهد;मशहद
+Houston;US;Americas;America/Chicago;;;;;;;;Хьюстон;休斯敦;ヒューストン;هيوستن;ह्युस्टन
+Nagpur;IN;Asia;Asia/Calcutta;;;;;;;;Нагпур;那格浦尔;ナーグプル;ناغبور;नागपुर
+Maracaibo;VE;Americas;America/Caracas;;;;;;;;Маракайбо;马拉开波;マラカイボ;ماراكايبو;माराकाइबो
+Brasília;BR;Americas;America/Sao_Paulo;;;Brasilia;;;Brasilia;;Бразилиа;巴西利亚;ブラジリア;برازيليا;ब्रासीलिया
+Santo Domingo;DO;Americas;America/Santo_Domingo;Saint-Domingue;;;;;;;Санто-Доминго;圣多明各;サントドミンゴ;سانتو دومينغو;सेंटो डोमिंगो
+Nagoya;JP;Asia;Asia/Tokyo;;;;Nagoia;;;Nagoja;Нагоя;名古屋;名古屋;ناغويا;नागोया
+Brisbane;AU;Oceania;Australia/Brisbane;;;;;;;;Брисбен;布里斯班;ブリスベン;برسيبان;ब्रिस्बन
+Havana;CU;Americas;America/Havana;La Havane;Havanna;La Habana;;;L’Avana;Hawana;Гавана;哈瓦那;ハバナ;هافانا;हवाना
+Paris;FR;Europe;Europe/Paris;;;París;;;Parigi;Paryż;Париж;巴黎;パリ;باريس;पेरिस
+Johannesburg;ZA;Africa;Africa/Johannesburg;;;Johannesburgo;Joanesburgo;Joanesburgo;;;Йоханнесбург;约翰内斯堡;ヨハネスブルグ;جوهانسبرغ;जोहांसबर्ग
+Almaty;KZ;Asia;Asia/Almaty;Alma Ata;;;;;;Ałmaty;Алматы;阿拉木图;アルマトイ;ألماتي;अल्माटी
+Medellín;CO;Americas;America/Bogota;;;;;;;;Медельин;麦德林;メデジン;ميديلين;मेदेयिन
+Tashkent;UZ;Asia;Asia/Tashkent;Tachkent;Taschkent;Taskent;;;;Taszkient;Ташкент;塔什干;タシケント;طشقند;ताशकंद
+Algiers;DZ;Africa;Africa/Algiers;Alger;Algier;Argel;Argel;Argel;Algeri;Algier;Алжир;阿尔及尔;アルジェ;الجزائر;अल्जीयर्स
+Khartoum;SD;Africa;Africa/Khartoum;;Khartum;Jartum;Cartum;Cartum;Khartum;Chartum;Хартум;喀土穆;ハルツーム;الخرطوم;खार्तूम
+Accra;GH;Africa;Africa/Accra;;;Acra;Acra;Acra;;Akra;Аккра;阿克拉;アクラ;أكرا;एक्रा
+Guayaquil;EC;Americas;America/Guayaquil;;;;Guaiaquil;Guaiaquil;;;Гуаякиль;瓜亚基尔;グアヤキル;غواياكويل;ग्वायाकील
+Ordos;CN;Asia;Asia/Shanghai;;;;;;;;Ордос;鄂尔多斯;オルドス;;
+Sanaa;YE;Asia;Asia/Aden;;;Saná;Sana;Sana;Sana'a;Sana;Сана;萨那;サヌア;صنعاء;सना
+Beirut;LB;Asia;Asia/Beirut;Beyrouth;;;Beirute;Beirute;;Bejrut;Бейрут;贝鲁特;ベイルート;بيروت;बेरुत
+Perth;AU;Oceania;Australia/Perth;;;;;;;;Перт;珀斯;パース;برثا;पर्थ
+Sapporo;JP;Asia;Asia/Tokyo;;;;;;;;Саппоро;札幌;札幌;سابورو;साप्पोरो
+Jilin;CN;Asia;Asia/Shanghai;;;;;;;;Гирин;吉林;吉林;جيلين;जिलिन सिटी
+Bucharest;RO;Europe;Europe/Bucharest;Bucarest;Bukarest;Bucarest;Bucareste;Bucareste;Bucarest;Bukareszt;Бухарест;布加勒斯特;ブカレスト;بوخارست;बुख़ारेस्ट
+Indore;IN;Asia;Asia/Calcutta;;;;;;;;Индаур;印多尔;インドール;إندور;इंदौर
+Conakry;GN;Africa;Africa/Conakry;;;Conakri;Conacri;Conacri;;Konakry;Конакри;科纳克里;コナクリ;كوناكري;कोनाक्री
+Bayan Nur;CN;Asia;Asia/Shanghai;;;;;;;;Баян Нур;巴彦淖尔;バヤンノール;;
+Maracay;VE;Americas;America/Caracas;;;;;;;;Маракай;马拉凯;マラカイ;ماراكاي;माराकाय
+Medan;ID;Asia;Asia/Jakarta;;;;;;;;Медан;棉兰;メダン;ميدان;मेदन
+Rawalpindi;PK;Asia;Asia/Karachi;;;;;;;;Равалпинди;拉瓦尔品第;ラーワルピンディー;راولبندي;रावलपिंडी
+Minsk;BY;Europe;Europe/Minsk;;;;;;;Mińsk;Минск;明斯克;ミンスク;مينسك;मिंस्क
+Budapest;HU;Europe;Europe/Budapest;;;;Budapeste;Budapeste;;Budapeszt;Будапешт;布达佩斯;ブダペスト;بودابست;बुडापेस्ट
+Mosul;IQ;Asia;Asia/Baghdad;Mossoul;Mossul;;Mossul;Mossul;;;Мосул;摩苏尔;モースル;الموصل;मोसुल
+Hamburg;DE;Europe;Europe/Berlin;Hambourg;;Hamburgo;Hamburgo;Hamburgo;Amburgo;;Гамбург;汉堡;ハンブルク;هامبورغ;हैम्बर्ग
+Curitiba;BR;Americas;America/Sao_Paulo;;;;;;;Kurytyba;Куритиба;库里蒂巴;クリチバ;كوريتيبا;कुरितिबा
+Warsaw;PL;Europe;Europe/Warsaw;Varsovie;Warschau;Varsovia;Varsóvia;Varsóvia;Varsavia;Warszawa;Варшава;华沙;ワルシャワ;وارسو;वॉरसॉ
+Bandung;ID;Asia;Asia/Jakarta;;;;;;;;Бандунг;万隆;バンドン;باندونغ;बानदुंग
+Vienna;AT;Europe;Europe/Vienna;Vienne;Wien;Viena;Viena;Viena;;Wiedeń;Вена;维也纳;ウィーン;فيينا;विएना
+Rabat;MA;Africa;Africa/Casablanca;;;;;;;;Рабат;拉巴特;ラバト;الرباط;रबात
+Ecatepec de Morelos;MX;Americas;America/Mexico_City;;;;;;;;Экатепек-де-Морелос;埃卡特佩克莫雷洛斯;エカテペック;;
+Barcelona;ES;Europe;Europe/Madrid;Barcelone;;;;;Barcellona;;Барселона;巴塞罗那;バルセロナ;برشلونة;बार्सिलोना
+Pretoria;ZA;Africa;Africa/Johannesburg;;;;Pretória;Pretória;;;Претория;比勒陀利亚;プレトリア;بريتوريا;प्रिटोरिया
+Aleppo;SY;Asia;Asia/Damascus;Alep;;Alepo;Alepo;Alepo;;;Алеппо;阿勒颇;アレッポ;حلب;हलब
+Montreal;CA;Americas;America/Toronto;Montréal;;;;;Montréal;;Монреаль;蒙特利尔;モントリオール;مونتريال;मॉन्ट्रियल
+Manila;PH;Asia;Asia/Manila;Manille;;;;;;;Манила;马尼拉;マニラ;مانيلا;मनीला
+Kunshan;CN;Asia;Asia/Shanghai;;;;;;;;Куньшань;昆山;崑山;كونشان;
+Patna;IN;Asia;Asia/Calcutta;;;;;;;;Патна;巴特那;パトナ;بتنة;पटना
+Bhopal;IN;Asia;Asia/Calcutta;;;;;;;;Бхопал;博帕尔;ボーパール;بوبال;भोपाल
+Manaus;BR;Americas;America/Manaus;Manaos;;Manaos;;;;;Манаус;马瑙斯;マナウス;ماناوس;मनौस
+Xinyang;CN;Asia;Asia/Shanghai;;;;;;;;Синьян;信阳;信陽;شينيانج;सिनयांग
+Kaduna;NG;Africa;Africa/Lagos;;;;;;;;Кадуна;卡杜纳;カドゥナ;كادونا;कादुना
+Phnom Penh;KH;Asia;Asia/Phnom_Penh;;;;;;;;Пномпень;金边;プノンペン;بنوم بنه;नॉम पेन्ह
+Damascus;SY;Asia;Asia/Damascus;Damas;Damaskus;Damasco;Damasco;Damasco;Damasco;Damaszek;Дамаск;大马士革;ダマスカス;دمشق;दमास्कस
+Philadelphia;US;Americas;America/New_York;Philadelphie;;Filadelfia;Filadélfia;Filadélfia;Filadelfia;Filadelfia;Филадельфия;费城;フィラデルフィア;فيلادلفيا;फिलाडेल्फिया
+Phoenix;US;Americas;America/Phoenix;;;;;;;;Финикс;凤凰城;フェニックス;فينكس;फ़ीनिक्स
+Isfahan;IR;Asia;Asia/Tehran;Ispahan;;Isfahán;;;Esfahan;;Исфахан;伊斯法罕;エスファハーン;أصفهان;इस्फ़हान
+Ludhiana;IN;Asia;Asia/Calcutta;;;;;;;Ludhijana;Лудхияна;卢迪亚纳;ルディヤーナー;لديانة;लुधियाना
+Harare;ZW;Africa;Africa/Harare;;;;;;;;Хараре;哈拉雷;ハラレ;هراري;हरारे
+Kobe;JP;Asia;Asia/Tokyo;;;;;;;;Кобе;神户;神戸;كوبه;कोबे
+Bekasi;ID;Asia;Asia/Jakarta;;;;;;;;Бекаси;勿加泗;ブカシ;بيكاسي;बेकासी
+Kaohsiung;TW;Asia;Asia/Taipei;;;;;;;;Гаосюн;高雄;高雄;كاوهسيونغ;काऊशुंग
+Stockholm;SE;Europe;Europe/Stockholm;;;Estocolmo;Estocolmo;Estocolmo;Stoccolma;Sztokholm;Стокгольм;斯德哥尔摩;ストックホルム;ستوكهولم;स्टॉकहोम
+Caloocan City;PH;Asia;Asia/Manila;;Caloocan;Caloocan;Caloocan;Caloocan;Caloocan;Caloocan;Калоокан;加洛坎;カローカン;كالوكان;कालोकान
+Guadalajara;MX;Americas;America/Mexico_City;;;;;;;;Гвадалахара;瓜达拉哈拉;グアダラハラ;غوادالاخارا;ग्वादालाख़ारा
+Asunción;PY;Americas;America/Asuncion;;;;Assunção;Assunção;;;Асунсьон;亚松森;アスンシオン;أسونسيون;एसनशियॉन
+Recife;BR;Americas;America/Recife;;;;;;;;Ресифи;累西腓;レシフェ;ريسيف;रेसाइफ़
+Daejeon;KR;Asia;Asia/Seoul;;;;;;;;Тэджон;大田;大田;دايجيون;दाएजोन
+San Antonio;US;Americas;America/Chicago;;;;;;;;Сан-Антонио;圣安东尼奥;サン・アントニオ;سان أنطونيو;सैन एन्टोनियो
+Kumasi;GH;Africa;Africa/Accra;;;;;;;;Кумаси;库马西;クマシ;كوماسي;कुमासी
+Kota Bharu;MY;Asia;Asia/Kuala_Lumpur;;;;;;;;Кота-Бару;哥打巴鲁;コタバル;كوتا بهارو;कोता भारू
+Kyoto;JP;Asia;Asia/Tokyo;;;Kioto;Quioto;;;Kioto;Киото;京都;京都;كيوتو;क्योतो
+Kuala Lumpur;MY;Asia;Asia/Kuala_Lumpur;;;;;;;;Куала-Лумпур;吉隆坡;クアラルンプール;كوالا لامبور;कुआलालंपुर
+Karaj;IR;Asia;Asia/Tehran;;Karadsch;;;;;Karadż;Кередж;卡拉季;キャラジ;كرج;कैरैज
+Kathmandu;NP;Asia;Asia/Katmandu;Katmandou;;Katmandú;Catmandu;Katmandu;;Katmandu;Катманду;加德满都;カトマンズ;كاتماندو;काठमांडू
+Palembang;ID;Asia;Asia/Jakarta;;;;Palimbão;;;;Палембанг;巨港;パレンバン;فلمبان;पालेमबांग
+Multan;PK;Asia;Asia/Karachi;;;;;;;;Мултан;木尔坦;ムルターン;ملتان;मुल्तान
+Tirunelveli;IN;Asia;Asia/Calcutta;;;;;;;Tirunelweli;Тирунелвели;蒂鲁内尔维利;ティルネルヴェーリ;تيرونلفلي;तिरुनेलवेली
+Puebla;MX;Americas;America/Mexico_City;;;;;;;;Пуэбла;普埃布拉;プエブラ;بويبلا;प्वेब्ला
+Hanoi;VN;Asia;Asia/Bangkok;Hanoï;;Hanói;Hanói;Hanói;;;Ханой;河内;ハノイ;هانوي;हनोई
+Kharkiv;UA;Europe;Europe/Kiev;;Charkiw;Járkov;Carcóvia;;;Charków;Харьков;哈尔科夫;ハルキウ;خاركيف;ख़ारकिव
+Agra;IN;Asia;Asia/Calcutta;;;;;;;;Агра;阿格拉;アーグラ;أغرة;आगरा
+Córdoba;AR;Americas;America/Cordoba;;;;;;;;Кордова;科尔多瓦;コルドバ;كوردوبا;कोर्डोबा
+Tabriz;IR;Asia;Asia/Tehran;;Täbris;;;;;Tebriz;Тебриз;大不里士;タブリーズ;تبريز;तबरेज़
+Novosibirsk;RU;Asia;Asia/Novosibirsk;Novossibirsk;Nowosibirsk;;;;;Nowosybirsk;Новосибирск;新西伯利亚;ノヴォシビルスク;نوفوسبيرسك;नोवोसिबिर्स्क
+Gwangju;KR;Asia;Asia/Seoul;;;;;;;;Кванджу;光州;光州;غوانغجو;ग्वांगजू
+Bursa;TR;Asia;Europe/Istanbul;;;;;;;;Бурса;布尔萨;ブルサ;بورصة;बुर्सा
+Vadodara;IN;Asia;Asia/Calcutta;;;;;;;;Вадодара;瓦多达拉;ヴァドーダラー;فادودارا;वड़ोदरा
+Belém;BR;Americas;America/Belem;;;Belén;;;;;Белен;贝伦;ベレン;بلم;बेलेम
+Fushun;CN;Asia;Asia/Shanghai;;;;;;;;Фушунь;抚顺;撫順;فوشون;फुशुन
+Quito;EC;Americas;America/Guayaquil;;;;;;;;Кито;基多;キト;كيتو;क्वीटो
+San Diego;US;Americas;America/Los_Angeles;;;;;;;;Сан-Диего;圣迭戈;サン・ディエゴ;سان دييغو;सैन डिएगो
+Fukuoka;JP;Asia;Asia/Tokyo;;;;;;;;Фукуока;福冈;福岡;فوكوكا;फुकुओका
+Antananarivo;MG;Africa;Indian/Antananarivo;;;;;;;Antananarywa;Антананариву;安塔那那利佛;アンタナナリボ;أنتاناناريفو;एंटानानरीवो
+Luoyang;CN;Asia;Asia/Shanghai;;;;;;;;Лоян;洛阳;洛陽;لويانغ;लुओयांग
+Hyderabad;PK;Asia;Asia/Karachi;;;;;;;Hajdarabad;Хайдарабад;海得拉巴;ハイデラバード;حيدر آباد;हैदराबाद
+Valencia;VE;Americas;America/Caracas;;;;;;;;Валенсия;巴伦西亚;バレンシア;بلنسية;बालेंसिया
+Gujranwala;PK;Asia;Asia/Karachi;;;;;;;Gudźranwala;Гуджранвала;古吉兰瓦拉;グジュラーンワーラー;كوجرانواله;गुजरांवाला
+Barranquilla;CO;Americas;America/Bogota;;;;Barranquilha;;;;Барранкилья;巴兰基亚;バランキージャ;بارانكويلا;बेरानकिला
+Lubumbashi;CD;Africa;Africa/Lubumbashi;;;;;;;;Лубумбаши;卢本巴希;ルブンバシ;لومبباشا;लुबुमबाशी
+Porto Alegre;BR;Americas;America/Sao_Paulo;;;;;;;;Порту-Алегри;阿雷格里港;ポルト・アレグレ;بورتو أليغري;पोर्टो अलेग्रे
+Tangerang;ID;Asia;Asia/Jakarta;;;;;;;;Тангеранг;丹格朗;タンゲラン;تانقيرانغ;तांगरांग
+Santa Cruz de la Sierra;BO;Americas;America/La_Paz;;;;;;;Santa Cruz;Санта-Крус-де-ла-Сьерра;圣克鲁斯-德拉谢拉;サンタ・クルス・デ・ラ・シエラ;سانتا كروز دي لا سييرا;सांता क्रुस दे ला सियेरा
+Handan;CN;Asia;Asia/Shanghai;;;;;;;;Ханьдань;邯郸;邯鄲;هاندان;हनदान
+Kampala;UG;Africa;Africa/Kampala;;;;Campala;;;;Кампала;坎帕拉;カンパラ;كامبالا;कंपाला
+Yekaterinburg;RU;Asia;Asia/Yekaterinburg;Iekaterinbourg;Jekaterinburg;Ekaterimburgo;Ecaterimburgo;Ecaterimburgo;Ekaterinburg;Jekaterynburg;Екатеринбург;叶卡捷琳堡;エカテリンブルグ;يكاترنبيرج;येकातेरिनबर्ग
+Khulna;BD;Asia;Asia/Dhaka;;;;Culna;;;;Кхулна;库尔纳;クルナ;خولنا;खुलना
+Douala;CM;Africa;Africa/Douala;;;Duala;;;;Duala;Дуала;杜阿拉;ドゥアラ;دوالا;डूआला
+Gorakhpur;IN;Asia;Asia/Calcutta;;;;;;;;Горакхпур;戈勒克布尔;ゴーラクプル;غوراخبور;गोरखपुर
+Sharjah;AE;Asia;Asia/Dubai;;Schardscha;Sarja;Xarja;;Sharja;Szardża;Шарджа;沙迦;シャールジャ;الشارقة;शारजाह
+Mecca;SA;Asia;Asia/Riyadh;La Mecque;Mekka;La Meca;Meca;Meca;La Mecca;Mekka;Мекка;麦加;メッカ;مكة المكرمة;मक्का
+Makassar;ID;Asia;Asia/Makassar;Macassar;;Makasar;Macassar;;;;Макасар;望加锡;マカッサル;ماكسار;मकस्सर
+Ciudad Juárez;MX;Americas;America/Ciudad_Juarez;;;;;;;;Сьюдад-Хуарес;华雷斯城;シウダー・フアレス;سيوداد خواريز;स्युदाद ह्वारेज़
+Kawasaki;JP;Asia;Asia/Tokyo;;;;;;;;Кавасаки;川崎;川崎;كاواساكي;
+South Tangerang;ID;Asia;Asia/Jakarta;;Süd-Tangerang;Tangerang del Sur;Tangerang do Sul;Tangerang do Sul;Tangerang Selatan;Tangerang Selatan;Тангеранг-Селатан;南唐格朗;南タンゲラン;تانغيرانغ الجنوبية;तंगेरांग सेलातान
+Baotou;CN;Asia;Asia/Shanghai;;;;;;;;Баотоу;包头;包頭;باوتو;बाओटौ
+Tijuana;MX;Americas;America/Tijuana;;;;;;;;Тихуана;蒂华纳;ティフアナ;تيخوانا;तिजुआना
+Dallas;US;Americas;America/Chicago;;;;;;;;Даллас;达拉斯;ダラス;دالاس;डैलस
+Medina;SA;Asia;Asia/Riyadh;Médine;;;;;;Medyna;Медина;麦地那;マディーナ;المدينة المنورة;मदीना
+Yaoundé;CM;Africa;Africa/Douala;;;Yaundé;Iaundé;;;Jaunde;Яунде;雅温得;ヤウンデ;ياوندي;याउन्दे
+Bamako;ML;Africa;Africa/Bamako;;;;Bamaco;;;;Бамако;巴马科;バマコ;باماكو;बामाको
+Nashik;IN;Asia;Asia/Calcutta;;;;;;;;Насик;纳西克;ナーシク;ناشيك;नासिक
+Semarang;ID;Asia;Asia/Jakarta;;;;;;;;Семаранг;三宝垄;スマラン;سمارانغ;समारांग
+Brazzaville;CG;Africa;Africa/Brazzaville;;;;;;;;Браззавиль;布拉柴维尔;ブラザビル;برازافيل;ब्राज़ाविले
+Pimpri;IN;Asia;Asia/Calcutta;;;;;;;;Пимпри;;;;पिंपरी
+Nizhniy Novgorod;RU;Asia;Europe/Moscow;;Nischni Nowgorod;Nizhni Nóvgorod;Níjni Novgorod;Níjni Novgorod;Nižnij Novgorod;Niżny Nowogród;Нижний Новгород;下诺夫哥罗德;ニジニ・ノヴゴロド;نيجني نوفغورود;निज़्हनी नोव्ग्रद
+Amman;JO;Asia;Asia/Amman;;;Ammán;Amã;Amã;;;Амман;安曼;アンマン;عمّان;अम्मान
+Budta;PH;Asia;Asia/Manila;;;;;;;;Будта;;;;
+Belgrade;RS;Europe;Europe/Belgrade;;Belgrad;Belgrado;Belgrado;Belgrado;Belgrado;Belgrad;Белград;贝尔格莱德;ベオグラード;بلغراد;बेलग्रेड
+Montevideo;UY;Americas;America/Montevideo;;;;Montevideu;Montevidéu;;;Монтевидео;蒙得维的亚;モンテビデオ;مونتفيديو;मोंटेवीडियो
+Lusaka;ZM;Africa;Africa/Lusaka;;;;Lusaca;;;;Лусака;卢萨卡;ルサカ;لوساكا;लुसाका
+Xuchang;CN;Asia;Asia/Shanghai;;;;;;;;Сюйчан;许昌;許昌;تشوتشانغ;सुचांग
+Kalyān;IN;Asia;Asia/Calcutta;;Kalyan;Kalyan;Kalyan;Kalyan;Kalyan;Kalyan;Кальян;卡延;カリヤーン;;कल्याण
+Thāne;IN;Asia;Asia/Calcutta;;Thane;Thane;Taná;Thane;Thane;Thane;Тхане;塔那;ターネー;تانة;ठाणे
+Munich;DE;Europe;Europe/Berlin;;München;Múnich;Munique;Munique;Monaco di Baviera;Monachium;Мюнхен;慕尼黑;ミュンヘン;ميونخ;म्यूनिख
+Shiraz;IR;Asia;Asia/Tehran;;Schiras;;Xiraz;;;Sziraz;Шираз;设拉子;シーラーズ;شيراز;शीराज़
+Adana;TR;Asia;Europe/Istanbul;;;;;;;;Адана;阿达纳;アダナ;أضنة;अदाना
+Suwon;KR;Asia;Asia/Seoul;;;;;;;;Сувон;水原;水原;سوون;सुवान
+León de los Aldama;MX;Americas;America/Mexico_City;;León;León;León;León;León;León;Леон-де-лос-Альдама;莱昂;レオン;ليون;लेओन
+Milan;IT;Europe;Europe/Rome;;Mailand;Milán;Milão;Milão;Milano;Mediolan;Милан;米兰;ミラノ;ميلانو;मिलानो
+Port-au-Prince;HT;Americas;America/Port-au-Prince;;;Puerto Príncipe;;Porto Príncipe;;;Порт-о-Пренс;太子港;ポルトープランス;بورت أو برنس;पोर्ट-ऑ-प्रिंस
+Adelaide;AU;Oceania;Australia/Adelaide;Adélaïde;;Adelaida;;;;;Аделаида;阿德莱德;アデレード;أديليد;एडिलेड
+Meerut;IN;Asia;Asia/Calcutta;;;;;;;;Мератх;密拉特;メーラト;ميرت;मेरठ
+Nowrangapur;IN;Asia;Asia/Calcutta;;Nabarangpur;Nabarangpur;Nabarangpur;Nabarangpur;Nabarangpur;;Набарангпур;纳巴朗格阿普尔;ナバランプール;;नबरंगपुर
+Faridabad;IN;Asia;Asia/Calcutta;;;;;;;;Фаридабад;法里达巴德;ファリーダーバード;فريد آباد;फरीदाबाद
+Peshawar;PK;Asia;Asia/Karachi;;Peschawar;;;;;Peszawar;Пешавар;白沙瓦;ペシャーワル;بيشاور;पेशावर
+Davao;PH;Asia;Asia/Manila;;;Dávao;Dábau;;;;Давао;达沃;ダバオ;دافاو;दावाओ नगर
+Mandalay;MM;Asia;Asia/Rangoon;;;;;;;Mandalaj;Мандалай;曼德勒;マンダレー;ماندالاي;माण्डले
+Santiago de los Caballeros;DO;Americas;America/Santo_Domingo;;;;;;;;Сантьяго-де-лос-Трейнта-Кабальерос;圣地亚哥;サンティアゴ・デ・ロス・カバリェロス;سانتياغو دي لوس كاباليروس;सांतियागो दे लोस काबायेरोस
+Omdurman;SD;Africa;Africa/Khartoum;;;Omdurmán;;;;;Омдурман;恩图曼;オムドゥルマン;أم درمان;आमदुर्मेन
+Yueyang;CN;Asia;Asia/Shanghai;;;;;;;;Юэян;岳阳;岳陽;;
+Anshan;CN;Asia;Asia/Shanghai;;;;;;;;Аньшань;鞍山;鞍山;آنشان;अनशन
+Tongshan;CN;Asia;Asia/Shanghai;;Xuzhou;;Xuzhou;Xuzhou;;Xuzhou;Сюйчжоу;徐州;徐州;;
+Ghāziābād;IN;Asia;Asia/Calcutta;;Ghaziabad;Ghaziabad;Ghaziabad;Ghaziabad;Ghaziabad;Ghaziabad;Газиабад;加济阿巴德;ガーズィヤーバード;غازي آباد;गाज़ियाबाद
+Depok;ID;Asia;Asia/Jakarta;;;;;;;;Депок;德博;デポック;ديبوك;देपोक
+Saitama;JP;Asia;Asia/Tokyo;;;;;;;;Саитама;埼玉;さいたま;سايتاما;
+Dombivli;IN;Asia;Asia/Calcutta;;;;;;;;Домбивли;东比夫里;;;डोंबिवली
+Maputo;MZ;Africa;Africa/Maputo;;;;;;;;Мапуту;马普托;マプト;مابوتو;मापुटो
+Gustavo Adolfo Madero;MX;Americas;America/Mexico_City;;;;;;;;Густаво Адолфо Мадеро;;;;
+Fuzhou;CN;Asia;Asia/Shanghai;;;;;;;;Фучжоу;福州;福州;فوزهو;फ़ूझोउ
+Rājkot;IN;Asia;Asia/Calcutta;;Rajkot;Rajkot;Rajkot;Rajkot;Rajkot;Radźkot;Раджкот;拉杰果德;ラージコート;راجكوت;राजकोट
+Rosario;AR;Americas;America/Cordoba;;;;Rosário;Rosário;;;Росарио;罗萨里奥;ロサリオ;روساريو;रोसारियो
+Guiyang;CN;Asia;Asia/Shanghai;;;;;;;;Гуйян;贵阳;貴陽;غوييانغ;ग्वेइयांग
+Goiânia;BR;Americas;America/Sao_Paulo;;;;;;;;Гояния;戈亚尼亚;ゴイアニア;غويانيا;गोयानिया
+Guarulhos;BR;Americas;America/Sao_Paulo;;;;;;;;Гуарульюс;瓜鲁柳斯;グアルーリョス;;
+Prague;CZ;Europe;Europe/Prague;;Prag;Praga;Praga;Praga;Praga;Praga;Прага;布拉格;プラハ;براغ;प्राग
+Varanasi;IN;Asia;Asia/Calcutta;;;Benarés;;;;Waranasi;Варанаси;瓦拉纳西;ヴァーラーナシー;فاراناسي;वाराणसी
+Batam;ID;Asia;Asia/Jakarta;;;Bátam;;;;;Батам;巴淡;バタム;باتام;बाटम
+Copenhagen;DK;Europe;Europe/Copenhagen;Copenhague;Kopenhagen;Copenhague;Copenhaga;Copenhague;Copenaghen;Kopenhaga;Копенгаген;哥本哈根;コペンハーゲン;كوبنهاغن;कोपेनहेगन
+Sofia;BG;Europe;Europe/Sofia;;;Sofía;Sófia;Sófia;;;София;索非亚;ソフィア;صوفيا;सोफ़िया
+Tripoli;LY;Africa;Africa/Tripoli;;Tripolis;Trípoli;;Trípoli;;Trypolis;Триполи;的黎波里;トリポリ;طرابلس;त्रिपोली
+Port Harcourt;NG;Africa;Africa/Lagos;;;;;;;;Порт-Харкорт;哈科特港;ポートハーコート;بورت هاركورت;पोर्ट हार्कोर्ट
+Hiroshima;JP;Asia;Asia/Tokyo;;;;;;;Hiroszima;Хиросима;广岛;広島;هيروشيما;हिरोशिमा
+Zapopan;MX;Americas;America/Mexico_City;;;;;;;;Сапопан;萨波潘;サポパン;سابوبان;ज़ापोपेन
+Lijiang;CN;Asia;Asia/Shanghai;;;;;;;;Лицзян;丽江;麗江;ليجيانج;लिजिआंग
+Monterrey;MX;Americas;America/Monterrey;;;;;;;;Монтеррей;蒙特雷;モンテレイ;مونتيري;मोंटेरेरी
+Samara;RU;Asia;Europe/Samara;;;;;;;;Самара;萨马拉;サマラ;سمراء;समारा
+Omsk;RU;Asia;Asia/Omsk;;;;;;;;Омск;鄂木斯克;オムスク;أومسك;ओम्स्क
+Benin City;NG;Africa;Africa/Lagos;;Benin-Stadt;Ciudad de Benín;;;;;Бенин-Сити;贝宁城;ベニンシティ;بنين;बेनिन सिटी
+Malingao;PH;Asia;Asia/Manila;;;;;;;;Малингао;;;;
+Baku;AZ;Asia;Asia/Baku;Bakou;;Bakú;;;;;Баку;巴库;バクー;باكو;बाकु
+Maiduguri;NG;Africa;Africa/Lagos;;;;;;;;Майдугури;迈杜古里;マイドゥグリ;ميدغري;माइदुगुरी
+Kazan;RU;Asia;Europe/Moscow;;Kasan;Kazán;;;;Kazań;Казань;喀山;カザン;قازان;काज़ान
+Ciudad Nezahualcoyotl;MX;Americas;America/Mexico_City;;Nezahualcóyotl;Ciudad Nezahualcóyotl;Nezahualcóyotl;Nezahualcóyotl;Ciudad Nezahualcóyotl;Nezahualcóyotl;Несауалькойотль;内萨瓦尔科约特尔城;ネツァワルコヨトル;سيوداد نيزاهوال كويوتل;
+Yerevan;AM;Asia;Asia/Yerevan;Erevan;Eriwan;Ereván;Erevan;;;Erywań;Ереван;埃里温;エレバン;يريفان;येरेवान
+Amritsar;IN;Asia;Asia/Calcutta;;;;;;;;Амритсар;阿姆利则;アムリトサル;أمرتسر;अमृतसर
+Ouagadougou;BF;Africa;Africa/Ouagadougou;;;Uagadugú;;;;Wagadugu;Уагадугу;瓦加杜古;ワガドゥグー;واغادوغو;औगाडोगू
+Yono;JP;Asia;Asia/Tokyo;;;;;;;;Ёно;;与野;;
+Rostov-na-Donu;RU;Asia;Europe/Moscow;;Rostow am Don;Rostov del Don;Rostov do Don;Rostov do Don;Rostov sul Don;Rostów nad Donem;Ростов-на-Дону;顿河畔罗斯托夫;ロストフ・ナ・ドヌ;رُستوف على الدون;रोतोव-ऑन-डॉन
+Allahābād;IN;Asia;Asia/Calcutta;;Prayagraj;Allahabad;Prayagraj;Prayagraj;Prayagraj;Prajagradź;Праяградж;普拉亚格拉吉;イラーハーバード;الله أباد;प्रयागराज
+Goyang-si;KR;Asia;Asia/Seoul;;Goyang;Goyang;Goyang;Goyang;Goyang;Goyang;Коян;高阳;高陽;غويانغ;गोयांग
+Gaziantep;TR;Asia;Europe/Istanbul;;;;;;;;Газиантеп;加济安泰普;ガズィアンテプ;عين تاب;ग़ाज़ियांतेप
+Visakhapatnam;IN;Asia;Asia/Calcutta;;;;Vishakhapatnam;Vishakhapatnam;;;Вишакхапатнам;维沙卡帕特南;ヴィシャーカパトナム;فيساخاباتنام;विशाखापत्तनम
+Sendai;JP;Asia;Asia/Tokyo;;;;;;;;Сендай;仙台;仙台;سنداي;सेंडाइ
+Chelyabinsk;RU;Asia;Asia/Yekaterinburg;;Tscheljabinsk;Cheliábinsk;Cheliabinsk;Cheliabinsk;Čeljabinsk;Czelabińsk;Челябинск;车里雅宾斯克;チェリャビンスク;تشيليابنسك;चेल्याबिंस्क
+Datong;CN;Asia;Asia/Shanghai;;;;;;;;Датун;大同;大同;داتونغ;दातोंग
+Tbilisi;GE;Asia;Asia/Tbilisi;Tbilissi;Tiflis;Tiflis;;;;;Тбилиси;第比利斯;トビリシ;تبليسي;टबिलिसी
+Changshu City;CN;Asia;Asia/Shanghai;;;;;;;;;常熟;常熟;;
+Taichung;TW;Asia;Asia/Taipei;;;;;;;Taizhong;Тайчжун;台中;台中;تاي شانغ;ताइचुंग
+Xianyang;CN;Asia;Asia/Shanghai;;;;;;;;Сяньян;咸阳;咸陽;شيانيانغ;क्सीणयांग
+Ufa;RU;Asia;Asia/Yekaterinburg;;;Ufá;Ufá;;;;Уфа;乌法;ウファ;أوفا;ऊफ़ा
+Dnipro;UA;Europe;Europe/Kiev;;;Dnipró;;;;Dniepr;Днепр;第聂伯罗;ドニプロ;دنبرة;निप्रॉ
+Seongnam-si;KR;Asia;Asia/Seoul;;;;;;;;Сеонгнам-Си;城南;城南;;
+Campinas;BR;Americas;America/Sao_Paulo;;;;;;;;Кампинас;坎皮纳斯;カンピーナス;كامبيناس;
+Jabalpur;IN;Asia;Asia/Calcutta;;;;;;;Dżabalpur;Джабалпур;贾巴尔普尔;ジャバルプル;جبلبور;जबलपुर
+Hāora;IN;Asia;Asia/Calcutta;;Howrah;Howrah;Haora;Haora;Howrah;Howrah;Хаора;豪拉;ハウラー;هاورا;हावड़ा
+Huainan;CN;Asia;Asia/Shanghai;;;;;;;;Хуайнань;淮南;淮南;;
+San Jose;US;Americas;America/Los_Angeles;;San José;San José;São José;São José;;;Сан-Хосе;圣何塞;サンノゼ;سان خوسيه;सैन जोस
+Donetsk;UA;Europe;Europe/Kiev;;Donezk;;;;;Donieck;Донецк;顿涅茨克;ドネツィク;دونيتسك;डोनेट्स्क
+Dublin;IE;Europe;Europe/Dublin;;;Dublín;;;Dublino;;Дублин;都柏林;ダブリン;دبلن;डबलिन
+Calgary;CA;Americas;America/Edmonton;;;;;;;;Калгари;卡尔加里;カルガリー;كالغاري;कैलगरी
+Brussels;BE;Europe;Europe/Brussels;Bruxelles;Brüssel;Bruselas;Bruxelas;Bruxelas;Bruxelles;Bruksela;Брюссель;布鲁塞尔;ブリュッセル;بروكسل;ब्रूसेल्स
+Aurangabad;IN;Asia;Asia/Calcutta;;;;;;;;Аурангабад;奥兰加巴德;アウランガーバード;أورنك آباد;संभाजीनगर
+Volgograd;RU;Asia;Europe/Volgograd;;Wolgograd;Volgogrado;Volgogrado;Volgogrado;;Wołgograd;Волгоград;伏尔加格勒;ボルゴグラード;فولوجراد;वोल्गोग्राड
+Nova Iguaçu;BR;Americas;America/Sao_Paulo;;;;;;;;Нова-Игуасу;新伊瓜苏;ノヴァ・イグアス;;
+Jieyang;CN;Asia;Asia/Shanghai;;;;;;;;Цзеян;揭阳;掲陽;جي يانغ;
+Odessa;UA;Europe;Europe/Kiev;;;Odesa;;;;;Одесса;敖德萨;オデーサ;أوديسا;ओडेसा
+Zhu Cheng City;CN;Asia;Asia/Shanghai;;Zhucheng;Zhucheng;Zhucheng;Zhucheng;Zhucheng;Zhucheng;Чжучэн;诸城;諸城;تشوتشنغ;ज़हुचेंग
+Kitakyushu;JP;Asia;Asia/Tokyo;;;;;;;Kitakiusiu;Китакюсю;北九州;北九州;كيتاكيوشو;किताक्यूशू
+Solāpur;IN;Asia;Asia/Calcutta;;Solapur;Solapur;Sholapur;Sholapur;Solapur;Solapur;Солапур;索拉布尔;ソーラープル;سولابور;सोलापुर
+Guatemala City;GT;Americas;America/Guatemala;Guatemala;Guatemala-Stadt;Ciudad de Guatemala;Cidade da Guatemala;Cidade da Guatemala;Città del Guatemala;Gwatemala;Гватемала;危地马拉城;グアテマラシティ;غواتيمالا;
+Birmingham;GB;Europe;Europe/London;;;;;;;;Бирмингем;伯明翰;バーミンガム;برمنغهام;बर्मिंघम
+Managua;NI;Americas;America/Managua;;;;Manágua;Manágua;;;Манагуа;马那瓜;マナグア;ماناغوا;मानागुआ
+Port Elizabeth;ZA;Africa;Africa/Johannesburg;;Gqeberha;;Porto Elizabeth;;;;Гцгебеха;伊丽莎白港;ポート・エリザベス;بورت إليزابيث;पोर्ट एलिज़ाबेथ
+Fès;MA;Africa;Africa/Casablanca;;;Fez;Fez;Fez;;Fez;Фес;非斯;フェズ;فاس;फ़ास
+Cologne;DE;Europe;Europe/Berlin;;Köln;Colonia;Colónia;Colônia;Colonia;Kolonia;Кёльн;科隆;ケルン;كولونيا;कोलोन
+Naples;IT;Europe;Europe/Rome;;Neapel;Nápoles;Nápoles;Nápoles;Napoli;Neapol;Неаполь;那不勒斯;ナポリ;نابولي;नापोलि
+Maceió;BR;Americas;America/Maceio;;;;;;;;Масейо;马塞约;マセイオ;ماشيو;मेसीओ
+Cartagena;CO;Americas;America/Bogota;;;Cartagena de Indias;Cartagena das Índias;Cartagena das Índias;Cartagena de Indias;Cartagena de Indias;Картахена;卡塔赫纳;カルタヘナ;قرطاجنة;कार्टाजेना
+Sulţānah;SA;Asia;Asia/Riyadh;;;;;;;;Султанах;;;سلطانة;
+Monrovia;LR;Africa;Africa/Monrovia;;;;Monróvia;Monróvia;;;Монровия;蒙罗维亚;モンロビア;مونروفيا;मोनरोविया
+Kingston;JM;Americas;America/Jamaica;;;;;;;;Кингстон;金斯敦;キングストン;كينغستون;किंग्सटन
+Erbil;IQ;Asia;Asia/Baghdad;;;;Arbil;Arbil;;Irbil;Эрбиль;埃尔比勒;アルビール;أربيل;अरबिल
+Austin;US;Americas;America/Chicago;;;;;;;;Остин;奥斯汀;オースティン;أوستن;ऑस्टिन
+Krasnoyarsk;RU;Asia;Asia/Krasnoyarsk;Krasnoïarsk;Krasnojarsk;;;;Krasnojarsk;Krasnojarsk;Красноярск;克拉斯诺亚尔斯克;クラスノヤルスク;كراسنويارسك;क्रास्नोयार्स्क
+Nay Pyi Taw;MM;Asia;Asia/Rangoon;Naypyidaw;Naypyidaw;Naipyidó;Naypyidaw;Naypyidaw;Naypyidaw;Naypyidaw;Нейпьидо;奈比多;ネピドー;نايبيداو;नाएप्यीडॉ
+Chiba;JP;Asia;Asia/Tokyo;;;;;;;;Тиба;千叶;千葉;تشيبا;चिबा
+São Luís;BR;Americas;America/Fortaleza;;;;;;;;Сан-Луис;圣路易斯;サン・ルイス;ساو لويز;साओ लुइस
+Sale;MA;Africa;Africa/Casablanca;;Salé;Salé;Salé;Salé;Salé;Sala;Сале;塞拉;サレ;سلا;सले
+Cochabamba;BO;Americas;America/La_Paz;;;;;;;;Кочабамба;科恰班巴;コチャバンバ;كوتشابامبا;कोचाबम्बा
+Abū Ghurayb;IQ;Asia;Asia/Baghdad;;Abu Ghuraib;Abu Ghraib;;;Abu Ghraib;Abu Ghurajb;Абу-Грейб;阿布格莱布;アブ・グレイブ;أبو غريب;अबू ग़रीब
+Bishkek;KG;Asia;Asia/Bishkek;Bichkek;Bischkek;;;;;Biszkek;Бишкек;比什凯克;ビシュケク;بشكيك;बिश्केक
+Klang;MY;Asia;Asia/Kuala_Lumpur;;;;;;;Kelang;Кланг;巴生;クラン;كلاغ;कलंग
+Mendoza;AR;Americas;America/Mendoza;;;;;;;;Мендоса;门多萨;メンドーサ;ميندوزا;मेंडोज़ा
+Mbuji-Mayi;CD;Africa;Africa/Lubumbashi;;;;;;;;Мбужи-Майи;姆布吉马伊;ムブジマイ;مبوجي-مايي;गांदाजीका
+Pikine;SN;Africa;Africa/Dakar;;;;;;;;Пикине;皮金;ピキン;بيكين;पिकाएँ
+Turin;IT;Europe;Europe/Rome;;;Turín;Turim;Turim;Torino;Turyn;Турин;都灵;トリノ;تورينو;टोरीनो
+Jacksonville;US;Americas;America/New_York;;;;;;;;Джэксонвилл;杰克逊维尔;ジャクソンヴィル;جاكسونفيل;जैक्सनविल
+San Francisco;US;Americas;America/Los_Angeles;;;;São Francisco;São Francisco;;;Сан-Франциско;旧金山;サンフランシスコ;سان فرانسيسكو;सैन फ्रांसिस्को
+Liverpool;GB;Europe;Europe/London;;;;;;;;Ливерпуль;利物浦;リヴァプール;ليفربول;लिवरपूल
+Saratov;RU;Asia;Europe/Saratov;;Saratow;Sarátov;;;;Saratów;Саратов;萨拉托夫;サラトフ;ساراتوف;सारातोव
+Tegucigalpa;HN;Americas;America/Tegucigalpa;;;;;;;;Тегусигальпа;特古西加尔巴;テグシガルパ;تيغوسيغالبا;टेगुसिगल्पा
+Columbus;US;Americas;America/New_York;;;;;;;;Колумбус;哥伦布;コロンバス;كولومبوس;कोलम्बस
+Ulaanbaatar;MN;Asia;Asia/Ulaanbaatar;Oulan-Bator;;Ulán Bator;Ulan Bator;Ulan Bator;Ulan Bator;Ułan Bator;Улан-Батор;乌兰巴托;ウランバートル;آلانباتار;उलानबातर
+Takeo;KH;Asia;Asia/Phnom_Penh;;;Takéo;Takéo;Takéo;Takéo;;Такео;茶胶;タケオ;تاكيو;ताकेओ
+Arequipa;PE;Americas;America/Lima;;;;;;;;Арекипа;阿雷基帕;アレキパ;أريكيبا;आरेकिपा
+Marrakesh;MA;Africa;Africa/Casablanca;Marrakech;Marrakesch;Marrakech;Marraquexe;Marrakech;Marrakech;Marrakesz;Марракеш;马拉喀什;マラケシュ;مراكش;मर्राकेश
+Denpasar;ID;Asia;Asia/Makassar;;;;;;;;Денпасар;登巴萨;デンパサール;دنباسار;देनपसार
+Kampung Baru Subang;MY;Asia;Asia/Kuala_Lumpur;;;;;;;;Кампунг Бару Субанг;;;;
+Fort Worth;US;Americas;America/Chicago;;;;;;;;Форт-Уэрт;沃思堡;フォート・ワース;فورت وورث;फोर्ट वर्थ
+Indianapolis;US;Americas;America/Indianapolis;;;Indianápolis;Indianápolis;Indianápolis;;;Индианаполис;印第安纳波利斯;インディアナポリス;إنديانابوليس;इंडियानापोलिस
+Charlotte;US;Americas;America/New_York;;;;;;;;Шарлотт;夏洛特;シャーロット;شارلوت;शार्लोट
+Duque de Caxias;BR;Americas;America/Sao_Paulo;;;;;;;;Дуки-ди-Кашиас;卡希亚斯公爵城;ドゥケ・デ・カシアス;دوق دي كاكسياس;
+Valencia;ES;Europe;Europe/Madrid;Valence;;;Valência;Valência;;Walencja;Валенсия;巴伦西亚;バレンシア;بلنسية;
+Callao;PE;Americas;America/Lima;;;;;;;;Кальяо;卡亚俄;カヤオ;كاياو;कायाओ
+La Paz;BO;Americas;America/La_Paz;;;;;;;;Ла-Пас;拉巴斯;ラパス;لا باز;ला पाज़
+Ottawa;CA;Americas;America/Toronto;;;;;;;;Оттава;渥太华;オタワ;أوتاوا;ओटावा
+Barquisimeto;VE;Americas;America/Caracas;;;;;;;;Баркисимето;巴基西梅托;バルキシメト;باركيسيميتو;बार्किसिमेतो
+Chihuahua;MX;Americas;America/Chihuahua;;;;;;;;Чиуауа;奇瓦瓦;チワワ;تشيواوا;चिहुआहुआ
+Freetown;SL;Africa;Africa/Freetown;;;;;;;;Фритаун;弗里敦;フリータウン;فري تاون;फ़्रीटाउन
+Johor Bahru;MY;Asia;Asia/Kuala_Lumpur;;;;;;;;Джохор-Бару;新山;ジョホールバル;جوهر بهرو;जोहोर बाहरू
+Jerusalem;IL;Asia;Asia/Jerusalem;Jérusalem;;Jerusalén;Jerusalém;Jerusalém;Gerusalemme;Jerozolima;Иерусалим;耶路撒冷;エルサレム;القدس;यरूशलम
+Mombasa;KE;Africa;Africa/Nairobi;;;;Mombaça;;;;Момбаса;蒙巴萨;モンバサ;منباسة;मोम्बासा
+Muscat;OM;Asia;Asia/Muscat;Mascate;Maskat;Mascate;Mascate;Mascate;Mascate;Maskat;Маскат;马斯喀特;マスカット;مسقط;मस्कट
+Marseille;FR;Europe;Europe/Paris;;;Marsella;Marselha;Marselha;Marsiglia;Marsylia;Марсель;马赛;マルセイユ;مرسيليا;मार्सेय
+Zarqa;JO;Asia;Asia/Amman;;;;;;;Az-Zarka;Эз-Зарка;扎尔卡;ザルカ;الزرقاء;ज़ारका
+Naucalpan de Juárez;MX;Americas;America/Mexico_City;;;;;;;;Наукальпан;瑙卡尔潘;ナウカルパン;ناوكالبان دي خواريز;
+Boumerdas;DZ;Africa;Africa/Algiers;;Boumerdès;Boumerdès;Boumerdès;Boumerdès;Boumerdès;Bumardas;Бумердес;布米尔达斯;ブメルデス;بومرداس;बूमेर्देस
+San Miguel de Tucumán;AR;Americas;America/Argentina/Tucuman;;;;São Miguel de Tucumã;;;;Сан-Мигель-де-Тукуман;圣米格尔-德-图库曼;サン・ミゲル・デ・トゥクマン;سان ميغيل دي توكومان;सान मिगेल दे तुकुमान
+Cotonou;BJ;Africa;Africa/Porto-Novo;;;Cotonú;Cotonu;Cotonu;;Kotonu;Котону;科托努;コトヌー;كوتونو;कोटोनाउ
+Mérida;MX;Americas;America/Merida;;Merida;;;;;Merida;Мерида;梅里达;メリダ;ميريدا;मेरिडा
+Homs;SY;Asia;Asia/Damascus;;;;;;;Hims;Хомс;霍姆斯;ホムス;حمص;होम्स
+Niamey;NE;Africa;Africa/Niamey;;;;Niamei;;;;Ниамей;尼亚美;ニアメ;نيامي;नियामी
+Tainan;TW;Asia;Asia/Taipei;;;;;;;;Тайнань;台南;台南;تاينان;ताइनान
+Łódź;PL;Europe;Europe/Warsaw;;;Lodz;;;;;Лодзь;罗兹;ウッチ;وودج;वुच
+Dammam;SA;Asia;Asia/Riyadh;;;;;;;;Эд-Даммам;达曼;ダンマーム;الدمام;दम्माम
+Natal;BR;Americas;America/Fortaleza;;;;;;;;Натал;纳塔尔;ナタル;ناتال;नेटाल
+Antalya;TR;Asia;Europe/Istanbul;;;;Antália;Antália;;;Анталья;安塔利亚;アンタルヤ;أنطالية;अंताल्या
+Krakow;PL;Europe;Europe/Warsaw;Cracovie;Krakau;Cracovia;Cracóvia;Cracóvia;Cracovia;Kraków;Краков;克拉科夫;クラクフ;كراكوف;क्राकुव
+Da Nang;VN;Asia;Asia/Saigon;;;;Danang;Danang;;;Дананг;岘港;ダナン;دا نانج;दा नांग
+Pietermaritzburg;ZA;Africa;Africa/Johannesburg;;;;Pietermaritzburgo;;;;Питермарицбург;彼得马里茨堡;ピーターマリッツバーグ;بيترماريتزبرغ;पीटरमैरिट्सबर्ग
+Lomé;TG;Africa;Africa/Lome;;;;;;;;Ломе;洛美;ロメ;لومي;लोम
+Trujillo;PE;Americas;America/Lima;;;;;;;;Трухильо;特鲁希略;トルヒーリョ;تروخيلو;त्रुख़ियो
+Kigali;RW;Africa;Africa/Kigali;;;;;;;;Кигали;基加利;キガリ;كيغالي;किगाली
+Teresina;BR;Americas;America/Fortaleza;;;;;;;;Терезина;特雷西纳;テレジーナ;تيريسينا;तेरेसीना
+Riga;LV;Europe;Europe/Riga;;;;;;;Ryga;Рига;里加;リガ;ريغا;रीगा
+Amsterdam;NL;Europe;Europe/Amsterdam;;;Ámsterdam;Amesterdão;Amsterdã;;;Амстердам;阿姆斯特丹;アムステルダム;أمستردام;एम्स्टर्डम
+Nottingham;GB;Europe;Europe/London;;;;;;;;Ноттингем;诺丁汉;ノッティンガム;نوتنغهام;नॉटिंघम
+Campo Grande;BR;Americas;America/Campo_Grande;;;;;;;;Кампу-Гранди;大坎普;カンポグランデ;كومبو جراند;कैंपो ग्रांडे
+Ashgabat;TM;Asia;Asia/Ashgabat;Achgabat;Aşgabat;Asjabad;Asgabate;Asgabate;;Aszchabad;Ашхабад;阿什哈巴德;アシガバード;عشق آباد;अश्गाबात
+N'Djamena;TD;Africa;Africa/Ndjamena;N'Djaména;N’Djamena;Yamena;Ndjamena;N’Djamena;N’Djamena;Ndżamena;Нджамена;恩贾梅纳;ンジャメナ;نجامينا;नेद्जामीना
+Hermosillo;MX;Americas;America/Hermosillo;;;;;;;;Эрмосильо;埃莫西约;エルモシヨ;هيرموسيلو;हर्मोसिल्लो
+Edmonton;CA;Americas;America/Edmonton;;;;;;;;Эдмонтон;埃德蒙顿;エドモントン;ايدمونتون;एडमंटन
+Seville;ES;Europe;Europe/Madrid;Séville;Sevilla;Sevilla;Sevilha;Sevilha;Siviglia;Sevilla;Севилья;塞维利亚;セビリャ;إشبيلية;सेविले
+Santo Domingo Oeste;DO;Americas;America/Santo_Domingo;;;;;;;;Санто Доминго Оесте;;;;
+Rājshāhi;BD;Asia;Asia/Dhaka;;Rajshahi;Rajshahi;Rajshahi;Rajshahi;Rajshahi;Radźszahi;Раджшахи;拉杰沙希;ラジシャヒ;راجشاهي;राजशाही
+Santo Domingo Este;DO;Americas;America/Santo_Domingo;;;;;;;;Санто-Доминго-Эсте;;サントドミンゴエステ;سانتو دومينغو إيسте;सांतो डोमिंगो एस्ते
+Bulawayo;ZW;Africa;Africa/Harare;;;;Bulavaio;;;;Булавайо;布拉瓦约;ブラワヨ;بولاوايو;बुलावायो
+Zagreb;HR;Europe;Europe/Zagreb;;;;;;Zagabria;Zagrzeb;Загреб;萨格勒布;ザグレブ;زغرب;ज़ाग्रेब
+Agadir;MA;Africa;Africa/Casablanca;;;;;;;;Агадир;阿加迪尔;アガディール;أكادير;अगादीर
+Sarajevo;BA;Europe;Europe/Sarajevo;;;;;;;Sarajewo;Сараево;萨拉热窝;サラエボ;سراييفو;साराजेवो
+Tunis;TN;Africa;Africa/Tunis;;;Túnez;Tunes;Túnis;Tunisi;;Тунис;突尼斯;チュニス;تونس;ट्यूनिस
+Tangier;MA;Africa;Africa/Casablanca;Tanger;Tanger;Tánger;Tânger;Tânger;Tangeri;Tanger;Танжер;丹吉尔;タンジェ;طنجة;तांजिए
+Sheffield;GB;Europe;Europe/London;;;;;;;;Шеффилд;谢菲尔德;シェフィールド;شفيلد;शेफ़ील्ड
+Seattle;US;Americas;America/Los_Angeles;;;;;;;;Сиэтл;西雅图;シアトル;سياتل;सीऐटल
+Denver;US;Americas;America/Denver;;;;;;;;Денвер;丹佛;デンバー;دنفر;डेनवर
+El Paso;US;Americas;America/Denver;;;;;;;;Эль-Пасо;埃尔帕索;エル・パソ;إل باسو;अल पासो
+Dushanbe;TJ;Asia;Asia/Dushanbe;Douchanbé;Duschanbe;Dusambé;Duchambe;Duchambe;;Duszanbe;Душанбе;杜尚别;ドゥシャンベ;دوشانبي;दुशांबे
+Detroit;US;Americas;America/Detroit;Détroit;;;;;;;Детройт;底特律;デトロイト;ديترويت;डेट्रॉयट
+Culiacán;MX;Americas;America/Mazatlan;;;;;;;;Кульякан;库利亚坎;クリアカン;كولياكان;कुलियाकान
+Matola;MZ;Africa;Africa/Maputo;;;;;;;;Матола;马托拉;マトラ;ماتولا;मटोला
+Zaragoza;ES;Europe;Europe/Madrid;Saragosse;;;Saragoça;Saragoça;Saragozza;Saragossa;Сарагоса;萨拉戈萨;サラゴサ;سرقسطة;सरागोसा
+Mississauga;CA;Americas;America/Toronto;;;;;;;;Миссиссога;米西索加;ミシサガ;ميسيساغا;मिसिसॉगा
+Boston;US;Americas;America/New_York;;;;;;;;Бостон;波士顿;ボストン;بوسطن;बोस्टन
+Athens;GR;Europe;Europe/Athens;Athènes;Athen;Atenas;Atenas;Atenas;Atene;Ateny;Афины;雅典;アテネ;أثينا;एथेंस
+Nouakchott;MR;Africa;Africa/Nouakchott;;;Nuakchot;;;;Nawakszut;Нуакшот;努瓦克肖特;ヌアクショット;نواكشوط;नौआकशॉट
+Pointe-Noire;CG;Africa;Africa/Brazzaville;;;;;;;;Пуэнт-Нуар;黑角;ポワントノワール;بوانت-نوار;पॉइंट - नुआ
+Memphis;US;Americas;America/Chicago;;;;;;;;Мемфис;孟菲斯;メンフィス;ممفيس;मेम्फिस
+Benghazi;LY;Africa;Africa/Tripoli;;Bengasi;Bengasi;Bengasi;;Bengasi;Bengazi;Бенгази;班加西;ベンガジ;بنغازي;बेनग़ाज़ी
+Frankfurt;DE;Europe;Europe/Berlin;Francfort;Frankfurt am Main;Fráncfort;;;Francoforte;Frankfurt nad Menem;Франкфурт-на-Майне;法兰克福;フランクフルト;فرانكفورت;फ़्रैंकफ़र्ट
+Palermo;IT;Europe;Europe/Rome;Palerme;;;;;;;Палермо;巴勒莫;パレルモ;باليرمو;पालेर्मो
+Colombo;LK;Asia;Asia/Colombo;;;;;;;Kolombo;Коломбо;科伦坡;コロンボ;كولومبو;कोलंबो
+Lilongwe;MW;Africa;Africa/Blantyre;;;Lilongüe;Lilongué;;;;Лилонгве;利隆圭;リロングウェ;ليلونغوي;लिलोंगवे
+Oran;DZ;Africa;Africa/Algiers;;;Orán;Orã;Orã;Orano;;Оран;瓦赫兰;オラン;وهران;ओरान
+Ulyanovsk;RU;Asia;Europe/Ulyanovsk;Oulianovsk;Uljanowsk;Uliánovsk;Ulianovsk;Ulianovsk;;Uljanowsk;Ульяновск;乌里扬诺夫斯克;ウリヤノフスク;أوليانوفسك;उल्यानोव्स्क
+Al Aḩmadī;KW;Asia;Asia/Kuwait;;Al Ahmadi;Al Ahmadi;Al Ahmadi;Al Ahmadi;Al-Ahmadi;Al-Ahmadi;Эль-Ахмади;艾哈迈迪;アハマディ;الأحمدي;अल अहमदी
+North York;CA;Americas;America/Toronto;;;;;;;;;;;;
+Chisinau;MD;Europe;Europe/Chisinau;Chișinău;Chișinău;Chisináu;Chișinău;Chișinău;Chișinău;Kiszyniów;Кишинев;基希讷乌;キシナウ;تشيسيناو;चिसीनाउ
+Wrocław;PL;Europe;Europe/Warsaw;;Breslau;Breslavia;Breslávia;Breslávia;Breslavia;;Вроцлав;弗罗茨瓦夫;ヴロツワフ;فروتسواف;व्रोत्स्वाव
+Tébessa;DZ;Africa;Africa/Algiers;;Tebessa;;;;;Tibissa;Тебесса;泰贝萨;テベッサ;تبسة;तेबेस्सा
+Portland;US;Americas;America/Los_Angeles;;;;;;;;Портленд;波特兰;ポートランド;بورتلاند;पोर्टलैंड
+Winnipeg;CA;Americas;America/Winnipeg;;;;;;;;Виннипег;温尼伯;ウィニペグ;وينيبيج;विनीपेग
+Oklahoma City;US;Americas;America/Chicago;;;;;;;;Оклахома-Сити;俄克拉何马城;オクラホマシティ;أوكلاهوما سيتي;ओक्लाहामा सिटी
+Cancún;MX;Americas;America/Cancun;;;;Cancun;;;;Канкун;坎昆;カンクン;كانكون;कैनकुन
+Djibouti;DJ;Africa;Africa/Djibouti;;Dschibuti;Yibuti;Jibuti;Djibuti;Gibuti;Dżibuti;Джибути;吉布提;ジブチ;جيبوتي;जिबूती
+Las Vegas;US;Americas;America/Los_Angeles;;;;;;;;Лас-Вегас;拉斯维加斯;ラスベガス;لاس فيغاس;लास वेगास
+Baltimore;US;Americas;America/New_York;;;;;;Baltimora;;Балтимор;巴尔的摩;ボルティモア;بلتيمور;बाल्टीमोर
+Al Ḩudaydah;YE;Asia;Asia/Aden;;Al-Hudaida;Al Hudayda;Al Hudaydah;Hodeida;Al-Hudayda;Al-Hudajda;Ходейда;荷台达;フダイダ;الحديدة;अल हुदायदाह
+Bristol;GB;Europe;Europe/London;;;;;;;;Бристоль;布里斯托尔;ブリストル;برستل;ब्रिस्टल
+Ta‘izz;YE;Asia;Asia/Aden;;Taizz;Taiz;Ta'izz;Ta'izz;Ta'izz;Ta’izz;Таиз;塔伊兹;タイズ;تعز;ताइज़
+Benoni;ZA;Africa;Africa/Johannesburg;;;;;;;;Бенони;伯诺尼;ベノーニ;بينوني;बेनोनी
+Abu Dhabi;AE;Asia;Asia/Dubai;Abou Dabi;;;;;;Abu Zabi;Абу-Даби;阿布扎比;アブダビ;أبو ظبي;अबू धाबी
+Haiphong;VN;Asia;Asia/Bangkok;;;;;;;Hajfong;Хайфон;海防;ハイフォン;هايفونغ;हाईफांग
+Washington;US;Americas;America/New_York;;;Washington D. C.;;;Washington D.C.;Waszyngton;Вашингтон;华盛顿;ワシントンD.C.;واشنطن العاصمة;वॉशिंगटन डी॰ सी॰
+Islamabad;PK;Asia;Asia/Karachi;;;;Islamabade;;;;Исламабад;伊斯兰堡;イスラマバード;إسلام آباد;इस्लामाबाद
+Milwaukee;US;Americas;America/Chicago;;;;;;;;Милуоки;密尔沃基;ミルウォーキー;ميلواكي;मिल्वौकी
+Vancouver;CA;Americas;America/Vancouver;;;;;;;;Ванкувер;温哥华;バンクーバー;فانكوفر;वैंकूवर
+Scarborough;CA;Americas;America/Toronto;;;;;;;;;;;;
+Barnaul;RU;Asia;Asia/Barnaul;;;Barnaúl;;;;Barnauł;Барнаул;巴尔瑙尔;バルナウル;بارناول;बर्नोल
+Rotterdam;NL;Europe;Europe/Amsterdam;;;Róterdam;Roterdão;Roterdã;;;Роттердам;鹿特丹;ロッテルダム;روتردام;रॉटरडाम
+Essen;DE;Europe;Europe/Berlin;;;;;;;;Эссен;埃森;エッセン;إسن;एस्सेन
+Glasgow;GB;Europe;Europe/London;;;;;;;;Глазго;格拉斯哥;グラスゴー;غلاسكو;ग्लासगो
+Gold Coast;AU;Oceania;Australia/Brisbane;;;;;;;;Голд-Кост;黄金海岸;ゴールドコースト;غولد كوست;गोल्ड कोस्ट
+Abuja;NG;Africa;Africa/Lagos;;;Abuya;;;;Abudża;Абуджа;阿布贾;アブジャ;أبوجا;अबुजा
+Stuttgart;DE;Europe;Europe/Berlin;;;;Estugarda;;Stoccarda;;Штутгарт;斯图加特;シュトゥットガルト;شتوتغارت;श्टुटगार्ट
+Reynosa;MX;Americas;America/Matamoros;;;;;;;;Рейноса;雷诺萨;レイノサ;رينوسا;रेयनोसा
+Dortmund;DE;Europe;Europe/Berlin;;;;;;;;Дортмунд;多特蒙德;ドルトムント;دورتموند;
+Vladivostok;RU;Asia;Asia/Vladivostok;;Wladiwostok;;;;;Władywostok;Владивосток;符拉迪沃斯托克;ウラジオストク;فلاديفوستك;व्लादिवोस्तोक
+Irkutsk;RU;Asia;Asia/Irkutsk;Irkoutsk;;;;;;Irkuck;Иркутск;伊尔库茨克;イルクーツク;ايركيتسك;इर्कुत्स्क
+Blantyre;MW;Africa;Africa/Blantyre;;;;;;;;Блантайр;布兰太尔;ブランタイヤ;بلانتاير;ब्लांटायर
+Genoa;IT;Europe;Europe/Rome;Gênes;Genua;Génova;Génova;Gênova;Genova;Genua;Генуя;热那亚;ジェノヴァ;جنوة;जेनोआ
+Oslo;NO;Europe;Europe/Oslo;;;;;;;;Осло;奥斯陆;オスロ;أوسلو;ओस्लो
+Libreville;GA;Africa;Africa/Libreville;;;;;;;;Либревиль;利伯维尔;リーブルヴィル;ليبرفيل;लिब्रेविले
+Chiclayo;PE;Americas;America/Lima;;;;;;;;Чиклайо;奇克拉约;チクラーヨ;تشيكلايو;चिक्लायो
+Düsseldorf;DE;Europe;Europe/Berlin;;;;;;;;Дюссельдорф;杜塞尔多夫;デュッセルドルフ;دوسلدورف;डसेलडॉर्फ़
+Göteborg;SE;Europe;Europe/Stockholm;;;Gotemburgo;Gotemburgo;Gotemburgo;;;Гётеборг;哥德堡;ヨーテボリ;غوتنبرغ;गोथनबर्ग
+Kuching;MY;Asia;Asia/Kuching;;;;;;;;Кучинг;古晋;クチン;كيشينج;कूचिंग
+Poznań;PL;Europe;Europe/Warsaw;;Posen;Posnania;Poznan;;;;Познань;波兹南;ポズナン;بوزنان;पोज़नान्य
+Málaga;ES;Europe;Europe/Madrid;;;;;;;;Малага;马拉加;マラガ;مالقة;
+Bouaké;CI;Africa;Africa/Abidjan;;;;;;;;Буаке;布瓦凯;ブアケ;بواكي;ब्वाके
+Nyala;SD;Africa;Africa/Khartoum;;;;Niala;;;Nijala;Ньяла;尼亚拉;ニャラ;نيالا;नियाला
+Asmara;ER;Africa;Africa/Asmera;;;;;;;;Асмэра;阿斯马拉;アスマラ;أسمرة;अस्मारा
+Albuquerque;US;Americas;America/Denver;;;;;;;;Альбукерке;阿尔伯克基;アルバカーキ;ألباكركي;अल्बुकर्क
+Hamhŭng;KP;Asia;Asia/Pyongyang;;;Hamhung;Hamhung;Hamhung;;;Хамхын;咸兴;咸興;هامهنغ;हमहुंग
+Helsinki;FI;Europe;Europe/Helsinki;;;;Helsínquia;Helsinque;;;Хельсинки;赫尔辛基;ヘルシンキ;هلسنكي;हेलसिंकी
+Santiago de Cuba;CU;Americas;America/Havana;;;;;;Santiago di Cuba;;Сантьяго-де-Куба;圣地亚哥;サンティアゴ・デ・クーバ;سانتياغو دي كوبا;सैंटियागो डे क्यूबा
+Aden;YE;Asia;Asia/Aden;;;Adén;Adem;Áden;;;Аден;亚丁;アデン;عدن;आदेन
+Pristina;XK;Europe;Europe/Belgrade;;;;;;Priština;Prisztina;Приштина;普里什蒂纳;プリシュティナ;برشتينة;प्रिस्टिना
+Bremen;DE;Europe;Europe/Berlin;Brême;;;;;Brema;Brema;Бремен;不来梅;ブレーメン;بريمن;ब्रेमेन
+Meknès;MA;Africa;Africa/Casablanca;;;Mequinez;;;Meknes;Meknes;Мекнес;梅克内斯;メクネス;مكناس;मेकनेस
+Banqiao;TW;Asia;Asia/Taipei;;;;;;;;Баньцяо;板桥;板橋;;
+Bangui;CF;Africa;Africa/Bangui;;;;;;;Bangi;Банги;班吉;バンギ;بانغوي;बांगुइ
+Vilnius;LT;Europe;Europe/Vilnius;;;Vilna;;;;Wilno;Вильнюс;维尔纽斯;ヴィリニュス;فيلنيوس;विल्नियस
+Novokuznetsk;RU;Asia;Asia/Novokuznetsk;;Nowokuznetsk;;;;Novokuzneck;Nowokuźnieck;Новокузнецк;新库兹涅茨克;ノヴォクズネツク;نوفوكوزنتسك;नोवोकुज़्नेत्स्क
+Kisangani;CD;Africa;Africa/Lubumbashi;;;;Quissangane;;;;Кисангани;基桑加尼;キサンガニ;كيسانغاني;किसानगानी
+Port Said;EG;Africa;Africa/Cairo;;;Puerto Saíd;Porto Said;Porto Said;Porto Said;;Порт-Саид;塞得港;ポートサイド;بورسعيد;पोर्ट सईद
+Tucson;US;Americas;America/Phoenix;;;;;;;;Тусон;图森;トゥーソン;توسان;टूकसों
+Nashville;US;Americas;America/Chicago;;;;;;;;Нашвилл;纳什维尔;ナッシュヴィル;ناشفيل;नैशविल
+Beira;MZ;Africa;Africa/Maputo;;;;;;;;Бейра;贝拉;ベイラ;بيرا;बीरा
+Touba;SN;Africa;Africa/Dakar;;;;;;;;Туба;图巴;トゥーバ;طوبى;तूबा
+Quebec City;CA;Americas;America/Toronto;Québec;Québec;Quebec;Quebec;Quebec;Québec;Quebec;Квебек;魁北克;ケベック;كبك;क्यूबेक नगर
+San Salvador;SV;Americas;America/El_Salvador;;;;;;;;Сан-Сальвадор;圣萨尔瓦多;サンサルバドル;سان سلفادور;सान साल्वाडोर
+Cuiabá;BR;Americas;America/Cuiaba;;;;;;;;Куяба;库亚巴;クイアバ;كيابا;क्यूआबा
+Macao;MO;Asia;Asia/Macau;;Macau;;Macau;Macau;;Makau;Макао;澳门;マカオ;ماكاو;मकाऊ
+Fresno;US;Americas;America/Los_Angeles;;;;;;;;Фресно;弗雷斯诺;フレズノー;فريسنو;फ़्रेस्नो
+Hamilton;CA;Americas;America/Toronto;;;;;;;;Гамильтон;哈密尔顿;ハミルトン;هاميلتون;हैमिल्टन
+Lisbon;PT;Europe;Europe/Lisbon;Lisbonne;Lissabon;Lisboa;Lisboa;Lisboa;Lisbona;Lizbona;Лиссабон;里斯本;リスボン;لشبونة;लिस्बन
+Hanover;DE;Europe;Europe/Berlin;Hanovre;Hannover;Hanóver;Hanôver;Hannover;Hannover;Hanower;Ганновер;汉诺威;ハノーファー;هانوفر;हैनोवर
+Salta;AR;Americas;America/Argentina/Salta;;;;;;;;Сальта;萨尔塔;サルタ;سالطا;साल्टा
+Puente Alto;CL;Americas;America/Santiago;;;;;;;;Пуэнте-Альто;上普恩特;;;
+Leicester;GB;Europe;Europe/London;;;;;;;;Лестер;莱斯特;レスター;ليستر;लीसेस्टर
+Leipzig;DE;Europe;Europe/Berlin;;;;;;Lipsia;Lipsk;Лейпциг;莱比锡;ライプツィヒ;لايبزيغ;लाइपत्सिग
+Duisburg;DE;Europe;Europe/Berlin;;;Duisburgo;Duisburgo;;;;Дуйсбург;杜伊斯堡;デュースブルク;دويسبورغ;
+Astrakhan;RU;Asia;Europe/Astrakhan;;Astrachan;Astracán;Astracã;Astracã;;Astrachań;Астрахань;阿斯特拉罕;アストラハン;أستراخان;आस्ट्राखान
+Nuremberg;DE;Europe;Europe/Berlin;;Nürnberg;;Nuremberga;;Norimberga;Norymberga;Нюрнберг;纽伦堡;ニュルンベルク;نورنبيرغ;
+Sacramento;US;Americas;America/Los_Angeles;;;;;;;;Сакраменто;萨克拉门托;サクラメント;ساكرامنتو;सैक्रामेण्टो
+Ajman City;AE;Asia;Asia/Dubai;;Adschman;Ajman;Ajman;Ajman;Ajman;Adżman;Аджман;阿治曼;アジュマーン;عجمان;अजमान
+Port Sudan;SD;Africa;Africa/Khartoum;;;Puerto Sudán;Porto Sudão;;Porto Sudan;;Порт-Судан;苏丹港;ポートスーダン;بورتسودان;पोर्ट सूडान
+San Pedro Sula;HN;Americas;America/Tegucigalpa;;;;;;;;Сан-Педро-Сула;圣佩德罗苏拉;サン・ペドロ・スーラ;سان بيدرو سولا;
+Suez;EG;Africa;Africa/Cairo;;Sues;;;;;;Суэц;苏伊士;スエズ;السويس;स्वेज़
+Dresden;DE;Europe;Europe/Berlin;Dresde;;Dresde;;;Dresda;Drezno;Дрезден;德累斯顿;ドレスデン;درسدن;ड्रेसडेन
+Tomsk;RU;Asia;Asia/Tomsk;;;;;;;;Томск;托木斯克;トムスク;تومسك;तोम्स्क
+Masina;CD;Africa;Africa/Kinshasa;;;;;;;;Масина;马西纳;マシナ;ماسينا;
+Homyel';BY;Europe;Europe/Minsk;;Homel;Gómel;Gomel;Gomel;Homel';Homel;Гомель;戈梅利;ホメリ;غوميل;गोमेल
+Hargeysa;SO;Africa;Africa/Mogadishu;;;Hargeisa;Hargeisa;Hargeisa;Hargheisa;Hargejsa;Харгейса;哈尔格萨;ハルゲイサ;هرجيسا;हरगीसा
+Kansas City;US;Americas;America/Chicago;;;;;;;;Канзас-Сити;堪萨斯城;カンザス・シティ;كانساس سيتي;कन्सास सिटी
+Skopje;MK;Europe;Europe/Skopje;;;Skopie;;;;;Скопье;斯科普里;スコピエ;سكوبي;स्कोप्जे
+The Hague;NL;Europe;Europe/Amsterdam;La Haye;Den Haag;La Haya;Haia;Haia;L'Aia;Haga;Гаага;海牙;デン・ハーグ;لاهاي;हेग
+Long Beach;US;Americas;America/Los_Angeles;;;;;;;;Лонг-Бич;长滩;ロングビーチ;لونغ بيتش;लॉंग बीच
+Mixco;GT;Americas;America/Guatemala;;;;;;;;Мишко;;;;
+Lyon;FR;Europe;Europe/Paris;;;;;;Lione;;Лион;里昂;リヨン;ليون;ल्यों
+Mesa;US;Americas;America/Phoenix;;;;;;;;Меса;梅萨;メサ;ميسا;मेसा
+Edinburgh;GB;Europe;Europe/London;Édimbourg;;Edimburgo;Edimburgo;Edimburgo;Edimburgo;Edynburg;Эдинбург;爱丁堡;エディンバラ;إدنبرة;एडिनबरा
+Atlanta;US;Americas;America/New_York;;;;;;;;Атланта;亚特兰大;アトランタ;أتلانتا;अटलांटा
+Gdańsk;PL;Europe;Europe/Warsaw;;Danzig;Gdansk;Gdansk;;Danzica;;Гданьск;格但斯克;グダニスク;غدانسك;डांस्क
+Ḩamāh;SY;Asia;Asia/Damascus;;Hama;Hama;Hama;Hama;Hama;Hama;Хама;哈马;ハマー;حماة;हमा
+Antwerp;BE;Europe;Europe/Brussels;Anvers;Antwerpen;Amberes;Antuérpia;Antuérpia;;Antwerpia;Антверпен;安特卫普;アントウェルペン;أنتويرب;एंटवर्प
+Kanazawa;JP;Asia;Asia/Tokyo;;;;;;;;Канадзава;金泽;金沢;كانازاوا;कानाज़ावा
+Kirov;RU;Asia;Europe/Kirov;;Kirow;Kírov;;;;Kirow;Киров;基洛夫;キーロフ;كيروف;किरोव
+Colorado Springs;US;Americas;America/Denver;;;;;;;;Колорадо-Спрингс;科罗拉多斯普林斯;コロラドスプリングス;كولورادو سبرينغز;कोलोराडो स्प्रिंग्स
+Pontianak;ID;Asia;Asia/Pontianak;;;;;;;;Понтианак;坤甸;ポンティアナック;بونتيانك;पोंटीयांक
+Leeds;GB;Europe;Europe/London;;;;;;;;Лидс;利兹;リーズ;ليدز;लीड्स
+Namp’o;KP;Asia;Asia/Pyongyang;;;Namp'o;Nampo;Nampo;Namp'o;;Нампхо;南浦;南浦;نامبو;नाम्पो
+Virginia Beach;US;Americas;America/New_York;;;;;;;;Верджиния-Бич;维珍尼亚海滩;ヴァージニア・ビーチ;فرجينيا بيتش;वर्जीनिया बीच
+Karagandy;KZ;Asia;Asia/Almaty;;Karaganda;Karagandá;Qaraghandy;Karaganda;Karaganda;Karaganda;Караганда;卡拉干达;カラガンダ;كارقندا;क़ाराग़ांदी
+Raleigh;US;Americas;America/New_York;;;;;;;;Роли;罗利;ローリー;رالي;राली
+Constantine;DZ;Africa;Africa/Algiers;;;Constantina;Constantina;Constantina;Costantina;Konstantyna;Константина;君士坦丁;コンスタンティーヌ;قسنطينة;कॉन्स्टेंटाइन
+Juba;SS;Africa;Africa/Juba;;;;;;Giuba;Dżuba;Джуба;朱巴;ジュバ;جوبا;जुबा
+Cardiff;GB;Europe;Europe/London;;;;;;;;Кардифф;加地夫;カーディフ;كارديف;कार्डिफ़
+San Juan;AR;Americas;America/Argentina/San_Juan;;;;;;;;Сан-Хуан;圣胡安;サンファン;سان خوان;सैन ह्वान
+Omaha;US;Americas;America/Chicago;;;;;;;;Омаха;奥马哈;オマハ;أوماها;ओमाहा
+Miami;US;Americas;America/New_York;;;;;;;;Майами;迈阿密;マイアミ;ميامي;मियामी
+Mawlamyine;MM;Asia;Asia/Rangoon;;Mawlamyaing;Mawlamyaing;Moulmein;Moulmein;Moulmein;Mulmejn;Моламьяйн;毛淡棉;モーラミャイン;ماولاميين;मौलाम्याइन
+Sunch’ŏn;KP;Asia;Asia/Pyongyang;;;;;;;;Сунчон;;;;
+Garoua;CM;Africa;Africa/Douala;;;Garua;;;;;Гаруа;加鲁阿;ガルア;غاروا;गार्वा
+Murcia;ES;Europe;Europe/Madrid;Murcie;;;;;;;Мурсия;穆尔西亚;ムルシア;مرسية;
+Mwanza;TZ;Africa;Africa/Dar_es_Salaam;;;;;;;;Мванза;姆万扎;ムワンザ;موانزا;म्युवान्ज़ा
+Kousséri;CM;Africa;Africa/Douala;;;Kousseri;;;;;Куссери;库塞里;クッセリ;قصور;कुसेरी
+Kaliningrad;RU;Asia;Europe/Kaliningrad;;;Kaliningrado;Caliningrado;Kaliningrado;;;Калининград;加里宁格勒;カリーニングラード;كالينجراد;कालीनिनग्राड
+Brampton;CA;Americas;America/Toronto;;;;;;;;Брамптон;布兰普顿;ブランプトン;برامبتون;ब्रैंपटन
+Toulouse;FR;Europe;Europe/Paris;;;;;;Tolosa;Tuluza;Тулуза;图卢兹;トゥールーズ;تولوز;तुलूज़
+Tel Aviv;IL;Asia;Asia/Jerusalem;;Tel Aviv-Jaffa;;;;;Tel Awiw-Jafa;Тель-Авив;特拉维夫;テルアビブ;تل أبيب;तेल अविव
+Namangan;UZ;Asia;Asia/Tashkent;;;Namangán;;;;;Наманган;纳曼干;ナマンガン;نمنكان;नमनगण
+Bratislava;SK;Europe;Europe/Bratislava;;;;;;;Bratysława;Братислава;布拉迪斯拉发;ブラチスラバ;براتيسلافا;ब्रातिस्लावा
+Luxor;EG;Africa;Africa/Cairo;;;;;;;Luksor;Луксор;卢克索;ルクソール;الأقصر;लक्सर
+Oakland;US;Americas;America/Los_Angeles;;;;;;;;Окленд;奥克兰;オークランド;أوكلاند;ओकलैंड
+San Juan;PR;Americas;America/Puerto_Rico;;;;;;;;Сан-Хуан;圣胡安;サン・フアン;سان خوان;सैन जुआन
+Auckland;NZ;Oceania;Pacific/Auckland;;;;;;;;Окленд;奥克兰;オークランド;أوكلاند;ऑकलैंड
+Sevastopol;UA;Europe;Europe/Simferopol;;Sewastopol;Sebastopol;Sebastopol;Sebastopol;Sebastopoli;Sewastopol;Севастополь;塞瓦斯托波尔;セヴァストポリ;سيفاستوبول;सेवस्तोपोल
+Shymkent;KZ;Asia;Asia/Almaty;;Schymkent;;;;Şımkent;Szymkent;Шымкент;希姆肯特;シムケント;شيمكنت;शिमकेंट
+Florianópolis;BR;Americas;America/Sao_Paulo;;;;;;;;Флорианополис;弗洛里亚诺波利斯;フロリアノーポリス;فلوريانوبوليس;फ्लोरिआनोपोलिस
+Minneapolis;US;Americas;America/Chicago;;;;;;;;Миннеаполис;明尼阿波利斯;ミネアポリス;منيابولس;मिनियापोलिस
+Gaza;PS;Asia;Asia/Gaza;;;;;;;;Газа;加沙;ガザ;غزة;गाज़ा
+Jeju City;KR;Asia;Asia/Seoul;;Jeju;Jeju;Jeju;Jeju;Jeju;Jeju;Чеджу;济州;済州;جيجو;जेजु
+Panama City;PA;Americas;America/Panama;Panama;Panama-Stadt;Ciudad de Panamá;Cidade do Panamá;Cidade do Panamá;Panama;Panama;Панама;巴拿马城;パナマシティ;بنما;पनामा सिटी
+Biên Hòa;VN;Asia;Asia/Saigon;;;;Bien Hoa;Bien Hoa;;Biên Hoà;Бьенхоа;边和;ビエンホア;بين هوا;बीएन होआ
+Villa Nueva;GT;Americas;America/Guatemala;;;;;;;;Вилья-Нуэва;比亚努埃瓦;;;
+Oujda-Angad;MA;Africa;Africa/Casablanca;;Oujda;Uchda;Oujda;Oujda;Oujda;Wadżda;Уджда;乌季达;ウジダ;وجدة;उजदा
+Zanzibar;TZ;Africa;Africa/Dar_es_Salaam;;Sansibar;Zanzíbar;;;;;Занзибар;桑给巴尔;ザンジバル;زنجبار;ज़ंज़ीबार सिटी
+Tulsa;US;Americas;America/Chicago;;;;;;;;Талса;塔尔萨;タルサ;تلسا;तुलसा
+Kassala;SD;Africa;Africa/Khartoum;;;Kasala;;;Cassala;;Кассала;卡萨拉;カッサラ;كسلا;कसाला
+Palma;ES;Europe;Europe/Madrid;;Palma de Mallorca;Palma de Mallorca;Palma de Maiorca;Palma de Mallorca;Palma di Maiorca;Palma de Mallorca;Пальма;;パルマ・デ・マリョルカ;ميورقة;
+Kitwe;ZM;Africa;Africa/Lusaka;;;;;;;;Китве-Нкана;基特韦;キトウェ;كيتوي;किटवे
+Al Hoceïma;MA;Africa;Africa/Casablanca;;;Alhucemas;Al Hoceima;Al Hoceima;Al-Hoseyma;Al-Husajma;Эль-Хосейма;胡塞马;アル・ホセイマ;الحسيمة;अल होसैमा
+Manchester;GB;Europe;Europe/London;;;Mánchester;;;;;Манчестер;曼彻斯特;マンチェスター;مانشستر;मैन्चेस्टर
+Surrey;CA;Americas;America/Vancouver;;;;;;;;Сарри;萨里;サリー;سوري;सरे
+Ndola;ZM;Africa;Africa/Lusaka;;;;;;;;Ндола;恩多拉;ンドラ;ندولا;नोला
+Tallinn;EE;Europe;Europe/Tallinn;;;Tallin;Talim;;;Tallin;Таллин;塔林;タリン;تالين;तेलिन
+Bamenda;CM;Africa;Africa/Douala;;;;;;;;Баменда;巴门达;バメンダ;بامندة;बामेंडा
+Kandahār;AF;Asia;Asia/Kabul;;Kandahar;Kandahar;Kandahar;Kandahar;Kandahar;Kandahar;Кандагар;坎大哈;カンダハール;قندهار;कांधार
+Wichita;US;Americas;America/Chicago;;;;;;;;Уичито;威奇托;ウィチタ;ويتشيتا;विचिटा
+New Orleans;US;Americas;America/Chicago;La Nouvelle-Orléans;;Nueva Orleans;Nova Orleães;Nova Orleans;;Nowy Orlean;Новый Орлеан;新奥尔良;ニューオーリンズ;نيو أورلينز;न्यू ओर्लियंस
+Comilla;BD;Asia;Asia/Dhaka;;Kumilla;;;;;Kumilla;Комилле;;クミッラ;;
+Samut Prakan;TH;Asia;Asia/Bangkok;;;;;;;;Самутпракан;沙没巴干;サムットプラーカーン;ساموت براكان;समुत प्राकाण
+Nampula;MZ;Africa;Africa/Maputo;;;;;;;;Нампула;楠普拉;ナンプラ;نامبولا;नामपूला
+Arlington;US;Americas;America/Chicago;;;;;;;;Арлингтон;阿灵顿;アーリントン;أرلينغتون;आर्लिंग्टन
+Cleveland;US;Americas;America/New_York;;;;;;;;Кливленд;克利夫兰;クリーブランド;كليفلاند;क्लीवलैंड
+Bissau;GW;Africa;Africa/Bissau;;;Bisáu;;;;;Бисау;比绍;ビサウ;بيساو;बिसाऊ
+Mişrātah;LY;Africa;Africa/Tripoli;;Misrata;Misurata;Misratah;Misrata;Misurata;Misrata;Мисурата;米苏拉塔;ミスラタ;مصراتة;मिसराता
+Abomey-Calavi;BJ;Africa;Africa/Porto-Novo;;;;Abomei-Calavi;;;;Абомей-Калави;阿波美卡拉维;アボメ＝カラヴィ;أبومي كالافي;
+N’dalatando;AO;Africa;Africa/Luanda;;;N'Dalatando;N'dalatando;N'dalatando;N'dalatando;N'dalatando;Ндалатандо;恩达拉坦多;ヌダラタンド;ندالاتاندو;डलतांदो
+Delmas 73;HT;Americas;America/Port-au-Prince;;;;;;;;;;;;
+Wellington;NZ;Oceania;Pacific/Auckland;;;;;;;;Веллингтон;惠灵顿;ウェリントン;ويلينغتون;वेलिंग्टन
+Las Palmas de Gran Canaria;ES;Europe;Atlantic/Canary;;;;Las Palmas;Las Palmas;;;Лас-Пальмас-де-Гран-Канария;拉斯帕尔马斯;ラス・パルマス・デ・グラン・カナリア;;
+Laval;CA;Americas;America/Toronto;;;;;;;;Лаваль;拉瓦勒;ラヴァル;لافال;लवल
+Tirana;AL;Europe;Europe/Tirane;;;;;;;;Тирана;地拉那;ティラナ;تيرانا;टाइरेन
+Kaunas;LT;Europe;Europe/Vilnius;;;;;;;Kowno;Каунас;考纳斯;カウナス;كاوناس;कौनास
+Bakersfield;US;Americas;America/Los_Angeles;;;;;;;;Бейкерсфилд;贝克斯菲尔德;ベーカーズフィールド;بيكرسفيلد;बेकर्सफील्ड
+Stoke-on-Trent;GB;Europe;Europe/London;;;;;;;;Сток-он-Трент;特伦特河畔斯托克;ストーク＝オン＝トレント;ستوك أون ترينت;स्टॉक ऑन ट्रेंट
+Honolulu;US;Americas;Pacific/Honolulu;;;Honolulú;;;;;Гонолулу;檀香山;ホノルル;هونولولو;होनोलुलु
+Brno;CZ;Europe;Europe/Prague;;Brünn;;;;;;Брно;布尔诺;ブルノ;برنو;ब्र्नो
+Mahilyow;BY;Europe;Europe/Minsk;;Mahiljou;Mahilióu;Mahilou;Mahilou;Mahilëŭ;Mohylew;Могилёв;莫吉廖夫;マヒリョウ;موجيلوف;मोगिलेव
+Tampa;US;Americas;America/New_York;;;;;;;;Тампа;坦帕;タンパ;تامبا;ताम्पा
+Canberra;AU;Oceania;Australia/Sydney;;;;Camberra;Camberra;;;Канберра;堪培拉;キャンベラ;كانبرا;कैनबरा
+Bologna;IT;Europe;Europe/Rome;Bologne;;Bolonia;Bolonha;Bolonha;;Bolonia;Болонья;博洛尼亚;ボローニャ;بولونيا;बोलोन्या
+Christchurch;NZ;Oceania;Pacific/Auckland;;;;;;;;Крайстчерч;克赖斯特彻奇;クライストチャーチ;كرايستشرش;क्राइस्टचर्च
+Manukau City;NZ;Oceania;Pacific/Auckland;;Manukau;Manukau;Manukau;Manukau;Manukau;Manukau;Манукау;曼努考;マヌカウシティ;;
+Tamale;GH;Africa;Africa/Accra;;;;;;;;Тамале;塔马利;タマレ;تامالي;तामाले
+Bobo-Dioulasso;BF;Africa;Africa/Ouagadougou;;;;Bobo Dioulasso;Bobo Dioulasso;;;Бобо-Диуласо;博博迪乌拉索;ボボ・ディウラッソ;بوبوديولاسو;बोबो-डिओलास्सो
+Aurora;US;Americas;America/Denver;;;;;;;;Орора;奥罗拉;オーロラ;أورورا;
+Coventry;GB;Europe;Europe/London;;;;;;;;Ковентри;考文垂;コヴェントリー;كوفنتري;कोवेन्ट्री
+Halifax;CA;Americas;America/Halifax;;;;;;;;Галифакс;哈利法克斯;ハリファクス;هاليفاكس;हेलिफ़ैक्स
+Taraz;KZ;Asia;Asia/Almaty;;Taras;;;;;;Тараз;塔拉兹;タラス;تاراز;ताराज़
+Ambon;ID;Asia;Asia/Jayapura;;;;Kota Ambon;;;;Амбон;安汶;アンボン;أمبون;आम्बोन
+Bilbao;ES;Europe;Europe/Madrid;;;;Bilbau;;;;Бильбао;毕尔巴鄂;ビルバオ;بلباو;बिल्बाओ सिटी
+Thessaloniki;GR;Europe;Europe/Athens;Thessalonique;;Salónica;Salonica;Salônica;Salonicco;Saloniki;Салоники;塞萨洛尼基;テッサロニキ;سالونيك;थेसालोनिकी
+Ras Al Khaimah City;AE;Asia;Asia/Dubai;;Ra’s al-Chaima;Ras al-Khaimah;Ras al-Khaimah;Ras al-Khaimah;Ras Al Khayma;Ras al-Chajma;Рас-эль-Хайма;哈伊马角;ラアス・アル＝ハイマ;رأس الخيمة;रास अल-खैमाह
+Anaheim;US;Americas;America/Los_Angeles;;;;;;;;Анахайм;阿纳海姆;アナハイム;آناهايم;एनाहिम
+Florence;IT;Europe;Europe/Rome;;Florenz;Florencia;Florença;Florença;Firenze;Florencja;Флоренция;佛罗伦萨;フィレンツェ;فلورنسا;फ़्लोरेन्स
+Etobicoke;CA;Americas;America/Toronto;;;;;;;;Етобикоке;;;;
+Camagüey;CU;Americas;America/Havana;;;;;;;;Камагуэй;卡马圭;カマグエイ;كاماغواي;कैमागुई
+London;CA;Americas;America/Toronto;;;;;;;;Лондон;伦敦;ロンドン;لندن;लंडन
+Hŭngnam;KP;Asia;Asia/Pyongyang;;;;;;;;Хыннам;兴南区域;興南区域;;
+Astana;KZ;Asia;Asia/Almaty;;;Astaná;;;;;Астана;阿斯塔纳;アスタナ;أستانة;अस्ताना
+Doha;QA;Asia;Asia/Qatar;;;;;;;;Доха;多哈;ドーハ;الدوحة;दोहा
+Vitebsk;BY;Europe;Europe/Minsk;;Witebsk;Vítebsk;;;Vicebsk;Witebsk;Витебск;维捷布斯克;ヴィーツェプスク;فيتيبسك;विटेब्स्क
+Zurich;CH;Europe;Europe/Zurich;;Zürich;Zúrich;Zurique;Zurique;Zurigo;Zurych;Цюрих;苏黎世;チューリッヒ;زيورخ;ज़्यूरिख़
+Arusha;TZ;Africa;Africa/Dar_es_Salaam;;;;;;;Arusza;Аруша;阿鲁沙;アルーシャ;أروشا;अरुषा
+Plovdiv;BG;Europe;Europe/Sofia;;Plowdiw;;;;;Płowdiw;Пловдив;普罗夫迪夫;プロヴディフ;بلوفديف;प्लोव्दिव
+Chitungwiza;ZW;Africa;Africa/Harare;;;;;;;;Читунгвиза;奇通圭扎;チトゥンギザ;تشيتونجويزا;चितंगविजा
+Latakia;SY;Asia;Asia/Damascus;;;;Lataquia;Lataquia;;;Латакия;拉塔基亚;ラタキア;اللاذقية;लताकिया
+Serekunda;GM;Africa;Africa/Banjul;;;;;;;Serrekunda;Серекунда;萨拉昆达;セレクンダ;سيريكوندا;सेरीकुन्दा
+Nice;FR;Europe;Europe/Paris;;Nizza;Niza;;;Nizza;Nicea;Ницца;尼斯;ニース;نيس;नीस
+Sunderland;GB;Europe;Europe/London;;;;;;;;Сандерленд;桑德兰;サンダーランド;سندرلاند;सुंदरलैंड
+San José;CR;Americas;America/Costa_Rica;;;;;;;;Сан-Хосе;圣何塞;サンホセ;سان خوسيه;सान होज़े
+Alicante;ES;Europe;Europe/Madrid;;;;;;;;Аликанте;阿利坎特;アリカンテ;أليكانتي;
+Bujumbura;BI;Africa;Africa/Bujumbura;;;;;;;Bużumbura;Бужумбура;布琼布拉;ブジュンブラ;بوجومبورا;बुजुंबूरा
+Soyapango;SV;Americas;America/El_Salvador;;;;;;;;Сояпанго;索亚潘戈;ソヤパンゴ;سويابانغو;सोयापांगो
+Córdoba;ES;Europe;Europe/Madrid;Cordoue;;;Córdova;;Cordova;Kordoba;Кордова;科尔多瓦城;コルドバ;قُرطبة;
+San Miguelito;PA;Americas;America/Panama;;;;;;;;Сан-Мигелито;;;;
+Ciudad del Este;PY;Americas;America/Asuncion;;;;;;;;Сьюдад-дель-Эсте;埃斯特城;シウダー・デル・エステ;سيوداد ديل استي;स्यूदाद डेल एस्टे
+Thiès;SN;Africa;Africa/Dakar;;;;;;;;Тиес;;;;
+Samarkand;UZ;Asia;Asia/Samarkand;Samarcande;;Samarcanda;Samarcanda;Samarcanda;Samarcanda;Samarkanda;Самарканд;撒马尔罕;サマルカンド;سمرقند;समरकंद
+Holguín;CU;Americas;America/Nassau;;;;;;;;Ольгин;奥尔金;オルギン;هولغوين;होलगुइन
+Andijon;UZ;Asia;Asia/Tashkent;;;;;;Andijan;Andiżan;Андижан;安集延;アンディジャン;أنديجان;अन्दीझ़ान
+Iaşi;RO;Europe;Europe/Bucharest;;Iași;Iași;Iași;Iași;Iași;Jassy;Яссы;雅西;ヤシ;ياش;याशी
+Valladolid;ES;Europe;Europe/Madrid;;;;;;;;Вальядолид;巴利亚多利德;バリャドリッド;بلد الوليد;वायादोलिद नगर
+New Delhi;IN;Asia;Asia/Calcutta;;Neu-Delhi;Nueva Delhi;Nova Deli;Nova Délhi;Nuova Delhi;Nowe Delhi;Нью-Дели;新德里;ニューデリー;نيو دلهي;नई दिल्ली
+Hrodna;BY;Europe;Europe/Minsk;;;Grodno;;;;Grodno;Гродно;格罗德诺;フロドナ;غرودنو;ग्रोडनो
+Cluj-Napoca;RO;Europe;Europe/Bucharest;;;;;;;Kluż-Napoka;Клуж-Напока;克卢日-纳波卡;クルジュ＝ナポカ;كلوج نابوكا;क्लयूज -नापोका
+Timişoara;RO;Europe;Europe/Bucharest;;Temeswar;Timisoara;;;;;Тимишоара;;ティミショアラ;تيميشوارا;तिमिशोरा
+Ganja;AZ;Asia;Asia/Baku;;Gəncə;Ganyá;;;Gäncä;Gandża;Гянджа;占贾;ギャンジャ;كنجه;गंजा
+Bonn;DE;Europe;Europe/Berlin;;;;Bona;;;;Бонн;波恩;ボン;بون;
+Ostrava;CZ;Europe;Europe/Prague;;;;;;;Ostrawa;Острава;俄斯特拉发;オストラヴァ;أوسترافا;ओस्त्रावा
+Varna;BG;Europe;Europe/Sofia;;Warna;;;;;Warna;Варна;瓦尔纳;ヴァルナ;فارنا;वर्ना
+Cusco;PE;Americas;America/Lima;;;;;;;Cuzco;Куско;库斯科;クスコ;كوسكو;कुस्को
+Antofagasta;CL;Americas;America/Santiago;;;;;;;;Антофагаста;安托法加斯塔;アントファガスタ;أنتوفاغاستا;अंतोफ़ागास्ता
+Oshawa;CA;Americas;America/Toronto;;;;;;;;Ошава;奥沙瓦;オシャワ;أوشاوا;ओशावा
+Chita;RU;Asia;Asia/Chita;Tchita;Tschita;Chitá;;;Čita;Czyta;Чита;赤塔;チタ;تشيتا;त्शिता
+Newcastle;AU;Oceania;Australia/Sydney;;;;;;;;Ньюкасл;纽卡斯尔;ニューカッスル;نيوكاسل;न्यूकैसल
+Biskra;DZ;Africa;Africa/Algiers;;;;;;;Biskira;Бискра;比斯克拉;ビスクラ;بسكرة;बिस्क्रा
+Irbid;JO;Asia;Asia/Amman;;;;;;;;Ирбид;伊尔比德;イルビド;إربد;इरबिद
+Porto Velho;BR;Americas;America/Porto_Velho;;;;;;;;Порту-Велью;波多韦柳;ポルトベーリョ;بورتو فيلو;पोर्टो वेल्हो
+San Salvador de Jujuy;AR;Americas;America/Jujuy;;;;;;;;Сан-Сальвадор-де-Жужуй;圣萨尔瓦多-德胡胡伊;サン・サルバドール・デ・フフイ;سان سلفادور دي خوخوي;सान साल्बादोर दे ख़ुख़ुय
+Pittsburgh;US;Americas;America/New_York;;;;;;;;Питтсбург;匹兹堡;ピッツバーグ;بيتسبرغ;पिट्सबर्ग
+Craiova;RO;Europe;Europe/Bucharest;;;;;;;Krajowa;Крайова;克拉约瓦;クラヨーヴァ;كرايوفا;कराईओवा
+Mazār-e Sharīf;AF;Asia;Asia/Kabul;;Masar-e Scharif;Mazari Sharif;Mazar-e Sharif;Mazar-e Sharif;Mazar-i Sharif;Mazar-i Szarif;Мазари-Шариф;马扎里沙里夫;マザーリ・シャリーフ;مزار شريف;मज़ार-ए-शरीफ़
+Malmö;SE;Europe;Europe/Stockholm;;;;;;;;Мальмё;马尔默;マルメ;مالمو;माल्मो
+Naha;JP;Asia;Asia/Tokyo;;;;;;;;Наха;那霸;那覇;ناها;नाहा
+Winejok;SS;Africa;Africa/Juba;;Wanjuk;;;;;Wandżuk;Винейок;;ワニュジョク;;वान्यजोक
+Kyzylorda;KZ;Asia;Asia/Qyzylorda;;Qysylorda;;;;;Kyzyłorda;Кызылорда;克孜洛尔达;クズロルダ;كيزيلوردا;केज़ेलोर्डा
+Anchorage;US;Americas;America/Anchorage;;;;;;;;Анкоридж;安克雷奇;アンカレッジ;أنشوراج;एंकरेज
+Vigo;ES;Europe;Europe/Madrid;;;Ciudad de Vigo;;;;;Виго;维戈;ビーゴ;فيغو;
+Cincinnati;US;Americas;America/New_York;;;;;;;;Цинциннати;辛辛那提;シンシナティ;سينسيناتي;सिनसिनाटी
+Viña del Mar;CL;Americas;America/Santiago;;;;;;;;Винья-дель-Мар;比尼亚德尔马;ビニャ・デル・マール;فينيا ديل مار;बिन्या देल मार
+Foz do Iguaçu;BR;Americas;America/Sao_Paulo;;;Foz de Iguazu;;;;;Фос-ду-Игуасу;伊瓜苏;フォス・ド・イグアス;فوز دو إيغواسو;
+Wollongong;AU;Oceania;Australia/Sydney;;;;;;;;Вуллонгонг;伍伦贡;ウロンゴン;ولونغونغ;वोलोंगोंग
+Mbeya;TZ;Africa;Africa/Dar_es_Salaam;;;;Beia;Beia;;;Мбея;姆贝亚;ムベヤ;مبيا;म्बेया
+Mueang Nonthaburi;TH;Asia;Asia/Bangkok;;Nonthaburi;Nonthaburi;Nonthaburi;Nonthaburi;Nonthaburi;Nonthaburi;Нонтхабури;暖武里;ノンタブリー;نونثابوري;नॉनथाबुरी
+Catania;IT;Europe;Europe/Rome;;;;Catânia;Catânia;;Katania;Катания;;カターニア;كاتانيا;
+Utrecht;NL;Europe;Europe/Amsterdam;;;;Utreque;Utreque;;;Утрехт;乌得勒支;ユトレヒト;أوترخت;यूट्रेक्ट
+Victoria;CA;Americas;America/Vancouver;;;;Vitória;Vitória;;;Виктория;维多利亚;ビクトリア;فكتوريا;विक्टोरिया
+Tsuen Wan;HK;Asia;Asia/Hong_Kong;;;;;;;;Чхюньвань;荃湾;荃湾;;
+Sétif;DZ;Africa;Africa/Algiers;;;;Setif;Setif;;Satif;Сетиф;塞提夫;セティフ;سطيف;सेतीफ़
+Huế;VN;Asia;Asia/Saigon;;;;;;;;Хюэ;顺化;フエ;هوي;हुए
+Port Moresby;PG;Oceania;Pacific/Port_Moresby;;;;;;;;Порт-Морсби;莫尔兹比港;ポートモレスビー;بور مورسبي;पोर्ट मोरेस्बी
+Pétionville;HT;Americas;America/Port-au-Prince;;;;;;;;Петионвилле;;;;
+Logan City;AU;Oceania;Australia/Brisbane;;;Logan;;;;;Логан;洛根;;لوغان سيتي;
+Valparaíso;CL;Americas;America/Santiago;;;;;;;;Вальпараисо;瓦尔帕莱索;バルパライソ;فالبارايسو;वालपाराईसो
+Batna;DZ;Africa;Africa/Algiers;;;;;;;Batina;Батна;巴特纳;バトナ;باتنة;बातना
+Windsor;CA;Americas;America/Toronto;;;;;;;;Уинсор;温莎;ウィンザー;وندسور;विंडसर
+Gijón;ES;Europe;Europe/Madrid;;;;;;;Gijon;Хихон;希洪;ヒホン;خيخون;खीशोन
+Bari;IT;Europe;Europe/Rome;;;;;;;;Бари;巴里;バーリ;باري;बारी
+Sfax;TN;Africa;Africa/Tunis;;;;;;;Safakis;Сфакс;斯法克斯;スファックス;صفاقس;स्फ़ाक्स
+Nantes;FR;Europe;Europe/Paris;;;;;;;;Нант;南特;ナント;نانت;नाँत
+Cuenca;EC;Americas;America/Guayaquil;;;;;;;;Куэнка;昆卡;クエンカ;كوينكا;क्वेंका
+Bab Ezzouar;DZ;Africa;Africa/Algiers;;Bab Azwâr;;;;;Bab az-Zuwar;Баб Еззоуар;巴布埃祖瓦尔;;باب الزوار;
+Strasbourg;FR;Europe;Europe/Paris;;Straßburg;Estrasburgo;Estrasburgo;Estrasburgo;Strasburgo;Strasburg;Страсбург;斯特拉斯堡;ストラスブール;ستراسبورغ;स्त्रासबुर
+Belfast;GB;Europe;Europe/London;;;;;;;;Белфаст;贝尔法斯特;ベルファスト;بلفاست;बेलफ़ास्ट
+Herāt;AF;Asia;Asia/Kabul;;Herat;Herat;Herat;Herat;Herat;Herat;Герат;赫拉特;ヘラート;هراة;हेरात
+Guantánamo;CU;Americas;America/Havana;;;;;;;;Гуантанамо;;グアンタナモ;غوانتانامو;ग्वांटानामो
+Ar Rayyān;QA;Asia;Asia/Qatar;;Ar-Rayyan;Rayán;Ar Rayyan;Ar Rayyan;Al Rayyan;Ar-Rajjan;Эр-Райян;赖扬;ライヤーン;الريان;अर रैयान
+Ljubljana;SI;Europe;Europe/Ljubljana;;;Liubliana;Liubliana;Liubliana;Lubiana;Lublana;Любляна;卢布尔雅那;リュブリャナ;ليوبليانا;ल्यूबेलजाना
+Orlando;US;Americas;America/New_York;;;;;;;;Орландо;奥兰多;オーランド;أورلاندو;ऑरलैंडो
+Russeifa;JO;Asia;Asia/Amman;;;;;;;Ar-Rusajfa;Ар-Русайфа;鲁赛法;ルセイファ;الرصيفة;रुसेफ़ा
+Windhoek;NA;Africa;Africa/Windhoek;;;;;;;Windhuk;Виндхук;温得和克;ウィントフック;ويندهوك;विंडहोक
+Haifa;IL;Asia;Asia/Jerusalem;;;;;;;Hajfa;Хайфа;海法;ハイファ;حيفا;हैफा
+Sumqayıt;AZ;Asia;Asia/Baku;;;Sumqayit;Sumqayit;Sumqayit;;Sumgait;Сумгаит;苏姆盖特;スムガイト;سومقاييت;सुमगायुत
+Aktobe;KZ;Asia;Asia/Aqtobe;;Aqtöbe;;Aqtöbe;Aqtöbe;Aqtöbe;;Актобе;阿克托别;アクトベ;أكتوبي;आक़तोबे
+Markham;CA;Americas;America/Toronto;;;;;;;;Маркем;马克姆;マーカム;ماركام;मार्खम
+Nakuru;KE;Africa;Africa/Nairobi;;;;;;;;Накуру;纳库鲁;ナクル;;
+Mukalla;YE;Asia;Asia/Aden;;Al-Mukalla;Al Mukalla;Al Mukalla;Al Mukalla;Al-Mukalla;Al-Mukalla;Эль-Мукалла;穆卡拉;ムカッラー;المكلا;मुकल्ला
+Buffalo;US;Americas;America/New_York;;;Búfalo;;;;;Буффало;布法罗;バッファロー;بوفالو;बफ़ेलो
+Rio Branco;BR;Americas;America/Rio_Branco;;;Río Branco;;;;;Риу-Бранку;里奥布郎库;リオブランコ;ريوبرانكو;रियो ब्रांको
+Chimoio;MZ;Africa;Africa/Maputo;;;;;;;;Шимойо;希莫尤;シモイオ;شيمويو;चिमोओ
+Espoo;FI;Europe;Europe/Helsinki;;;;;;;;Эспоо;埃斯波;エスポー;;
+Oaxaca;MX;Americas;America/Mexico_City;;Oaxaca de Juárez;Oaxaca de Juárez;Oaxaca de Juárez;Oaxaca de Juárez;Oaxaca de Juárez;;Оахака;瓦哈卡;オアハカ;أوخاكا;वाख़ाका दे ख़्वारेस
+Woodlands;SG;Asia;Asia/Singapore;;;;;;;;Вудландс;兀兰;;;
+Thiès Nones;SN;Africa;Africa/Dakar;;;;;;;;Тиес Нонес;;;;
+Dire Dawa;ET;Africa;Africa/Addis_Ababa;;;;;;;Dire Daua;Диредавы;;;ديرة داوا;
+Port-de-Paix;HT;Americas;America/Port-au-Prince;;;;Porto-da-Paz;Porto-da-Paz;;;Пор-де-Пе;和平港;ポールドペ;;
+Niš;RS;Europe;Europe/Belgrade;;;;;;;Nisz;Ниш;尼什;ニシュ;نيش;निस
+Porto;PT;Europe;Europe/Lisbon;;;;;;;;Порту;;ポルト;بورتو;पोर्टो
+Montpellier;FR;Europe;Europe/Paris;;;;;;;;Монпелье;蒙彼利埃;モンペリエ;مونبلييه;मोंपलिये
+Bukhara;UZ;Asia;Asia/Samarkand;;Buchara;Bujará;Bucara;Bucara;;Buchara;Бухара;布哈拉;ブハラ;بخارى;बुख़ारा
+Udon Thani;TH;Asia;Asia/Bangkok;;;Udǭn Thānī;;Udǭnthānī;;;Удонтхани;乌隆他尼;テーサバーンナコーン・ウドーンターニー;ودون تاني;उडों ठानी
+Kyain Seikgyi Township;MM;Asia;Asia/Rangoon;;;;;;;;;;;;
+Louisville;US;Americas;America/Louisville;;;;;;;;Луисвилл;路易斯维尔;ルイビル;لويس فيل;लुइसविले
+Berbera;SO;Africa;Africa/Mogadishu;;;;;;;;Бербера;柏培拉;ベルベラ;بربرة;बेरबेरा
+Gatineau;CA;Americas;America/Toronto;;;;;;;;Гатино;加蒂诺;ガティノー;غاتينو;गेटिनौ
+Reno;US;Americas;America/Los_Angeles;;;;;;;;Рино;雷诺;リノ;رينو;रेनो
+Aswan;EG;Africa;Africa/Cairo;;Assuan;Asuán;Assuão;Assuão;Assuan;Asuan;Асуан;阿斯旺;アスワン;أسوان;अस्वान
+Lankaran;AZ;Asia;Asia/Baku;;Lənkəran;;;;Lənkəran;Lenkoran;Ленкорань;连科兰;ランカラン;لنكران;लंकरान
+Vaughan;CA;Americas;America/Toronto;;;;;;;;Вон;沃恩;ヴォーン;فون;वॉन
+Seeb;OM;Asia;Asia/Muscat;;Sib;Sib;Al-Seeb;Al-Seeb;;As-Sib;Эс-Сиб;锡卜;スィーブ;ولاية السيب;सीब
+Århus;DK;Europe;Europe/Copenhagen;;Aarhus;Aarhus;Aarhus;Aarhus;Aarhus;Aarhus;Орхус;奥胡斯;オーフス;آرهوس;ऑहुस
+Djougou;BJ;Africa;Africa/Porto-Novo;;;;;;;;Джугу;朱古;ジューグー;دجوغو;जोउगोउ
+Košice;SK;Europe;Europe/Bratislava;;;;;;;Koszyce;Кошице;科希策;コシツェ;كوشيتسه;कोशित्से
+Yakutsk;RU;Asia;Asia/Yakutsk;Iakoutsk;Jakutsk;;;;Jakutsk;Jakuck;Якутск;雅库茨克;ヤクーツク;ياكتسك;याकूत्स्क
+Boa Vista;BR;Americas;America/Boa_Vista;;;;;;;;Боа-Виста;博阿维斯塔;ボアビスタ;باو فيستا;बोआ विस्ता
+Georgetown;GY;Americas;America/Guyana;;;;;;;;Джорджтаун;乔治敦;ジョージタウン;جورج تاون;जॉर्जटाउन
+Kismayo;SO;Africa;Africa/Mogadishu;;Kismaayo;Kismaayo;;;Chisimaio;Kismaju;Кисмайо;基斯马尤;キスマヨ;كيسمايو;किस्मायो
+Türkmenabat;TM;Asia;Asia/Ashgabat;;;;;;;;Туркменабад;土库曼纳巴德;テュルクメナバート;تركمان أباد;तुर्कमेनाबात
+Granada;ES;Europe;Europe/Madrid;;;Ciudad de Granada;;;;Grenada;Гранада;格林纳达;グラナダ;غرناطة;
+Porto-Novo;BJ;Africa;Africa/Porto-Novo;;Porto Novo;Portonovo;;Porto Novo;;Porto Novo;Порто-Ново;波多诺伏;ポルトノボ;بورتو نوفو;पोर्टो-नोवो
+Kitchener;CA;Americas;America/Toronto;;;;;;;;Китченер;基奇纳;キッチナー;كيتشنر;किचनर
+Takoradi;GH;Africa;Africa/Accra;;;;;;;;Такоради;;;;टाकोराडी
+Bordeaux;FR;Europe;Europe/Paris;;;Burdeos;Bordéus;Bordéus;;;Бордо;波尔多;ボルドー;بوردو;बोर्दो
+Ghent;BE;Europe;Europe/Brussels;Gand;Gent;Gante;Gante;Gante;Gand;Gandawa;Гент;根特;ヘント;غنت;खेंट
+Marka;SO;Africa;Africa/Mogadishu;;Merka;Merca;Merca;Merca;Merca;;Марка;木鲁旰;マルカ;مركا;मार्का
+Tripoli;LB;Asia;Asia/Beirut;;;Trípoli;Trípoli;Trípoli;;Trypolis;Триполи;的黎波里;トリポリ;طرابلس;त्रिपोली
+Croix-des-Bouquets;HT;Americas;America/Port-au-Prince;;;;;;;;Круа-де-Буке;克罗伊德;クロワ＝デ＝ブーケ;كروكس ديس بوكيتس;क्र्वा-दे-बूके
+Lille;FR;Europe;Europe/Paris;;;;;;Lilla;;Лилль;里尔;リール;ليل;लील
+Nassau;BS;Americas;America/Nassau;;;;;;;;Нассау;拿骚;ナッソー;ناسو;नासाउ
+San Lorenzo;PY;Americas;America/Asuncion;;;;;;;;Сан-Лоренсо;圣洛伦索;サン・ロレンツォ;سان لورينزو;सैन लोरेंज़ो
+Huambo;AO;Africa;Africa/Luanda;;;;;;;;Уамбо;万博;ウアンボ;هوامبو;हुआमबो
+Geelong;AU;Oceania;Australia/Melbourne;;;;;;;;Джелонг;吉朗;ジーロング;غيلونغ;गीलोंग
+Sucre;BO;Americas;America/La_Paz;;;;;;;;Сукре;苏克雷;スクレ;سوكري;सुक्रे
+Ashdod;IL;Asia;Asia/Jerusalem;;Aschdod;Asdod;;;;Aszdod;Ашдод;阿什杜德;アシュドッド;أشدود;अशदोद
+Paramaribo;SR;Americas;America/Paramaribo;;;;;;;;Парамарибо;帕拉马里博;パラマリボ;باراماريبو;पारामारिबो
+Santa Cruz de Tenerife;ES;Europe;Atlantic/Canary;;;;;;;;Санта-Крус-де-Тенерифе;圣克鲁斯-德特内里费;サンタ・クルス・デ・テネリフェ;سانتا كروث دي تينيريفه;सान्ता क्रूस दे तेनरीफ़
+Graz;AT;Europe;Europe/Vienna;;;;;;;;Грац;格拉茨;グラーツ;غراتس;ग्रात्स
+Banja Luka;BA;Europe;Europe/Sarajevo;;;;;;;;Баня-Лука;巴尼亚卢卡;バニャ・ルカ;بانيا لوكا;बान्या लूका
+Rishon LeẔiyyon;IL;Asia;Asia/Jerusalem;;Rischon LeZion;Rishon LeZion;Rishon LeZion;Rishon LeZion;Rishon LeZion;Riszon le-Cijjon;Ришон-ле-Цион;里雄莱锡安;リション・レツィヨン;ريشون لتسيون;रिशोन लेत्सियोन
+Messina;IT;Europe;Europe/Rome;;;;;;;Mesyna;Мессина;墨西拿;メッシーナ;ميسينا;
+Dehiwala-Mount Lavinia;LK;Asia;Asia/Colombo;;;;;;;;Дехивала-Маунт-Лавиния;代希瓦勒-芒特拉维尼;デヒワラ・マウントラビニア;;देहीवाला-माउंट लवीनिया
+Chon Buri;TH;Asia;Asia/Bangkok;;;Chonburi;Chomburi;Chomburi;Chonburi;;Чонбури;春武里;チョンブリー;تشونبوري;चोन बुरी
+Verona;IT;Europe;Europe/Rome;Vérone;;;;;;Werona;Верона;维罗纳;ヴェローナ;فيرونا;वेरोना
+Eldoret;KE;Africa;Africa/Nairobi;;;;;;;;Элдорет;埃尔多雷特;エルドレット;إلدوريت;एलडोरेट
+San Pedro de Macorís;DO;Americas;America/Santo_Domingo;;;;;;;;Сан-Педро-де-Макорис;;サン・ペドロ・デ・マコリス;سان بيدرو دي ماكوريس;सैन पेड्रो डे मैकोरिस
+Hobart;AU;Oceania;Australia/Hobart;;;;;;;;Хобарт;霍巴特;ホバート;هوبارت;होबार्ट
+Kisumu;KE;Africa;Africa/Nairobi;;;;;;;;Кисуму;基苏木;キスム;كيزيمو;किसुमु
+Freiburg;DE;Europe;Europe/Berlin;;Freiburg im Breisgau;Friburgo de Brisgovia;Freiburg im Breisgau;Freiburg im Breisgau;Friburgo in Brisgovia;Fryburg Bryzgowijski;Фрайбург;布赖斯高地区弗赖堡;フライブルク・イム・ブライスガウ;فرايبورغ;फ़्राइबर्ग इम ब्राइसगाउ
+Daloa;CI;Africa;Africa/Abidjan;;;;;;;;Далоа;达洛亚;ダロア;دالوا;दालोआ
+Mek'ele;ET;Africa;Africa/Addis_Ababa;;Mekele;Mekele;;;Macallè;Mekelie;Мэкэле;默格莱;メックエル;ميكيلي;मेक एले
+Novi Sad;RS;Europe;Europe/Belgrade;;;;;;;Nowy Sad;Нови-Сад;诺维萨德;ノヴィ・サド;نوفي ساد;नोवी साद
+Nazrēt;ET;Africa;Africa/Addis_Ababa;;Adama;Adama;Nazret;Nazret;Adama;Adama;Назрет;阿达马;アダマ;أداما;अदामा
+Bergen;NO;Europe;Europe/Oslo;;;;;;;;Берген;卑尔根;ベルゲン;برغن;बेर्गेन
+Spokane;US;Americas;America/Los_Angeles;;;;;;;;Спокан;斯波坎;スポケーン;سبوكين;स्पोकाने
+Tarhuna;LY;Africa;Africa/Tripoli;;;;Tarhunah;Tarhunah;;;Тархуна;塔尔胡纳;タルフーナ;ترهونة;तरहूना
+Kostanay;KZ;Asia;Asia/Qostanay;;Qostanai;Kostanái;;;;Kustanaj;Костанай;库斯塔奈;コスタナイ;قوستاناي;कोस्टाने
+Eindhoven;NL;Europe;Europe/Amsterdam;;;;;;;;Эйндховен;埃因霍温;アイントホーフェン;آيندهوفن;एइंडहोवन
+Rennes;FR;Europe;Europe/Paris;;;;;;;;Рен;雷恩;レンヌ;رين;रेन
+Oruro;BO;Americas;America/La_Paz;;;;;;;;Оруро;奥鲁罗;オルロ;أورورو;ओरुरो
+Gaborone;BW;Africa;Africa/Gaborone;;;;;;;;Габороне;哈博罗内;ハボローネ;غابورون;गाबोरोन
+Lobito;AO;Africa;Africa/Luanda;;;;;;;;Лобиту;洛比托;ロビト;وبيتو;लोबितो
+Annaba;DZ;Africa;Africa/Algiers;;;;;;;;Аннаба;安纳巴;アンナバ;عنابة;अन्नाबा
+Toamasina;MG;Africa;Indian/Antananarivo;;;;;;;;Туамасина;图阿马西纳;トゥアマシナ;تواماسينا;तोमासिना
+Linz;AT;Europe;Europe/Vienna;;;;;;;;Линц;林茨;リンツ;لينتس;लिंत्स
+Debrecen;HU;Europe;Europe/Budapest;;;;;;;Debreczyn;Дебрецен;德布勒森;デブレツェン;دبرتسن;देब्रेत्सेन
+Padua;IT;Europe;Europe/Rome;Padoue;;;Pádua;Pádua;Padova;Padwa;Падуя;帕多瓦;パドヴァ;بادوفا;
+Bayamón;PR;Americas;America/Puerto_Rico;;;;;;;;Баямон;巴阿蒙;バヤモン;بايامون;बयामोन
+Atsiaman;GH;Africa;Africa/Accra;;;;;;;;Ачиаман;;;;
+Tampere;FI;Europe;Europe/Helsinki;;;;;;;;Тампере;坦佩雷;タンペレ;تامبيري;
+Al Khums;LY;Africa;Africa/Tripoli;;Al-Chums;Al Khoms;Al-Khums;Al-Khums;Khums;Al-Chums;Хомс;胡姆斯;フムス;الخمس;अल-ख़ुम्स
+Chiang Mai;TH;Asia;Asia/Bangkok;;;;;;;;Чиангмай;清迈;テーサバーンナコーン・チエンマイ;تشيانغ مي;चिआंग माई
+Nicosia;CY;Europe;Asia/Famagusta;Nicosie;Nikosia;;Nicósia;Nicósia;;Nikozja;Никосия;尼科西亚;ニコシア;نيقوسيا;निकोसिया
+Santo Domingo de los Colorados;EC;Americas;America/Guayaquil;;;Santo Domingo;Santo Domingo;Santo Domingo;;Santo Domingo;Санто-Доминго;圣多明各;サント・ドミンゴ;سانتو دومينغو;सांतो दोमिंगो
+Jalālābād;AF;Asia;Asia/Kabul;;Dschalalabad;Yalalabad;Jalalabad;Jalalabad;Jalalabad;Dżalalabad;Джелалабад;贾拉拉巴德;ジャラーラーバード;جلال آباد;जलालाबाद
+Charleroi;BE;Europe;Europe/Brussels;;;;;;;;Шарлеруа;沙勒罗瓦;シャルルロワ;شارلوروا;
+Osh;KG;Asia;Asia/Bishkek;;Osch;;;;Oš;Osz;Ош;奥什;オシ;أوش;ओश
+Pokhara;NP;Asia;Asia/Katmandu;;;;;;;;Покхара;博卡拉;ポカラ;بوخارا;पोखरा
+Oral;KZ;Asia;Asia/Oral;Ouralsk;;;;;;Uralsk;Уральск;乌拉尔;オラル;أورال;ओरल
+Tilburg;NL;Europe;Europe/Amsterdam;;;;Tilburgo;Tilburgo;;;Тилбург;蒂尔堡;ティルブルフ;تلبرغ;टिलबर्ग
+Saskatoon;CA;Americas;America/Regina;;;;;;;;Саскатун;萨斯卡通;サスカトゥーン;ساسكاتون;सास्काटून
+Capiatá;PY;Americas;America/Asuncion;;;;;;;;Капьята;卡皮亚塔;カピアタ;كابياتا;कपियाटा
+Machala;EC;Americas;America/Guayaquil;;;;;;;;Мачала;马查拉;マチャラ;ماتشالا;मचला
+San-Pédro;CI;Africa;Africa/Abidjan;;;;San-Pedro;San-Pedro;San Pédro;San Pédro;Сан-Педро;圣佩德罗;サン＝ペドロ;سان بيدرو;सान-पेद्रो
+Vientiane;LA;Asia;Asia/Vientiane;;;Vientián;;;;Wientian;Вьентьян;万象;ビエンチャン;فيانتيان;विएनतियान
+Aberdeen;GB;Europe;Europe/London;;;;;;;;Абердин;阿伯丁;アバディーン;أبردين;एबरडीन
+Reims;FR;Europe;Europe/Paris;;;;;;;;Реймс;兰斯;ランス;رانس;रेंस
+Laayoune;EH;Africa;Africa/El_Aaiun;;El Aaiún;El Aaiún;El Aaiún;El Aaiún;El Aaiún;Al-Ujun;Эль-Аюн;阿尤恩;アイウン;العيون;
+Palmas;BR;Americas;America/Araguaina;;;;;;;;Палмас;;パルマス;بالماس;पालमास
+Burgas;BG;Europe;Europe/Sofia;;;;;;;;Бургас;布尔加斯;ブルガス;برغاس;बुरगास
+Yamoussoukro;CI;Africa;Africa/Abidjan;;;Yamusukro;;Iamussucro;;Jamusukro;Ямусукро;亚穆苏克罗;ヤムスクロ;ياموسوكرو;यामुसूक्रो
+Salt Lake City;US;Americas;America/Denver;;;;;;;;Солт-Лейк-Сити;盐湖城;ソルトレイクシティ;سولت ليك سيتي;सॉल्ट लेक सिटी
+Klaipėda;LT;Europe;Europe/Vilnius;;;;;;;Kłajpeda;Клайпеда;克莱佩达;クライペダ;كلايبيدا;क्लैपेडा
+Zinder;NE;Africa;Africa/Niamey;;;;;;;;Зиндер;津德尔;ザンデール;زندر;ज़िंदेर
+Cork;IE;Europe;Europe/Dublin;;;;;;;;Корк;科克;コーク;كورك;कॉर्क
+Vantaa;FI;Europe;Europe/Helsinki;;;;;;;;Вантаа;万塔;ヴァンター;فانتا;वांटा
+Santarém;BR;Americas;America/Santarem;;;;;;;;Сантарен;圣塔伦;サンタレム;سانتاريم;सैंटारेम
+Kabwe;ZM;Africa;Africa/Lusaka;;;;;;;;Кабве;卡布韦;カブウェ;كابوي;काब्वे
+San Fernando del Valle de Catamarca;AR;Americas;America/Catamarca;;;;;;;Catamarca;Сан-Фернандо-дель-Валье-де-Катамарка;卡塔马卡;サン・フェルナンド・デル・バジェ・デ・カタマルカ;سان فرناندو ديل فالي دي كاتاماركا;सान फ़ेर्नांदो देल बाये दे कातामार्का
+Petropavlovsk-Kamchatsky;RU;Asia;Asia/Kamchatka;;Petropawlowsk-Kamtschatski;Petropávlovsk-Kamchatski;Petropavlovsk-Kamchatski;Petropavlovsk-Kamchatski;Petropavlovsk-Kamčatskij;Pietropawłowsk Kamczacki;Петропавловск-Камчатский;堪察加彼得罗巴甫洛夫斯克;ペトロパブロフスク・カムチャツキー;بيتروبافلوفسك-كامتشاتسكي;पेट्रोपावलोव्स्क कैमचैट्स्की
+Trieste;IT;Europe;Europe/Rome;;Triest;;;;;Triest;Триест;的里雅斯特;トリエステ;ترييستي;त्रिएस्ते
+Antsirabe;MG;Africa;Indian/Antananarivo;;;;;;;;Анцирабе;安齐拉贝;アンツィラベ;أنتسيرابي;एंटीसिराबे
+Le Havre;FR;Europe;Europe/Paris;;;El Havre;;;;Hawr;Гавр;勒阿弗尔;ル・アーヴル;لو هافر;ल आव्र
+Moratuwa;LK;Asia;Asia/Colombo;;;;;;;;Моратува;莫勒图沃;モラトゥワ;موراتوا;मोराटुवा
+Brescia;IT;Europe;Europe/Rome;;;;Bréscia;Bréscia;;;Бриксия;布雷西亚;ブリークシア;بريشيا;
+Mutare;ZW;Africa;Africa/Harare;;;;;;;;Мутаре;穆塔雷;ムタレ;موتاري;मुतारे
+San Luis;AR;Americas;America/Argentina/San_Luis;;;;;;;;Сан-Луис;圣路易斯;サンルイス;سان لويس;सैन लूई
+Geneva;CH;Europe;Europe/Zurich;Genève;Genf;Ginebra;Genebra;Genebra;Ginevra;Genewa;Женева;日内瓦;ジュネーヴ;جنيف;जिनेवा
+Cergy-Pontoise;FR;Europe;Europe/Paris;;;;;;;;Сержи-Понтуаз;塞尔吉-蓬图瓦兹;セルジー・ポントワーズ;;
+Pātan;NP;Asia;Asia/Katmandu;;Lalitpur;Patan;Patan;Patan;Patan;Patan;Лалитпур;勒利德布尔;パタン;باتان;ललितपुर
+Liège;BE;Europe;Europe/Brussels;;Lüttich;Lieja;;;Liegi;;Льеж;列日;リエージュ;لييج;
+Biratnagar;NP;Asia;Asia/Katmandu;;;;;;;;Биратнагар;比拉德讷格尔;ビラートナガル;بيراتناغار;विराटनगर
+Wādī as Sīr;JO;Asia;Asia/Amman;;Wadi as-Sir;Wadi as-Ser;;;Wadi Al-Seer;Wadi as-Sir;Вади-эс-Сир;;ワディ・アル・シール;وادي السير;वादी अल-सीर
+Groningen;NL;Europe;Europe/Amsterdam;;;Groninga;Groninga;Groninga;Groninga;;Гронинген;格罗宁根;フローニンゲン;خَرُنِنغِن;ग्रोनिंगेन
+Dodoma;TZ;Africa;Africa/Dar_es_Salaam;;;;;;;;Додома;多多马;ドドマ;دودوما;दोदोमा
+Atyrau;KZ;Asia;Asia/Atyrau;Atyraou;;;;;;;Атырау;阿特劳;アティラウ;أتيراو;एतराउ
+Amadora;PT;Europe;Europe/Lisbon;;;;;;;;Амадора;;;;
+Kutaisi;GE;Asia;Asia/Tbilisi;;Kutaissi;;;;;;Кутаиси;;クタイシ;;
+Santa Ana;SV;Americas;America/El_Salvador;;;;;;;;Санта-Ана;圣安娜;サンタ・アナ;سانتا آنا مونيسباليتي;सानता-आना
+Yuzhno-Sakhalinsk;RU;Asia;Asia/Sakhalin;;Juschno-Sachalinsk;Yuzhno-Sajalinsk;Iujno-Sakhalinsk;Iujno-Sakhalinsk;Južno-Sachalinsk;Jużnosachalińsk;Южно-Сахалинск;南萨哈林斯克;ユジノサハリンスク;يوجنو-ساخالينسك;यूज़्नो-सखालिंस्क
+Almere Stad;NL;Europe;Europe/Amsterdam;;;;;;;;Алмере Стад;;;;
+Split;HR;Europe;Europe/Zagreb;;;;;;Spalato;;Сплит;斯普利特;スプリト;أسبالطو;स्प्लित
+Saint-Étienne;FR;Europe;Europe/Paris;;;;;;;;Сент-Этьен;圣艾蒂安;サン＝テティエンヌ;سانت إتيان;सेंत-एतियेन
+Saint-Louis;SN;Africa;Africa/Dakar;;;Saint Louis;;;;;Сен-Луи;圣路易;サン＝ルイ;سانت لويس;सें-लुई
+Turku;FI;Europe;Europe/Helsinki;;;;;;;;Турку;图尔库;トゥルク;توركو;
+Mzuzu;MW;Africa;Africa/Blantyre;;;;;;;;Мзузу;姆祖祖;ムズズ;مزوزو;ज़ू ज़ू
+Bo;SL;Africa;Africa/Freetown;;;;;;;;Бо;博城;ボー;بو;बो
+Khān Yūnis;PS;Asia;Asia/Gaza;;Chan Yunis;Jan Yunis;Khan Yunis;Khan Yunis;Khan Yunis;Chan Junis;Хан-Юнис;汗尤尼斯;ハーンユーニス;خان يونس;ख़ान यूनुस
+Bata;GQ;Africa;Africa/Malabo;;;;;;;;Бата;巴塔;バタ;باتا;बाटा
+Miskolc;HU;Europe;Europe/Budapest;;;;;;;Miszkolc;Мишкольц;米什科尔茨;ミシュコルツ;ميشكولتس;मिश्कोल्त्स
+Prizren;XK;Europe;Europe/Belgrade;;;;;;;;Призрен;普里兹伦;プリズレン;برزرين;प्रिज़्रेन
+Oxford;GB;Europe;Europe/London;;;;;;;Oksford;Оксфорд;牛津;オックスフォード;أكسفورد;ऑक्सफोर्ड
+Carolina;PR;Americas;America/Puerto_Rico;;;;;;;;Каролина;;カロリナ;كارولينا;कैरोलिना
+Jaffna;LK;Asia;Asia/Colombo;;;;;;;Dżafna;Джафна;贾夫纳;ジャフナ;جافنا;जाफना
+Bahir Dar;ET;Africa;Africa/Addis_Ababa;;;;;;Bahar Dar;Bahyr Dar;Бахр-Дар;巴赫达尔;バハルダール;بحر دار;बहिर दर
+Toulon;FR;Europe;Europe/Paris;;;Tolón;;;Tolone;Tulon;Тулон;土伦;トゥーロン;تولون;तुलों
+Jabālyā;PS;Asia;Asia/Gaza;;Dschabaliya;Jabaliya;Jabaliyah;Jabaliyah;Jabalya;Dżabalija;Джебалия;贾巴利亚;ジャバリア;جباليا;जबालिया
+Angers;FR;Europe;Europe/Paris;;;;;;;;Анже;昂热;アンジェ;أنجيه;आँजे
+Pátra;GR;Europe;Europe/Athens;;Patras;Patras;Pátras;Pátras;Patrasso;Patras;Патры;帕特雷;パトラ;بتراس;पात्रा
+Fianarantsoa;MG;Africa;Indian/Antananarivo;;;;;;;;Фианаранцуа;菲亚纳兰楚阿;フィアナランツォア;فيانارانتسوا;फ़िआनरेंटोआ
+Daşoguz;TM;Asia;Asia/Ashgabat;;;;;;;Daszoguz;Дашогуз;达沙古兹;ダショグズ;داشوغوز;दाशोग़ुज़
+Szeged;HU;Europe;Europe/Budapest;;;;;;Seghedino;Segedyn;Сегед;塞格德;セゲド;سيجد;सेगेद
+Basel;CH;Europe;Europe/Zurich;Bâle;;Basilea;Basileia;Basileia;Basilea;Bazylea;Базель;巴塞尔;バーゼル;بازل;बेसल
+Zenica;BA;Europe;Europe/Sarajevo;;;;;;;;Зеница;泽尼察;ゼニツァ;زينيتسا;जेनिका
+Ḩawallī;KW;Asia;Asia/Kuwait;;Hawalli;Hawalli;Hawalli;Hawalli;Hawalli;Hawalli;Хавалли;哈瓦利;ハワッリー;حولي;हवल्ली
+Pilsen;CZ;Europe;Europe/Prague;;;;Plzeň;Plzeň;Plzeň;Pilzno;Пльзень;比尔森;プルゼニ;بلزن;प्ल्ज़ेन्य
+Sousse;TN;Africa;Africa/Tunis;;;Susa;;Susa;Susa;Susa;Сус;苏塞;スース;سوسة;सूस
+Parakou;BJ;Africa;Africa/Porto-Novo;;;;Paracu;Paracu;;;Параку;帕拉库;パラクー;باراكو;पराकू
+Piraeus;GR;Europe;Europe/Athens;;Piräus;El Pireo;Pireu;Pireu;Il Pireo;Pireus;Пирей;比雷埃夫斯;ピレウス;بيرايوس;पेरेउस
+Sidon;LB;Asia;Asia/Beirut;;;Sidón;Sídon;Sídon;Sidone;Sydon;Сайда;赛达;サイダ;صيدا;सिदोन
+Maradi;NE;Africa;Africa/Niamey;;;;;;;;Маради;马拉迪;マラディ;مرادي;मुरैडी
+Şalālah;OM;Asia;Asia/Muscat;;Salala;Salalah;Salalah;Salalah;Salalah;Salala;Салала;塞拉莱;サラーラ;صلالة;सलालाह
+La Rioja;AR;Americas;America/Argentina/La_Rioja;;;;;;;;Ла-Риоха;拉里奥哈;ラリオハ;لا ريوجا;ला रिओजा
+San Miguel;SV;Americas;America/El_Salvador;;;;;;;;Сан-Мигель;圣米格尔;サンミゲル;سان ميغيل;सान-मीगोल
+Malakal;SS;Africa;Africa/Khartoum;;;;;;;;Малакаль;马拉卡勒;マラカル;ملكال;मलकल
+Hebron;PS;Asia;Asia/Hebron;Hébron;;Hebrón;;;;;Хеврон;希伯伦;ヘブロン;هيبرون;हेब्रोन
+Mejicanos;SV;Americas;America/El_Salvador;;;;;;;;Мехиканос;梅希卡诺斯;メヒカノス;;मेखिकानोस
+Bawshar;OM;Asia;Asia/Muscat;;;;Bauxar;Bauxar;;Bauszar;Баушар;包舍尔;バウシャル;بوشر;बौशर
+Jaigaon;IN;Asia;Asia/Thimphu;;;;Jaygaon;Jaygaon;Jaygaon;;Джайгаон;贾伊加奥恩;;;जयगाँव
+Grenoble;FR;Europe;Europe/Paris;;;;;;;;Гренобль;格勒诺布尔;グルノーブル;غرونوبل;ग्रनोब्ल
+Cambridge;GB;Europe;Europe/London;;;;;;;;Кембридж;剑桥;ケンブリッジ;كامبريدج;कैम्ब्रिज
+Tiraspol;MD;Europe;Europe/Chisinau;;;Tiráspol;;;;Tyraspol;Тирасполь;蒂拉斯波尔;ティラスポリ;تيراسبول;तिरसपोल
+Sihanoukville;KH;Asia;Asia/Phnom_Penh;;;;;;;;Прэахсэйханук;西哈努克;シアヌークビル;سيهانوكفيل;सिहाणौकविल्ले
+Pécs;HU;Europe;Europe/Budapest;;;;;;;Pecz;Печ;佩奇;ペーチ;بيتش;पेच
+Ruse;BG;Europe;Europe/Sofia;;Russe;;;;;;Русе;鲁塞;ルセ;روسه;रूस
+Malabo;GQ;Africa;Africa/Malabo;;;;;;;;Малабо;马拉博;マラボ;مالابو;मलाबो
+Zemun;RS;Europe;Europe/Belgrade;;;;;;;;Земун;泽蒙;ゼムン;زمون;
+Port Louis;MU;Africa;Indian/Mauritius;;;;;Porto Luís;;;Порт-Луи;路易港;ポートルイス;بورت لويس;पोर्ट लुई
+Mahajanga;MG;Africa;Indian/Antananarivo;;;;;;;;Махадзанга;马哈赞加;マジュンガ;ماهاجانجا;माहाजांगा
+Limassol;CY;Europe;Asia/Nicosia;;;Limasol;;;;;Лимасол;利马索尔;リマソール;ليماسول;लिमासोल
+Salzburg;AT;Europe;Europe/Vienna;Salzbourg;;Salzburgo;Salzburgo;Salzburgo;Salisburgo;;Зальцбург;萨尔斯堡;ザルツブルク;سالزبورغ;साल्ज़बोर्ग
+Cairns;AU;Oceania;Australia/Brisbane;;;;;;;;Кэрнс;凯恩斯;ケアンズ;كيرنز;केर्न्स
+Hamilton;NZ;Oceania;Pacific/Auckland;;;;;;;;Гамильтон;哈密尔顿;ハミルトン;هاميلتون;हैमिल्टन
+Ponce;PR;Americas;America/Puerto_Rico;;;;;;;;Понсе;庞塞;ポンセ;بونثي;पॉन्स
+Benguela;AO;Africa;Africa/Luanda;;;;;;;;Бенгела;本格拉;ベンゲラ;بنغيلا;बेंगेला
+Battambang;KH;Asia;Asia/Phnom_Penh;;;Ciudad de Battambang;;;;;Баттамбанг;马德望;バタンバン;باتامبانج;बट्टमबंग
+Dili;TL;Oceania;Asia/Makassar;;;;Díli;Díli;;;Дили;帝力;ディリ;ديلي;दिली
+Dijon;FR;Europe;Europe/Paris;;;;;;Digione;;Дижон;第戎;ディジョン;ديجون;दीजों
+Cagliari;IT;Europe;Europe/Rome;;;;;;;;Кальяри;卡利亚里;カリャリ;كالياري;
+Uppsala;SE;Europe;Europe/Stockholm;;;Upsala;;;;;Уппсала;乌普萨拉;ウプサラ;أبسالة;उप्साला
+Chingola;ZM;Africa;Africa/Lusaka;;;;;;;;Чингола;钦戈拉;チンゴラ;شينغولا;चिंगोला
+Gyumri;AM;Asia;Asia/Yerevan;;Gjumri;;Guiumri;Guiumri;;Giumri;Гюмри;久姆里;ギュムリ;غيومري;ग्यूमरी
+Nîmes;FR;Europe;Europe/Paris;;;Nimes;;;;;Ним;尼姆;ニーム;نيم;नीम
+Kragujevac;RS;Europe;Europe/Belgrade;;;;;;;;Крагуевац;克拉古耶瓦茨;クラグイェヴァツ;كراغوييفاتس;करेगुजेवाक
+Aktau;KZ;Asia;Asia/Aqtau;;;;Aqtau;;;;Актау;阿克套;アクタウ;أكتاو;अक्ताउ
+Trondheim;NO;Europe;Europe/Oslo;;;;;;;;Тронхейм;特隆赫姆;トロンハイム;تروندهايم;ट्रॉनहैम
+Manama;BH;Asia;Asia/Bahrain;;;;;;;;Манама;麦纳麦;マナーマ;المنامة;मनामा
+Gulu;UG;Africa;Africa/Kampala;;;;;;;;Гулу;古卢;グル;غولو;गुलु
+Aix-en-Provence;FR;Europe;Europe/Paris;;;;;;;;Экс-ан-Прованс;普罗旺斯地区艾克斯;エクス＝アン＝プロヴァンス;آكس أون بروفانس;ए-आँ-प्रोवाँस
+Saint-Quentin-en-Yvelines;FR;Europe;Europe/Paris;;;;;;;;Сен-Кантен-ан-Ивелин;伊夫林地区圣康坦;サン＝カンタン＝アン＝イヴリーヌ;سان كوينتين أن إيفلين;
+Gweru;ZW;Africa;Africa/Harare;;;;;;;;Гверу;圭洛;グウェル;غويرو;ग्वेरु
+Boise;US;Americas;America/Boise;;;;;;;;Бойсе;博伊西;ボイシ;بويس;बॉइसी
+Odense;DK;Europe;Europe/Copenhagen;;;;;;;;Оденсе;欧登塞;オーデンセ;أودنسه;ओडंसे
+Savannah;US;Americas;America/New_York;;;;;;;;Саванна;萨凡纳;サヴァンナ;سافانا;सवाना
+Spanish Town;JM;Americas;America/Jamaica;;;;;;;;Спаниш-Таун;西班牙镇;スパニッシュ・タウン;سبانيش تاون;स्पैनिश टाउन
+Brest;FR;Europe;Europe/Paris;;;;;;;;Брест;布雷斯特;ブレスト;بريست;ब्रैस्त
+Khujand;TJ;Asia;Asia/Dushanbe;;Chudschand;Juyand;;;;Chodżent;Худжанд;苦盏;ホジェンド;خجندة;ख़ुजन्द
+Sikasso;ML;Africa;Africa/Bamako;;;;;;;;Сикасо;锡卡索;シカソ;سيكاسو;सिकासो
+Lárisa;GR;Europe;Europe/Athens;;Larisa;;Lárissa;Lárissa;Larissa;Larisa;Лариса;拉里萨;ラリサ;لاريسا;लारिसा
+León;NI;Americas;America/Managua;;;;;;;;Леон;莱昂;レオン;ليون;लियॉन
+Le Mans;FR;Europe;Europe/Paris;;;;;;;;Ле-Ман;勒芒;ル・マン;لو مان;
+Saguenay;CA;Americas;America/Toronto;;;;;;;;Сагеней;萨格奈;サグネ;ساغينيه;सेगुने
+Heidelberg;DE;Europe;Europe/Berlin;;;;;;;;Гейдельберг;海德堡;ハイデルベルク;هيدلبرغ;हाइडलबर्ग
+Kenema;SL;Africa;Africa/Freetown;;;;;;;;Кенема;凯内马;ケネマ;كينيما;केनेमा
+Amiens;FR;Europe;Europe/Paris;;;;;;;;Амьен;亚眠;アミアン;أميان;अमियाँ
+Tuzla;BA;Europe;Europe/Sarajevo;;;;;;;;Тузла;图兹拉;トゥズラ;طوزلة;तुज़ला
+Yuen Long Kau Hui;HK;Asia;Asia/Hong_Kong;;;;;;;;Юен Лонг Кау Хуи;元朗墟;元朗墟;;
+Tours;FR;Europe;Europe/Paris;;;;;;;;Тур;图尔;トゥール;تور;तुर
+Petapa;GT;Americas;America/Guatemala;;;;;;;;Петапа;;;;
+Limoges;FR;Europe;Europe/Paris;;;;;;;;Лимож;利摩日;リモージュ;ليموج;लिमोज
+Rijeka;HR;Europe;Europe/Zagreb;;;;;;Fiume;;Риека;里耶卡;リエカ;رييكا;रियेका
+Sollentuna;SE;Europe;Europe/Stockholm;;;;;;;;Соллентуна;;;سولنتونا;
+Siem Reap;KH;Asia;Asia/Phnom_Penh;;;Siem Riep;;;;;Сиемреап;暹粒;シェムリアップ;سيام ريب;सीम रीप
+Şabāḩ as Sālim;KW;Asia;Asia/Kuwait;;;;;;;Sabah as-Salim;Сабах Ас Салим;;サバーハ・アッ＝サーリム;ضاحية صباح السالم;
+Choloma;HN;Americas;America/Tegucigalpa;;;;;;;;Чолома;;;;
+Brighton;GB;Europe;Europe/London;;;;;;;;Брайтон;布赖顿;ブライトン;برايتون;ब्राइटन
+Clermont-Ferrand;FR;Europe;Europe/Paris;;;;;;;;Клермон-Ферран;克莱蒙费朗;クレルモン＝フェラン;كليرمون فيران;क्लेरमाँ फ़ेराँ
+Negombo;LK;Asia;Asia/Colombo;;;;Negumbo;Negumbo;;;Негомбо;内贡博;ニゴンボ;نغومبو;नेगोम्बो
+Saint-Denis;RE;Africa;Indian/Reunion;;;;;São Dinis;;;Сен-Дени;圣但尼;サン＝ドニ;سان ديني;सें दनी
+Irákleion;GR;Europe;Europe/Athens;;Heraklion;Heraclión;Heraclião;Heraclião;Heraklion;Heraklion;Ираклион;伊拉克利翁;イラクリオン;كاندية;हेराक्लेयोन
+San Juan Sacatepéquez;GT;Americas;America/Guatemala;;;;;;;;Сан Хуан Сакатепекез;;;;
+Podgorica;ME;Europe;Europe/Podgorica;;;;;;;;Подгорица;波德戈里察;ポドゴリツァ;بودغوريكا;पोड्गोरिका
+Tyre;LB;Asia;Asia/Beirut;;Tyros;Tiro;Tiro;Tiro;Tiro;Tyr;Сур;苏尔;ティルス;صور;सूर
+Moundou;TD;Africa;Africa/Ndjamena;;;;;;;;Мунду;蒙杜;ムンドゥ;موندو;मौन्ड्यू
+Birgañj;NP;Asia;Asia/Katmandu;;Birganj;Birgunj;Birganj;Birganj;Birganj;Birgańdź;Биргандж;比尔根杰;ビールガンジ;بيرغونج;बीरगंज
+Nzérékoré;GN;Africa;Africa/Conakry;;;;;;;;Нзерекоре;恩泽雷科雷;ンゼレコレ;نزيريكوري;न्ज़ेरेकोरे
+Innsbruck;AT;Europe;Europe/Vienna;;;;;;;;Инсбрук;因斯布鲁克;インスブルック;إنسبروك;इन्सब्रुक
+Šiauliai;LT;Europe;Europe/Vilnius;;;;;;;Szawle;Шяуляй;希奥利艾;シャウレイ;شياولياي;सिऑलइऐ
+Nablus;PS;Asia;Asia/Hebron;;;;;;;;Наблус;纳布卢斯;ナーブルス;نابلس;नाबुलुस
+La Ceiba;HN;Americas;America/Tegucigalpa;;;;;;;;Ла-Сейба;拉塞瓦;ラ・セイバ;;
+Masaya;NI;Americas;America/Managua;;;;;;;;Масая;马萨亚;マサヤ;ماسايا;मसाया
+Bimbo;CF;Africa;Africa/Bangui;;;;;;;;Бимбо;宾博;ビンボ;بيمبو;बिमबौ
+Sherbrooke;CA;Americas;America/Toronto;;;;;;;;Шербрук;舍布鲁克;シェルブルック;شيربروك;शेरब्रुक
+Darwin;AU;Oceania;Australia/Darwin;;;;;;;;Дарвин;达尔文;ダーウィン;دارون;डार्विन
+Besançon;FR;Europe;Europe/Paris;;;Besanzón;;;;;Безансон;贝桑松;ブザンソン;بيزنسون;बज़ाँसों
+Yevlakh;AZ;Asia;Asia/Baku;;Yevlax;Yevlax;;;Yevlax;Yevlax;Евлах;叶夫拉赫;イェヴラフ;يفلاكس;येवलाख़
+Wau;SS;Africa;Africa/Juba;;;;;Uau;;;Вау;瓦乌;ワーウ;واو;वाउ
+Chinandega;NI;Americas;America/Managua;;;;;;;;Чинандега;奇南德加;チナンデガ;تشينانديغا;चिनान्देगा
+Lambaré;PY;Americas;America/Asuncion;;;;;;;;Ламбаре;兰巴雷;ランバレ;لامباريه;लाम्बेरे
+Willemstad;CW;Americas;America/Curacao;;;;;;;;Виллемстад;威廉斯塔德;ウィレムスタッド;ويلمستاد;विलमस्टाड
+Bălţi;MD;Europe;Europe/Chisinau;;Bălți;Bălți;;;Bălți;Bielce;Бельцы;伯尔齐;バルツィ;بالتسي;बाल्टी
+Agadez;NE;Africa;Africa/Niamey;;;;Agadèz;Agadèz;;;Агадес;阿加德兹;アガデス;أغاديس;अगादेज़
+Orléans;FR;Europe;Europe/Paris;;;Orleans;Orleães;Orleães;;Orlean;Орлеан;奥尔良;オルレアン;أورليان;ओर्लेआँ
+Metz;FR;Europe;Europe/Paris;;;;;;;;Мец;梅斯;メス;متز;मेस
+Aalborg;DK;Europe;Europe/Copenhagen;;;;;;;;Ольборг;奥尔堡;オールボー;آلبورغ;ऑलबॉर
+Durrës;AL;Europe;Europe/Tirane;;;;;;Durazzo;;Дуррес;都拉斯;ドゥラス;دراس;दुरस
+Batumi;GE;Asia;Asia/Tbilisi;;;;;;;;Батуми;巴统;バトゥミ;باطوم;बातुमी
+Bern;CH;Europe;Europe/Zurich;Berne;;Berna;Berna;Berna;Berna;Berno;Берн;伯尔尼;ベルン;برن;अथर्ववेद
+Stavanger;NO;Europe;Europe/Oslo;;;;;;;;Ставангер;;スタヴァンゲル;ستافانجر;स्टावंगर
+Braga;PT;Europe;Europe/Lisbon;;;;;;;;Брага;;ブラガ;براغا;ब्रागा
+Nabatîyé et Tahta;LB;Asia;Asia/Beirut;;Nabatäa;Nabatiye;Nabatiye;Nabatia;Nabatiye;An-Nabatija;Эн-Набатия;奈拜提耶;ナバティーエ;النبطية;नबतिये
+Kairouan;TN;Africa;Africa/Tunis;;;Keruán;;;Qayrawan;Kairuan;Кайруан;凯鲁万;ケルアン;القيروان;क़ैरवान
+Trois-Rivières;CA;Americas;America/Toronto;;;;;;;;Труа-Ривьер;三河城;トロワリヴィエール;تروا ريفيير;तरुआ-रिविएरा
+Lira;UG;Africa;Africa/Kampala;;;;;;;;Лира;里拉;リラ;ليرا;लीरा
+Reykjavík;IS;Europe;Atlantic/Reykjavik;Reykjavik;;Reikiavik;Reiquiavique;;;;Рейкьявик;雷克雅未克;レイキャビク;ريكيافيك;रेक्याविक
+Maseru;LS;Africa;Africa/Maseru;;;;;;;;Масеру;马塞卢;マセル;ماسيرو;मासेरू
+Sokodé;TG;Africa;Africa/Lome;;;;;;;;Сокоде;索科德;ソコデ;سوكودي;सोकोडे
+Punta Arenas;CL;Americas;America/Punta_Arenas;;;;;;;;Пунта-Аренас;蓬塔阿雷纳斯;プンタアレナス;بونتا أريناز;पुंटा एरिनास
+Panevėžys;LT;Europe;Europe/Vilnius;;;;;;;Poniewież;Паневежис;帕内韦日斯;パネヴェジース;بانيفيزيس;पनवेज़िस
+Setúbal;PT;Europe;Europe/Lisbon;;;;;;;;Сетубал;塞图巴尔;セトゥーバル;شطوبر;सेतुबल
+Kindia;GN;Africa;Africa/Conakry;;;;;;;;Киндиа;肯迪亚;キンディア;كنديا;किंदिया
+Lausanne;CH;Europe;Europe/Zurich;;;Lausana;Lausana;Lausana;Losanna;Lozanna;Лозанна;洛桑;ローザンヌ;لوزان;लॉसेन
+Bruges;BE;Europe;Europe/Brussels;;Brügge;Brujas;;;;Brugia;Брюгге;布鲁日;ブルッヘ;بروج;ब्रुज
+Bizerte;TN;Africa;Africa/Tunis;;Bizerta;Bizerta;Bizerta;Bizerta;Biserta;Bizerta;Бизерта;比塞大;ビゼルト;بنزرت;बिज़ेर्त
+Mary;TM;Asia;Asia/Ashgabat;;;;;;;;Мары;马雷;マル;ماري;मरु
+Dunedin;NZ;Oceania;Pacific/Auckland;;;;;;;;Данидин;达尼丁;ダニーデン;دنيدن;डुनेडिन
+Kankan;GN;Africa;Africa/Conakry;;;;;;;;Канкан;康康;カンカン;كنكان;कानकान
+Praia;CV;Africa;Atlantic/Cape_Verde;;;;;;;;Прая;普拉亚;プライア;برايا;प्राये
+Rouen;FR;Europe;Europe/Paris;;;Ruan;Ruão;;;;Руан;鲁昂;ルーアン;روان;रुआं
+Kandy;LK;Asia;Asia/Colombo;;;;;;;;Канди;康提;キャンディ;كاندي;कैंडी
+Daugavpils;LV;Europe;Europe/Riga;;;;;;;Dyneburg;Даугавпилс;陶格夫匹尔斯;ダウガフピルス;داوغافبيلس;दाउगावपिल्स
+Mulhouse;FR;Europe;Europe/Paris;;Mülhausen;;;;;Miluza;Мюлуз;米卢斯;ミュルーズ;ميلوز;मुलूज़
+Beau Bassin-Rose Hill;MU;Africa;Indian/Mauritius;;;;;;;Beau Bassin;Роз-Хилл;博巴森-罗斯希尔;ボー・バッサン＝ローズ・ヒル;بو باسين - روز هيل;बो बासां-रोज़ हिल
+Perpignan;FR;Europe;Europe/Paris;;;Perpiñán;Perpinhã;Perpinhã;Perpignano;;Перпиньян;佩皮尼昂;ペルピニャン;بربنية;पेर्पिञां
+Caen;FR;Europe;Europe/Paris;;;;;;;;Кан;卡昂;カーン;كان;काँ
+Manzini;SZ;Africa;Africa/Mbabane;;;;;;;;Манзини;曼齐尼;マンジニ;منزيني;मंज़ीनी
+Tauranga;NZ;Oceania;Pacific/Auckland;;;;;;;;Тауранга;陶朗加;タウランガ;تاورانجا;टाइरंगा
+Bender;MD;Europe;Europe/Chisinau;;;;Tighina;Tighina;Tighina;Bendery;Бендеры;宾杰里;ベンデル;بيندر;बेंडर
+Gabès;TN;Africa;Africa/Tunis;;;;;;;Kabis;Габес;加贝斯;ガベス;قابس;गाबेस
+Vacoas;MU;Africa;Indian/Mauritius;;;;;;;;Вакоас;;;;
+Port-Gentil;GA;Africa;Africa/Libreville;;;;Porto Gentil;Porto Gentil;;;Порт-Жантиль;让蒂尔港;ポールジャンティ;بورت جنتيل;पोर्ट-जेंटिल
+Matagalpa;NI;Americas;America/Managua;;;;;;;;Матагальпа;马塔加尔帕;マタガルパ;ماتاغلبا;मातागाल्पा
+Moncton;CA;Americas;America/Moncton;;;;;;;;Монктон;蒙克顿;モンクトン;وينكتون;मोंकटन
+Mopti;ML;Africa;Africa/Bamako;;;;;;;;Мопти;莫普提;モプティ;موبتي;मोपती
+Sohar;OM;Asia;Asia/Muscat;;Suhar;;Soar;Soar;;Suhar;Сухар;苏哈尔;ソハール;ولاية صحار;सोहर
+Mitrovicë;XK;Europe;Europe/Belgrade;;Mitrovica;Mitrovica;Kosovska Mitrovica;Kosovska Mitrovica;Kosovska Mitrovica;Mitrowica;Косовска-Митровица;米特罗维察;ミトロヴィツァ;ميتروفيتسا;मित्रोविका
+Coimbra;PT;Europe;Europe/Lisbon;;;;;;;;Коимбра;科英布拉;コインブラ;كويمبرا;कोइम्ब्रा
+Namur;BE;Europe;Europe/Brussels;;;;;;;;Намюр;那慕尔;ナミュール;نامور;नामुर
+Sydney;CA;Americas;America/Glace_Bay;;;;;;;;Сидни;悉尼;シドニー;سيدني;सिडनी
+Nancy;FR;Europe;Europe/Paris;;;;;;;;Нанси;南锡;ナンシー;نانسي;नांसी
+Mostar;BA;Europe;Europe/Sarajevo;;;;;;;;Мостар;莫斯塔尔;モスタル;موستار;मोस्टर
+Kara;TG;Africa;Africa/Porto-Novo;;;;;;;;Кара;卡拉;カラ;كارا;काड़ा
+Dolisie;CG;Africa;Africa/Brazzaville;;;;;;;;Долизи;多利西;ドリシー;دوليسي;डोलइसी
+Malé;MV;Asia;Indian/Maldives;;;;;;Male;Male;Мале;马累;マレ;ماليه;माले
+Portmore;JM;Americas;America/Jamaica;;;;;;;;Портмор;波特莫尔;ポートモア;بورتمور;पोर्टोर
+Sarh;TD;Africa;Africa/Ndjamena;;;;;;;;Сарх;萨尔;サール;سار;सार
+Olomouc;CZ;Europe;Europe/Prague;;Olmütz;;;;;Ołomuniec;Оломоуц;奥洛穆茨;オロモウツ;أولوموتس;ओलोमोउत्स
+Lower Hutt;NZ;Oceania;Pacific/Auckland;;;;;;;;Лоуэр-Хатт;下哈特;ローワーハット;لور هوت;लोअर हट
+Vanadzor;AM;Asia;Asia/Yerevan;;Wanadsor;;;;;Wanadzor;Ванадзор;瓦纳佐尔;ヴァナゾル;وانادزور;वनादजोर
+Tartu;EE;Europe;Europe/Tallinn;;;;;;;;Тарту;塔尔图;タルトゥ;تارتو;तार्तू
+Elbasan;AL;Europe;Europe/Tirane;;;;;Elbasani;;;Эльбасан;爱尔巴桑;エルバサン;إيلبصان;एलबसान
+Funchal;PT;Europe;Atlantic/Madeira;;;;;;;;Фуншал;丰沙尔;フンシャル;فونشال;फुंचल
+El Progreso;HN;Americas;America/Tegucigalpa;;;;;;;;Эль-Прогресо;埃尔普罗格雷索;エル・プログレソ;;एल प्रोग्रेसो
+Juan Díaz;PA;Americas;America/Panama;;;;;;;;Хуан Диаз;;;;
+Salto;UY;Americas;America/Montevideo;;;;;;;;Сальто;萨尔托;サルト;سالتو;साल्ट
+Koutiala;ML;Africa;Africa/Bamako;;;;;;;;Кутиала;库佳拉;クティアラ;كوتيالا;कुटियाला
+Saint-Paul;RE;Africa;Indian/Reunion;;;;;;;;Сен-Поль;圣保罗;サン＝ポール;سن بول ريونيون;
+St. John's;CA;Americas;America/St_Johns;Saint-Jean de Terre-Neuve;St. John’s;San Juan de Terranova;St. John’s;Saint John’s;St. John’s;St. John’s;Сент-Джонс;圣约翰斯;セントジョンズ;سانت جونس;सेंट जोंस
+Thimphu;BT;Asia;Asia/Thimphu;Thimphou;;Timbu;Timphu;;;;Тхимпху;廷布;ティンプー;تيمفو;थिंपू
+Bridgetown;BB;Americas;America/Barbados;;;;;;;;Бриджтаун;布里奇顿;ブリッジタウン;بريدج تاون;ब्रिजटाउन
+Mbarara;UG;Africa;Africa/Kampala;;;;;;;;Мбарара;姆巴拉拉;ムバララ;مبارارا;बरेरा
+Al Muharraq;BH;Asia;Asia/Bahrain;;Al-Muharraq;;;;;Al-Muharrak;Мухаррак;穆哈拉格;ムハッラク;المحرق;मुहर्रक़
+Pattaya;TH;Asia;Asia/Bangkok;;;;;;;;Паттайя;芭堤雅;パッタヤー;باتايا;पटाया
+San Carlos de Bariloche;AR;Americas;America/Argentina/Salta;;Bariloche;;Bariloche;Bariloche;;Bariloche;Сан-Карлос-де-Барилоче;圣卡洛斯-德巴里洛切;サン・カルロス・デ・バリローチェ;باريلوتشي;सान कार्लोस दि बारिलोचे
+Magadan;RU;Asia;Asia/Magadan;;;Magadán;;;;;Магадан;马加丹;マガダン;مجادن;मागादान
+Maribor;SI;Europe;Europe/Ljubljana;;;;;;;;Марибор;马里博尔;マリボル;ماريبور;मारिबोर
+Aqaba;JO;Asia;Asia/Riyadh;;;Áqaba;;;;Akaba;Акаба;亚喀巴;アカバ;العقبة;अकाबा
+Frederiksberg;DK;Europe;Europe/Copenhagen;;;;;;;;Фредериксберг;腓特烈斯贝;フレデリックスベル;فردريكسبرغ;फ्रेडरिक्सबर्ग
+Prešov;SK;Europe;Europe/Bratislava;;;;;;;Preszów;Прешов;普雷绍夫;プレショフ;بريشوف;प्रेशोव
+Stellenbosch;ZA;Africa;Africa/Johannesburg;;;;;;;;Стелленбос;斯泰伦博斯;ステレンボッシュ;ستيلينبوش;स्टेलनबॉश
+Gjakovë;XK;Europe;Europe/Belgrade;;Gjakova;Đakovica;Đakovica;Đakovica;Gjakova;Djakowica;Джяковица;贾科维察;ジャコヴァ;جاكوفا;जाकोवा
+Jinja;UG;Africa;Africa/Kampala;;;;;;;;Джинджа;金贾;ジンジャ;جينجا;जिंजा
+Nouméa;NC;Oceania;Pacific/Noumea;;;Numea;;;;Numea;Нумеа;努美阿;ヌメア;نوميا;नौमिया
+Leuven;BE;Europe;Europe/Brussels;;Löwen;Lovaina;Lovaina;Lovaina;;;Лёвен;鲁汶;レーヴェン;;ल्युवेन
+Ségou;ML;Africa;Africa/Bamako;;;Segú;;;;;Сегу;塞古;セグー;سيغو;सेगू
+Winterthur;CH;Europe;Europe/Zurich;;;;;;;;Винтертур;温特图尔;ヴィンタートゥール;فينترتور;विंटरटूर
+Mons;BE;Europe;Europe/Brussels;;;;;;;;Монс;蒙斯;モンス;مونس;
+Drammen;NO;Europe;Europe/Oslo;;;;;;;;Драммен;德拉门;ドランメン;درامن;ड्रैमेन
+Luimneach;IE;Europe;Europe/Dublin;;Limerick;Limerick;Limerick;Limerick;Limerick;Limerick;Лимерик;利默里克;リムリック;ليمريك;लिमरिक
+Fort-de-France;MQ;Americas;America/Martinique;;;;Forte de França;Forte da França;;;Фор-де-Франс;法兰西堡;フォール＝ド＝フランス;فور دو فرانس;फोर्ट-डी-फ़्रांस
+Francistown;BW;Africa;Africa/Gaborone;;;;;;;;Франсистаун;弗朗西斯敦;フランシスタウン;فرانسيس;फ्रांसिसटाउन
+Avignon;FR;Europe;Europe/Paris;;;Aviñón;Avinhão;Avinhão;Avignone;Awinion;Авиньон;阿维尼翁;アヴィニョン;أفنيون;अविन्यों
+Butare;RW;Africa;Africa/Kigali;;;;;;;;Бутаре;;;;
+Vlorë;AL;Europe;Europe/Tirane;;Vlora;;;;Valona;Wlora;Влёра;发罗拉;ヴロラ;فلوره;व्लोरा
+Phuket;TH;Asia;Asia/Bangkok;;;;;;;;Пхукет;普吉;テーサバーンナコーン・プーケット;بوكيت;फुकेत
+Alaghsas;NE;Africa;Africa/Niamey;;;;;;;;;;;;
+Pakse;LA;Asia;Asia/Vientiane;;;Pāksē;Pakxe;Pakxe;Pāksē;Pakxe;Паксе;巴色;パークセー;باكسي;पाक्से
+Shkodër;AL;Europe;Europe/Tirane;;Shkodra;;;Escodra;Scutari;Szkodra;Шкодер;斯库台;シュコドラ;إشقودرة;स्कोड्रा
+Osijek;HR;Europe;Europe/Zagreb;;;;;;;;Осиек;奥西耶克;オシエク;أوسييك;ओसियेक
+Koidu;SL;Africa;Africa/Freetown;;;;;;;;Сефаду;科伊杜;コイドゥ;كويدو;कोईदु
+Balkanabat;TM;Asia;Asia/Ashgabat;;;;;;;;Балканабад;巴尔坎纳巴德;バルカナバート;بلخان آباد;बलक़ानाबात
+Makeni;SL;Africa;Africa/Freetown;;;;;;;;Макени;马卡尼;マケニ;ماكيني;मैकेनी
+Gitarama;RW;Africa;Africa/Kigali;;;;;;;;Гитараме;吉塔拉马;ギタラマ;;
+Koudougou;BF;Africa;Africa/Ouagadougou;;;;;;;;Кудугу;库杜古;クドゥグ;كودوغو;कूदूगू
+Caguas;PR;Americas;America/Puerto_Rico;;;;;;;;Кагуас;卡瓜斯;カグアス;كاغواس;कागुआस
+Musanze;RW;Africa;Africa/Kigali;;Ruhengeri;Ruhengeri;Ruhengeri;Ruhengeri;Ruhengeri;Ruhengeri;Рухенгери;鲁亨盖里;ルヘンゲリ;موزانزي;मूसान्स
+Bitola;MK;Europe;Europe/Skopje;;;;;;;;Битола;比托拉;ビトラ;بوتلي;बिटोला
+Al Farwānīyah;KW;Asia;Asia/Kuwait;;Al Farwaniyah;Al Farwaniyah;Al Farwaniyah;Al Farwaniyah;;;Эль-Фарвания;;アルファルワニーヤ;اَلْفَرْوَانِيَّة;अल फरवानिया
+Nitra;SK;Europe;Europe/Bratislava;;;;;;;;Нитра;尼特拉;ニトラ;نيترا;नित्रा
+Žilina;SK;Europe;Europe/Bratislava;;;;;;;Żylina;Жилина;日利纳;ジリナ;جيلينا;झ़िलिना
+Poitiers;FR;Europe;Europe/Paris;;;;;;;;Пуатье;普瓦捷;ポワチエ;بواتييه;पॉटिए
+Río Gallegos;AR;Americas;America/Argentina/Rio_Gallegos;;;;;;;;Рио-Гальегос;里奥加耶戈斯;リオガジェゴス;ريو جالييوس;रियो गालेगोस
+Liepāja;LV;Europe;Europe/Riga;;;;;;;Lipawa;Лиепая;利耶帕亚;リエパーヤ;ليباجا;लिएपाया
+Thakhèk;LA;Asia;Asia/Vientiane;;Thakhek;Thākhǣk;Thakhek;Thakhek;Thākhǣk;Thakhek;Тхакхэк;他曲;ターケーク;ثاكيك;थाखेक
+Curepipe;MU;Africa;Indian/Mauritius;;;;;;;;Кюрпип;居尔皮普;キュールピップ;كوريبيب;कुरपिप
+Santa Fe;US;Americas;America/Denver;;;;Santa Fé;Santa Fé;;;Санта-Фе;圣菲;サンタ・フェ;سانتا فيه;साण्टा फे
+Gisenyi;RW;Africa;Africa/Kigali;;;;;;;;Гисеньи;吉塞尼;ギセニ;جيسايني;गीज़ेनिए
+Montego Bay;JM;Americas;America/Jamaica;;;Bahía Montego;;;;;Монтего-Бей;蒙特哥贝;モンテゴ・ベイ;مونتيغو باي;मोंटेगो बे
+Pau;FR;Europe;Europe/Paris;;;;;;;;По;波城;ポー;بو;पाउ
+David;PA;Americas;America/Panama;;;;;;;;Давид;戴维;ダビッド;داويد;दाबिद
+Sokhumi;GE;Asia;Asia/Tbilisi;;Sochumi;Sujumi;;;Sukhumi;Suchumi;Сухуми;苏呼米;スフミ;سوخومي;सोखुमी
+Quatre Bornes;MU;Africa;Indian/Mauritius;;;;;;;;Катре-Борне;卡特勒博尔纳;カトル・ボルヌ;;कात्र बॉर्न
+Zomba;MW;Africa;Africa/Blantyre;;;;;;;;Зомба;松巴;ゾンバ;زومبا;ज़ोम्बा
+Atakpamé;TG;Africa;Africa/Lome;;;;;;;;Атакпаме;阿塔帕梅;アタクパメ;اتكابامي;अटपाम्बे
+Erdenet;MN;Asia;Asia/Ulaanbaatar;;;;;;;;Эрдэнэт;额尔登特;エルデネト;إردنيت;अर्देनैट
+Ar Rifā‘;BH;Asia;Asia/Bahrain;;Riffa;Riffa;Ar Rifa';Ar Rifa';Riffa;Ar Rifa`;Риффа;里法;リファー;الرفاع;रीफा
+Kŭlob;TJ;Asia;Asia/Dushanbe;;Kulob;Kulob;Kulob;Kulob;Külob;Kulab;Куляб;库洛布;クリャーブ;كولاب;कुलब
+Ceuta;ES;Europe;Africa/Ceuta;;;;;;;;Сеута;休达;セウタ;سيتا;सेउटा
+Brikama;GM;Africa;Africa/Banjul;;;;;;;;Брикама;布里卡马;ブリカマ;بريكاما;ब्रिकामा
+Suva;FJ;Oceania;Pacific/Fiji;;;;;;;;Сува;苏瓦;スバ;سوفا;सुवा
+Pisa;IT;Europe;Europe/Rome;;;;;;;Piza;Пиза;比萨;ピサ;بيزا;पीसा
+Arraiján;PA;Americas;America/Panama;;;;;;;;Аррихан;阿赖汉;アライハン;;
+La Rochelle;FR;Europe;Europe/Paris;;;La Rochela;;;;;Ла-Рошель;拉罗谢尔;ラ・ロシェル;لا روشيل;ला रोशेल
+Luxembourg;LU;Europe;Europe/Luxembourg;;Luxemburg;Luxemburgo;Luxemburgo;Luxemburgo;Lussemburgo;Luksemburg;Люксембург;卢森堡;ルクセンブルク;لوكسمبورغ;लक्ज़मबर्ग
+Saint-Pierre;RE;Africa;Indian/Reunion;;;;;;;;Сен-Пьер;圣皮埃尔;サン＝ピエール;سان بيير;सें-पियेर
+Kumanovo;MK;Europe;Europe/Skopje;;;;;;;Kumanowo;Куманово;库马诺沃;クマノヴォ;كومانوفو;कुमानोवो
+Lae;PG;Oceania;Pacific/Port_Moresby;;;;;;;;Лаэ;莱城;ラエ;لاي;ले
+Mbabane;SZ;Africa;Africa/Mbabane;;;;;;;;Мбабане;姆巴巴纳;ムババーネ;مباباني;एमबाबेन
+Jalal-Abad;KG;Asia;Asia/Bishkek;;Dschalalabat;Manas;Manas;Manas;Manas;Manas;Манас;贾拉拉巴德;マナス;جلال آباد;जलालाबाद
+Kpalimé;TG;Africa;Africa/Lome;;;Palimé;;;;;Кпалиме;帕利梅;パリメ;كباليمي;कापेलीमे
+Dakhla;EH;Africa;Africa/El_Aaiun;;Ad-Dakhla;Dajla;;;;Ad-Dachla;Дахла;达克拉;ダフラ;الداخلة;दाख़ला
+Keren;ER;Africa;Africa/Asmera;;;;;;Cheren;;Кэрэн;克伦;ケレン;كرن;केरेन
+Darhan;MN;Asia;Asia/Ulaanbaatar;;Darchan;Darjan;;;;Darchan;Дархан;达尔汗;ダルハン;دارخان;दरखान
+Abéché;TD;Africa;Africa/Ndjamena;;;;;;;;Абеше;阿贝歇;アベシェ;أبشي;अवेशे
+Prilep;MK;Europe;Europe/Skopje;;;;;;;;Прилеп;普里莱普;プリレプ;بريليب;प्रिलिप
+Paysandú;UY;Americas;America/Montevideo;;;;;;;;Пайсанду;派桑杜;パイサンドゥー;بايساندو;पायसांडु
+Zugdidi;GE;Asia;Asia/Tbilisi;;Sugdidi;;;;;;Зугдиди;祖格迪迪;ズグディディ;زوغديدي;जुगड़िड़ी
+Tetovo;MK;Europe;Europe/Skopje;;;;;;;Tetowo;Тетово;泰托沃;テトヴォ;تيتوفو;तेतोवो
+Nouadhibou;MR;Africa;Africa/Nouakchott;;;Nuadibú;;;;Nawazibu;Нуадибу;努瓦迪布;ヌアディブ;نواذيبو;नवादीबू
+Suva Reka;XK;Europe;Europe/Belgrade;;Suhareka;;;;Suhareka;;Сува-Река;苏瓦雷卡;スハレカ;سوفا ريكا;सुवा रेका
+Larnaca;CY;Europe;Asia/Nicosia;;Larnaka;Lárnaca;;;;Larnaka;Ларнака;拉纳卡;ラルナカ;لرنقة;लार्नाका
+Dunkerque;FR;Europe;Europe/Paris;;;;Dunquerque;Dunquerque;;Dunkierka;Дюнкерк;敦刻尔克;ダンケルク;دنكيرك;डनकर्क
+Zadar;HR;Europe;Europe/Zagreb;;;;;;Zara;;Задар;扎达尔;ザダル;زادار;ज़ादार
+Muyinga;BI;Africa;Africa/Bujumbura;;;;;;;;Муйинга;穆因加;ムインガ;موينغا;मयेंग
+Gaillimh;IE;Europe;Europe/Dublin;;Galway;Galway;Galway;Galway;Galway;Galway;Голуэй;戈尔韦;ゴールウェイ;غالواي;गॉलवे
+Essaouira;MA;Africa;Africa/Casablanca;;;Esauira;;;;As-Sawira;Эс-Сувейра;索维拉;エッサウィラ;الصويرة;एस्सवीरा
+Mindelo;CV;Africa;Atlantic/Cape_Verde;;;;;;;;Минделу;明德卢;ミンデロ;منديلو;मिन्दिलो
+Sankt Gallen;CH;Europe;Europe/Zurich;;St. Gallen;San Galo;;;San Gallo;;Санкт-Галлен;;ザンクト・ガレン;سانت غالن;सेंट गैलन
+Karakol;KG;Asia;Asia/Bishkek;;;;;;;Karakoł;Каракол;卡拉科尔;カラコル;قرة قول;काराकोल
+Cannes;FR;Europe;Europe/Paris;;;;;;;;Канны;戛纳;カンヌ;كان;कान
+Le Tampon;RE;Africa;Indian/Reunion;;;;;;;;Ле-Тампон;勒唐蓬;ル・タンポン;;ले टैम्पों
+Las Piedras;UY;Americas;America/Montevideo;;;;;;;;Лас-Пьедрас;拉斯彼德拉斯;ラス・ピエドラス;لاس بيدراس;लास पिएरदास
+Al Faḩāḩīl;KW;Asia;Asia/Kuwait;;;;;;;;;;;اَلْفُحَيْحِيل;
+Stróvolos;CY;Europe;Asia/Nicosia;;Strovolos;Strovolos;Strovolos;Strovolos;Strovolos;Strowolos;Строволос;斯特罗沃洛斯;ストロヴォロス;ستروفولوس;स्त्रोवोलोस
+Chaguanas;TT;Americas;America/Port_of_Spain;;;;;;;;Чагуанас;;チャグアナス;تشاغوانياس;चागुआनास
+Mbaïki;CF;Africa;Africa/Bangui;;Mbaiki;Mbaiki;Mbaiki;Mbaiki;;;Мбаики;姆拜基;ムバイキ;امبايكي;म्बाइकी
+Narva;EE;Europe;Europe/Tallinn;;Narwa;;;;;Narwa;Нарва;纳尔瓦;ナルヴァ;نارفا;नार्वा
+Savannakhet;LA;Asia;Asia/Vientiane;;;;;;;Savannakhét;Саваннакхет;凯山丰威汉;サワンナケート;سافانخت;सवन्नाखेत
+Panaji;IN;Asia;Asia/Calcutta;;;;Pangim;Pangim;;;Панаджи;帕纳吉;パナジ;بنجيم;पणजी
+Dār Kulayb;BH;Asia;Asia/Bahrain;;;;;;;;;;;دار كليب;
+Qŭrghonteppa;TJ;Asia;Asia/Dushanbe;;Bochtar;Bokhtar;Bokhtar;Bokhtar;Bohtar;Bochtar;Бохтар;博赫塔尔;ボクタール;كورغان تبه;क़ुरग़ोनतेप्पा
+Rivera;UY;Americas;America/Montevideo;;;;;;;;Ривера;里韦拉;リベラ;ريفيرا;रिबेरा
+Bandar Seri Begawan;BN;Asia;Asia/Brunei;;;;;;;;Бандар-Сери-Бегаван;斯里巴加湾;バンダルスリブガワン;بندر سري بكاوان;बंदर सेरी बेगावान
+Tallaght;IE;Europe;Europe/Dublin;;;;;;;;Талла;塔拉;タラ;;टैलाट
+Molepolole;BW;Africa;Africa/Gaborone;;;;;;;;Молепололе;莫莱波洛莱;モレポロレ;موليبولول;मोलेपोलोल
+Limón;CR;Americas;America/Costa_Rica;;Puerto Limón;;;;;;Лимон;利蒙;リモン;ليمون;लीमोन
+Les Abymes;GP;Americas;America/Guadeloupe;;;;;;;;Лез-Абим;莱萨比姆;レザビーム;لزابيم;लेज़ अबिम
+Tokmok;KG;Asia;Asia/Bishkek;;;Tokmak;;;;;Токмак;托克马克;トクマク;توكموك;तोकमोक
+Lugano;CH;Europe;Europe/Zurich;;;;;;;;Лугано;卢加诺;ルガーノ;لوغانو;लुगानो
+Berbérati;CF;Africa;Africa/Bangui;;;;;;;;Берберати;贝贝拉蒂;ベルベラティ;بربراتي;बरबरटी
+Jelgava;LV;Europe;Europe/Riga;;;;;;;Jełgawa;Елгава;叶尔加瓦;イェルガヴァ;يلغافا;येलगावा
+Cayenne;GF;Americas;America/Cayenne;;;Cayena;Caiena;Caiena;Caienna;Kajenna;Кайенна;卡宴;カイエンヌ;كايين;कायेन
+Belize City;BZ;Americas;America/Belize;;;Ciudad de Belice;Cidade de Belize;Cidade de Belize;;;Белиз;伯利兹;ベリーズシティ;بليز;बेलीज़ नगर
+Ouahigouya;BF;Africa;Africa/Ouagadougou;;;;;;;;Уахигуя;瓦希古亚;ワヒグヤ;واهيغويا;वाहिगुया
+Banfora;BF;Africa;Africa/Ouagadougou;;;;;;;;Банфора;邦福拉;バンフォラ;بانفورا;बनफोरा
+Kuwait City;KW;Asia;Asia/Kuwait;Koweït;Kuweit-Stadt;Ciudad de Kuwait;Kuwait;Kuwait;;Kuwejt;Эль-Кувейт;科威特城;クウェート;الكويت;कुवैत नगर
+Néma;MR;Africa;Africa/Nouakchott;;;;;;;An-Nama;Нема;内马;ネマ;النعمة;नेमा
+Kayes;CG;Africa;Africa/Brazzaville;;;;;;;;Кайес;;;;
+Nikšić;ME;Europe;Europe/Podgorica;;;;;;;;Никшич;尼克希奇;ニクシッチ;نيكشيتش;निकशिच
+Rundu;NA;Africa;Africa/Luanda;;;;;;;;Рунду;龙杜;ルンドゥ;روندو;रुंदु
+Ushuaia;AR;Americas;America/Punta_Arenas;;;;;;;;Ушуая;乌斯怀亚;ウシュアイア;أوشوايا;उस्वाया
+Lucerne;CH;Europe;Europe/Zurich;;Luzern;Lucerna;Lucerna;Lucerna;Lucerna;Lucerna;Люцерн;卢塞恩;ルツェルン;لوسرن;लुसेर्न
+Mafeteng;LS;Africa;Africa/Maseru;;;;;;;;Мафетенг;马费滕;マフェテング;مافتينج;माफ़ेटेंग
+Kaga Bandoro;CF;Africa;Africa/Bangui;;Kaga-Bandoro;Kaga-Bandoro;;;Kaga-Bandoro;Kaga-Bandoro;Кага-Бандоро;卡加班多罗;ガガ＝バンドロ;كاغا باندورو;कागा-बेन्डोरो
+Mon Repos;TT;Americas;America/Port_of_Spain;;;;;;;;;;;;
+Honiara;SB;Oceania;Pacific/Guadalcanal;;;;;;;;Хониара;霍尼亚拉;ホニアラ;هونيارا;होनिअरा
+San Francisco;CR;Americas;America/Costa_Rica;;;;;;;;;;;;
+Rîbniţa;MD;Europe;Europe/Chisinau;;Rybniza;Rîbnița;Rîbnița;Rîbnița;Rîbnița;Rybnica;Рыбница;勒布尼察;ルィブニツァ;;रिब्नित्सा
+San Fernando;TT;Americas;America/Port_of_Spain;;;;;;;;Сан-Фернандо;圣费尔南多;サンフェルナンド;سان فرناندو;सैन फर्नान्डो
+Kaédi;MR;Africa;Africa/Dakar;;;;;;;Kajhajdi;Каэди;卡埃迪;カエディ;كيهيدي;काएदी
+Ali Sabieh;DJ;Africa;Africa/Addis_Ababa;;;;;;;;Али-Сабих;阿里萨比耶;アリ・サビエ;علي صبيح;अली सबिह
+Mamoudzou;YT;Africa;Indian/Mayotte;;;;;;;;Мамуцу;马穆楚;マムズ;مامودزو;मेमोद्जाउ
+Ajaccio;FR;Europe;Europe/Paris;;;;;;;;Аяччо;阿雅克肖;アジャクシオ;أجاكسيو;अजाक्सियो
+Jūrmala;LV;Europe;Europe/Riga;;;;;;;Jurmała;Юрмала;尤尔马拉;ユールマラ;يورمالا;यूरमाला
+Selebi-Phikwe;BW;Africa;Africa/Gaborone;;;;;;Selebi Pikwe;Selebi-Pikwe;Селеби-Пхикве;塞莱比-皮奎;セレビ・ピクウェ;سيليبي-فيكوي;सेलेबी-फिकवे
+São Tomé;ST;Africa;Africa/Sao_Tome;;;Santo Tomé;;;;;Сан-Томе;圣多美;サントメ;ساو تومي;साओ टोम
+Istaravshan;TJ;Asia;Asia/Dushanbe;;Istarawschan;;Istarawshan;Istarawshan;Istaravšan;Istarawszan;Истаравшан;伊斯塔拉夫尚;イスタラフシャン;إستروشن;इस्तरऊशान
+Madīnat Ḩamad;BH;Asia;Asia/Bahrain;;;Madinat Hamad;Madinat Hamad;Madinat Hamad;Madinat Hamad;Madinat Hamad;Хамад;哈马德镇;ハマド・タウン;حمد;हमद टाउन
+Río Grande;AR;Americas;America/Argentina/Ushuaia;;;;Rio Grande;Rio Grande;;;Рио-Гранде;里奥格兰德;リオ・グランデ;ريو غراندي;रियो ग्रांडे
+Lautoka;FJ;Oceania;Pacific/Fiji;;;;;;;;Лаутока;劳托卡;ラウトカ;لاوتوكا;लौतोका
+Tromsø;NO;Europe;Europe/Oslo;;;;;;;;Тромсё;特罗姆瑟;トロムソ;ترومسو;ट्रोम्सो
+Walvis Bay;NA;Africa;Africa/Windhoek;;;;;;;;Уолфиш-Бей;鲸湾港;ウォルビスベイ;ولفس بي;वाल्विस बे
+Venice;IT;Europe;Europe/Rome;Venise;Venedig;Venecia;Veneza;Veneza;Venezia;Wenecja;Венеция;威尼斯;ヴェネツィア;البندقية;वेनिस
+Saint Croix;VI;Americas;America/St_Thomas;;;;;;;;Санта-Крус;圣克洛伊岛;セント・クロイ;سينت كروا;सेंट क्रॉइक्स
+Maun;BW;Africa;Africa/Gaborone;;;;;;;;Маун;马翁;マウン;ماون;माऊं
+Annecy;FR;Europe;Europe/Paris;;;;;;;;Анси;阿讷西;アヌシー;آنسي;आनसी
+Port of Spain;TT;Americas;America/Port_of_Spain;Port-d’Espagne;;Puerto España;Porto de Espanha;;;Port-of-Spain;Порт-оф-Спейн;西班牙港;ポートオブスペイン;بورت أوف سبين;पोर्ट ऑफ़ स्पेन
+Pajok;SS;Africa;Africa/Juba;;;;;;;;;;;;
+Rosso;MR;Africa;Africa/Dakar;;;;;;;;Росо;罗索;ロッソ;روصو;रोस्सो
+Ibiza;ES;Europe;Europe/Madrid;;;;;;;;Ивиса;伊维萨;イビサ;;
+Saint-André;RE;Africa;Indian/Reunion;;;;;;;;Санкт-Андре;;;;
+Biel/Bienne;CH;Europe;Europe/Zurich;;Biel;;;;;Biel;Биль;比尔;ビール/ビエンヌ;بيال;
+Saipan;MP;Oceania;Pacific/Saipan;;;Saipán;;;;;Сайпан;塞班;サイパン;سايبان;सायपान
+Leribe;LS;Africa;Africa/Maseru;;Hlotse;Hlotse;Hlotse;Hlotse;Hlotse;Hlotse;Хлоце;莱里贝;フロツェ;هلوتسي;हलोत्से
+Alajuela;CR;Americas;America/Costa_Rica;;;;;;;;Алахуэла;阿拉胡埃拉;アラフエラ;ألاخويلا;एलहुएला
+Luang Prabang;LA;Asia;Asia/Vientiane;;;Lūang Phabāng;;;;Louangphrabang;Луангпхабанг;琅勃拉邦;ルアンパバーン;لوانغ برابانغ;लुआंग प्राबांग
+Mandeville;JM;Americas;America/Jamaica;;;;;;;;Мандевилл;曼德维尔;マンデヴィル;ماندفيل;मैंडेविल
+Inverness;GB;Europe;Europe/London;;;;;;;;Инвернесс;因弗内斯;インヴァネス;إنفرنيس;इनवर्नेस
+Vagharshapat;AM;Asia;Asia/Yerevan;;Etschmiadsin;Echmiadzin;;;Echmiadzin;Eczmiadzyn;Вагаршапат;瓦加尔沙帕特;エチミアジン;فاغارشابات;वघारशपत
+Lucaya;BS;Americas;America/Nassau;;;;;;;;;;ルカヤ;;
+Kohtla-Järve;EE;Europe;Europe/Tallinn;;;;;;;;Кохтла-Ярве;科赫特拉-耶尔韦;コフトラ＝ヤルヴェ;كوتلا-يارفي;कोह्त्ला-यैर्वे
+Gbarnga;LR;Africa;Africa/Monrovia;;;;;;;;Гбарнга;邦加;バルンガ;غبارنغا;ग्बार्गा
+Coyhaique;CL;Americas;America/Coyhaique;;;;Coihaique;Coihaique;;;Койайке;科伊艾克;コジャイケ;كويهايكيو;कॉयहेक
+Eilat;IL;Asia;Asia/Jerusalem;;;;;;;Ejlat;Эйлат;埃拉特;エイラート;إيلات;एलात
+Liberia;CR;Americas;America/Costa_Rica;;;;;;;;Либерия;利韦里亚;リベリア;ليبيريا;लाइबेरिया
+Tung Chung;HK;Asia;Asia/Hong_Kong;;;;;;;;Тунг Чунг;东涌;東涌;;तुंग चुंग
+Dededo Village;GU;Oceania;Pacific/Guam;;;;;;;;;;;;
+Linden;GY;Americas;America/Guyana;;;;;;;;Линден;林登;リンデン;ليندن;लिंडन
+Bayonne;FR;Europe;Europe/Paris;;;Bayona;Baiona;;;Bajonna;Байонна;巴约讷;バイヨンヌ;بيونة;बायोन
+Pärnu;EE;Europe;Europe/Tallinn;;;;;;;Parnawa;Пярну;派尔努;パルヌ;بارنو;पैर्नू
+Bakau;GM;Africa;Africa/Banjul;;;;;;;;Бакау;巴考;バカウ;باكاو;
+Franceville;GA;Africa;Africa/Libreville;;;;;;;;Франсвиль;弗朗斯维尔;フランスヴィル;فرانسفيل;बोलाबो
+Moroni;KM;Africa;Indian/Comoro;;;;;;;;Морони;莫洛尼;モロニ;موروني;मोरोनी
+Siena;IT;Europe;Europe/Rome;;;;;;;;Сиена;;シエーナ;;सियेना
+Kasungu;MW;Africa;Africa/Blantyre;;;;;;;;Касунгу;卡松古;カスング;;कासुंगु
+Kelo;TD;Africa;Africa/Ndjamena;;Kélo;Kélo;Kélo;Kélo;Kélo;Kélo;Кело;凯洛;ケロ;كيلو;केलो
+Famagusta;CY;Europe;Asia/Famagusta;Famagouste;;;;;Famagosta;;Фамагуста;法马古斯塔;ファマグスタ;فاماغوستا;फ़ामागुस्ता
+Nadi;FJ;Oceania;Pacific/Fiji;;;;;;;;Нанди;楠迪;ナンディ;نادي;नाडी
+Faro;PT;Europe;Europe/Lisbon;;;;;;;;Фару;;ファロ;فارو;फारो
+Bastia;FR;Europe;Europe/Paris;;;;;;;;Бастия;巴斯蒂亚;バスティア;باستيا;
+Gitega;BI;Africa;Africa/Bujumbura;;;Guitega;Guitega;Guitega;;;Гитега;基特加;ギテガ;غيتيغا;गीटेगा
+Hrazdan;AM;Asia;Asia/Yerevan;;Hrasdan;;;;;;Раздан;赫拉兹丹;フラズダン;هرازدان;राज़दान
+Apia;WS;Oceania;Pacific/Apia;;;;;;;;Апиа;阿皮亚;アピア;أبيا;एपिया
+Tarawa;KI;Oceania;Pacific/Tarawa;;;;;Taraua;;;Тарава;塔拉瓦;タラワ;تاراوا;टारावा
+Arawa;PG;Oceania;Pacific/Bougainville;;;;;;;;Арава;阿拉瓦;アラワ;آراوا;अरावा
+Bodrum;TR;Asia;Europe/Istanbul;;;;;;;;Бодрум;博德鲁姆;ボドルム;بدروم;बोद्रुम
+Le Lamentin;MQ;Americas;America/Martinique;;;;;;;;Ле-Ламантен;勒拉芒坦;ル・ラマンタン;لو لامنتين;ले लामेंटिन
+Ruyigi;BI;Africa;Africa/Bujumbura;;;;;;;;Руйиги;鲁伊吉;ルイギ;رويجي;रुयीजी
+Celje;SI;Europe;Europe/Ljubljana;;;;;;;;Целе;采列;ツェリェ;تسليه;त्सेल्ये
+Kranj;SI;Europe;Europe/Ljubljana;;;;;;;;Крань;克拉尼;クラーニ;كراني;क्रान
+Port-Vila;VU;Oceania;Pacific/Efate;;Port Vila;Port Vila;Porto Vila;Porto Vila;Port Vila;Port Vila;Порт-Вила;维拉港;ポートビラ;بورت فيلا;पोर्ट विला
+Rio Claro;TT;Americas;America/Port_of_Spain;;;Río Claro;Río Claro;Río Claro;;;Рио-Кларо;里奥克拉罗;リオ・クラロ;ريو كلارو;रियो क्लारो
+New Amsterdam;GY;Americas;America/Guyana;;;Nueva Ámsterdam;;;;;Нью-Амстердам;新阿姆斯特丹;ニューアムステルダム;نيو أمستردام;न्यू एम्स्टर्डम
+Rovaniemi;FI;Europe;Europe/Helsinki;;;;;;;;Рованиеми;罗瓦涅米;ロヴァニエミ;روفانييمي;
+Banjul;GM;Africa;Africa/Banjul;;;;;;;Bandżul;Банжул;班珠尔;バンジュール;بانجول;बैंजुल
+Kakata;LR;Africa;Africa/Monrovia;;;;;;;;Каката;卡卡塔;カカタ;كاكاتا;काकाटा
+Mount Hagen;PG;Oceania;Pacific/Port_Moresby;;;;;;;;Маунт-Хаген;芒特哈根;マウントハーゲン;جبل هاجن;माउंट हेगन
+Oshakati;NA;Africa;Africa/Windhoek;;;;;;;;Ошакати;奥沙卡蒂;オシャカティ;أوشاكاتي;ओशाकाती
+Bensonville;LR;Africa;Africa/Monrovia;;;;;;;;Бенсонвилл;本森维尔;ベンソンビル;بينسونفيلي;बेन्सनविल
+Monaco;MC;Europe;Europe/Monaco;;;Mónaco;Mónaco;Mônaco;;Monako;Монако;摩纳哥;モナコ;موناكو;मोनाको
+Fribourg;CH;Europe;Europe/Zurich;;Freiburg im Üechtland;Friburgo;Friburgo;Friburgo;Friburgo;Fryburg;Фрибур;;フリブール;فريبور;फ्रिबर्ग
+Juneau;US;Americas;America/Juneau;;;;;;;;Джуно;朱诺;ジュノー;جوني;ज्यूनाउ
+Harper;LR;Africa;Africa/Monrovia;;;;;;;;Харпер;哈珀;ハーパー;هاربر;हार्पर
+Maputsoe;LS;Africa;Africa/Johannesburg;;;;;;;;Мапуцве;;マプツォエ;;मापुत्सोए
+Kópavogur;IS;Europe;Atlantic/Reykjavik;;;;;;;;Коупавогюр;科帕沃于尔;コーパヴォグル;كوبافوغور;कोपावोगुर
+Neuchâtel;CH;Europe;Europe/Zurich;;Neuenburg;;;;;;Невшатель;纳沙泰尔;ヌーシャテル;نوشاتيل;नोशातेल
+Kuala Belait;BN;Asia;Asia/Brunei;;;;;;;;Куала Белайт;马来奕;クアラブライト;كوالا بيلايت;कुआला बेलेत
+Oyem;GA;Africa;Africa/Libreville;;;;;;;;Оем;奥耶姆;オイェム;أوييم;
+Baie-Mahault;GP;Americas;America/Guadeloupe;;;;;;;;Бе Мао;拜马欧;ベ＝マオー;باي-ماؤو;
+Khovd;MN;Asia;Asia/Hovd;;Chowd;;;;;Kobdo;Ховд;科布多;ホブド;هوفد;होव्ड
+Moanda;GA;Africa;Africa/Libreville;;;;;;;;Моанда;莫安达;モアンダ;مواندا;मोआंडा
+Seria;BN;Asia;Asia/Brunei;;;;;;;;Сериа;赛瑞亚镇;セリア;;सेरिया
+Oranjestad;AW;Americas;America/Aruba;;;;;;;;Ораньестад;奥腊涅斯塔德;オラニエスタッド;أورنجستاد;ओरान्यस्टाड
+Faaa;PF;Oceania;Pacific/Tahiti;;Faa’a;;;;;;;;;;
+Leticia;CO;Americas;America/Eirunepe;;;;;;;;Летисия;莱蒂西亚;レティシア;ليتيسيا;लेतिसिया
+George Town;KY;Americas;America/Cayman;;;;;;;;Джорджтаун;乔治敦;ジョージタウン;جورج تاون;जॉर्ज टाउन
+Dubrovnik;HR;Europe;Europe/Zagreb;;;;;;;Dubrownik;Дубровник;杜布罗夫尼克;ドゥブロヴニク;دوبروفنيك;दुब्रोवनीक
+Esch-sur-Alzette;LU;Europe;Europe/Luxembourg;;Esch an der Alzette;;;;;;Эш-сюр-Альзетт;阿尔泽特河畔埃施;エシュ＝シュル＝アルゼット;إيش سوغ ألزيت;एश-सुर-आल्ज़ेट
+Saint Helier;JE;Europe;Europe/Jersey;;;;;Santo Helério;;;Сент-Хелиер;圣赫利尔;セント・ヘリア;ساينت هيلير;
+Gibraltar;GI;Europe;Europe/Gibraltar;;;;;;Gibilterra;;Гибралтар;直布罗陀;ジブラルタル;جبل طارق;जिब्राल्टर
+Papeete;PF;Oceania;Pacific/Tahiti;;;;;;;;Папеэте;帕皮提;パペーテ;بابيتي;पापीटे
+Matoury;GF;Americas;America/Cayenne;;;;;;;;Матури;马图里;マトゥーリー;ماتوري;मातुरी
+Douglas;IM;Europe;Europe/Isle_of_Man;;;;;;;;Дуглас;道格拉斯;ダグラス;دوغلاس;डगलस
+Majuro;MH;Oceania;Pacific/Majuro;;;;;;;;Маджуро;马朱罗;マジュロ;ماجورو;माजुरो
+Alice Springs;AU;Oceania;Australia/Darwin;;;;;;;;Алис-Спрингс;艾丽斯斯普林斯;アリススプリングス;أليس سبرينغز;ऐलिस स्प्रिंग्स
+Mont-Dore;NC;Oceania;Pacific/Noumea;;;;;;;;;;;;
+Kingstown;VC;Americas;America/St_Vincent;;;;;;;;Кингстаун;金斯敦;キングスタウン;كينغستاون;किंग्सटाउन
+St. John's;AG;Americas;America/Antigua;Saint John's;Saint John's;Saint John;Saint John's;Saint John's;Saint John's;Saint John’s;Сент-Джонс;圣约翰;セイント・ジョンズ;سانت جونز;सेंटजॉन्स
+Moutsamoudou;KM;Africa;Indian/Comoro;;Mutsamudu;Mutsamudu;Mutsamudu;Mutsamudu;Mutsamudu;Mutsamudu;Муцамуду;穆察穆杜;ムツァムドゥ;موتسامودو;मुट्समुंडू
+Whitehorse;CA;Americas;America/Whitehorse;;;;;;;;Уайтхорс;怀特霍斯;ホワイトホース;وايت هورس;व्हाइटहोर्स
+Montreux;CH;Europe;Europe/Zurich;;;;;;;;Монтрё;蒙特勒;モントルー;مونترو;
+Victoria;SC;Africa;Indian/Mahe;;;;;Vitória;;;Виктория;维多利亚;ヴィクトリア;فكتوريا;विक्टोरिया
+Manuel Ojinaga;MX;Americas;America/Ojinaga;;;;;;;;Мануел Охинага;;;;
+Bafatá;GW;Africa;Africa/Bissau;;;;;;;;Бафата;巴法塔;バファタ;بافاتا;बाफाता
+Nuku'alofa;TO;Oceania;Pacific/Tongatapu;;Nukuʻalofa;Nukualofa;;;Nukuʻalofa;Nukuʻalofa;Нукуалофа;努库阿洛法;ヌクアロファ;نوكو ألوفا;नुकुअलोफ़ा
+Maliana;TL;Oceania;Asia/Makassar;;;;;;;;Мальяна;玛利亚娜;マリアナ;مليانا;मलियाना
+Birkirkara;MT;Europe;Europe/Malta;;;;;;;;Биркиркара;;バーキルカラ;بيركيركارا;बिरकिरकारा
+Tanki Leendert;AW;Americas;America/Aruba;;;;;;;;;;;;
+Punākha;BT;Asia;Asia/Thimphu;;Punakha;Punakha;Punakha;Punakha;Punakha;Punakha;Пунакха;普那卡;プナカ;بونخا;पुनाखा
+Mandan;US;Americas;America/North_Dakota/New_Salem;;;;;;;;Мандан;曼丹;マンダン;ماندان;मंडन
+Yigo Village;GU;Oceania;Pacific/Guam;;;;;;;;;;;;
+Andorra la Vella;AD;Europe;Europe/Andorra;;;Andorra la Vieja;Andorra-a-Velha;Andorra-a-Velha;;Andora;Андорра-ла-Велья;安道尔城;アンドラ・ラ・ベリャ;أندورا لا فيلا;अण्डोरा ला वेला
+Mezcales;MX;Americas;America/Bahia_Banderas;;;;;;;;Мескалес;;;;
+Ponta Delgada;PT;Europe;Atlantic/Azores;;;;;;;;Понта-Делгада;蓬塔德尔加达;ポンタ・デルガダ;بونتا ديلغادا;पोन्ता डेलगाडा
+Castries;LC;Americas;America/St_Vincent;;;;;;;;Кастри;卡斯特里;カストリーズ;كاستريس;कैस्ट्रीज
+Charlotte Amalie;VI;Americas;America/St_Thomas;;;;;;;;Шарлотта-Амалия;夏洛特阿马利亚;シャーロット・アマリー;شارلوت أمالي;शार्लोट अमाली
+North Battleford;CA;Americas;America/Swift_Current;;;;;;;;Норт-Батлфорд;北巴特尔福德;ノース・バトルフォード;نورث باتلفورد;नॉर्थ बैटलफोर्ड
+Qormi;MT;Europe;Europe/Malta;;;;;;;;Корми;戈尔米;コルミ;قرمي;कॉर्मी
+Lelydorp;SR;Americas;America/Paramaribo;;;;;;;;Лелидорп;莱利多普;レリードルプ;ليليدورب;लेलिडॉर्प
+Koungou;YT;Africa;Indian/Mayotte;;;;;;;;Конго;昆古;クング;كونغو;कौंगु
+Broken Hill;AU;Oceania;Australia/Broken_Hill;;;;;;;;Брокен-Хилл;布罗肯希尔;ブロークンヒル;بروكن هيل;ब्रोकन हिल
+Vincennes;US;Americas;America/Indiana/Vincennes;Vincennes [Indiana];;;;;;;Винсенс;温森斯;ヴィンセンス;فينسينس;विनसेन
+Akureyri;IS;Europe;Atlantic/Reykjavik;;;;;;;;Акюрейри;阿克雷里;アークレイリ;أكوريري;अकुरेयरी
+Fort St. John;CA;Americas;America/Dawson_Creek;;;;;;;;Форт-Сент-Джон;圣约翰堡;フォート・セント・ジョン;فورت سانت جون;फोर्ट सेंट जॉन
+Lospalos;TL;Oceania;Asia/Dili;;;;;;;;Лоспалос;圣保罗;ロスパロス;لوس بالوس;लोसपालोस
+Kiruna;SE;Europe;Europe/Stockholm;;;;;;;;Кируна;基律纳;キルナ;كيرونا;किरुना
+San Ignacio;BZ;Americas;America/Guatemala;;;;;;;San Ignacio Cayo;Сан-Игнасио-Кайо;圣伊格纳西奥;サン・イグナシオ;;सैन इग्नासियो
+Roseau;DM;Americas;America/Dominica;;;;;;;;Розо;罗索;ロゾー;روسو;रोसीयू
+Saint Peter Port;GG;Europe;Europe/Guernsey;;;;;;;;Сент-Питер-Порт;圣彼得港;セント・ピーター・ポート;سان بيتر بورت;सेंट पीटर पोर्ट
+les Escaldes;AD;Europe;Europe/Andorra;;Les Escaldes;Les Escaldes;Les Escalades;Les Escalades;Les Escaldes;Les Escaldes;Эскальдес-Энджордани;莱塞斯卡尔;レス・エスカルデス;إسكالديس-إنجورداني;एस्कलडेस-एनगोर्डानी
+Ebaye;MH;Oceania;Pacific/Majuro;;;;;;;;Эбайе;;エバイェ;إباي;एबाये
+San Jose Village;MP;Oceania;Pacific/Guam;;San Jose;San José;Vila San Jose;Vila San Jose;;San Jose;Сан Хосе;天宁岛圣何塞;サン・ホセ;قرية سان خوسيه;सैन जोस गांव
+Nuuk;GL;Americas;America/Godthab;;;;;;;;Нуук;努克;ヌーク;غودثاب;नुक
+Koror;PW;Oceania;Pacific/Palau;;;;;;;Koror City;Корор;科罗尔;コロール;كورور;कोरोर
+Weno;FM;Oceania;Pacific/Truk;;;;;;;;Вено;维诺;ウェノ;;
+Luganville;VU;Oceania;Pacific/Efate;;;;;;;;Люганвиль;卢甘维尔;ルーガンビル;لوغانفيل;लुगानविले
+Belmopan;BZ;Americas;America/Belize;;;Belmopán;;;;;Бельмопан;贝尔墨邦;ベルモパン;بلموبان;बेल्मोपान
+Avarua;CK;Oceania;Pacific/Rarotonga;;;;;;;;Аваруа;阿瓦鲁阿;アバルア;آواروآ;अवारुआ
+Tórshavn;FO;Europe;Atlantic/Faeroe;;;;;;;Thorshavn;Торсхавн;托尔斯港;トースハウン;توشهافن;तोउशहाउन
+Bisee;LC;Americas;America/St_Vincent;;;;;;;Bisée;;;;;
+Basseterre;KN;Americas;America/St_Kitts;;;;;;;;Бастер;巴斯特尔;バセテール;باستير;बासेटेयर
+Koror Town;PW;Oceania;Pacific/Palau;;;;;;;;;;;;
+Betio Village;KI;Oceania;Pacific/Tarawa;;;;;;;;;;;;
+Sharm el-Sheikh;EG;Africa;Africa/Cairo;;Scharm asch-Schaich;Sharm el-Sheij;;;;Szarm el-Szejk;Шарм-эш-Шейх;沙姆沙伊赫;シャルム・エル・シェイク;شرم الشيخ;शर्म अल शेख
+Pago Pago;AS;Oceania;Pacific/Apia;;;;;;;;Паго-Паго;帕果帕果;パゴパゴ;باغو باغو;पागो पागो
+Basse-Terre;GP;Americas;America/Guadeloupe;;;;;;;;Бас-Тер;巴斯特尔;バステール;باس-تير;बास-तेर
+West Bay;KY;Americas;America/Cayman;;;;;;;;Уэст-Бей;西湾;ウェストベイ;خليج الغرب;वेस्ट बे
+Fuvahmulah;MV;Asia;Indian/Maldives;;;Fuvammulah;;;;Fuvammulah;Фувахмула;福阿穆拉环礁;フヴァンムラ環礁;فوملك;फुवाह्मुलाह
+Tāfuna;AS;Oceania;Pacific/Apia;;;Tafuna;Tafuna;Tafuna;Tafuna;Tafuna;Тафуна;塔富纳;タフナ;;टाफ़ूना
+Mariehamn;AX;Europe;Europe/Mariehamn;;;;;;;Maarianhamina;Мариехамн;玛丽港;マリエハムン;ماريهامن;मारियाहैम
+Malango;SB;Oceania;Pacific/Guadalcanal;;;;;;;;;;;;
+Queenstown;NZ;Oceania;Pacific/Auckland;;;;;;;;Куинстаун;皇后镇;クイーンズタウン;كوينزتاون;क्वीन्सटाउन
+Anadyr;RU;Asia;Asia/Anadyr;;;Anádyr;;;Anadyr’;;Анадырь;阿纳德尔;アナディリ;أندير;अनाडिर
+Labrador City;CA;Americas;America/Goose_Bay;;;;;;;;Лабрадор-Сити;拉布拉多;ラブラドール・シティー;لابردور;
+Tofol;FM;Oceania;Pacific/Kosrae;;;;;;;;Тофол;托福尔;トフォール;توفول;टोफ़ोल
+Serravalle;SM;Europe;Europe/San_Marino;;;;;;;;Серравалле;塞拉瓦莱;セラヴァッレ;سرافاله;सेरावेले
+Ust-Nera;RU;Asia;Asia/Ust-Nera;;;;;;Ust’-Nera;Ust-Niera;Усть-Нера;乌斯内拉;ウスチネラ;أوست نيرا;यूस्ट–नेरा
+Puerto Ayora;EC;Americas;Pacific/Galapagos;;;;;;;;Пуэрто-Айора;阿约拉港;プエルト・アヨラ;;प्वेर्तो अयोरा
+Sitka;US;Americas;America/Sitka;;;;;;;;Ситка;锡特卡;シトカ;سيتكا;सिट्का
+Cul de Sac;SX;Americas;America/Lower_Princes;;;;;;;;;;;;
+Road Town;VG;Americas;America/Tortola;;;;;;;;Род-Таун;罗德城;ロードタウン;رود تاون;रोड टाउन
+Menominee;US;Americas;America/Menominee;;;;;;;;Меномини;梅诺米尼;メノミニー;مينوميني;मेनोमिनी
+Lower Prince’s Quarter;SX;Americas;America/Lower_Princes;;;;;;;;Лоуэр-Принс-Куотер;下太子区;ローワー・プリンセズ・クウォーター;حي الأمير السفلي;लोअर प्रिंसेस क्वार्टर
+Lapaha;TO;Oceania;Pacific/Tongatapu;;;;;;;;;;;;
+Banff;CA;Americas;America/Edmonton;;;;;;;;Банф;班夫;バンフ;بانف;
+Saint George's;GD;Americas;America/St_Vincent;;St. George’s;Saint George;São Jorge;São Jorge;;;Сент-Джорджес;圣乔治;セントジョージズ;سانت جورجز;सेंट जॉर्ज
+Ramsey;IM;Europe;Europe/Isle_of_Man;;;;;;;;Рамси;拉姆齐;ラムジー;;रैम्सी
+Tell City;US;Americas;America/Indiana/Tell_City;Tell City [Indiana];;;;;;;Телл-Сити;特尔城;テルシティ;تل سيتي;टेल शहर
+Khandyga;RU;Asia;Asia/Khandyga;;Chandyga;Khandiga;;;Chandyga;Chandyga;Хандыга;汉德加;ハンドゥイガ;خانديجا;खांडिगा
+Valletta;MT;Europe;Europe/Malta;;;La Valeta;Valeta;Valeta;La Valletta;;Валлетта;瓦莱塔;バレッタ;البلد;वैलेटा
+Asau;WS;Oceania;Pacific/Apia;;;;;;;;Асау;阿绍;アサウ;أساو;असाउ
+Bethel;US;Americas;America/Nome;;;;;;;;Бетел;伯特利;ベセル;بيثل;बेथेल
+Borgo Maggiore;SM;Europe;Europe/San_Marino;;;;;;;;Борго-Маджоре;博尔戈·马吉欧雷;ボルゴ・マッジョーレ;بورجو ماجيوري;बोर्गो मैगिओरे
+Saint-Pierre;PM;Americas;America/St_Johns;;;San Pedro;;;;;Сен-Пьер;圣皮埃尔;サン＝ピエール;سان بيير;सेंट-पियेर
+Iqaluit;CA;Americas;America/Iqaluit;;;;;;;;Икалуит;伊魁特;イカルイット;اكويلت;इकालुईट
+Monticello;US;Americas;America/Kentucky/Monticello;Monticello [Kentucky];;;;;;;Монтиселло;蒙蒂塞洛;モンティセロ村;مونتيسيلو;
+Kolonia;FM;Oceania;Pacific/Ponape;;;;;;;;Колониа;科洛尼亚;コロニア;;
+Gustavia;BL;Americas;America/St_Barthelemy;;;;Gustávia;;;;Густавия;古斯塔维亚;グスタビア;غوستافيا;गुस्ताविया
+Schaan;LI;Europe;Europe/Vaduz;;;;;;;;Шаан;;シャーン;شاان;शान
+Marigot;MF;Americas;America/Marigot;;;;;;;;Мариго;马里戈特;マリゴ;ماريغوت;मैरीगोट
+Sisimiut;GL;Americas;America/Godthab;;;;;;;;Сисимиут;锡西米尤特;シシミュート;سيسيميوت;सिसिमियुत
+Vaduz;LI;Europe;Europe/Vaduz;;;;;;;;Вадуц;瓦杜兹;ファドゥーツ;فادوز;वादुज़
+Sint Michiel Liber;CW;Americas;America/Curacao;;;;;;;;;;;;
+Creston;CA;Americas;America/Creston;;;;;;;;Крестон;克雷斯顿;クレストン;كريستون;क्रेस्टन
+Klaksvík;FO;Europe;Atlantic/Faeroe;;;;;;;;Клаксвуйк;克拉克斯维克;クラクスヴィーク;كلاكسويك;क्लाक्सवीक
+Fort Nelson;CA;Americas;America/Fort_Nelson;;;;;;;;Форт Нельсон;纳尔逊堡;フォートネルソン;فورت نيلسون;फ़ोर्ट नेल्सन
+San Marino;SM;Europe;Europe/San_Marino;Saint-Marin;;;São Marinho;;;;Сан-Марино;圣马力诺;サンマリノ;سان مارينو;सैन मारीनो
+Funafuti;TV;Oceania;Pacific/Funafuti;;;;;;;;Фунафути;富纳富提;フナフティ;فونافوتي;फ़्यूनाफ़ुटी
+Anse Boileau;SC;Africa;Indian/Mahe;;;;;;;;Анс-Буало;安塞布瓦洛区;アンセ・ボイレヤー;أنس بويلاو;एंस बॉइलो
+Saint-Augustin;CA;Americas;America/Blanc-Sablon;;;;;;;;;;;;
+Mykonos;GR;Europe;Europe/Athens;;;;;;;;Миконос;米科诺斯;;;मिकोनोस
+Cockburn Town;TC;Americas;America/Santo_Domingo;;;;;;;;Коберн-Таун;科伯恩城;コックバーンタウン;كوكبرن تاون;कॉकबर्न टाउन
+Jomala;AX;Europe;Europe/Mariehamn;;;;;;;;Йомала;;ヨマラ;جومالا;जोमाला
+Speightstown;BB;Americas;America/Barbados;;;;;;;;Спайтстаун;斯佩茨敦;スパイツタウン;سبايتستاون;स्पेट्सटाउन
+Portsmouth;DM;Americas;America/Dominica;;;;;;;;Портсмут;朴次茅斯;ポーツマス;بورتسموث;पोर्ट्समाउथ
+Zyryanka;RU;Asia;Asia/Srednekolymsk;;Syrjanka;;;;Zyrjanka;Zyrianka;Зырянка;济良卡;ズイリャンカ;زيريانكا;
+Knox;US;Americas;America/Indiana/Knox;Knox [Indiana];;;;;;;Нокс;诺克斯;ノックス;كنوكس;नौक्स
+Micoud;LC;Americas;America/St_Lucia;;;;;;;;Микуд;米库;ミクッド;ميكود;मिकू
+Beulah;US;Americas;America/North_Dakota/Beulah;Beulah (Dakota du Nord);;;;;;;Бюлаг;比尤拉;ビューラー;بيولاه;
+Gouyave;GD;Americas;America/St_Vincent;;;;;;;;Гоуйав;古亚夫;グヤヴェ;غوياف;गूयेव
+Hanga Roa;CL;Americas;Pacific/Easter;;;;;;;;Ханга-Роа;安加罗阿;ハンガロア;هانجا روا;हाँगा रोआ
+Kralendijk;BQ;Americas;America/Caracas;;;;;;;;Кралендейк;克拉伦代克;クラレンダイク;كراليندايك;क्रालनडेइक
+Inuvik;CA;Americas;America/Inuvik;;;;;;;;Инувик;伊努维克;イヌヴィク;اينوفيك;इनूविक
+Fernando de Noronha (Distrito Estadual);BR;Americas;America/Noronha;;;;;;;;;;;;
+Dorp Antriol;BQ;Americas;America/Caracas;;;;;;;;;;;;
+Fig Tree;KN;Americas;America/St_Kitts;;;Figtree;;;Figtree;Figtree;Фигтри;费格特里;フィグツリー;شجرة التين;फ़िगट्री
+Upper Hell's Gate;BQ;Americas;America/Kralendijk;;;;;;;;;;;;
+All Saints;AG;Americas;America/Antigua;;;;;;;;;众圣村;オール・セインツ;;ऑल सेंट्स
+Oakland City;US;Americas;America/Indiana/Petersburg;;;;;;;;Оуклэнд Сити;奥克兰城;;أوكلاند سيتي;ओकलैंड शहर
+Winamac;US;Americas;America/Indiana/Winamac;Winamac [Indiana];;;;;;;Уинамак;威纳马克;ウィナマック;ويناماك;
+Arijejen;NR;Oceania;Pacific/Nauru;;;;;;;;Арижежен;;;;
+Rankin Inlet;CA;Americas;America/Rankin_Inlet;;;;;;;;Ранкин-Инлет;兰今湾;ランキンインレット;رانكن انلت;रेंकिन इनलेट
+Stanley;FK;Americas;Atlantic/Stanley;;;;;;;;Стэнли;斯坦利;スタンレー;استانلي;स्टैनली
+Longyearbyen;SJ;Europe;Arctic/Longyearbyen;;;;;;;;Лонгйир;朗伊尔城;ロングイェールビーン;لونجيربين;लॉन्गईयरबायेन
+The Valley;AI;Americas;America/Anguilla;;;El Valle;;;;;Валли;瓦利;バレー;ذا فالي;द वैली
+Saint George;BM;Americas;Atlantic/Bermuda;;Saint George’s;;;;;;Сент-Джордж;圣乔治斯;セント・ジョージ;;
+Tabwakea Village;KI;Oceania;Pacific/Kiritimati;;;;;;;;;;;;
+Denigomodu;NR;Oceania;Pacific/Nauru;;;;;;;;;;;;
+Atuona;PF;Oceania;Pacific/Marquesas;;;;;;;;Атуона;阿图奥纳;アツオナ;;अतुओना
+Georgetown;VC;Americas;America/St_Vincent;;;;;;;;Джорджтаун;乔治敦;ジョージタウン;جورجتاون;जॉर्जटाउन
+Büsingen;DE;Europe;Europe/Busingen;;;;;;;Büsingen am Hochrhein;Бюзинген-на-Верхнем-Рейне;布辛根;ビュージンゲン;بوسنغن;ब्यूसिनजेन
+Philipsburg;SX;Americas;America/Lower_Princes;;;;;;;;Филипсбург;菲利普斯堡;フィリップスブルフ;فيليبسبورغ;फिलिप्सबर्ग
+Dawson City;CA;Americas;America/Dawson;;Dawson;;;;;;Доусон;道森;ドーソン・シティ;داوسون;डॉसन सिटी
+Kugluktuk;CA;Americas;America/Cambridge_Bay;;;;;;;;Куглуктук;库格卢克图克;クグルクトゥク;كوغلوكتوك;कुग्लुकटूक
+McMurdo Station;AQ;Oceania;Antarctica/McMurdo;;;;Estação McMurdo;;;;Мак-Мердо;麦克默多;マクマード基地;ماك موردو;मैकमुर्डो
+Mata-Utu;WF;Oceania;Pacific/Wallis;;;;;;Matāʻutu;Mata Utu;Мата-Уту;马塔乌图;マタウトゥ;ماتا-أوتو;माता उतु
+Santo António;ST;Africa;Africa/Sao_Tome;;;;;;;;Санту-Антонью;圣安东尼奥;サント・アントニオ;بلدية سانتو أنطونيو;सांतो आंतोनियो
+Miquelon;PM;Americas;America/St_Johns;;;Miquelón;;;;;Микелон;;ミクロン;ميكيلون;मिक्वेलॉन
+Rikitea;PF;Oceania;Pacific/Gambier;;;;;;;;Рикитеа;里基泰阿;リキテア;;रिकिटिया
+Yaren;NR;Oceania;Pacific/Nauru;;;;;;;;Ярен;亚伦区;ヤレン地区;ضاحية يارين;
+Hagåtña;GU;Oceania;Pacific/Guam;;;Agaña;;Aganha;;;Хагатна;阿加尼亚;ハガニア;هاغاتنيا;हगातना
+Brades;MS;Americas;America/Montserrat;;;;;;;;Брейдс;布莱兹;ブレイズ;بريدز;ब्रेड्स
+Blowing Point Village;AI;Americas;America/Anguilla;;Blowing Point;Pueblo Blowing Point;Vila Blowing Point;Vila Blowing Point;;;Блоуинг-Пойнт-Виллидж;;ブローイングポイントビレッジ;قرية بلوينج بوينت;ब्लोइंग पॉइंट विलेज
+Hamilton;BM;Americas;Atlantic/Bermuda;;;;;;;;Гамильтон;哈密尔顿;ハミルトン;هاميلتون;हैमिल्टन
+Kingston;NF;Oceania;Pacific/Norfolk;;;;;;;;Кингстон;金斯敦;キングストン;كينغستون;किंग्स्टन
+Ta`ū;AS;Oceania;Pacific/Pago_Pago;;Ta'u;Ta'u;Ta'u;Ta'u;;;Та'у;;タウ;تاعو;ता'उ
+Vatican City;VA;Europe;Europe/Rome;Vatican;Vatikanstadt;Vaticano;;;Città del Vaticano;;Ватикан;;;;
+Jamestown;SH;Africa;Atlantic/St_Helena;;;;;;;;Джеймстаун;詹姆斯敦;ジェームズタウン;جيمس تاون;जेम्सटाउन
+English;US;Americas;America/Indiana/Marengo;;;;;;;;Инглиш;英吉利;イングリッシュ;إنغليش;
+Alofi;NU;Oceania;Pacific/Niue;;;;;;;;Алофи;阿洛菲;アロフィ;الوفي;अलोफ़ी
+Savave Village;TV;Oceania;Pacific/Funafuti;;Savave;Aldea Savave;Savave;Savave;;;Деревня Сававе;;サバベ村;قرية سافافي;सवावे गांव
+Georgetown;SH;Africa;Atlantic/St_Helena;;;;;;;;Джорджтаун;乔治敦;ジョージタウン;جورج تاون;जॉर्जटाउन
+Atafu Village;TK;Oceania;Pacific/Fakaofo;;Atafu;Atafu;Atafu;Atafu;;Atafu;Деревня Атафу;;アタフ村;قرية أتافو;अताफ़ू
+Leava;WF;Oceania;Pacific/Wallis;;;;;;;;Леава;利瓦;レアヴァ;ليافا;लीवा
+Nukunonu;TK;Oceania;Pacific/Fakaofo;;;;;;;;Нукуному;;ヌクノヌ;نوكونونو;नुकुनोनु गाँव
+Waitangi;NZ;Oceania;Pacific/Chatham;;;;;;;;Вайтанги;怀唐伊;ワイタンギ;وايتانجي;वैतांगी
+Abraham’s Bay;BS;Americas;America/Grand_Turk;;Abraham's Bay;Abraham's Bay;Baía de Abraham;Baía de Abraham;;Abraham's Bay;Авраамова бухта;;アブラハムズベイ;خليج إبراهيم;अब्राहम की खाड़ी
+West Island;CC;Asia;Indian/Cocos;;;;;;;;;;;;
+Adamstown;PN;Oceania;Pacific/Pitcairn;;;;;;;;Адамстаун;亚当斯敦;アダムスタウン;آدمزتاون;एडम्सटाउन
+Port-aux-Français;TF;Oceania;Indian/Kerguelen;;;;;;;;Порт-о-Франсэ;法兰西港;ポルトーフランセ;بورت أو فرانسيه;पोर्ट-ओ-फ़्रांस़े
+Rongelap;MH;Oceania;Pacific/Kwajalein;;;;;;;;Ронгелап;;ロンゲラップ;رونجيلاب;रोंगेलैप
+Olonkinbyen;SJ;Europe;Europe/Oslo;;;;;;;;Олонкинбюэн;奥伦金拜恩;オロンキンビエン;أولونكينبين;ओलोंकिनबेन
+Grytviken;GS;Oceania;Atlantic/South_Georgia;;;Puerto Grytvyken;;;;;Грютвикен;古利德维肯;グリトビケン;غريتفيكن;ग्रित्विकेन
+Palikir;FM;Oceania;Pacific/Ponape;;;;Paliquir;Paliquir;;;Паликир;帕利基尔;パリキール;باليكير;पेलिकियर
+Torteval;GG;Europe;Europe/Guernsey;;;;;;;;;;;;
+Le Hocq;JE;Europe;Europe/Jersey;;;;;;;;;;;;
+Saint Peters;MS;Americas;America/Montserrat;;;San Petersburgo;São Petersburgo;São Petersburgo;;;Санкт-Петербург;;サンクトペテルブルク;سانت بطرسبرغ;सेंट पीटर्सबर्ग
+Plymouth;MS;Americas;America/Montserrat;;;;;;;;Плимут;普利茅斯;プリマス;بليموث;प्लायमथ
+Ngerulmud;PW;Oceania;Pacific/Palau;;;;;;;;Нгерулмуд;恩吉鲁穆德;ンゲルルムッド;نغيرولمود;ञुरूलमुड

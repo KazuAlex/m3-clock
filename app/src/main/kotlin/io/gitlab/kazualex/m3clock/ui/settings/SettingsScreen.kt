@@ -56,8 +56,10 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.DEFAULT_COLOR
+import io.gitlab.kazualex.m3clock.model.LANGUAGES
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.ThemeColor
+import io.gitlab.kazualex.m3clock.model.appLanguage
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.Segment
@@ -241,13 +243,10 @@ private fun Swatch(color: ThemeColor, isSelected: Boolean, onClick: () -> Unit, 
     }
 }
 
-/** The languages the app is translated into, by code. */
-private val LANGUAGES = mapOf("en" to "English", "fr" to "Français")
-
 @Composable
 private fun LanguageRow(shape: Shape) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
-    val current = LocalConfiguration.current.locales[0].language.takeIf { it in LANGUAGES } ?: LANGUAGES.keys.first()
+    val current = LocalConfiguration.current.locales[0].appLanguage
     OptionRow(
         icon = R.drawable.ic_translate,
         title = stringResource(R.string.language),

@@ -54,6 +54,31 @@ class CityCatalogTest {
     }
 
     @Test
+    fun names_areFoundInTheLanguageOfThePhone() {
+        // The app is not translated into these languages, so it still shows the English name.
+        mapOf(
+            "de" to "münchen",
+            "es" to "munich",
+            "pt-PT" to "munique",
+            "pt-BR" to "munique",
+            "it" to "monaco di b",
+            "pl" to "monachium",
+            "ru" to "мюнхен",
+            "zh" to "慕尼黑",
+            "ja" to "ミュンヘン",
+            "ar" to "ميونخ",
+            "hi" to "म्यूनिख"
+        ).forEach { (language, name) ->
+            assertEquals(language, "Munich", names(name, Locale.forLanguageTag(language)).first())
+        }
+        assertTrue(find("schweiz", locale = Locale.GERMAN).any { it.id == "Zurich CH" })
+        assertEquals(emptyList<City>(), find("мюнхен"))
+        // Each Portuguese has its own names.
+        assertEquals("Moscow", names("moscovo", Locale.forLanguageTag("pt-PT")).first())
+        assertEquals("Moscow", names("moscou", Locale.forLanguageTag("pt-BR")).first())
+    }
+
+    @Test
     fun bestMatches_comeFirst() {
         // The whole name, then the start of a name, then any word, and larger cities first.
         assertEquals("Santiago CL", find("san").first().id)
@@ -90,6 +115,17 @@ class CityCatalogTest {
     }
 
     @Test
+    fun searchedText_losesItsAccentsInEveryScript() {
+        assertEquals("sao paulo", searchable("São  Paulo"))
+        assertEquals("lodz", searchable("Łódź"))
+        assertEquals("орел", searchable("Орёл"))
+        assertEquals("ガーナ", searchable("ガーナ"))
+        assertEquals("ابوظبي", searchable("أبوظبي"))
+        // The vowels stay.
+        assertEquals("दिल्ली", searchable("दिल्ली"))
+    }
+
+    @Test
     fun offsets_areRead() {
         assertEquals(180, parseOffset("UTC+3"))
         assertEquals(-210, parseOffset(" −3:30 "))
@@ -101,7 +137,14 @@ class CityCatalogTest {
     @Test
     fun zonesUnknownToThePhone_areLeftOut() {
         val catalog =
-            CityCatalog(sequenceOf("# Comment", "Here;;FR;Europe;Europe/Paris", "There;;FR;Europe;Europe/Nowhere"))
+            CityCatalog(
+                sequenceOf(
+                    "# Comment",
+                    "en;country;region;zone",
+                    "Here;FR;Europe;Europe/Paris",
+                    "There;FR;Europe;Europe/Nowhere"
+                )
+            )
         assertEquals(listOf("Here FR"), catalog.cities.map { it.id })
     }
 

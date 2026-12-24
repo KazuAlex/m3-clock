@@ -53,7 +53,9 @@ The code is in `app/src/main/kotlin/io/gitlab/kazualex/m3clock`:
 - `ui`: the screens
 - `widget`: the home screen widgets
 
-To add a language, translate `app/src/main/res/values/strings.xml` into a new `values-xx` folder, then add it to `LANGUAGES` in `SettingsScreen.kt`.
+To add a language, translate `app/src/main/res/values/strings.xml` into a new `values-xx` folder, then add it to `LANGUAGES` in `Languages.kt`.
+
+The cities are in `app/src/main/res/raw/cities.txt`, already named in twelve languages. `tools/city_names.py` fills in their names. To correct one, add it to `tools/city_names_fixes.txt` and run the script again.
 
 GitLab runs the tests, the format check and Android Lint on every push and merge request.
 
@@ -102,5 +104,6 @@ Copyright © 2026 KazuAlex
 M3 Clock is free software under the [GNU Affero General Public License](LICENSE), version 3 or later. It comes with no warranty.
 
 - The city list comes from [GeoNames](https://www.geonames.org), shortened to the main cities, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The names of the cities in other languages come from [Unicode CLDR](https://cldr.unicode.org), under the [Unicode License v3](app/src/main/res/raw/license_unicode.txt), from [Wikidata](https://www.wikidata.org), under CC0, and from GeoNames.
 - The icons are [Material Symbols](https://fonts.google.com/icons) by Google, under Apache 2.0.
 - The app's About page lists the libraries it uses, with their licenses.

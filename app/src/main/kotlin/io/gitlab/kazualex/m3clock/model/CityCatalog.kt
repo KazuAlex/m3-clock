@@ -6,19 +6,32 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 
-/** The cities to choose from, read from lines like "London;Londres;GB;Europe;Europe/London". Largest cities first. */
+/**
+ * The cities to choose from, largest first. They are read from lines like "London;GB;Europe;Europe/London;Londres".
+ * The first line has the names of the columns, which are language codes for the names of the cities.
+ */
 class CityCatalog(lines: Sequence<String>) {
     // An old phone may not know the latest time zones.
     private val knownZones = ZoneId.getAvailableZoneIds()
 
-    val cities = lines
-        .filterNot { it.startsWith("#") || it.isBlank() }
-        .map { it.split(";") }
-        .filter { (_, _, _, _, zone) -> zone in knownZones }
-        .map { (name, french, country, region, zone) ->
-            City(name, french.ifEmpty { name }, country, Region.valueOf(region), zone)
-        }
-        .toList()
+    val cities: List<City>
+
+    init {
+        val rows = lines.filterNot { it.startsWith("#") || it.isBlank() }.map { it.split(";") }.iterator()
+        val columns = rows.next()
+        cities = rows.asSequence()
+            .map { row -> columns.zip(row).filter { (_, value) -> value.isNotEmpty() }.toMap() }
+            .filter { it["zone"] in knownZones }
+            .map { row ->
+                City(
+                    names = row - OTHER_COLUMNS,
+                    country = row.getValue("country"),
+                    region = Region.valueOf(row.getValue("region")),
+                    zone = row.getValue("zone")
+                )
+            }
+            .toList()
+    }
 
     private val byId = cities.associateBy { it.id }
 
@@ -27,12 +40,14 @@ class CityCatalog(lines: Sequence<String>) {
 
     /**
      * Cities whose name, country or time difference matches [query], best matches first.
+     * The names are searched in the languages of the app and in the one of the phone, [locale].
      * All of them in alphabetical order when it is blank.
      */
     fun find(query: String, region: Region?, locale: Locale, now: Long): List<City> {
         val candidates = if (region == null) cities else cities.filter { it.region == region }
         val text = searchable(query)
         val offset = parseOffset(query)
+        val languages = LANGUAGES.keys + locale.nameLanguage
         return when {
             offset != null -> candidates.filter { it.timeAt(now).offset.totalSeconds == offset * 60 }
 
@@ -44,27 +59,30 @@ class CityCatalog(lines: Sequence<String>) {
             text.isEmpty() -> emptyList()
 
             // Keeps the largest cities first among equal matches.
-            else -> candidates.mapNotNull { city -> city.match(text)?.let { it to city } }
+            else -> candidates.mapNotNull { city -> city.match(text, languages)?.let { it to city } }
                 .sortedBy { (match, _) -> match }
                 .map { (_, city) -> city }
         }
     }
 }
 
+private val OTHER_COLUMNS = setOf("country", "region", "zone")
+
 private enum class Match { WholeName, NameStart, NameWord, CountryWord }
 
-private fun City.match(text: String): Match? {
+private fun City.match(text: String, languages: Set<String>): Match? {
+    val searched = languages.map(::searchedIn)
     val joined = text.replace(" ", "")
     fun String.hasWord() = " $this".contains(" $text")
     return when {
-        text in searchedNames -> Match.WholeName
+        searched.any { it.city == text } -> Match.WholeName
 
         // "xian" also finds Xi'an.
-        searchedNames.any { it.startsWith(text) || it.replace(" ", "").startsWith(joined) } -> Match.NameStart
+        searched.any { it.city.startsWith(text) || it.city.replace(" ", "").startsWith(joined) } -> Match.NameStart
 
-        searchedNames.any { it.hasWord() } -> Match.NameWord
+        searched.any { it.city.hasWord() } -> Match.NameWord
 
-        searchedCountries.any { it.hasWord() } -> Match.CountryWord
+        searched.any { it.country.hasWord() } -> Match.CountryWord
 
         else -> null
     }
@@ -79,8 +97,9 @@ fun parseOffset(text: String): Int? {
     return if (sign == "+") total else -total
 }
 
-private val ACCENTS = Regex("\\p{Mn}+")
-private val SEPARATORS = Regex("[^a-z0-9]+")
+// Those of the Latin, Cyrillic, Arabic and Hindi letters. In Hindi, the other marks are vowels.
+private val ACCENTS = Regex("[\\u0300-\\u036f\\u064b-\\u0655\\u093c]+")
+private val SEPARATORS = Regex("[^\\p{L}\\p{M}\\p{N}]+")
 
 /** Lowercase words without accents: "São Paulo" becomes "sao paulo". */
 fun searchable(text: String) = Normalizer.normalize(text, Normalizer.Form.NFD)
@@ -90,3 +109,4 @@ fun searchable(text: String) = Normalizer.normalize(text, Normalizer.Form.NFD)
     .replace('ł', 'l').replace('ø', 'o').replace('ı', 'i')
     .replace(SEPARATORS, " ")
     .trim()
+    .let { Normalizer.normalize(it, Normalizer.Form.NFC) }
