@@ -25,6 +25,8 @@ import io.gitlab.kazualex.m3clock.model.TimerPreset
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmPermission
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmScreen
 import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeScreen
+import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeSettings
+import io.gitlab.kazualex.m3clock.ui.tablet.BedtimePanes
 import io.gitlab.kazualex.m3clock.ui.world.ClockGrid
 import io.gitlab.kazualex.m3clock.ui.world.EditClocks
 import io.gitlab.kazualex.m3clock.ui.world.WorldScreen
@@ -106,12 +108,26 @@ internal fun Sleep(state: AppState, events: HomeEvents, modifier: Modifier = Mod
         canSetDoNotDisturb = context.getSystemService<NotificationManager>()!!.isNotificationPolicyAccessGranted
         onPauseOrDispose {}
     }
-    BedtimeScreen(
-        bedtime = state.bedtime,
-        canSetDoNotDisturb = canSetDoNotDisturb,
-        onChange = events.onChange,
-        onNeedNotifications = events.onNeedNotifications,
-        onNeedDoNotDisturb = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) },
-        modifier = modifier
-    )
+    val openDoNotDisturb = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
+    val layout = windowLayout()
+    if (layout.isTablet) {
+        BedtimePanes(layout == WindowLayout.WideTablet, state.bedtime) {
+            BedtimeSettings(
+                bedtime = state.bedtime,
+                canSetDoNotDisturb = canSetDoNotDisturb,
+                onChange = events.onChange,
+                onNeedNotifications = events.onNeedNotifications,
+                onNeedDoNotDisturb = openDoNotDisturb
+            )
+        }
+    } else {
+        BedtimeScreen(
+            bedtime = state.bedtime,
+            canSetDoNotDisturb = canSetDoNotDisturb,
+            onChange = events.onChange,
+            onNeedNotifications = events.onNeedNotifications,
+            onNeedDoNotDisturb = openDoNotDisturb,
+            modifier = modifier
+        )
+    }
 }

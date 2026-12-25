@@ -36,9 +36,7 @@ import io.gitlab.kazualex.m3clock.ui.Sleep
 import io.gitlab.kazualex.m3clock.ui.Tab
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.Pane
-import io.gitlab.kazualex.m3clock.ui.components.TitledPane
 import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
-import io.gitlab.kazualex.m3clock.ui.stopwatch.StopwatchScreen
 
 /** Where the user is. The settings cover the tab, the other screens belong to it. */
 internal data class Place(val tab: Tab, val screen: Screen) {
@@ -115,11 +113,9 @@ internal fun TabletScreen(
                         isAddingTimer = false
                     }, events)
 
-                    Tab.Stopwatch -> TitledPane(stringResource(R.string.title_stopwatch)) {
-                        StopwatchScreen(state.stopwatch, events.onChange, events.onNeedNotifications)
-                    }
+                    Tab.Stopwatch -> StopwatchPanes(isWide, state.stopwatch, events)
 
-                    Tab.Bedtime -> TitledPane(stringResource(R.string.tab_bedtime)) { Sleep(state, events) }
+                    Tab.Bedtime -> Sleep(state, events)
 
                     null -> Pane {
                         SettingsScreen(

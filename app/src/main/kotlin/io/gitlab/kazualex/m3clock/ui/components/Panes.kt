@@ -43,14 +43,14 @@ fun TitledPane(
 
 /**
  * Two panes: side by side on a [wide][isWide] tablet, one above the other otherwise. [side] gets [sideSize], but never
- * more than half of the place, and [main] gets the rest. Without one of them, the other takes the whole place.
+ * more than half of the place, and [main] gets the rest. Without a size, [side] is as high as its content. Without one of them, the other takes the whole place.
  *
  * They keep their state when the tablet turns, because they stay at the same place in the composition.
  */
 @Composable
 fun TwoPanes(
     isWide: Boolean,
-    sideSize: Dp,
+    sideSize: Dp?,
     isSideFirst: Boolean,
     modifier: Modifier = Modifier,
     side: (@Composable () -> Unit)? = null,
@@ -63,8 +63,14 @@ fun TwoPanes(
         fun part(size: Int) =
             if (isWide) Constraints.fixed(size, space.maxHeight) else Constraints.fixed(space.maxWidth, size)
 
-        val sideLength = minOf(sideSize.roundToPx(), (length - gap) / 2)
-        val placedSides = sides.map { it.measure(if (mains.isEmpty()) whole else part(sideLength)) }
+        val sideSpace = when {
+            mains.isEmpty() -> whole
+            sideSize != null -> part(minOf(sideSize.roundToPx(), (length - gap) / 2))
+            isWide -> Constraints(maxWidth = length / 2, minHeight = space.maxHeight, maxHeight = space.maxHeight)
+            else -> Constraints(minWidth = space.maxWidth, maxWidth = space.maxWidth, maxHeight = length * 2 / 3)
+        }
+        val placedSides = sides.map { it.measure(sideSpace) }
+        val sideLength = placedSides.maxOfOrNull { if (isWide) it.width else it.height } ?: 0
         val placedMains = mains.map { it.measure(if (sides.isEmpty()) whole else part(length - gap - sideLength)) }
         layout(space.maxWidth, space.maxHeight) {
             val (first, second) = if (isSideFirst) placedSides to placedMains else placedMains to placedSides

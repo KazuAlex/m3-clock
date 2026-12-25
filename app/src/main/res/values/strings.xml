@@ -253,6 +253,8 @@
     <string name="reset_stopwatch">Reset stopwatch</string>
     <string name="lap">Lap</string>
     <string name="lap_number">Lap %1$d</string>
+    <string name="laps">Laps</string>
+    <string name="no_laps">Start the stopwatch, then tap “%1$s” to keep a time.</string>
     <string name="fastest">Fastest</string>
     <string name="slowest">Slowest</string>
 

@@ -260,6 +260,8 @@
     <string name="reset_stopwatch">Restablecer el cronómetro</string>
     <string name="lap">Vuelta</string>
     <string name="lap_number">Vuelta %1$d</string>
+    <string name="laps">Vueltas</string>
+    <string name="no_laps">Inicia el cronómetro y toca «%1$s» para guardar un tiempo.</string>
     <string name="fastest">Más rápida</string>
     <string name="slowest">Más lenta</string>
 

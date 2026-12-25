@@ -54,38 +54,53 @@ fun StopwatchScreen(
     onNeedNotifications: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val action = when {
-        stopwatch.isRunning -> R.string.pause
-        stopwatch.counted > 0 -> R.string.resume
-        else -> R.string.start
-    }
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Gives way to the laps and the buttons on a short screen.
-        ScaledBox(designSize = 300.dp, modifier = Modifier.weight(3f, fill = false)) { Elapsed(stopwatch, it) }
+        Elapsed(stopwatch, Modifier.weight(3f, fill = false))
         Laps(stopwatch, Modifier.weight(2f).padding(top = 16.dp, bottom = 12.dp))
-        ControlButtons(
-            isRunning = stopwatch.isRunning,
-            action = stringResource(action),
-            resetDescription = stringResource(R.string.reset_stopwatch),
-            onReset = { onChange { _, _ -> copy(stopwatch = Stopwatch()) } },
-            onToggle = {
-                onNeedNotifications()
-                onChange { now, _ -> copy(stopwatch = this.stopwatch.toggle(now)) }
-            },
-            modifier = Modifier.padding(bottom = 16.dp)
-        ) {
-            SideButton(onClick = { onChange { now, _ -> copy(stopwatch = this.stopwatch.lap(now)) } }, modifier = it) {
-                Text(stringResource(R.string.lap), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-            }
+        StopwatchButtons(stopwatch, onChange, onNeedNotifications, Modifier.padding(bottom = 16.dp))
+    }
+}
+
+@Composable
+internal fun StopwatchButtons(
+    stopwatch: Stopwatch,
+    onChange: (StateChange) -> Unit,
+    onNeedNotifications: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val action = when {
+        stopwatch.isRunning -> R.string.pause
+        stopwatch.counted > 0 -> R.string.resume
+        else -> R.string.start
+    }
+    ControlButtons(
+        isRunning = stopwatch.isRunning,
+        action = stringResource(action),
+        resetDescription = stringResource(R.string.reset_stopwatch),
+        onReset = { onChange { _, _ -> copy(stopwatch = Stopwatch()) } },
+        onToggle = {
+            onNeedNotifications()
+            onChange { now, _ -> copy(stopwatch = this.stopwatch.toggle(now)) }
+        },
+        modifier = modifier
+    ) {
+        SideButton(onClick = { onChange { now, _ -> copy(stopwatch = this.stopwatch.lap(now)) } }, modifier = it) {
+            Text(stringResource(R.string.lap), style = MaterialTheme.typography.titleLarge, maxLines = 1)
         }
     }
 }
 
 @Composable
-private fun BoxScope.Elapsed(stopwatch: Stopwatch, scale: DesignScale) {
+internal fun Elapsed(stopwatch: Stopwatch, modifier: Modifier = Modifier, maxScale: Float = 1f) {
+    ScaledBox(300.dp, modifier, maxScale) { ElapsedTime(stopwatch, it) }
+}
+
+@Composable
+private fun BoxScope.ElapsedTime(stopwatch: Stopwatch, scale: DesignScale) {
     val now by frameMillis(stopwatch.isRunning)
     val color = MaterialTheme.colorScheme.primaryContainer
     val isTurning = remember { areAnimationsOn() }
@@ -114,7 +129,7 @@ private fun BoxScope.Elapsed(stopwatch: Stopwatch, scale: DesignScale) {
 }
 
 @Composable
-private fun Laps(stopwatch: Stopwatch, modifier: Modifier = Modifier) {
+internal fun Laps(stopwatch: Stopwatch, modifier: Modifier = Modifier) {
     val laps = remember(stopwatch.laps) { stopwatch.lapResults().reversed() }
     val listState = rememberLazyListState()
     LaunchedEffect(laps.size) { listState.animateScrollToItem(0) }

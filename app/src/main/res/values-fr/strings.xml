@@ -260,6 +260,8 @@
     <string name="reset_stopwatch">Réinitialiser le chronomètre</string>
     <string name="lap">Tour</string>
     <string name="lap_number">Tour %1$d</string>
+    <string name="laps">Tours</string>
+    <string name="no_laps">Lancez le chronomètre, puis touchez « %1$s » pour garder un temps.</string>
     <string name="fastest">Plus rapide</string>
     <string name="slowest">Plus lent</string>
 

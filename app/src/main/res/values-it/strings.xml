@@ -260,6 +260,8 @@
     <string name="reset_stopwatch">Azzera il cronometro</string>
     <string name="lap">Giro</string>
     <string name="lap_number">Giro %1$d</string>
+    <string name="laps">Giri</string>
+    <string name="no_laps">Avvia il cronometro, poi tocca «%1$s» per salvare un tempo.</string>
     <string name="fastest">Più veloce</string>
     <string name="slowest">Più lento</string>
 

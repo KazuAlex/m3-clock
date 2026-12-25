@@ -251,6 +251,8 @@
     <string name="reset_stopwatch">Stoppuhr zurücksetzen</string>
     <string name="lap">Runde</string>
     <string name="lap_number">Runde %1$d</string>
+    <string name="laps">Runden</string>
+    <string name="no_laps">Starte die Stoppuhr und tippe dann auf „%1$s“, um eine Zeit festzuhalten.</string>
     <string name="fastest">Schnellste</string>
     <string name="slowest">Langsamste</string>
 
