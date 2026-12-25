@@ -25,6 +25,7 @@ import io.gitlab.kazualex.m3clock.model.TimerPreset
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmPermission
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmScreen
 import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeScreen
+import io.gitlab.kazualex.m3clock.ui.world.ClockGrid
 import io.gitlab.kazualex.m3clock.ui.world.EditClocks
 import io.gitlab.kazualex.m3clock.ui.world.WorldScreen
 
@@ -73,7 +74,13 @@ internal fun Alarms(state: AppState, events: HomeEvents, modifier: Modifier = Mo
 }
 
 @Composable
-internal fun Clocks(state: AppState, isEditing: Boolean, events: HomeEvents, modifier: Modifier = Modifier) {
+internal fun Clocks(
+    state: AppState,
+    isEditing: Boolean,
+    events: HomeEvents,
+    modifier: Modifier = Modifier,
+    onAdd: () -> Unit = events.onAddCity
+) {
     val catalog = LocalContext.current.clockApplication.cityCatalog
     val cities = remember(state.cities, catalog) { catalog.withIds(state.cities) }
     if (isEditing) {
@@ -83,8 +90,10 @@ internal fun Clocks(state: AppState, isEditing: Boolean, events: HomeEvents, mod
             onRemove = events.onRemoveCity,
             modifier = modifier
         )
+    } else if (windowLayout().isTablet) {
+        ClockGrid(cities, onAdd, modifier)
     } else {
-        WorldScreen(cities, events.onAddCity, modifier)
+        WorldScreen(cities, onAdd, modifier)
     }
 }
 

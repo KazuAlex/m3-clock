@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -56,7 +57,7 @@ internal fun TabRail(
         val isShort = maxHeight < ROOMY_HEIGHT
         Column(
             modifier = Modifier
-                .fillMaxHeight()
+                .fillMaxSize()
                 .selectableGroup()
                 .padding(top = if (isShort) 0.dp else 16.dp, bottom = if (isShort) 0.dp else 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

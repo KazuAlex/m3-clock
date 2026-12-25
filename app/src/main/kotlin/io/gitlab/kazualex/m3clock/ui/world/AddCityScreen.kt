@@ -8,11 +8,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -49,10 +51,13 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -76,24 +81,31 @@ import io.gitlab.kazualex.m3clock.model.Region
 import io.gitlab.kazualex.m3clock.model.parseOffset
 import io.gitlab.kazualex.m3clock.model.searchable
 import io.gitlab.kazualex.m3clock.ui.clockTime
+import io.gitlab.kazualex.m3clock.ui.components.BackButton
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.formatUtcOffset
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.offsetText
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Every city to choose from. The [chosen] ones are the ids of those already in the world clock. */
+/**
+ * Every city to choose from. The [chosen] ones are the ids of those already in the world clock.
+ * There is no [onClose] in the pane of a wide tablet, which is always there.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddCityScreen(
     chosen: List<String>,
     onChoose: (City, isChosen: Boolean) -> Unit,
-    onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    onClose: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    focusRequester: FocusRequester = remember { FocusRequester() }
 ) {
+    val topSpace = if (windowLayout().isTablet) 16.dp else 8.dp
     val query = rememberTextFieldState()
     var region by rememberSaveable { mutableStateOf<Region?>(null) }
     val found by foundCities(query.text.toString(), region, chosen)
@@ -101,12 +113,14 @@ fun AddCityScreen(
     Scaffold(
         modifier = modifier,
         topBar = {
-            Column(Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets).padding(top = 8.dp)) {
-                SearchField(query, onClose, Modifier.padding(horizontal = 16.dp))
+            Column(Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets).padding(top = topSpace)) {
+                SearchField(query, onClose, Modifier.padding(horizontal = 16.dp).focusRequester(focusRequester))
                 RegionChoice(region, onChange = { region = it }, modifier = Modifier.padding(top = 8.dp))
             }
         },
-        bottomBar = { ClockCount(chosen.size, onClose) }
+        bottomBar = {
+            if (onClose == null) Spacer(Modifier.imePadding()) else ClockCount(chosen.size, onClose)
+        }
     ) { innerPadding ->
         found?.let { CityList(it, chosen, onChoose, Modifier.padding(innerPadding)) }
     }
@@ -137,14 +151,14 @@ private fun foundCities(query: String, region: Region?, chosen: List<String>): S
 }
 
 @Composable
-private fun SearchField(query: TextFieldState, onClose: () -> Unit, modifier: Modifier = Modifier) {
+private fun SearchField(query: TextFieldState, onClose: (() -> Unit)?, modifier: Modifier = Modifier) {
     val focusManager = LocalFocusManager.current
     TextField(
         state = query,
         modifier = modifier.fillMaxWidth(),
         placeholder = { Text(stringResource(R.string.search_cities), maxLines = 1) },
         leadingIcon = {
-            IconButton(onClose) { Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back)) }
+            if (onClose == null) Icon(painterResource(R.drawable.ic_search), null) else BackButton(onClose)
         },
         trailingIcon = if (query.text.isEmpty()) {
             null
@@ -324,7 +338,9 @@ private fun NoCityFound() {
 
 @Composable
 private fun ClockCount(count: Int, onDone: () -> Unit) {
-    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+    val isTablet = windowLayout().isTablet
+    Surface(color = MaterialTheme.colorScheme.run { if (isTablet) surface else surfaceContainer }) {
+        if (isTablet) HorizontalDivider()
         Row(
             modifier = Modifier
                 .fillMaxWidth()

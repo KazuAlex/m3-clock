@@ -53,6 +53,7 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 
 /** The cities, to be dragged into another order or removed. */
 @Composable
@@ -73,7 +74,7 @@ fun EditClocks(
         }
     }
 
-    Column(modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+    Column(modifier.fillMaxSize().padding(horizontal = if (windowLayout().isTablet) 24.dp else 16.dp)) {
         Text(
             text = stringResource(R.string.edit_clocks_text),
             style = MaterialTheme.typography.bodyLarge,

@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.AppState
-import io.gitlab.kazualex.m3clock.ui.Clocks
 import io.gitlab.kazualex.m3clock.ui.HomeEvents
 import io.gitlab.kazualex.m3clock.ui.Screen
 import io.gitlab.kazualex.m3clock.ui.Sleep
@@ -42,7 +41,6 @@ import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
 import io.gitlab.kazualex.m3clock.ui.stopwatch.StopwatchScreen
 import io.gitlab.kazualex.m3clock.ui.timer.NewTimer
 import io.gitlab.kazualex.m3clock.ui.timer.TimerScreen
-import io.gitlab.kazualex.m3clock.ui.world.AddCityScreen
 
 /** Where the user is. The settings cover the tab, the other screens belong to it. */
 internal data class Place(val tab: Tab, val screen: Screen) {
@@ -83,7 +81,8 @@ internal fun TabletScreen(
         Tab.Alarm -> AddAction(R.string.add_alarm) { events.onEdit(Alarm(alert = state.defaultAlert)) }
             .takeIf { isWide || isHome }
 
-        Tab.World -> AddAction(R.string.add_city, events.onAddCity).takeIf { isHome && state.cities.isNotEmpty() }
+        Tab.World -> AddAction(R.string.add_city, events.onAddCity)
+            .takeIf { !isWide && isHome && state.cities.isNotEmpty() }
 
         Tab.Timer -> AddAction(R.string.add_timer) { isAddingTimer = true }
             .takeIf { !isAddingTimer && state.timers.isNotEmpty() }
@@ -104,23 +103,15 @@ internal fun TabletScreen(
                 when (shown.shownTab) {
                     Tab.Alarm -> AlarmPanes(isWide, state, (shown.screen as? Screen.Edit)?.alarm, events, editor)
 
-                    Tab.World -> if (shown.screen == Screen.AddCity) {
-                        Pane {
-                            AddCityScreen(
-                                chosen = state.cities,
-                                onChoose = { city, isChosen ->
-                                    events.onChange { _, _ -> chooseCity(city.id, isChosen) }
-                                },
-                                onClose = onGoHome
-                            )
-                        }
-                    } else {
-                        val isEditing = isEditingClocks && state.cities.isNotEmpty()
-                        TitledPane(
-                            title = stringResource(if (isEditing) R.string.edit_clocks else R.string.title_world),
-                            actions = { ClockActions(isEditing, state.cities.isNotEmpty()) { isEditingClocks = it } }
-                        ) { Clocks(state, isEditing, events) }
-                    }
+                    Tab.World -> WorldPanes(
+                        isWide = isWide,
+                        state = state,
+                        isAdding = shown.screen == Screen.AddCity,
+                        isEditing = isEditingClocks && state.cities.isNotEmpty(),
+                        onEdit = { isEditingClocks = it },
+                        events = events,
+                        onCloseSearch = onGoHome
+                    )
 
                     Tab.Timer -> {
                         val isNew = isAddingTimer || state.timers.isEmpty()

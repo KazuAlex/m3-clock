@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.gitlab.kazualex.m3clock.R
@@ -78,21 +79,25 @@ private fun LocalTime(now: Long) {
         shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.primaryContainer
     ) {
-        Column(Modifier.padding(horizontal = 24.dp, vertical = 20.dp)) {
-            Text(stringResource(R.string.local_time), style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = clockTime(now),
-                style = MaterialTheme.typography.displayLarge.copy(fontSize = 80.sp, lineHeight = 88.sp),
-                maxLines = 1
-            )
-            Text(longDate(now, LocalConfiguration.current.locales[0]), style = MaterialTheme.typography.bodyLarge)
-        }
+        LocalTimeTexts(now, timeSize = 80.sp, Modifier.padding(horizontal = 24.dp, vertical = 20.dp))
+    }
+}
+
+@Composable
+internal fun LocalTimeTexts(now: Long, timeSize: TextUnit, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(stringResource(R.string.local_time), style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = clockTime(now),
+            style = MaterialTheme.typography.displayLarge.copy(fontSize = timeSize, lineHeight = timeSize * 1.1f),
+            maxLines = 1
+        )
+        Text(longDate(now, LocalConfiguration.current.locales[0]), style = MaterialTheme.typography.bodyLarge)
     }
 }
 
 @Composable
 private fun CityRow(city: City, now: Long, shape: Shape, modifier: Modifier = Modifier) {
-    val isDay = city.isDaytimeAt(now)
     Surface(modifier, shape = shape, color = MaterialTheme.colorScheme.surfaceContainer) {
         Row(
             modifier = Modifier
@@ -101,23 +106,29 @@ private fun CityRow(city: City, now: Long, shape: Shape, modifier: Modifier = Mo
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.run { if (isDay) secondaryContainer else tertiary }
-            ) {
-                Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(if (isDay) R.drawable.ic_light_mode else R.drawable.ic_bedtime_filled), null)
-                }
-            }
-            CityText(
-                name = city.nameIn(LocalConfiguration.current.locales[0]),
-                detail = LocalContext.current.offsetAndDayText(city.zone, now),
-                modifier = Modifier.weight(1f)
-            )
+            DayOrNight(city, now)
+            CityOffset(city, now, Modifier.weight(1f))
             Text(clockTime(now, city.zone), style = MaterialTheme.typography.headlineMedium)
         }
     }
 }
+
+@Composable
+internal fun DayOrNight(city: City, now: Long, modifier: Modifier = Modifier) {
+    val isDay = city.isDaytimeAt(now)
+    Surface(modifier, CircleShape, MaterialTheme.colorScheme.run { if (isDay) secondaryContainer else tertiary }) {
+        Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+            Icon(painterResource(if (isDay) R.drawable.ic_light_mode else R.drawable.ic_bedtime_filled), null)
+        }
+    }
+}
+
+@Composable
+internal fun CityOffset(city: City, now: Long, modifier: Modifier = Modifier) = CityText(
+    name = city.nameIn(LocalConfiguration.current.locales[0]),
+    detail = LocalContext.current.offsetAndDayText(city.zone, now),
+    modifier = modifier
+)
 
 /** Two lines, however long the names are. */
 @Composable
@@ -140,7 +151,7 @@ internal fun CityText(name: String, detail: String, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun NoClocks(onAdd: () -> Unit, modifier: Modifier = Modifier) {
+internal fun NoClocks(onAdd: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

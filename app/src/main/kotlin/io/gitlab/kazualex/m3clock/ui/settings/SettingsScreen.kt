@@ -41,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
@@ -63,6 +62,7 @@ import io.gitlab.kazualex.m3clock.model.ThemeColor
 import io.gitlab.kazualex.m3clock.model.appLanguage
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
+import io.gitlab.kazualex.m3clock.ui.components.Logo
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
@@ -344,17 +344,6 @@ private fun About(onOpen: () -> Unit) {
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-    }
-}
-
-/** The app's logo in the chosen colors, at three o'clock like on the launch screen. */
-@Composable
-internal fun Logo(modifier: Modifier = Modifier) {
-    Box(modifier) {
-        val colors = MaterialTheme.colorScheme
-        Icon(painterResource(R.drawable.widget_logo_dial), null, tint = colors.primary)
-        Icon(painterResource(R.drawable.widget_logo_hour), null, Modifier.rotate(90f), tint = colors.primaryContainer)
-        Icon(painterResource(R.drawable.widget_logo_minute), null, tint = colors.onPrimary)
     }
 }
 

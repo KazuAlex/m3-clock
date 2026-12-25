@@ -39,6 +39,7 @@ import io.gitlab.kazualex.m3clock.ui.changelog.ChangelogScreen
 import io.gitlab.kazualex.m3clock.ui.changelog.installedVersion
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
+import io.gitlab.kazualex.m3clock.ui.components.Logo
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.Page
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
