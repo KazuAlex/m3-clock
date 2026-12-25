@@ -35,8 +35,13 @@ data class CountdownTimer(
 
     /** Pauses, resumes or restarts, depending on the phase. */
     fun toggle(now: Long): CountdownTimer = when (phase) {
+        // Android can wake the app up a few seconds late: such a timer is over, not paused.
+        Phase.Running if endAt <= now -> copy(phase = Phase.Done)
+
         Phase.Running -> copy(phase = Phase.Paused, left = leftAt(now), endAt = 0)
+
         Phase.Paused -> copy(phase = Phase.Running, endAt = now + left)
+
         Phase.Done -> reset().toggle(now)
     }
 

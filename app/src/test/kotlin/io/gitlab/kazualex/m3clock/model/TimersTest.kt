@@ -24,6 +24,7 @@ class TimersTest {
 
         val resumed = paused.toggle(100_000)
         assertEquals(30_000, resumed.leftAt(110_000))
+        assertEquals("already over", Phase.Done, resumed.toggle(140_000).phase)
     }
 
     @Test
