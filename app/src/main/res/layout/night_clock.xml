@@ -18,7 +18,7 @@
             android:id="@+id/hours"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:autoSizeMaxTextSize="248sp"
+            android:autoSizeMaxTextSize="@dimen/night_digits"
             android:autoSizeMinTextSize="12sp"
             android:autoSizeTextType="uniform"
             android:format12Hour="HH"
@@ -34,7 +34,7 @@
             android:id="@+id/minutes"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:autoSizeMaxTextSize="248sp"
+            android:autoSizeMaxTextSize="@dimen/night_digits"
             android:autoSizeMinTextSize="12sp"
             android:autoSizeTextType="uniform"
             android:format12Hour="mm"
@@ -53,7 +53,7 @@
             android:gravity="center_horizontal"
             android:layout_marginTop="24dp"
             android:textColor="#A8A8A8"
-            android:textSize="16sp" />
+            android:textSize="@dimen/night_text" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -75,7 +75,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:textColor="#A8A8A8"
-                android:textSize="16sp" />
+                android:textSize="@dimen/night_text" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

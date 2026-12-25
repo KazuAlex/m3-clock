@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The screen saver. The digits get smaller when they do not fit. -->
+    <dimen name="night_digits">248sp</dimen>
+    <dimen name="night_text">16sp</dimen>
+</resources>

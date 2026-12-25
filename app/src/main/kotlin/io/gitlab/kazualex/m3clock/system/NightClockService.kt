@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.system
 
+import android.content.res.Configuration
 import android.service.dreams.DreamService
 import android.text.format.DateFormat
 import android.view.View
@@ -29,7 +30,19 @@ class NightClockService : DreamService() {
         isInteractive = false
         isFullscreen = true
         isScreenBright = false
-        setContentView(R.layout.night_clock)
+        showClock()
+    }
+
+    /** A tablet has another layout on each side. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (window?.decorView?.isAttachedToWindow == true) showClock()
+    }
+
+    private fun showClock() {
+        scope.cancel()
+        // The window learns later than the service that the tablet has turned.
+        setContentView(View.inflate(this, R.layout.night_clock, null))
         findViewById<TextClock>(R.id.date).apply {
             val format = DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEEdMMMM")
             format12Hour = format
