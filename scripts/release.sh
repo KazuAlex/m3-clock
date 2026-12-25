@@ -68,7 +68,7 @@ if ! git diff --cached --quiet; then
     # The address GitLab gives to those who hide theirs.
     git -c user.name="$GITLAB_USER_NAME" \
         -c user.email="$GITLAB_USER_ID-$GITLAB_USER_LOGIN@users.noreply.$CI_SERVER_HOST" \
-        commit --quiet --message "Release $version [skip ci]"
+        commit --quiet --message "chore(release): $version [skip ci]"
 fi
 commit=$(git rev-parse HEAD)
 echo "Releasing $version ($code) from $commit"
