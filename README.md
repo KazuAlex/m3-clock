@@ -61,6 +61,33 @@ The cities are in `app/src/main/res/raw/cities.txt`, already named in twelve lan
 
 GitLab runs the tests, the format check and Android Lint on every push and merge request.
 
+### Commits
+
+Commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```
+<type>[(scope)][!]: <description>
+
+[body]
+
+[footers]
+```
+
+| Type | For |
+|---|---|
+| `feat` | A new feature |
+| `fix` | A bug fix |
+| `docs` | The documentation only |
+| `refactor` | Code that changes, but not what the app does |
+| `perf` | Better performance |
+| `test` | The tests only |
+| `build`, `ci` | The build and its libraries, the GitLab jobs |
+| `chore` | Everything else |
+
+- One change per commit, in English, with a short description in the imperative: `fix(timer): keep the start button visible on small tablets`.
+- The scope is optional: the part of the app, like `alarm`, `world`, `timer` or `widget`.
+- A breaking change has a `!` before the colon, or a `BREAKING CHANGE:` footer that explains it.
+
 ### Release
 
 Push to `main`, wait for the tests to pass, then start one of these jobs by hand in the pipeline:
