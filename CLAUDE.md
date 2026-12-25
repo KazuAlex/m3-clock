@@ -6,7 +6,7 @@ An Android clock app: alarms, world clock, timer, stopwatch, bedtime, seven widg
 
 - When the user asks a question ("is it possible to…"), answer it and wait. Write code only once they ask for it.
 - Commit after each finished step, without asking. Never push: the user does it.
-- One change per commit, with a short English subject in the imperative ("Show the chosen cities first in the list of cities").
+- One change per commit. The message follows Conventional Commits, in English and in the imperative ("feat(world): show the chosen cities first in the list"). `README.md` lists the types.
 - Every change comes with tests. Before each commit, run:
 
   ```sh
