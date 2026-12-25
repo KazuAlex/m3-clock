@@ -39,8 +39,6 @@ import io.gitlab.kazualex.m3clock.ui.components.Pane
 import io.gitlab.kazualex.m3clock.ui.components.TitledPane
 import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
 import io.gitlab.kazualex.m3clock.ui.stopwatch.StopwatchScreen
-import io.gitlab.kazualex.m3clock.ui.timer.NewTimer
-import io.gitlab.kazualex.m3clock.ui.timer.TimerScreen
 
 /** Where the user is. The settings cover the tab, the other screens belong to it. */
 internal data class Place(val tab: Tab, val screen: Screen) {
@@ -85,7 +83,7 @@ internal fun TabletScreen(
             .takeIf { !isWide && isHome && state.cities.isNotEmpty() }
 
         Tab.Timer -> AddAction(R.string.add_timer) { isAddingTimer = true }
-            .takeIf { !isAddingTimer && state.timers.isNotEmpty() }
+            .takeIf { !isWide && !isAddingTimer && state.timers.isNotEmpty() }
 
         else -> null
     }
@@ -113,19 +111,9 @@ internal fun TabletScreen(
                         onCloseSearch = onGoHome
                     )
 
-                    Tab.Timer -> {
-                        val isNew = isAddingTimer || state.timers.isEmpty()
-                        TitledPane(stringResource(if (isAddingTimer) R.string.new_timer else R.string.tab_timer)) {
-                            if (isNew) {
-                                NewTimer(onStart = { duration, preset ->
-                                    events.startTimer(duration, preset)
-                                    isAddingTimer = false
-                                })
-                            } else {
-                                TimerScreen(state.timers, events.onChange, events.onRemoveTimer)
-                            }
-                        }
-                    }
+                    Tab.Timer -> TimerPanes(isWide, state, isAddingTimer, onCloseNew = {
+                        isAddingTimer = false
+                    }, events)
 
                     Tab.Stopwatch -> TitledPane(stringResource(R.string.title_stopwatch)) {
                         StopwatchScreen(state.stopwatch, events.onChange, events.onNeedNotifications)

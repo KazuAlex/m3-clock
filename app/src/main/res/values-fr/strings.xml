@@ -241,6 +241,8 @@
     <string name="timer_of">Minuteur %1$s</string>
     <string name="timer_preset">%1$s, %2$s</string>
     <string name="new_timer">Nouveau minuteur</string>
+    <string name="no_timers">Aucun minuteur</string>
+    <string name="no_timers_text">Saisissez une durée pour en lancer un. Plusieurs peuvent tourner en même temps.</string>
     <string name="add_timer">Ajouter un minuteur</string>
     <string name="delete_timer">Supprimer le minuteur</string>
     <string name="timer_deleted">Minuteur supprimé</string>

@@ -233,6 +233,8 @@
     <string name="timer_of">%1$s timer</string>
     <string name="timer_preset">%1$s, %2$s</string>
     <string name="new_timer">New timer</string>
+    <string name="no_timers">No timer yet</string>
+    <string name="no_timers_text">Type a duration to start one. You can run several at once.</string>
     <string name="add_timer">Add a timer</string>
     <string name="delete_timer">Delete the timer</string>
     <string name="timer_deleted">Timer deleted</string>

@@ -13,10 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -29,7 +27,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.TextUnit
@@ -41,6 +38,7 @@ import io.gitlab.kazualex.m3clock.model.Region
 import io.gitlab.kazualex.m3clock.ui.clockTime
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
+import io.gitlab.kazualex.m3clock.ui.components.EmptyMessage
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
@@ -56,7 +54,7 @@ fun WorldScreen(cities: List<City>, onAdd: () -> Unit, modifier: Modifier = Modi
         LocalTime(now)
         AnimatedPages(cities, Modifier.weight(1f), contentKey = { it.isEmpty() }) { cities ->
             if (cities.isEmpty()) {
-                NoClocks(onAdd, Modifier.fillMaxSize())
+                NoClocks(onAdd)
                 return@AnimatedPages
             }
             LazyColumn(
@@ -152,29 +150,12 @@ internal fun CityText(name: String, detail: String, modifier: Modifier = Modifie
 
 @Composable
 internal fun NoClocks(onAdd: () -> Unit, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
+    EmptyMessage(
+        icon = R.drawable.ic_add_world,
+        title = stringResource(R.string.no_clocks),
+        text = stringResource(R.string.no_clocks_text),
+        modifier = modifier
     ) {
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-            Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.ic_add_world), null, Modifier.size(40.dp))
-            }
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = stringResource(R.string.no_clocks),
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center
-            )
-            Text(
-                text = stringResource(R.string.no_clocks_text),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
         BigButton(onAdd, height = 56.dp) {
             Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconAndText(

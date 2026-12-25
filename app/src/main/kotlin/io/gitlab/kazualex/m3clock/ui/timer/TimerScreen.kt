@@ -65,6 +65,9 @@ import io.gitlab.kazualex.m3clock.ui.formatCountdown
 import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 
+/** Applies a change to a timer, at the current time. */
+internal typealias ChangeTimer = (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit
+
 /** A single timer takes the whole screen. From two, they become a list. */
 @Composable
 fun TimerScreen(
@@ -92,11 +95,7 @@ fun TimerScreen(
 }
 
 @Composable
-private fun SingleTimer(
-    timer: CountdownTimer,
-    onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit,
-    onRemove: (CountdownTimer) -> Unit
-) {
+private fun SingleTimer(timer: CountdownTimer, onChange: ChangeTimer, onRemove: (CountdownTimer) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -113,39 +112,49 @@ private fun SingleTimer(
                     .padding(vertical = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
-                ScaledBox(designSize = RingSize.Large.diameter) { scale ->
-                    val now by frameMillis(timer.isRunning)
-                    val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
-                    CountdownRing(timer.total, { timer.leftAt(now) }, RingSize.Large, Modifier.matchParentSize())
-                    TimerTexts(timer, left, scale)
-                }
+                TimerRing(timer)
             }
             RemoveButton({ onRemove(timer) }, Modifier.align(Alignment.TopEnd).offset(x = 12.dp))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val color = MaterialTheme.colorScheme.secondaryContainer
-            val textStyle = MaterialTheme.typography.titleMedium
-            BigButton(
-                onClick = { onChange(timer) { reset() } },
-                height = 72.dp,
-                radius = 28.dp,
-                color = color,
-                modifier = Modifier.weight(1f)
-            ) {
-                Icon(painterResource(R.drawable.ic_replay), null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.reset), style = textStyle, maxLines = 1)
-            }
-            val description = stringResource(R.string.add_minute)
-            BigButton(
-                onClick = { onChange(timer) { addMinute(it) } },
-                height = 72.dp,
-                radius = 28.dp,
-                color = color,
-                modifier = Modifier.weight(1f).semantics { contentDescription = description }
-            ) {
-                Text(stringResource(R.string.plus_minute), style = textStyle, maxLines = 1)
-            }
+        TimerButtons(timer, onChange)
+    }
+}
+
+@Composable
+internal fun TimerRing(timer: CountdownTimer, modifier: Modifier = Modifier, maxScale: Float = 1f) {
+    ScaledBox(RingSize.Large.diameter, modifier, maxScale) { scale ->
+        val now by frameMillis(timer.isRunning)
+        val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
+        CountdownRing(timer.total, { timer.leftAt(now) }, RingSize.Large, Modifier.matchParentSize())
+        TimerTexts(timer, left, scale)
+    }
+}
+
+@Composable
+internal fun TimerButtons(timer: CountdownTimer, onChange: ChangeTimer, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val color = MaterialTheme.colorScheme.secondaryContainer
+        val textStyle = MaterialTheme.typography.titleMedium
+        BigButton(
+            onClick = { onChange(timer) { reset() } },
+            height = 72.dp,
+            radius = 28.dp,
+            color = color,
+            modifier = Modifier.weight(1f)
+        ) {
+            Icon(painterResource(R.drawable.ic_replay), null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.reset), style = textStyle, maxLines = 1)
+        }
+        val description = stringResource(R.string.add_minute)
+        BigButton(
+            onClick = { onChange(timer) { addMinute(it) } },
+            height = 72.dp,
+            radius = 28.dp,
+            color = color,
+            modifier = Modifier.weight(1f).semantics { contentDescription = description }
+        ) {
+            Text(stringResource(R.string.plus_minute), style = textStyle, maxLines = 1)
         }
     }
 }
@@ -177,9 +186,56 @@ private fun TimerTexts(timer: CountdownTimer, left: String, scale: DesignScale) 
 @Composable
 private fun TimerCard(
     timer: CountdownTimer,
-    onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit,
+    onChange: ChangeTimer,
     onRemove: (CountdownTimer) -> Unit,
     modifier: Modifier = Modifier
+) {
+    TimerSurface(timer, onChange, onRemove, modifier) { partColor ->
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val now by frameMillis(timer.isRunning)
+            val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
+            Box(Modifier.size(RingSize.Small.diameter), contentAlignment = Alignment.Center) {
+                CountdownRing(
+                    total = timer.total,
+                    left = { timer.leftAt(now) },
+                    ringSize = RingSize.Small,
+                    modifier = Modifier.matchParentSize(),
+                    overColor = partColor
+                )
+                ActionIcon(timer, Modifier.size(48.dp))
+            }
+            Column(Modifier.weight(1f).heightIn(min = 136.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                Text(
+                    text = timer.label(),
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(end = 36.dp)
+                )
+                Text(
+                    text = left,
+                    style = MaterialTheme.typography.displayMedium,
+                    maxLines = 1,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 45.sp)
+                )
+                CardButtons(timer, partColor, onChange)
+            }
+        }
+    }
+}
+
+/** What the timers of a list have in common. The content gets the color of the parts that stand out. */
+@Composable
+internal fun TimerSurface(
+    timer: CountdownTimer,
+    onChange: ChangeTimer,
+    onRemove: (CountdownTimer) -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (partColor: Color) -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val partColor by animateColorAsState(if (timer.isDone) colors.surface else colors.secondaryContainer)
@@ -192,51 +248,14 @@ private fun TimerCard(
             color = color,
             contentColor = if (timer.isDone) colors.onPrimaryContainer else colors.onSurface
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val now by frameMillis(timer.isRunning)
-                val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
-                Box(Modifier.size(RingSize.Small.diameter), contentAlignment = Alignment.Center) {
-                    CountdownRing(
-                        total = timer.total,
-                        left = { timer.leftAt(now) },
-                        ringSize = RingSize.Small,
-                        modifier = Modifier.matchParentSize(),
-                        overColor = partColor
-                    )
-                    ActionIcon(timer, Modifier.size(48.dp))
-                }
-                Column(Modifier.weight(1f).heightIn(min = 136.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                    Text(
-                        text = timer.label(),
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(end = 36.dp)
-                    )
-                    Text(
-                        text = left,
-                        style = MaterialTheme.typography.displayMedium,
-                        maxLines = 1,
-                        autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 45.sp)
-                    )
-                    CardButtons(timer, partColor, onChange)
-                }
-            }
+            content(partColor)
         }
         RemoveButton({ onRemove(timer) }, Modifier.align(Alignment.TopEnd).padding(4.dp))
     }
 }
 
 @Composable
-private fun CardButtons(
-    timer: CountdownTimer,
-    color: Color,
-    onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit
-) {
+internal fun CardButtons(timer: CountdownTimer, color: Color, onChange: ChangeTimer) {
     val contentColor = MaterialTheme.colorScheme.run { if (timer.isDone) onSurface else onSecondaryContainer }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         BigButton({
@@ -263,7 +282,7 @@ private fun CardButtons(
 }
 
 @Composable
-private fun RemoveButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun RemoveButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick, modifier) {
         Icon(painterResource(R.drawable.ic_close), stringResource(R.string.delete_timer))
     }
@@ -271,7 +290,7 @@ private fun RemoveButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 
 /** What a click on the timer does. */
 @Composable
-private fun ActionIcon(timer: CountdownTimer, modifier: Modifier = Modifier) {
+internal fun ActionIcon(timer: CountdownTimer, modifier: Modifier = Modifier) {
     val action = when {
         timer.isRunning -> R.string.pause
         timer.isDone -> R.string.restart
@@ -287,7 +306,7 @@ private fun ActionIcon(timer: CountdownTimer, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun CountdownTimer.label() =
+internal fun CountdownTimer.label() =
     if (isDone) stringResource(R.string.time_is_up) else LocalContext.current.nameOf(this)
 
 /** So that the button to add a timer never hides the last one. */
@@ -303,13 +322,14 @@ private fun SingleTimerPreview() {
     M3ClockTheme { Surface { TimerScreen(listOf(timer), onChange = {}, onRemove = {}) } }
 }
 
+internal val previewTimers = listOf(
+    CountdownTimer(id = 3, total = 300_000, left = 222_000),
+    CountdownTimer(id = 2, total = 5_400_000, left = 4_210_000),
+    CountdownTimer(id = 1, Phase.Done, total = 240_000, preset = TimerPreset.Tea)
+)
+
 @PreviewLightDark
 @Composable
 private fun TimersPreview() {
-    val timers = listOf(
-        CountdownTimer(id = 3, total = 300_000, left = 222_000),
-        CountdownTimer(id = 2, total = 5_400_000, left = 4_210_000),
-        CountdownTimer(id = 1, Phase.Done, total = 240_000, preset = TimerPreset.Tea)
-    )
-    M3ClockTheme { Surface { TimerScreen(timers, onChange = {}, onRemove = {}) } }
+    M3ClockTheme { Surface { TimerScreen(previewTimers, onChange = {}, onRemove = {}) } }
 }

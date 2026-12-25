@@ -40,7 +40,7 @@ internal fun ClockGrid(cities: List<City>, onAdd: () -> Unit, modifier: Modifier
         LargeLocalTime(now, Modifier.padding(horizontal = 24.dp))
         AnimatedPages(cities, Modifier.weight(1f), contentKey = { it.isEmpty() }) { shown ->
             if (shown.isEmpty()) {
-                NoClocks(onAdd, Modifier.fillMaxSize())
+                NoClocks(onAdd)
                 return@AnimatedPages
             }
             LazyVerticalGrid(

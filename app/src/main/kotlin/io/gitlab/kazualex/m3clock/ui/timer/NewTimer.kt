@@ -26,6 +26,7 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.TIMER_DIGITS
 import io.gitlab.kazualex.m3clock.model.TimerPreset
 import io.gitlab.kazualex.m3clock.model.timerDigitsToMillis
+import io.gitlab.kazualex.m3clock.ui.WindowLayout
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
 import io.gitlab.kazualex.m3clock.ui.components.DeleteKey
 import io.gitlab.kazualex.m3clock.ui.components.DigitKey
@@ -34,11 +35,14 @@ import io.gitlab.kazualex.m3clock.ui.components.Keypad
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 
 @Composable
 internal fun NewTimer(onStart: (duration: Long, preset: TimerPreset?) -> Unit, modifier: Modifier = Modifier) {
     var digits by rememberSaveable { mutableStateOf("") }
     var preset by rememberSaveable { mutableStateOf<TimerPreset?>(null) }
+
+    val isAlwaysShown = windowLayout() == WindowLayout.WideTablet
 
     fun type(newDigits: String) {
         digits = newDigits.trimStart('0').take(TIMER_DIGITS)
@@ -66,7 +70,11 @@ internal fun NewTimer(onStart: (duration: Long, preset: TimerPreset?) -> Unit, m
             bottomEnd = { DeleteKey(onClick = { type(digits.dropLast(1)) }, modifier = it) }
         )
         BigButton(
-            onClick = { onStart(timerDigitsToMillis(digits), preset) },
+            onClick = {
+                onStart(timerDigitsToMillis(digits), preset)
+                // The keypad remains next to the timers, ready for another one.
+                if (isAlwaysShown) type("")
+            },
             height = 72.dp,
             enabled = timerDigitsToMillis(digits) > 0,
             modifier = Modifier.fillMaxWidth()

@@ -29,6 +29,7 @@ enum class RingSize(
     val gap: Float
 ) {
     Large(diameter = 340.dp, radius = 156.dp, stroke = 10.dp, amplitude = 4.dp, waves = 20, gap = 13f),
+    Medium(diameter = 224.dp, radius = 98.dp, stroke = 8.75.dp, amplitude = 3.85.dp, waves = 12, gap = 18f),
     Small(diameter = 128.dp, radius = 56.dp, stroke = 8.dp, amplitude = 2.2.dp, waves = 12, gap = 18f)
 }
 

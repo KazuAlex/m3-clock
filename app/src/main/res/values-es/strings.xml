@@ -241,6 +241,8 @@
     <string name="timer_of">Temporizador de %1$s</string>
     <string name="timer_preset">%1$s, %2$s</string>
     <string name="new_timer">Nuevo temporizador</string>
+    <string name="no_timers">Aún no hay temporizadores</string>
+    <string name="no_timers_text">Escribe una duración para iniciar uno. Puedes tener varios a la vez.</string>
     <string name="add_timer">Añadir un temporizador</string>
     <string name="delete_timer">Eliminar el temporizador</string>
     <string name="timer_deleted">Temporizador eliminado</string>
