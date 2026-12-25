@@ -70,9 +70,9 @@ Push to `main`, wait for the tests to pass, then start one of these jobs by hand
 | `release-minor` | New features | 0.1.0 → 0.2.0 |
 | `release-major` | A big change | 0.1.0 → 1.0.0 |
 
-It raises `versionCode` and `versionName`, commits them to `main`, builds and signs the app, creates the tag and publishes the APK in the [releases](https://gitlab.com/KazuAlex/m3-clock/-/releases). The App Bundle for the Play Store is in the files of the job. Run `git pull` afterwards to get the commit.
+It raises `versionCode` and `versionName`, moves the "Unreleased" changes of the [changelog](CHANGELOG.md) under the new version, commits all this to `main`, builds and signs the app, creates the tag and publishes the APK in the [releases](https://gitlab.com/KazuAlex/m3-clock/-/releases). The App Bundle for the Play Store is in the files of the job. Run `git pull` afterwards to get the commit.
 
-A version that was never released is published as it is, whatever the job. This is the case of the first one, and of a release that failed after its commit: start it again from a new pipeline.
+A version that was never released keeps its number, whatever the job. This is the case of the first one, and of a release that failed after its commit: start it again from a new pipeline.
 
 The job has to be allowed to push: in Settings > CI/CD > Job token permissions, select "Allow Git push requests to the repository".
 

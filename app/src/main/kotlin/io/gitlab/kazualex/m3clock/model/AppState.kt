@@ -26,7 +26,9 @@ data class AppState(
     val look: Look = Look.System,
     val color: ThemeColor = DEFAULT_COLOR,
     /** Whether the app's icon has the main color too. */
-    val matchIcon: Boolean = false
+    val matchIcon: Boolean = false,
+    /** The last version whose changes were shown, or did not have to be. */
+    val seenVersion: String? = null
 ) {
     val iconColor get() = if (matchIcon) color else DEFAULT_COLOR
     val ringingAlarm get() = active.firstOrNull { it.isRinging }

@@ -71,6 +71,12 @@ kotlin {
     jvmToolchain(21)
 }
 
+tasks.withType<Test>().configureEach {
+    // They also read these files, so a change in them runs the tests again.
+    inputs.files(rootProject.file("CHANGELOG.md"), rootProject.file("scripts/release-changelog.sh"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

@@ -13,6 +13,7 @@ An Android clock app: alarms, world clock, timer, stopwatch, bedtime, seven widg
   ./gradlew spotlessApply spotlessCheck lintDebug testDebugUnitTest assembleDebug
   ```
 
+- A change that users can notice also gets a line under "Unreleased" in `CHANGELOG.md`, see [Changelog](#changelog).
 - For a visible change, also look at it on an emulator. Use `adb -s emulator-5554`: the user's own phone may be connected, and it is off limits unless they ask.
 - The code, comments, commits and `README.md` are in English. `TODO.md`, if present, is the user's own list, in French and kept out of Git: update it, never commit it.
 - `m3-clock.jks` is the signing key. It is ignored by Git: never open, copy or commit it.
@@ -44,7 +45,7 @@ The app's whole state is one immutable `AppState`, saved as JSON with DataStore.
 - **Launch screen colors.** `values/colors.xml` repeats colors of `ThemeColors.kt`. `SplashColorsTest` compares them.
 - **F-Droid.** Only free libraries, no Google services, no tracking, no Internet permission.
 - **Credits.** A new library, font or data source goes in `AboutScreen.kt`. Data and assets also go in `README.md`.
-- **Version.** The release jobs raise `versionCode` and `versionName`: do not edit them by hand.
+- **Version.** The release jobs raise `versionCode` and `versionName`, and name the versions in the changelog: do not do it by hand.
 
 ## Decided by the user
 
@@ -61,13 +62,22 @@ To add a language:
 
 1. Translate `values/strings.xml` into `values-xx/strings.xml`, with all the plural forms of the language.
 2. Add it to `LANGUAGES` in `model/Languages.kt`.
-3. Write `title.txt`, `short_description.txt` (80 characters at most) and `full_description.txt` in `fastlane/metadata/android/xx-XX`.
-4. Add it to the list of languages in `README.md` and at the end of every `full_description.txt`.
-5. Check every screen on an emulator for cut texts. To switch language:
+3. Translate `raw/changelog.md` into `raw-xx/changelog.md`.
+4. Write `title.txt`, `short_description.txt` (80 characters at most) and `full_description.txt` in `fastlane/metadata/android/xx-XX`.
+5. Add it to the list of languages in `README.md` and at the end of every `full_description.txt`.
+6. Check every screen on an emulator for cut texts. To switch language:
 
    ```sh
    adb -s emulator-5554 shell cmd locale set-app-locales io.gitlab.kazualex.m3clock --user 0 --locales de
    ```
+
+## Changelog
+
+The app shows it after an update, and in Settings > M3 Clock. The release jobs move "Unreleased" under the new version (`scripts/release-changelog.sh`).
+
+- Add each line to `CHANGELOG.md`, to its copy `app/src/main/res/raw/changelog.md`, and translated to every `raw-xx/changelog.md`, in the same order. `ChangelogTest` compares them.
+- Only the lines are translated. The titles (`## Unreleased`, `### Added`, `### Changed`, `### Fixed`) stay in English: the app reads them.
+- Write for the users: what they see, in one or two short sentences, on a single line. No tests, tools or refactoring.
 
 ## Cities
 

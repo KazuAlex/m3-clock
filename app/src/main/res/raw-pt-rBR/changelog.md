@@ -1,0 +1,26 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- O app fala alemão, espanhol, italiano e português, do Brasil e de Portugal.
+- Vários timers podem funcionar ao mesmo tempo.
+- Depois de desligar um alarme, o app pergunta "Você já acordou?". Sem resposta em um minuto, o alarme entra em soneca.
+- As novidades de cada versão, depois de uma atualização e na página de informações.
+
+### Changed
+
+- O timer tem um novo visual: toque no círculo para iniciar ou pausar. A linha em volta ondula enquanto ele funciona.
+- As páginas, as abas e as opções são animadas.
+- As cidades escolhidas aparecem primeiro na lista de cidades, e a busca também as encontra pelo nome no seu idioma.
+
+### Fixed
+
+- A hora estava errada em doze cidades.
+
+## 0.1.0 - 2026-12-23
+
+### Added
+
+- Primeira versão: alarmes com desafios, relógio mundial, timer, cronômetro, hora de dormir, widgets e relógio noturno.

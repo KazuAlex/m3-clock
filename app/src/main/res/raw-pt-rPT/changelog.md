@@ -1,0 +1,26 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- A aplicação fala alemão, espanhol, italiano e português, do Brasil e de Portugal.
+- Vários temporizadores podem funcionar ao mesmo tempo.
+- Depois de desligar um alarme, a aplicação pergunta «Já acordou?». Sem resposta no espaço de um minuto, o alarme é suspenso.
+- As novidades de cada versão, depois de uma atualização e na página de informações.
+
+### Changed
+
+- O temporizador tem um novo aspeto: toque no círculo para o iniciar ou pausar. A linha à volta ondula enquanto está a funcionar.
+- As páginas, os separadores e as opções são animados.
+- As cidades escolhidas aparecem primeiro na lista de cidades, e a pesquisa também as encontra pelo nome no seu idioma.
+
+### Fixed
+
+- A hora estava errada em doze cidades.
+
+## 0.1.0 - 2026-12-23
+
+### Added
+
+- Primeira versão: alarmes com desafios, relógio mundial, temporizador, cronómetro, hora de dormir, widgets e relógio noturno.

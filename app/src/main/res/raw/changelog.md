@@ -1,0 +1,26 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- The app speaks German, Spanish, Italian and Portuguese, for Brazil and for Portugal.
+- Several timers can run at the same time.
+- Once an alarm is stopped, the app asks "Are you awake?". Without an answer within a minute, the alarm is snoozed.
+- What's new in each version, after an update and in the About page.
+
+### Changed
+
+- The timer has a new design: tap its circle to start or pause it. The line around it waves while it runs.
+- Pages, tabs and options are animated.
+- The chosen cities come first in the list of cities, and a search also finds them by their name in your language.
+
+### Fixed
+
+- The time was wrong in twelve cities.
+
+## 0.1.0 - 2026-12-23
+
+### Added
+
+- First version: alarms with challenges, world clock, timer, stopwatch, bedtime, widgets and night clock.

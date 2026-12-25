@@ -58,14 +58,18 @@ case "$status" in
         version=$(next_version "$version" "$1")
         code=$((code + 1))
         sed -i -E "s/^( *versionCode = ).*/\1$code/; s/^( *versionName = ).*/\1\"$version\"/" "$BUILD_FILE"
-        # The address GitLab gives to those who hide theirs.
-        git -c user.name="$GITLAB_USER_NAME" \
-            -c user.email="$GITLAB_USER_ID-$GITLAB_USER_LOGIN@users.noreply.$CI_SERVER_HOST" \
-            commit --quiet --message "Release $version [skip ci]" "$BUILD_FILE"
         ;;
-    404) echo "Version $version was never released: it is published as it is." ;;
+    404) echo "Version $version was never released: it keeps its number." ;;
     *) fail "GitLab answered $status when asked about version $version." ;;
 esac
+scripts/release-changelog.sh "$version"
+git add "$BUILD_FILE" CHANGELOG.md app/src/main/res/raw*/changelog.md
+if ! git diff --cached --quiet; then
+    # The address GitLab gives to those who hide theirs.
+    git -c user.name="$GITLAB_USER_NAME" \
+        -c user.email="$GITLAB_USER_ID-$GITLAB_USER_LOGIN@users.noreply.$CI_SERVER_HOST" \
+        commit --quiet --message "Release $version [skip ci]"
+fi
 commit=$(git rev-parse HEAD)
 echo "Releasing $version ($code) from $commit"
 

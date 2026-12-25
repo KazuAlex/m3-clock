@@ -299,6 +299,14 @@
     <!-- About -->
     <string name="about">Acerca de</string>
     <string name="version">Versão %1$s</string>
+    <string name="whats_new">Novidades</string>
+    <string name="whats_new_text">As alterações de cada versão</string>
+    <string name="updated_to">O M3 Clock foi atualizado para a versão %1$s.</string>
+    <string name="all_versions">Ver todas as versões</string>
+    <string name="unreleased">Ainda não publicado</string>
+    <string name="change_added">Novo</string>
+    <string name="change_changed">Alterado</string>
+    <string name="change_fixed">Corrigido</string>
     <string name="warranty_text">Pode usar, estudar, modificar e partilhar esta aplicação. É fornecida sem garantia.</string>
     <string name="source_code">Código-fonte</string>
     <string name="report_problem">Comunicar um problema</string>

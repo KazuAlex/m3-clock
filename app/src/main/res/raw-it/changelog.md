@@ -1,0 +1,26 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- L'app parla tedesco, spagnolo, italiano e portoghese, del Brasile e del Portogallo.
+- Più timer possono funzionare contemporaneamente.
+- Una volta disattivata la sveglia, l'app chiede «Sei in piedi?». Senza risposta entro un minuto, la sveglia viene posticipata.
+- Le novità di ogni versione, dopo un aggiornamento e nella pagina delle informazioni.
+
+### Changed
+
+- Il timer ha un nuovo aspetto: tocca il cerchio per avviarlo o metterlo in pausa. La linea intorno ondeggia mentre è in funzione.
+- Le pagine, le schede e le opzioni sono animate.
+- Le città scelte sono in cima all'elenco delle città, e la ricerca le trova anche con il loro nome nella tua lingua.
+
+### Fixed
+
+- L'ora era sbagliata in dodici città.
+
+## 0.1.0 - 2026-12-23
+
+### Added
+
+- Prima versione: sveglie con sfide, orologio mondiale, timer, cronometro, ora di dormire, widget e orologio notturno.

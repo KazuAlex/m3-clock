@@ -1,0 +1,26 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- L'app parle allemand, espagnol, italien et portugais, du Brésil et du Portugal.
+- Plusieurs minuteurs peuvent tourner en même temps.
+- Une fois l'alarme arrêtée, l'app demande « Bien réveillé ? ». Sans réponse au bout d'une minute, l'alarme est repoussée.
+- Les nouveautés de chaque version, après une mise à jour et dans la page À propos.
+
+### Changed
+
+- Le minuteur a une nouvelle présentation : touchez son cercle pour le lancer ou le mettre en pause. La ligne qui l'entoure ondule tant qu'il tourne.
+- Les pages, les onglets et les options sont animés.
+- Les villes choisies sont en haut de la liste des villes, et une recherche les trouve aussi par leur nom dans votre langue.
+
+### Fixed
+
+- L'heure était fausse dans douze villes.
+
+## 0.1.0 - 2026-12-23
+
+### Added
+
+- Première version : alarmes avec défis, horloge mondiale, minuteur, chronomètre, coucher, widgets et horloge de nuit.

@@ -75,6 +75,7 @@ import io.gitlab.kazualex.m3clock.ui.alarm.AlarmPermission
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmScreen
 import io.gitlab.kazualex.m3clock.ui.alarm.EditAlarmScreen
 import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeScreen
+import io.gitlab.kazualex.m3clock.ui.changelog.WhatsNew
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
@@ -244,6 +245,9 @@ fun M3ClockApp(
                     onClose = { screen = Screen.Home }
                 )
             }
+        }
+        if (screen == Screen.Home) {
+            WhatsNew(state.seenVersion, onSee = { version -> onChange { _, _ -> copy(seenVersion = version) } })
         }
     }
 }

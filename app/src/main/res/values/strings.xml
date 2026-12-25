@@ -292,6 +292,14 @@
     <!-- About -->
     <string name="about">About</string>
     <string name="version">Version %1$s</string>
+    <string name="whats_new">What\'s new</string>
+    <string name="whats_new_text">The changes of each version</string>
+    <string name="updated_to">M3 Clock is now in version %1$s.</string>
+    <string name="all_versions">See all versions</string>
+    <string name="unreleased">Not released yet</string>
+    <string name="change_added">New</string>
+    <string name="change_changed">Changed</string>
+    <string name="change_fixed">Fixed</string>
     <string name="warranty_text">You may use, study, change and share this app. It comes with no warranty.</string>
     <string name="source_code">Source code</string>
     <string name="report_problem">Report a problem</string>

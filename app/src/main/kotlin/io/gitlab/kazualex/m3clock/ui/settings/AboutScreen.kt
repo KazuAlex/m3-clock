@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,10 +35,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.ui.changelog.ChangelogScreen
+import io.gitlab.kazualex.m3clock.ui.changelog.installedVersion
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.Page
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
+import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 
 /** The licenses whose text comes with the app, as most of them ask. */
@@ -60,36 +65,68 @@ private val LIBRARIES = listOf(
 
 private const val REPOSITORY = "gitlab.com/KazuAlex/m3-clock"
 
+private enum class AboutPage { Main, Changelog, License }
+
 /** Where the app comes from, and the work of others it is made with. */
 @Composable
 internal fun AboutScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
-    var license by rememberSaveable { mutableStateOf<License?>(null) }
+    var page by rememberSaveable { mutableStateOf(AboutPage.Main) }
+    var license by rememberSaveable { mutableStateOf(License.Agpl) }
     val scroll = rememberScrollState()
-    license?.let {
-        LicenseScreen(it, onClose = { license = null }, modifier)
-        return
+    AnimatedPages(page, modifier, transform = { _, to -> slideThrough(to != AboutPage.Main) }) { shown ->
+        when (shown) {
+            AboutPage.Main -> MainAbout(
+                scroll = scroll,
+                onOpenChangelog = { page = AboutPage.Changelog },
+                onOpenLicense = {
+                    license = it
+                    page = AboutPage.License
+                },
+                onClose = onClose
+            )
+
+            AboutPage.Changelog -> ChangelogScreen(onClose = { page = AboutPage.Main })
+
+            AboutPage.License -> LicenseScreen(license, onClose = { page = AboutPage.Main })
+        }
     }
+}
+
+@Composable
+private fun MainAbout(
+    scroll: ScrollState,
+    onOpenChangelog: () -> Unit,
+    onOpenLicense: (License) -> Unit,
+    onClose: () -> Unit
+) {
     BackHandler(onBack = onClose)
-    Page(stringResource(R.string.about), onClose, modifier, scroll) {
+    Page(stringResource(R.string.about), onClose, scroll = scroll) {
         Column(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             AppHeader()
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                LinkRow(R.drawable.ic_code, R.string.source_code, REPOSITORY, "https://$REPOSITORY", groupShape(0, 3))
+                OpenRow(
+                    icon = R.drawable.ic_history,
+                    title = stringResource(R.string.whats_new),
+                    subtitle = stringResource(R.string.whats_new_text),
+                    shape = groupShape(0, 4),
+                    onOpen = onOpenChangelog
+                )
+                LinkRow(R.drawable.ic_code, R.string.source_code, REPOSITORY, "https://$REPOSITORY", groupShape(1, 4))
                 LinkRow(
                     icon = R.drawable.ic_bug_report,
                     title = R.string.report_problem,
                     subtitle = stringResource(R.string.report_problem_text),
                     url = "https://$REPOSITORY/-/issues",
-                    shape = groupShape(1, 3)
+                    shape = groupShape(2, 4)
                 )
                 LicenseRow(
                     title = stringResource(R.string.license),
                     subtitle = stringResource(R.string.about_license),
-                    shape = groupShape(2, 3),
-                    onOpen = { license = License.Agpl }
+                    shape = groupShape(3, 4),
+                    onOpen = { onOpenLicense(License.Agpl) }
                 )
             }
             Group(R.string.credits) {
@@ -111,7 +148,7 @@ internal fun AboutScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
                     title = stringResource(R.string.credit_city_names),
                     subtitle = "Unicode CLDR, ${License.Unicode.title}",
                     shape = groupShape(2, 5),
-                    onOpen = { license = License.Unicode }
+                    onOpen = { onOpenLicense(License.Unicode) }
                 )
                 LinkRow(
                     icon = R.drawable.ic_translate,
@@ -134,7 +171,7 @@ internal fun AboutScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
                         title = library.name,
                         subtitle = "${library.authors}, ${library.license.title}",
                         shape = groupShape(index, LIBRARIES.size),
-                        onOpen = { license = library.license }
+                        onOpen = { onOpenLicense(library.license) }
                     )
                 }
             }
@@ -145,7 +182,7 @@ internal fun AboutScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 private fun AppHeader() {
     val context = LocalContext.current
-    val version = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+    val version = remember(context) { context.installedVersion().name }
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -157,7 +194,7 @@ private fun AppHeader() {
             modifier = Modifier.padding(top = 12.dp)
         )
         Text(
-            text = stringResource(R.string.version, version.orEmpty()) + "\n© 2026 KazuAlex",
+            text = stringResource(R.string.version, version) + "\n© 2026 KazuAlex",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -206,9 +243,13 @@ private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, subtitle: Str
 }
 
 @Composable
-private fun LicenseRow(title: String, subtitle: String, shape: Shape, onOpen: () -> Unit) {
+private fun LicenseRow(title: String, subtitle: String, shape: Shape, onOpen: () -> Unit) =
+    OpenRow(R.drawable.ic_description, title, subtitle, shape, onOpen)
+
+@Composable
+private fun OpenRow(@DrawableRes icon: Int, title: String, subtitle: String, shape: Shape, onOpen: () -> Unit) {
     OptionRow(
-        icon = R.drawable.ic_description,
+        icon = icon,
         title = title,
         subtitle = subtitle,
         shape = shape,
@@ -223,13 +264,13 @@ private fun LicenseRow(title: String, subtitle: String, shape: Shape, onOpen: ()
 }
 
 @Composable
-private fun LicenseScreen(license: License, onClose: () -> Unit, modifier: Modifier = Modifier) {
+private fun LicenseScreen(license: License, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
     val resources = LocalResources.current
     val paragraphs = remember(resources, license) {
         paragraphsOf(resources.openRawResource(license.text).bufferedReader().use { it.readText() })
     }
-    Page(license.title, onClose, modifier) {
+    Page(license.title, onClose) {
         Column(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
