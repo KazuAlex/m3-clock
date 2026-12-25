@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,10 +33,10 @@ import io.gitlab.kazualex.m3clock.ui.components.CountdownRing
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
 import io.gitlab.kazualex.m3clock.ui.components.RingSize
 import io.gitlab.kazualex.m3clock.ui.components.ScaledBox
-import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
 import io.gitlab.kazualex.m3clock.ui.components.frameMillis
 import io.gitlab.kazualex.m3clock.ui.formatShortCountdown
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import io.gitlab.kazualex.m3clock.ui.withoutAnswer
 
 /** Once the alarm is stopped. Without an answer in time, it is as if it had been snoozed. */
@@ -51,43 +50,49 @@ fun AwakeScreen(active: ActiveAlarm, onSnooze: () -> Unit, onAwake: () -> Unit, 
     val entrance = remember { Animatable(0f) }
     LaunchedEffect(Unit) { entrance.animateTo(1f, tween(ENTRANCE_MILLIS, easing = FastOutSlowInEasing)) }
 
-    SpreadColumn(modifier.background(MaterialTheme.colorScheme.surface).safeDrawingPadding()) {
-        Column(
-            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 40.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.are_you_awake),
-                style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center
-            )
-            Text(
-                text = LocalContext.current.withoutAnswer(active),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
-        ScaledBox(designSize = RingSize.Large.diameter) { scale ->
-            CountdownRing(
-                total = ANSWER_LIMIT,
-                left = { (left() * entrance.value).toLong() },
-                ringSize = RingSize.Large,
-                modifier = Modifier.matchParentSize()
-            )
-            val text by remember(end) { derivedStateOf { formatShortCountdown(left()) } }
-            Text(
-                text = text,
-                style = MaterialTheme.typography.displayLarge.copy(
-                    fontSize = scale.text(96.dp),
-                    lineHeight = scale.text(104.dp)
-                ),
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1
-            )
-        }
+    RingLayout(
+        title = { style ->
+            Column(
+                modifier = Modifier.padding(horizontal = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.are_you_awake),
+                    style = style,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = LocalContext.current.withoutAnswer(active),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
+        },
+        drawing = {
+            ScaledBox(RingSize.Large.diameter, it, maxScale = if (windowLayout().isTablet) 1.6f else 1f) { scale ->
+                CountdownRing(
+                    total = ANSWER_LIMIT,
+                    left = { (left() * entrance.value).toLong() },
+                    ringSize = RingSize.Large,
+                    modifier = Modifier.matchParentSize()
+                )
+                val text by remember(end) { derivedStateOf { formatShortCountdown(left()) } }
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.displayLarge.copy(
+                        fontSize = scale.text(96.dp),
+                        lineHeight = scale.text(104.dp)
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1
+                )
+            }
+        },
+        modifier = modifier.background(MaterialTheme.colorScheme.surface)
+    ) {
         Column(
             modifier = Modifier
                 .padding(bottom = 16.dp)

@@ -71,7 +71,7 @@ class AppRobot(private val rule: ComposeContentTestRule, initial: AppState = App
 }
 
 @Composable
-private fun InWindow(window: DpSize?, content: @Composable () -> Unit) {
+internal fun InWindow(window: DpSize?, content: @Composable () -> Unit) {
     val real = LocalWindowInfo.current
     val info = remember(real, window) {
         object : WindowInfo by real {

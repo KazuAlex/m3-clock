@@ -64,6 +64,10 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.ui.WindowLayout
+import io.gitlab.kazualex.m3clock.ui.components.ScaledBox
+import io.gitlab.kazualex.m3clock.ui.tablet.FullScreen
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import java.util.concurrent.Executors
 
 private val DARK = Color(0xFF121212)
@@ -89,36 +93,65 @@ fun ScanScreen(
 
     Box(modifier.fillMaxSize().background(DARK)) {
         if (hasPermission) CameraView(onCode, onStart = { controller = it }, modifier = Modifier.fillMaxSize())
-        Column(
-            modifier = Modifier.fillMaxSize().safeDrawingPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Row(Modifier.fillMaxWidth().padding(4.dp), Arrangement.SpaceBetween) {
-                IconButton(onClose, colors = IconButtonDefaults.iconButtonColors(contentColor = Color.White)) {
-                    Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
-                }
-                controller?.let { TorchButton(it) }
+        val layout = windowLayout()
+        val target = @Composable { place: Modifier ->
+            if (hasPermission) {
+                Frame(place, maxScale = if (layout.isTablet) 1.6f else 1f)
+            } else {
+                CameraRequest(onAllow = { hasPermission = true })
             }
+        }
+        val wayOut = @Composable {
+            onCannotScan?.let { DarkButton(R.drawable.ic_calculate, stringResource(R.string.cannot_scan), it) }
+        }
+        if (layout.isTablet) {
+            FullScreen(
+                isWide = layout == WindowLayout.WideTablet,
+                first = target
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(48.dp)
+                ) {
+                    ScanTexts(title, text)
+                    wayOut()
+                }
+            }
+        } else {
             Column(
-                modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(top = 56.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(title, style = MaterialTheme.typography.headlineMedium, color = Color.White)
-                Text(
-                    text = text,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = Color.White,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-                )
+                ScanTexts(title, text, Modifier.padding(horizontal = 32.dp, vertical = 16.dp))
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { target(Modifier) }
+                wayOut()
+                Spacer(Modifier.height(32.dp))
             }
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                if (hasPermission) Frame() else CameraRequest(onAllow = { hasPermission = true })
-            }
-            onCannotScan?.let { DarkButton(R.drawable.ic_calculate, stringResource(R.string.cannot_scan), it) }
-            Spacer(Modifier.height(32.dp))
         }
+        Row(Modifier.fillMaxWidth().safeDrawingPadding().padding(4.dp), Arrangement.SpaceBetween) {
+            IconButton(onClose, colors = IconButtonDefaults.iconButtonColors(contentColor = Color.White)) {
+                Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
+            }
+            controller?.let { TorchButton(it) }
+        }
+    }
+}
+
+@Composable
+private fun ScanTexts(title: String, text: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(title, style = MaterialTheme.typography.headlineMedium, color = Color.White)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyLarge,
+            color = Color.White,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+        )
     }
 }
 
@@ -180,30 +213,32 @@ private fun TorchButton(controller: LifecycleCameraController) {
 
 /** Four corners showing where to put the code. */
 @Composable
-private fun Frame() {
+private fun Frame(modifier: Modifier = Modifier, maxScale: Float = 1f) {
     val scheme = MaterialTheme.colorScheme
     // Of the two, the one that stands out on a dark background.
     val color = if (scheme.surface.luminance() < 0.5f) scheme.primary else scheme.inversePrimary
-    Canvas(Modifier.size(300.dp)) {
-        val inset = 4.dp.toPx()
-        val radius = 40.dp.toPx()
-        val line = 72.dp.toPx()
-        val square = Size(size.width - 2 * inset, size.height - 2 * inset)
-        val corners = listOf(
-            Offset.Zero,
-            Offset(size.width - line, 0f),
-            Offset(0f, size.height - line),
-            Offset(size.width - line, size.height - line)
-        )
-        corners.forEach { corner ->
-            clipRect(corner.x, corner.y, corner.x + line, corner.y + line) {
-                drawRoundRect(
-                    color = color,
-                    topLeft = Offset(inset, inset),
-                    size = square,
-                    cornerRadius = CornerRadius(radius),
-                    style = Stroke(8.dp.toPx())
-                )
+    ScaledBox(300.dp, modifier, maxScale) {
+        Canvas(Modifier.matchParentSize()) {
+            val inset = 4.dp.toPx()
+            val radius = 40.dp.toPx()
+            val line = 72.dp.toPx()
+            val square = Size(size.width - 2 * inset, size.height - 2 * inset)
+            val corners = listOf(
+                Offset.Zero,
+                Offset(size.width - line, 0f),
+                Offset(0f, size.height - line),
+                Offset(size.width - line, size.height - line)
+            )
+            corners.forEach { corner ->
+                clipRect(corner.x, corner.y, corner.x + line, corner.y + line) {
+                    drawRoundRect(
+                        color = color,
+                        topLeft = Offset(inset, inset),
+                        size = square,
+                        cornerRadius = CornerRadius(radius),
+                        style = Stroke(8.dp.toPx())
+                    )
+                }
             }
         }
     }

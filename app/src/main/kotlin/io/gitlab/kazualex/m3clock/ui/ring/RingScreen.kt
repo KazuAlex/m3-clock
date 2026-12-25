@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,24 +29,27 @@ import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
-import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
 import io.gitlab.kazualex.m3clock.ui.components.WavyClock
 import io.gitlab.kazualex.m3clock.ui.components.areAnimationsOn
 import io.gitlab.kazualex.m3clock.ui.components.frameMillis
 import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 
 @Composable
 fun RingScreen(active: ActiveAlarm, onSnooze: () -> Unit, onStop: () -> Unit, modifier: Modifier = Modifier) {
-    SpreadColumn(modifier.background(MaterialTheme.colorScheme.primaryContainer).safeDrawingPadding()) {
-        Text(
-            text = LocalContext.current.nameOf(active.alarm),
-            style = MaterialTheme.typography.headlineLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 40.dp)
-        )
-        TurningClock()
+    RingLayout(
+        title = { style ->
+            Text(
+                text = LocalContext.current.nameOf(active.alarm),
+                style = style,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                textAlign = TextAlign.Center
+            )
+        },
+        drawing = { TurningClock(it) },
+        modifier = modifier.background(MaterialTheme.colorScheme.primaryContainer)
+    ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (active.canSnooze) SnoozeButton(active, onSnooze)
             BigButton(onStop, height = 96.dp, modifier = Modifier.fillMaxWidth()) {
@@ -65,10 +66,18 @@ fun RingScreen(active: ActiveAlarm, onSnooze: () -> Unit, onStop: () -> Unit, mo
 }
 
 @Composable
-private fun TurningClock() {
+private fun TurningClock(modifier: Modifier = Modifier) {
     val isTurning = remember { areAnimationsOn() }
     val now by frameMillis(isTurning)
-    WavyClock(turn = { if (isTurning) now % TURN_MILLIS * 360f / TURN_MILLIS else 0f })
+    WavyClock(modifier, maxScale = if (windowLayout().isTablet) 1.5f else 1f, turn = {
+        if (isTurning) {
+            now % TURN_MILLIS *
+                360f /
+                TURN_MILLIS
+        } else {
+            0f
+        }
+    })
 }
 
 @Composable

@@ -118,18 +118,21 @@ fun Keypad(
     onDigit: (Char) -> Unit,
     bottomStart: @Composable (modifier: Modifier) -> Unit,
     modifier: Modifier = Modifier,
+    keyHeight: Dp = KEY_HEIGHT,
     bottomEnd: @Composable (modifier: Modifier) -> Unit
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf("123", "456", "789").forEach { digits ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                digits.forEach { DigitKey(it.toString(), onClick = { onDigit(it) }, modifier = Modifier.weight(1f)) }
+                digits.forEach {
+                    DigitKey("$it", onClick = { onDigit(it) }, modifier = Modifier.weight(1f).height(keyHeight))
+                }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            bottomStart(Modifier.weight(1f))
-            DigitKey("0", onClick = { onDigit('0') }, modifier = Modifier.weight(1f))
-            bottomEnd(Modifier.weight(1f))
+            bottomStart(Modifier.weight(1f).height(keyHeight))
+            DigitKey("0", onClick = { onDigit('0') }, modifier = Modifier.weight(1f).height(keyHeight))
+            bottomEnd(Modifier.weight(1f).height(keyHeight))
         }
     }
 }

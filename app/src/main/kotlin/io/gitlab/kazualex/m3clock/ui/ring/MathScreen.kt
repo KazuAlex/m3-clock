@@ -40,12 +40,16 @@ import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.MathLevel
 import io.gitlab.kazualex.m3clock.model.MathSum
+import io.gitlab.kazualex.m3clock.ui.WindowLayout
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.DeleteKey
 import io.gitlab.kazualex.m3clock.ui.components.IconKey
 import io.gitlab.kazualex.m3clock.ui.components.Keypad
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
+import io.gitlab.kazualex.m3clock.ui.tablet.COLUMN_WIDTH
+import io.gitlab.kazualex.m3clock.ui.tablet.FullScreen
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
@@ -85,8 +89,9 @@ fun MathScreen(
         }
     }
 
-    SpreadColumn(modifier.background(MaterialTheme.colorScheme.surface).safeDrawingPadding()) {
-        Column(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 24.dp)) {
+    val layout = windowLayout()
+    val header = @Composable { modifier: Modifier ->
+        Column(modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
             Text(
                 text = stringResource(R.string.do_the_math),
                 style = MaterialTheme.typography.headlineLarge,
@@ -105,8 +110,13 @@ fun MathScreen(
             )
             if (count > 1) Progress(solved, count, Modifier.padding(top = 20.dp))
         }
+    }
+    val card = @Composable {
         SumCard(sum, answer, isWrong, Modifier.graphicsLayer { translationX = shake.value * density })
+    }
+    val keypad = @Composable {
         Keypad(
+            keyHeight = if (layout.isTablet) 104.dp else 80.dp,
             onDigit = {
                 answer = ((if (isWrong) "" else answer) + it).take(MAX_DIGITS)
                 isWrong = false
@@ -125,7 +135,27 @@ fun MathScreen(
                 IconKey(R.drawable.ic_check, stringResource(R.string.check_answer), ::check, it, color)
             }
         )
-        Spacer(Modifier.height(8.dp))
+    }
+    val background = modifier.background(MaterialTheme.colorScheme.surface)
+    if (layout.isTablet) {
+        FullScreen(
+            isWide = layout == WindowLayout.WideTablet,
+            first = {
+                Column(Modifier.widthIn(max = COLUMN_WIDTH), verticalArrangement = Arrangement.spacedBy(48.dp)) {
+                    header(Modifier)
+                    card()
+                }
+            },
+            modifier = background,
+            second = keypad
+        )
+    } else {
+        SpreadColumn(background.safeDrawingPadding()) {
+            header(Modifier.padding(top = 24.dp))
+            card()
+            keypad()
+            Spacer(Modifier.height(8.dp))
+        }
     }
 }
 
