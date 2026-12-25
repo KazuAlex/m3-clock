@@ -33,6 +33,7 @@ The app's whole state is one immutable `AppState`, saved as JSON with DataStore.
 
 - Every change goes through `ClockRepository.update`. It saves the state, then `ClockSystem.apply` brings the wake-ups, the ringing service, the notifications and the widgets in line with it. Do not call those directly from a screen.
 - At each planned wake-up, `tick()` calls `AppState.advance(now, zone)`, which makes everything due happen. Calling it early or twice must change nothing. A new kind of timed event belongs in both `advance` and `nextOtherEventAt`.
+- `windowLayout()` tells a phone from a wide or a tall tablet. On a tablet, `TabletScreen` replaces the pages of the phone: `ui/tablet` has the tab rail and puts the same parts in two panes. Check a change on both.
 - There is no dependency injection library: `M3ClockApplication` creates the shared objects, reached with `context.clockApplication`.
 
 ## Easy to break
@@ -92,6 +93,7 @@ The app shows it after an update, and in Settings > M3 Clock. The release jobs m
 They run on the computer with JUnit 4 and Robolectric, without a phone.
 
 - `AppRobot` shows the whole app over a state kept in memory: use it to test screens. `at("2026-12-21T07:00")` gives a time in Paris.
+- For a tablet, give `AppRobot` a window (`WIDE` or `TALL`), and use `resize` to turn it. See `TabletNavigationTest`.
 - The city search runs in the background: wait for its results, like `waitFor` in `WorldTest`.
 - To run one class (keep the quotes, for zsh):
 
