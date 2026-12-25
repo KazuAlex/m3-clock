@@ -277,6 +277,7 @@
 
     <!-- Settings -->
     <string name="preview">Aperçu</string>
+    <string name="appearance">Apparence</string>
     <string name="theme">Thème</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>

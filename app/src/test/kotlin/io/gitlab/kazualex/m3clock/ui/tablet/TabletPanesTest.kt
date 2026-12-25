@@ -2,12 +2,15 @@
 package io.gitlab.kazualex.m3clock.ui.tablet
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.model.Buzz
+import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.ui.AppRobot
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -59,5 +62,36 @@ class TabletPanesTest {
         app.click(R.string.tab_bedtime)
         text("8 h").assertIsDisplayed()
         assertTrue(text("8 h") isAbove app.button("Wake up 15 minutes later"))
+    }
+
+    @Test
+    fun settings_openNextToTheirList() {
+        val app = AppRobot(rule, window = WIDE)
+        app.click(R.string.settings)
+        app.click(R.string.theme_dark)
+        app.click("Teal")
+        assertEquals(Look.Dark, app.state.look)
+        text("Dark, Teal").assertIsDisplayed()
+        assertTrue(app.button("Language") isLeftOf app.button("Teal"))
+
+        app.click(R.string.default_sound)
+        app.scrollAndClick("Heartbeat")
+        assertEquals(Buzz.Heartbeat, app.state.defaultAlert.buzz)
+        app.click("M3 Clock")
+        text(app.string(R.string.source_code)).assertIsDisplayed()
+        app.click(R.string.appearance)
+        app.button("Teal").assertIsSelected()
+    }
+
+    @Test
+    fun tallTablet_showsTheLookUnderTheListOfSettings() {
+        val app = AppRobot(rule, window = TALL)
+        app.click(R.string.settings)
+        assertTrue(app.button("Language") isAbove app.button("Teal"))
+
+        app.click(R.string.default_sound)
+        app.button("Language").assertDoesNotExist()
+        app.click(R.string.back)
+        app.button("Language").assertIsDisplayed()
     }
 }

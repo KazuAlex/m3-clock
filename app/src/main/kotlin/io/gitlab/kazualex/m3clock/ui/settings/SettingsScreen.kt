@@ -10,9 +10,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,18 +22,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +60,7 @@ import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
 import io.gitlab.kazualex.m3clock.ui.components.Logo
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
+import io.gitlab.kazualex.m3clock.ui.components.Page
 import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
 import io.gitlab.kazualex.m3clock.ui.components.SwitchRow
@@ -123,7 +120,6 @@ fun SettingsScreen(
 
 private enum class SettingsPage { Main, Sound, About }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MainSettings(
     look: Look,
@@ -137,77 +133,87 @@ private fun MainSettings(
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.settings)) },
-                navigationIcon = {
-                    IconButton(onBack) {
-                        Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
-                    }
-                }
-            )
-        }
-    ) { innerPadding ->
+    Page(stringResource(R.string.settings), onBack, scroll = scroll) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scroll)
-                .padding(innerPadding)
-                .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            ThemePreview()
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                GroupTitle(stringResource(R.string.theme), Modifier.padding(horizontal = 8.dp))
-                SegmentedChoice(
-                    segments = Look.entries.map {
-                        val icon = if (it == look) R.drawable.ic_check else it.icon
-                        Segment(it, stringResource(it.nameRes), icon = icon)
-                    },
-                    selected = look,
-                    onSelect = { onChange { _, _ -> copy(look = it) } }
-                )
-            }
-            Column {
-                GroupTitle(stringResource(R.string.main_color), Modifier.padding(horizontal = 8.dp))
-                Text(
-                    text = stringResource(R.string.main_color_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)
-                )
-                ColorPicker(color, onSelect = { onChange { _, _ -> copy(color = it) } })
-            }
+            LookSettings(look, color, onChange)
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                OptionRow(
-                    icon = defaultAlert.icon,
-                    title = stringResource(R.string.default_sound),
-                    subtitle = alertText(defaultAlert),
-                    shape = groupShape(0, 3),
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
-                        .clickable(onClick = onOpenSound)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_chevron_right),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                SwitchRow(
-                    icon = R.drawable.ic_palette,
-                    title = stringResource(R.string.match_icon),
-                    subtitle = stringResource(R.string.match_icon_text),
-                    checked = matchIcon,
-                    onChange = { onChange { _, _ -> copy(matchIcon = it) } },
-                    shape = groupShape(1, 3)
-                )
+                DefaultSoundRow(defaultAlert, groupShape(0, 3), onOpen = onOpenSound)
+                MatchIconRow(matchIcon, onChange, groupShape(1, 3))
                 LanguageRow(groupShape(2, 3))
             }
-            About(onOpenAbout)
+            AboutRow(onOpenAbout)
         }
     }
+}
+
+@Composable
+internal fun ColumnScope.LookSettings(look: Look, color: ThemeColor, onChange: (StateChange) -> Unit) {
+    ThemePreview()
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        GroupTitle(stringResource(R.string.theme), Modifier.padding(horizontal = 8.dp))
+        SegmentedChoice(
+            segments = Look.entries.map {
+                val icon = if (it == look) R.drawable.ic_check else it.icon
+                Segment(it, stringResource(it.nameRes), icon = icon)
+            },
+            selected = look,
+            onSelect = { onChange { _, _ -> copy(look = it) } }
+        )
+    }
+    Column {
+        GroupTitle(stringResource(R.string.main_color), Modifier.padding(horizontal = 8.dp))
+        Text(
+            text = stringResource(R.string.main_color_text),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)
+        )
+        ColorPicker(color, onSelect = { onChange { _, _ -> copy(color = it) } })
+    }
+}
+
+@Composable
+internal fun DefaultSoundRow(
+    alert: Alert,
+    shape: Shape,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.surfaceContainer
+) {
+    OptionRow(
+        icon = alert.icon,
+        title = stringResource(R.string.default_sound),
+        subtitle = alertText(alert),
+        shape = shape,
+        modifier = modifier.background(color).clickable(onClick = onOpen)
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+internal fun MatchIconRow(
+    matchIcon: Boolean,
+    onChange: (StateChange) -> Unit,
+    shape: Shape,
+    modifier: Modifier = Modifier
+) {
+    SwitchRow(
+        icon = R.drawable.ic_palette,
+        title = stringResource(R.string.match_icon),
+        subtitle = stringResource(R.string.match_icon_text),
+        checked = matchIcon,
+        onChange = { onChange { _, _ -> copy(matchIcon = it) } },
+        shape = shape,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -233,10 +239,18 @@ private fun ThemePreview() {
 
 @Composable
 private fun ColorPicker(selected: ThemeColor, onSelect: (ThemeColor) -> Unit) {
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        ThemeColor.entries.chunked(COLORS_PER_ROW).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { Swatch(it, it == selected, onClick = { onSelect(it) }, modifier = Modifier.weight(1f)) }
+    BoxWithConstraints {
+        val isRoomy = maxWidth >= 480.dp
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(if (isRoomy) 16.dp else 4.dp)
+        ) {
+            ThemeColor.entries.chunked(if (isRoomy) 6 else 4).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach {
+                        Swatch(it, it == selected, onClick = { onSelect(it) }, modifier = Modifier.weight(1f))
+                    }
+                }
             }
         }
     }
@@ -277,7 +291,7 @@ private fun Swatch(color: ThemeColor, isSelected: Boolean, onClick: () -> Unit, 
 }
 
 @Composable
-private fun LanguageRow(shape: Shape) {
+internal fun LanguageRow(shape: Shape, modifier: Modifier = Modifier) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
     val current = LocalConfiguration.current.locales[0].appLanguage
     OptionRow(
@@ -285,7 +299,7 @@ private fun LanguageRow(shape: Shape) {
         title = stringResource(R.string.language),
         subtitle = LANGUAGES.getValue(current),
         shape = shape,
-        modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer).clickable { isOpen = true }
+        modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer).clickable { isOpen = true }
     )
     if (isOpen) {
         AlertDialog(
@@ -322,8 +336,12 @@ private fun LanguageRow(shape: Shape) {
 }
 
 @Composable
-private fun About(onOpen: () -> Unit) {
-    Surface(onClick = onOpen, shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+internal fun AboutRow(
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.surfaceContainer
+) {
+    Surface(onOpen, modifier, shape = RoundedCornerShape(16.dp), color = color) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -348,7 +366,6 @@ private fun About(onOpen: () -> Unit) {
 }
 
 private const val PREVIEW_TIME = "07:30"
-private const val COLORS_PER_ROW = 4
 
 /** Above this luminance, a black check mark is easier to see than a white one. */
 private const val LIGHT_SEED = 0.3f

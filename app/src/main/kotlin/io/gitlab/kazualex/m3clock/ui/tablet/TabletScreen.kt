@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
@@ -35,8 +36,6 @@ import io.gitlab.kazualex.m3clock.ui.Screen
 import io.gitlab.kazualex.m3clock.ui.Sleep
 import io.gitlab.kazualex.m3clock.ui.Tab
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
-import io.gitlab.kazualex.m3clock.ui.components.Pane
-import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
 
 /** Where the user is. The settings cover the tab, the other screens belong to it. */
 internal data class Place(val tab: Tab, val screen: Screen) {
@@ -117,19 +116,10 @@ internal fun TabletScreen(
 
                     Tab.Bedtime -> Sleep(state, events)
 
-                    null -> Pane {
-                        SettingsScreen(
-                            look = state.look,
-                            color = state.color,
-                            matchIcon = state.matchIcon,
-                            defaultAlert = state.defaultAlert,
-                            onChange = events.onChange,
-                            onBack = onGoHome
-                        )
-                    }
+                    null -> SettingsPanes(isWide, state, events.onChange)
                 }
             }
-            Box(Modifier.align(Alignment.BottomCenter).widthIn(max = 420.dp)) { snackbarHost() }
+            Box(Modifier.align(Alignment.BottomCenter).widthIn(max = 420.dp).padding(bottom = 16.dp)) { snackbarHost() }
         }
     }
 }

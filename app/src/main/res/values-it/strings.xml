@@ -277,6 +277,7 @@
 
     <!-- Settings -->
     <string name="preview">Anteprima</string>
+    <string name="appearance">Aspetto</string>
     <string name="theme">Tema</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
