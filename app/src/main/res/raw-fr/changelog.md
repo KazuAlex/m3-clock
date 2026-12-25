@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-25
+
 ### Added
 
 - L'app parle allemand, espagnol, italien et portugais, du Brésil et du Portugal.
