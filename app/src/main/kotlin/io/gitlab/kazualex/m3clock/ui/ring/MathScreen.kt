@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.ui.ring
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,11 +23,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -34,11 +40,13 @@ import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.MathLevel
 import io.gitlab.kazualex.m3clock.model.MathSum
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.DeleteKey
 import io.gitlab.kazualex.m3clock.ui.components.IconKey
 import io.gitlab.kazualex.m3clock.ui.components.Keypad
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
 private val SumSaver = Saver<MathSum, String>({ Json.encodeToString(it) }, { Json.decodeFromString<MathSum>(it) })
@@ -57,9 +65,15 @@ fun MathScreen(
     var answer by rememberSaveable { mutableStateOf("") }
     var isWrong by rememberSaveable { mutableStateOf(false) }
 
+    val scope = rememberCoroutineScope()
+    val shake = remember { Animatable(0f) }
+
     fun check() {
         when {
-            answer.toIntOrNull() != sum.result -> isWrong = true
+            answer.toIntOrNull() != sum.result -> {
+                isWrong = true
+                scope.launch { shake.animateTo(0f, SHAKE) }
+            }
 
             solved + 1 == count -> onSolve()
 
@@ -91,7 +105,7 @@ fun MathScreen(
             )
             if (count > 1) Progress(solved, count, Modifier.padding(top = 20.dp))
         }
-        SumCard(sum, answer, isWrong)
+        SumCard(sum, answer, isWrong, Modifier.graphicsLayer { translationX = shake.value * density })
         Keypad(
             onDigit = {
                 answer = ((if (isWrong) "" else answer) + it).take(MAX_DIGITS)
@@ -119,13 +133,14 @@ fun MathScreen(
 private fun Progress(solved: Int, count: Int, modifier: Modifier = Modifier) {
     Row(modifier, Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
         repeat(count) { index ->
-            val color = MaterialTheme.colorScheme.run {
+            val target = MaterialTheme.colorScheme.run {
                 when {
                     index < solved -> primary
                     index == solved -> inversePrimary
                     else -> surfaceContainerHighest
                 }
             }
+            val color by animateColorAsState(target)
             Box(Modifier.weight(1f).height(8.dp).background(color, RoundedCornerShape(4.dp)))
         }
         Text(
@@ -138,9 +153,9 @@ private fun Progress(solved: Int, count: Int, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SumCard(sum: MathSum, answer: String, isWrong: Boolean) {
+private fun SumCard(sum: MathSum, answer: String, isWrong: Boolean, modifier: Modifier = Modifier) {
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.primaryContainer
     ) {
@@ -149,10 +164,16 @@ private fun SumCard(sum: MathSum, answer: String, isWrong: Boolean) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            Text(sum.text, style = MaterialTheme.typography.displayLarge, maxLines = 1)
+            AnimatedPages(sum, contentAlignment = Alignment.Center) {
+                Text(it.text, style = MaterialTheme.typography.displayLarge, maxLines = 1)
+            }
+            val answerColor by animateColorAsState(
+                MaterialTheme.colorScheme.run { if (isWrong) errorContainer else surface }
+            )
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.run { if (isWrong) errorContainer else surface }
+                color = answerColor,
+                contentColor = MaterialTheme.colorScheme.run { if (isWrong) onErrorContainer else onSurface }
             ) {
                 Box(Modifier.widthIn(min = 160.dp).height(72.dp), contentAlignment = Alignment.Center) {
                     Text(answer.ifEmpty { "?" }, style = MaterialTheme.typography.displayMedium, maxLines = 1)
@@ -163,6 +184,15 @@ private fun SumCard(sum: MathSum, answer: String, isWrong: Boolean) {
 }
 
 private const val MAX_DIGITS = 3
+
+/** Like a head that says no, in dp. */
+private val SHAKE = keyframes {
+    durationMillis = 320
+    -12f at 50
+    12f at 120
+    -8f at 190
+    6f at 250
+}
 
 @PreviewLightDark
 @Composable

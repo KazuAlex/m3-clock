@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.ui.timer
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -51,7 +53,9 @@ import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.CountdownTimer.Phase
 import io.gitlab.kazualex.m3clock.model.TimerPreset
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
+import io.gitlab.kazualex.m3clock.ui.components.ChangingIcon
 import io.gitlab.kazualex.m3clock.ui.components.CountdownRing
 import io.gitlab.kazualex.m3clock.ui.components.DesignScale
 import io.gitlab.kazualex.m3clock.ui.components.RingSize
@@ -72,16 +76,18 @@ fun TimerScreen(
     fun change(timer: CountdownTimer, change: CountdownTimer.(now: Long) -> CountdownTimer) =
         onChange { now, _ -> changeTimer(timer.id) { change(now) } }
 
-    if (timers.size == 1) {
-        SingleTimer(timers.single(), ::change, onRemove, modifier)
-        return
-    }
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = ADD_BUTTON_SPACE),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(timers, key = { it.id }) { TimerCard(it, ::change, onRemove, Modifier.animateItem()) }
+    AnimatedPages(timers, modifier, contentKey = { it.size == 1 }) { shown ->
+        if (shown.size == 1) {
+            SingleTimer(shown.single(), ::change, onRemove)
+            return@AnimatedPages
+        }
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = ADD_BUTTON_SPACE),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(shown, key = { it.id }) { TimerCard(it, ::change, onRemove, Modifier.animateItem()) }
+        }
     }
 }
 
@@ -89,11 +95,10 @@ fun TimerScreen(
 private fun SingleTimer(
     timer: CountdownTimer,
     onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit,
-    onRemove: (CountdownTimer) -> Unit,
-    modifier: Modifier = Modifier
+    onRemove: (CountdownTimer) -> Unit
 ) {
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = ADD_BUTTON_SPACE),
@@ -177,13 +182,14 @@ private fun TimerCard(
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
-    val partColor = if (timer.isDone) colors.surface else colors.secondaryContainer
+    val partColor by animateColorAsState(if (timer.isDone) colors.surface else colors.secondaryContainer)
+    val color by animateColorAsState(if (timer.isDone) colors.primaryContainer else colors.surfaceContainer)
     Box(modifier) {
         Surface(
             onClick = { onChange(timer) { toggle(it) } },
             modifier = Modifier.semantics { role = Role.Button },
             shape = RoundedCornerShape(28.dp),
-            color = if (timer.isDone) colors.primaryContainer else colors.surfaceContainer,
+            color = color,
             contentColor = if (timer.isDone) colors.onPrimaryContainer else colors.onSurface
         ) {
             Row(
@@ -217,7 +223,7 @@ private fun TimerCard(
                         maxLines = 1,
                         autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 45.sp)
                     )
-                    CardButtons(timer, onChange)
+                    CardButtons(timer, partColor, onChange)
                 }
             }
         }
@@ -228,11 +234,14 @@ private fun TimerCard(
 @Composable
 private fun CardButtons(
     timer: CountdownTimer,
+    color: Color,
     onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit
 ) {
-    val color = MaterialTheme.colorScheme.run { if (timer.isDone) surface else secondaryContainer }
+    val contentColor = MaterialTheme.colorScheme.run { if (timer.isDone) onSurface else onSecondaryContainer }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        BigButton({ onChange(timer) { reset() } }, height = 48.dp, Modifier.weight(1f), color = color) {
+        BigButton({
+            onChange(timer) { reset() }
+        }, height = 48.dp, Modifier.weight(1f), color = color, contentColor = contentColor) {
             Icon(painterResource(R.drawable.ic_replay), stringResource(R.string.reset_timer))
         }
         val description = stringResource(R.string.add_minute)
@@ -240,6 +249,7 @@ private fun CardButtons(
             onClick = { onChange(timer) { addMinute(it) } },
             height = 48.dp,
             color = color,
+            contentColor = contentColor,
             modifier = Modifier.weight(1f).semantics { contentDescription = description }
         ) {
             Text(
@@ -268,8 +278,8 @@ private fun ActionIcon(timer: CountdownTimer, modifier: Modifier = Modifier) {
         timer.isReset -> R.string.start
         else -> R.string.resume
     }
-    Icon(
-        painter = painterResource(if (timer.isRunning) R.drawable.ic_pause else R.drawable.ic_play),
+    ChangingIcon(
+        icon = if (timer.isRunning) R.drawable.ic_pause else R.drawable.ic_play,
         contentDescription = stringResource(action),
         modifier = modifier,
         tint = MaterialTheme.colorScheme.primary

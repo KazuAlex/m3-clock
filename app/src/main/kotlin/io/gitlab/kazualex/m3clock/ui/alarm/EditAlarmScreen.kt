@@ -53,12 +53,15 @@ import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.Challenge
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.Snooze
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
 import io.gitlab.kazualex.m3clock.ui.components.DayPicker
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
+import io.gitlab.kazualex.m3clock.ui.components.fadeOver
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
+import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.ring.ScanScreen
@@ -89,52 +92,53 @@ fun EditAlarmScreen(
     // To find it as it was, scrolled at the same place, after a page that covers it.
     val editor = rememberSaveableStateHolder()
 
-    if (part == EditPart.Scan) {
-        BackHandler { part = EditPart.Challenge }
-        ScanScreen(
-            title = stringResource(R.string.save_a_code),
-            text = stringResource(R.string.save_a_code_text),
-            onCode = {
-                draft = draft.copy(challenge = draft.challenge.copy(qrCode = it))
-                part = EditPart.Challenge
-            },
-            onClose = { part = EditPart.Challenge },
-            modifier = modifier
-        )
-        return
-    }
-
-    if (part == EditPart.Sound) {
-        AlertScreen(
-            title = stringResource(R.string.sound_and_vibration),
-            alert = draft.alert,
-            onChange = { draft = draft.copy(alert = it) },
-            onClose = { part = EditPart.None },
-            modifier = modifier
-        )
-        return
-    }
-
-    BackHandler(onBack = onClose)
-    editor.SaveableStateProvider("editor") {
-        EditAlarm(
-            draft = draft,
-            onChange = { draft = it },
-            onOpen = {
-                before = draft
-                part = it
-            },
-            onPreview = { onPreview(draft) },
-            modifier = modifier,
-            topBar = {
-                EditTopBar(
-                    isNew = draft.id == Alarm.NEW_ID,
-                    onSave = { onSave(draft.copy(label = draft.label.trim())) },
-                    onDelete = { onDelete(draft) },
-                    onClose = onClose
+    // The sheets open over the editor, the other parts take its place.
+    val page = part.takeIf { it == EditPart.Scan || it == EditPart.Sound } ?: EditPart.None
+    AnimatedPages(page, modifier, transform = { _, to -> slideThrough(to != EditPart.None) }) { shown ->
+        when (shown) {
+            EditPart.Scan -> {
+                BackHandler { part = EditPart.Challenge }
+                ScanScreen(
+                    title = stringResource(R.string.save_a_code),
+                    text = stringResource(R.string.save_a_code_text),
+                    onCode = {
+                        draft = draft.copy(challenge = draft.challenge.copy(qrCode = it))
+                        part = EditPart.Challenge
+                    },
+                    onClose = { part = EditPart.Challenge }
                 )
             }
-        )
+
+            EditPart.Sound -> AlertScreen(
+                title = stringResource(R.string.sound_and_vibration),
+                alert = draft.alert,
+                onChange = { draft = draft.copy(alert = it) },
+                onClose = { part = EditPart.None }
+            )
+
+            else -> {
+                BackHandler(onBack = onClose)
+                editor.SaveableStateProvider("editor") {
+                    EditAlarm(
+                        draft = draft,
+                        onChange = { draft = it },
+                        onOpen = {
+                            before = draft
+                            part = it
+                        },
+                        onPreview = { onPreview(draft) },
+                        topBar = {
+                            EditTopBar(
+                                isNew = draft.id == Alarm.NEW_ID,
+                                onSave = { onSave(draft.copy(label = draft.label.trim())) },
+                                onDelete = { onDelete(draft) },
+                                onClose = onClose
+                            )
+                        }
+                    )
+                }
+            }
+        }
     }
 
     when (part) {
@@ -211,17 +215,19 @@ private fun EditAlarm(
                     onClick = { isMinuteShown = true }
                 )
             }
-            if (isMinuteShown) {
-                MinuteDial(draft.minute, onPick = { onChange(draft.copy(minute = it)) })
-            } else {
-                HourDial(
-                    hour = draft.hour,
-                    onTurn = { onChange(draft.copy(hour = it)) },
-                    onPick = {
-                        onChange(draft.copy(hour = it))
-                        isMinuteShown = true
-                    }
-                )
+            AnimatedPages(isMinuteShown, transform = { _, _ -> fadeOver() }) { isMinute ->
+                if (isMinute) {
+                    MinuteDial(draft.minute, onPick = { onChange(draft.copy(minute = it)) })
+                } else {
+                    HourDial(
+                        hour = draft.hour,
+                        onTurn = { onChange(draft.copy(hour = it)) },
+                        onPick = {
+                            onChange(draft.copy(hour = it))
+                            isMinuteShown = true
+                        }
+                    )
+                }
             }
             OutlinedTextField(
                 value = draft.label,

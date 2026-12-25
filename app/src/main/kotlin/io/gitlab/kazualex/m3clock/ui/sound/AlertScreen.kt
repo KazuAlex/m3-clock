@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -50,10 +52,14 @@ import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.Buzz
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
+import io.gitlab.kazualex.m3clock.ui.components.ChangingIcon
 import io.gitlab.kazualex.m3clock.ui.components.Page
 import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
 import io.gitlab.kazualex.m3clock.ui.components.TitleAndSubtitle
+import io.gitlab.kazualex.m3clock.ui.components.Unfolding
+import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import kotlin.math.roundToInt
@@ -74,27 +80,48 @@ fun AlertScreen(
         isChoosingSound = isList
     }
 
-    if (isChoosingSound) {
-        BackHandler { open(isList = false) }
-        SoundListScreen(alert, onChange, preview, onClose = { open(isList = false) }, modifier)
-        return
+    AnimatedPages(isChoosingSound, modifier, transform = { _, isList -> slideThrough(isList) }) { isList ->
+        BackHandler { if (isList) open(isList = false) else onClose() }
+        if (isList) {
+            SoundListScreen(alert, onChange, preview, onClose = { open(isList = false) })
+        } else {
+            AlertOptions(title, alert, preview, onChange, onOpenList = { open(isList = true) }, onClose)
+        }
     }
-    BackHandler(onBack = onClose)
-    Page(title, onClose, modifier) {
+}
+
+@Composable
+private fun AlertOptions(
+    title: String,
+    alert: Alert,
+    preview: SoundPreview,
+    onChange: (Alert) -> Unit,
+    onOpenList: () -> Unit,
+    onClose: () -> Unit
+) {
+    Page(title, onClose) {
         Column(
             Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            SoundCard(alert, preview, onOpen = { open(isList = true) })
-            if (alert.sound != null) {
-                VolumeCard(alert, preview, onChange = {
-                    preview.alert = it
-                    onChange(it)
-                })
+            Column {
+                SoundCard(alert, preview, onOpenList)
+                Unfolding(alert.sound != null) {
+                    Spacer(Modifier.height(12.dp))
+                    VolumeCard(alert, preview, onChange = {
+                        preview.alert = it
+                        onChange(it)
+                    })
+                }
             }
             VibrationCard(alert, onChange, onBuzz = preview::buzz)
-            LimitsCard(alert, onChange)
-            if (alert.isMute) MuteWarning()
+            Column {
+                LimitsCard(alert, onChange)
+                Unfolding(alert.isMute) {
+                    Spacer(Modifier.height(12.dp))
+                    MuteWarning()
+                }
+            }
         }
     }
 }
@@ -134,8 +161,8 @@ private fun SoundCard(alert: Alert, preview: SoundPreview, onOpen: () -> Unit) {
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(56.dp).semantics { role = Role.Button }
                 ) {
-                    Icon(
-                        painter = painterResource(if (isPlaying) R.drawable.ic_stop else R.drawable.ic_play),
+                    ChangingIcon(
+                        icon = if (isPlaying) R.drawable.ic_stop else R.drawable.ic_play,
                         contentDescription = playDescription(isPlaying, name),
                         modifier = Modifier.padding(14.dp)
                     )
@@ -180,7 +207,7 @@ private fun VolumeCard(alert: Alert, preview: SoundPreview, onChange: (Alert) ->
             checked = alert.isGradual,
             onChange = { onChange(alert.copy(isGradual = it)) }
         )
-        if (alert.isGradual) {
+        Unfolding(alert.isGradual) {
             RiseCurve(alert, preview, Modifier.fillMaxWidth().padding(vertical = 8.dp))
             SegmentedChoice(
                 segments = Alert.RISE_SECONDS.map { Segment(it, riseText(it)) },
@@ -210,7 +237,7 @@ private fun VibrationCard(alert: Alert, onChange: (Alert) -> Unit, onBuzz: (Buzz
                 if (it) onBuzz(alert.buzz)
             }
         )
-        if (alert.vibrates) {
+        Unfolding(alert.vibrates) {
             BuzzChoice(
                 selected = alert.buzz,
                 onSelect = {

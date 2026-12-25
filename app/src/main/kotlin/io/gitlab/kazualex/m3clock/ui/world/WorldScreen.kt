@@ -40,6 +40,7 @@ import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.model.Region
 import io.gitlab.kazualex.m3clock.ui.capitalized
 import io.gitlab.kazualex.m3clock.ui.clockTime
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
@@ -57,10 +58,13 @@ fun WorldScreen(cities: List<City>, onAdd: () -> Unit, modifier: Modifier = Modi
     val now = currentMillis()
     Column(modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         LocalTime(now)
-        if (cities.isEmpty()) {
-            NoClocks(onAdd, Modifier.weight(1f))
-        } else {
+        AnimatedPages(cities, Modifier.weight(1f), contentKey = { it.isEmpty() }) { cities ->
+            if (cities.isEmpty()) {
+                NoClocks(onAdd, Modifier.fillMaxSize())
+                return@AnimatedPages
+            }
             LazyColumn(
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {

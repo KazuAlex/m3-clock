@@ -59,7 +59,7 @@ fun BigButton(
 /** Both at the same place in a [BigButton], centered together. */
 @Composable
 internal fun RowScope.IconAndText(@DrawableRes icon: Int, text: String, style: TextStyle, iconSize: Dp = 28.dp) {
-    Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(iconSize))
+    ChangingIcon(icon, contentDescription = null, modifier = Modifier.size(iconSize))
     Spacer(Modifier.width(12.dp))
     Text(text, style = style, maxLines = 1)
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.ui.bedtime
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
@@ -19,6 +20,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -110,14 +114,22 @@ fun BedtimeScreen(
 private fun BoxScope.SleepRing(bedtime: Bedtime, scale: DesignScale) {
     val dayColor = MaterialTheme.colorScheme.tertiaryContainer
     val nightColor = MaterialTheme.colorScheme.tertiary
+    // Always along the shortest way, also through midnight.
+    val lastStart = remember { mutableFloatStateOf(bedtime.bed / MINUTES_PER_DEGREE) }
+    val start = remember(bedtime.bed) {
+        val turn = bedtime.bed / MINUTES_PER_DEGREE - lastStart.floatValue
+        (lastStart.floatValue + (turn + 180).mod(360f) - 180).also { lastStart.floatValue = it }
+    }
+    val startAngle by animateFloatAsState(start)
+    val sweep by animateFloatAsState(bedtime.duration / MINUTES_PER_DEGREE)
     Canvas(Modifier.matchParentSize()) {
         val radius = 104.dp.toPx() * scale.factor
         val width = 24.dp.toPx() * scale.factor
         drawCircle(dayColor, radius, style = Stroke(width))
         drawArc(
             color = nightColor,
-            startAngle = bedtime.bed / MINUTES_PER_DEGREE - 90,
-            sweepAngle = bedtime.duration / MINUTES_PER_DEGREE,
+            startAngle = startAngle - 90,
+            sweepAngle = sweep,
             useCenter = false,
             topLeft = center - Offset(radius, radius),
             size = Size(radius * 2, radius * 2),

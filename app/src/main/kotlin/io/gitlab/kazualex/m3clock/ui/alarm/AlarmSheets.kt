@@ -4,6 +4,7 @@ package io.gitlab.kazualex.m3clock.ui.alarm
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,7 @@ import io.gitlab.kazualex.m3clock.model.Challenge
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.MathLevel
 import io.gitlab.kazualex.m3clock.model.Snooze
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
 import io.gitlab.kazualex.m3clock.ui.components.MainButton
 import io.gitlab.kazualex.m3clock.ui.components.Segment
@@ -40,6 +42,7 @@ import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
 import io.gitlab.kazualex.m3clock.ui.components.Sheet
 import io.gitlab.kazualex.m3clock.ui.components.SheetGroup
 import io.gitlab.kazualex.m3clock.ui.components.TitleAndSubtitle
+import io.gitlab.kazualex.m3clock.ui.components.Unfolding
 import io.gitlab.kazualex.m3clock.ui.descriptionRes
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameRes
@@ -52,7 +55,7 @@ fun ChallengeSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Sheet(stringResource(R.string.challenge), onDismiss, modifier) {
+    Sheet(stringResource(R.string.challenge), onDismiss, modifier) { close ->
         Column(Modifier.selectableGroup()) {
             ChallengeType.entries.forEach { type ->
                 val isSelected = type == challenge.type
@@ -76,14 +79,16 @@ fun ChallengeSheet(
             }
         }
         val groupModifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp)
-        when (challenge.type) {
-            ChallengeType.None -> Unit
-            ChallengeType.Math -> MathOptions(challenge, onChange, groupModifier)
-            ChallengeType.Qr -> CodeOptions(challenge.qrCode != null, onScan, groupModifier)
+        AnimatedPages(challenge, contentKey = { it.type }) {
+            when (it.type) {
+                ChallengeType.None -> Spacer(Modifier.fillMaxWidth())
+                ChallengeType.Math -> MathOptions(it, onChange, groupModifier)
+                ChallengeType.Qr -> CodeOptions(it.qrCode != null, onScan, groupModifier)
+            }
         }
         MainButton(
             text = stringResource(R.string.done),
-            onClick = onDismiss,
+            onClick = close,
             enabled = challenge.isReady,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp)
         )
@@ -179,7 +184,7 @@ private fun CodeOptions(hasCode: Boolean, onScan: () -> Unit, modifier: Modifier
 
 @Composable
 fun SnoozeSheet(snooze: Snooze, onChange: (Snooze) -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    Sheet(stringResource(R.string.snooze), onDismiss, modifier) {
+    Sheet(stringResource(R.string.snooze), onDismiss, modifier) { close ->
         Row(
             modifier = Modifier
                 .toggleable(snooze.enabled, role = Role.Switch) { onChange(snooze.copy(enabled = it)) }
@@ -195,7 +200,7 @@ fun SnoozeSheet(snooze: Snooze, onChange: (Snooze) -> Unit, onDismiss: () -> Uni
             )
             Switch(snooze.enabled, onCheckedChange = null)
         }
-        if (snooze.enabled) {
+        Unfolding(snooze.enabled) {
             SheetGroup(Modifier.padding(horizontal = 24.dp)) {
                 GroupTitle(stringResource(R.string.snooze_duration))
                 SegmentedChoice(
@@ -215,7 +220,7 @@ fun SnoozeSheet(snooze: Snooze, onChange: (Snooze) -> Unit, onDismiss: () -> Uni
         }
         MainButton(
             text = stringResource(R.string.done),
-            onClick = onDismiss,
+            onClick = close,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp)
         )
     }

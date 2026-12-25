@@ -9,7 +9,18 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
+import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
@@ -39,6 +50,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -58,10 +70,13 @@ import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
+import io.gitlab.kazualex.m3clock.model.TimerPreset
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmPermission
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmScreen
 import io.gitlab.kazualex.m3clock.ui.alarm.EditAlarmScreen
 import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeScreen
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
+import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
 import io.gitlab.kazualex.m3clock.ui.splash.SplashScreen
 import io.gitlab.kazualex.m3clock.ui.stopwatch.StopwatchScreen
@@ -146,15 +161,17 @@ fun M3ClockApp(
 
     val askNotifications = rememberNotificationRequest()
 
-    Crossfade(targetState = screen, modifier = modifier, label = "screen") { shown ->
-        if (shown == Screen.Splash) {
-            // Always in the colors of the logo, like the system splash screen before it.
-            M3ClockTheme(state.look) { SplashScreen(onFinish = { screen = Screen.Home }) }
-            return@Crossfade
-        }
-        M3ClockTheme(state.look, state.color) {
+    M3ClockTheme(state.look, state.color) {
+        AnimatedPages(
+            page = screen,
+            modifier = modifier.background(MaterialTheme.colorScheme.surface),
+            transform = { from, to ->
+                if (from == Screen.Splash) fadeIn() togetherWith fadeOut() else slideThrough(to != Screen.Home)
+            }
+        ) { shown ->
             when (shown) {
-                Screen.Splash -> Unit
+                // Always in the colors of the logo, like the system splash screen before it.
+                Screen.Splash -> M3ClockTheme(state.look) { SplashScreen(onFinish = { screen = Screen.Home }) }
 
                 Screen.Home -> HomeScreen(
                     state = state,
@@ -245,6 +262,18 @@ private fun rememberNotificationRequest(): () -> Unit {
     }
 }
 
+/** What the home screen shows: a tab, or one of its pages. */
+private enum class HomePage(@StringRes val title: Int) {
+    Alarms(R.string.tab_alarm),
+    World(R.string.title_world),
+    EditClocks(R.string.edit_clocks),
+    Timers(R.string.tab_timer),
+    FirstTimer(R.string.tab_timer),
+    NewTimer(R.string.new_timer),
+    Stopwatch(R.string.title_stopwatch),
+    Bedtime(R.string.tab_bedtime)
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeScreen(
@@ -262,15 +291,27 @@ private fun HomeScreen(
     snackbarHost: @Composable () -> Unit
 ) {
     var wantsToEditClocks by rememberSaveable { mutableStateOf(false) }
-    val hasClocks = currentTab == Tab.World && state.cities.isNotEmpty()
-    val isEditingClocks = wantsToEditClocks && hasClocks
     var wantsToAddTimer by rememberSaveable { mutableStateOf(false) }
-    val hasTimers = currentTab == Tab.Timer && state.timers.isNotEmpty()
-    val isAddingTimer = wantsToAddTimer && hasTimers
+    val hasClocks = state.cities.isNotEmpty()
+    val page = when (currentTab) {
+        Tab.Alarm -> HomePage.Alarms
+
+        Tab.World -> if (wantsToEditClocks && hasClocks) HomePage.EditClocks else HomePage.World
+
+        Tab.Timer -> when {
+            state.timers.isEmpty() -> HomePage.FirstTimer
+            wantsToAddTimer -> HomePage.NewTimer
+            else -> HomePage.Timers
+        }
+
+        Tab.Stopwatch -> HomePage.Stopwatch
+
+        Tab.Bedtime -> HomePage.Bedtime
+    }
     BackHandler(enabled = currentTab != Tab.Alarm) {
-        when {
-            isEditingClocks -> wantsToEditClocks = false
-            isAddingTimer -> wantsToAddTimer = false
+        when (page) {
+            HomePage.EditClocks -> wantsToEditClocks = false
+            HomePage.NewTimer -> wantsToAddTimer = false
             else -> onSelectTab(Tab.Alarm)
         }
     }
@@ -278,35 +319,32 @@ private fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = {
-                    val title = when {
-                        isEditingClocks -> R.string.edit_clocks
-                        isAddingTimer -> R.string.new_timer
-                        else -> currentTab.title
-                    }
-                    Text(stringResource(title))
-                },
+                title = { AnimatedPages(page.title) { Text(stringResource(it)) } },
                 navigationIcon = {
-                    if (isAddingTimer) {
+                    AnimatedVisibility(
+                        visible = page == HomePage.NewTimer,
+                        enter = fadeIn() + expandHorizontally(),
+                        exit = fadeOut() + shrinkHorizontally()
+                    ) {
                         IconButton(onClick = { wantsToAddTimer = false }) {
                             Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
                         }
                     }
                 },
                 actions = {
-                    if (isEditingClocks) {
-                        Button(onClick = { wantsToEditClocks = false }, Modifier.padding(horizontal = 8.dp)) {
-                            Text(stringResource(R.string.done))
+                    AnimatedPages(page == HomePage.EditClocks, contentAlignment = Alignment.CenterEnd) { isEditing ->
+                        if (isEditing) {
+                            Button(onClick = { wantsToEditClocks = false }, Modifier.padding(horizontal = 8.dp)) {
+                                Text(stringResource(R.string.done))
+                            }
+                        } else {
+                            HomeActions(
+                                onEditClocks = {
+                                    wantsToEditClocks = true
+                                }.takeIf { page == HomePage.World && hasClocks },
+                                onOpenSettings = onOpenSettings
+                            )
                         }
-                        return@TopAppBar
-                    }
-                    if (hasClocks) {
-                        IconButton(onClick = { wantsToEditClocks = true }) {
-                            Icon(painterResource(R.drawable.ic_edit), stringResource(R.string.edit_clocks))
-                        }
-                    }
-                    IconButton(onOpenSettings) {
-                        Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
                     }
                 }
             )
@@ -320,70 +358,70 @@ private fun HomeScreen(
         },
         snackbarHost = snackbarHost,
         floatingActionButton = {
-            when {
-                currentTab == Tab.Alarm ->
-                    AddButton(stringResource(R.string.add_alarm), onClick = {
-                        onEdit(Alarm(alert = state.defaultAlert))
-                    })
-
-                hasClocks && !isEditingClocks -> AddButton(stringResource(R.string.add_city), onAddCity)
-
-                hasTimers && !isAddingTimer ->
-                    AddButton(stringResource(R.string.add_timer), onClick = { wantsToAddTimer = true })
+            val description = when (page) {
+                HomePage.Alarms -> R.string.add_alarm
+                HomePage.World -> R.string.add_city.takeIf { hasClocks }
+                HomePage.Timers -> R.string.add_timer
+                else -> null
             }
+            AddButton(description, onClick = {
+                when (page) {
+                    HomePage.Alarms -> onEdit(Alarm(alert = state.defaultAlert))
+                    HomePage.World -> onAddCity()
+                    HomePage.Timers -> wantsToAddTimer = true
+                    else -> Unit
+                }
+            })
         }
     ) { innerPadding ->
-        TabContent(
-            tab = currentTab,
+        PageContent(
+            page = page,
             state = state,
             onChange = onChange,
             onNeedNotifications = onNeedNotifications,
             onEdit = onEdit,
             onEnable = onEnable,
             modifier = Modifier.padding(innerPadding),
-            timers = { modifier ->
-                if (hasTimers && !isAddingTimer) {
-                    TimerScreen(state.timers, onChange, onRemoveTimer, modifier)
-                } else {
-                    NewTimer(
-                        onStart = { duration, preset ->
-                            onNeedNotifications()
-                            onChange { now, _ -> startTimer(now, duration, preset) }
-                            wantsToAddTimer = false
-                        },
-                        modifier = modifier
-                    )
-                }
-            },
-            worldClock = { modifier ->
-                val catalog = LocalContext.current.clockApplication.cityCatalog
-                val cities = remember(state.cities, catalog) { catalog.withIds(state.cities) }
-                if (isEditingClocks) {
-                    EditClocks(
-                        cities = cities,
-                        onReorder = { order -> onChange { _, _ -> copy(cities = order.map { it.id }) } },
-                        onRemove = onRemoveCity,
-                        modifier = modifier
-                    )
-                } else {
-                    WorldScreen(cities, onAddCity, modifier)
-                }
+            onAddCity = onAddCity,
+            onRemoveCity = onRemoveCity,
+            onRemoveTimer = onRemoveTimer,
+            onStartTimer = { duration, preset ->
+                onNeedNotifications()
+                onChange { now, _ -> startTimer(now, duration, preset) }
+                wantsToAddTimer = false
             }
         )
     }
 }
 
+/** The buttons at the top right. The one to edit the clocks is only there with [onEditClocks]. */
 @Composable
-private fun TabContent(
-    tab: Tab,
+private fun HomeActions(onEditClocks: (() -> Unit)?, onOpenSettings: () -> Unit) {
+    Row {
+        AnimatedVisibility(onEditClocks != null, enter = fadeIn(), exit = fadeOut()) {
+            IconButton(onClick = { onEditClocks?.invoke() }) {
+                Icon(painterResource(R.drawable.ic_edit), stringResource(R.string.edit_clocks))
+            }
+        }
+        IconButton(onOpenSettings) {
+            Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
+        }
+    }
+}
+
+@Composable
+private fun PageContent(
+    page: HomePage,
     state: AppState,
     onChange: (StateChange) -> Unit,
     onNeedNotifications: () -> Unit,
     onEdit: (Alarm) -> Unit,
     onEnable: (Alarm, isEnabled: Boolean) -> Unit,
-    timers: @Composable (modifier: Modifier) -> Unit,
-    modifier: Modifier = Modifier,
-    worldClock: @Composable (modifier: Modifier) -> Unit
+    onAddCity: () -> Unit,
+    onRemoveCity: (City) -> Unit,
+    onRemoveTimer: (CountdownTimer) -> Unit,
+    onStartTimer: (duration: Long, preset: TimerPreset?) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     // Read again when coming back from the phone's settings.
@@ -395,51 +433,74 @@ private fun TabContent(
         onPauseOrDispose {}
     }
 
-    when (tab) {
-        Tab.Alarm -> AlarmScreen(
-            state = state,
-            missingPermission = missingPermission,
-            onFixPermission = { context.startActivity(it.settings(context)) },
-            onEdit = onEdit,
-            onEnable = onEnable,
-            onDismissSnooze = { active ->
-                if (active.alarm.challenge.type == ChallengeType.None) {
-                    onChange { _, _ -> dismiss(active.alarm.id) }
-                } else {
-                    context.startActivity(AlarmActivity.intent(context, active.alarm.id))
+    AnimatedPages(page, modifier) { shown ->
+        when (shown) {
+            HomePage.Alarms -> AlarmScreen(
+                state = state,
+                missingPermission = missingPermission,
+                onFixPermission = { context.startActivity(it.settings(context)) },
+                onEdit = onEdit,
+                onEnable = onEnable,
+                onDismissSnooze = { active ->
+                    if (active.alarm.challenge.type == ChallengeType.None) {
+                        onChange { _, _ -> dismiss(active.alarm.id) }
+                    } else {
+                        context.startActivity(AlarmActivity.intent(context, active.alarm.id))
+                    }
                 }
-            },
-            modifier = modifier
-        )
+            )
 
-        Tab.World -> worldClock(modifier)
+            HomePage.World, HomePage.EditClocks -> {
+                val catalog = LocalContext.current.clockApplication.cityCatalog
+                val cities = remember(state.cities, catalog) { catalog.withIds(state.cities) }
+                if (shown == HomePage.World) {
+                    WorldScreen(cities, onAddCity)
+                } else {
+                    EditClocks(
+                        cities = cities,
+                        onReorder = { order -> onChange { _, _ -> copy(cities = order.map { it.id }) } },
+                        onRemove = onRemoveCity
+                    )
+                }
+            }
 
-        Tab.Timer -> timers(modifier)
+            HomePage.Timers -> TimerScreen(state.timers, onChange, onRemoveTimer)
 
-        Tab.Stopwatch -> StopwatchScreen(state.stopwatch, onChange, onNeedNotifications, modifier)
+            HomePage.FirstTimer, HomePage.NewTimer -> NewTimer(onStartTimer)
 
-        Tab.Bedtime -> BedtimeScreen(
-            bedtime = state.bedtime,
-            canSetDoNotDisturb = canSetDoNotDisturb,
-            onChange = onChange,
-            onNeedNotifications = onNeedNotifications,
-            onNeedDoNotDisturb = {
-                context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
-            },
-            modifier = modifier
-        )
+            HomePage.Stopwatch -> StopwatchScreen(state.stopwatch, onChange, onNeedNotifications)
+
+            HomePage.Bedtime -> BedtimeScreen(
+                bedtime = state.bedtime,
+                canSetDoNotDisturb = canSetDoNotDisturb,
+                onChange = onChange,
+                onNeedNotifications = onNeedNotifications,
+                onNeedDoNotDisturb = {
+                    context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
+                }
+            )
+        }
     }
 }
 
+/** Without a [description], it goes away. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun AddButton(description: String, onClick: () -> Unit) {
-    MediumFloatingActionButton(
-        onClick = onClick,
-        containerColor = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary
+private fun AddButton(@StringRes description: Int?, onClick: () -> Unit) {
+    var lastDescription by remember { mutableStateOf(description) }
+    if (description != null) lastDescription = description
+    AnimatedVisibility(
+        visible = description != null,
+        enter = fadeIn() + scaleIn(),
+        exit = fadeOut() + scaleOut()
     ) {
-        Icon(painterResource(R.drawable.ic_add), description, Modifier.size(28.dp))
+        MediumFloatingActionButton(
+            onClick = onClick,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary
+        ) {
+            Icon(painterResource(R.drawable.ic_add), lastDescription?.let { stringResource(it) }, Modifier.size(28.dp))
+        }
     }
 }
 
@@ -452,10 +513,9 @@ private fun TabBar(currentTab: Tab, onSelect: (Tab) -> Unit) {
                 selected = selected,
                 onClick = { onSelect(tab) },
                 icon = {
-                    Icon(
-                        painter = painterResource(if (selected) tab.selectedIcon else tab.icon),
-                        contentDescription = null
-                    )
+                    Crossfade(selected) {
+                        Icon(painterResource(if (it) tab.selectedIcon else tab.icon), contentDescription = null)
+                    }
                 },
                 label = { Text(stringResource(tab.label), maxLines = 1) },
                 colors = ShortNavigationBarItemDefaults.colors(

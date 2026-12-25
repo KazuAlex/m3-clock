@@ -4,6 +4,7 @@ package io.gitlab.kazualex.m3clock.ui.settings
 import androidx.activity.compose.BackHandler
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -60,12 +61,14 @@ import io.gitlab.kazualex.m3clock.model.LANGUAGES
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.ThemeColor
 import io.gitlab.kazualex.m3clock.model.appLanguage
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.GroupTitle
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
 import io.gitlab.kazualex.m3clock.ui.components.SwitchRow
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
+import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.sound.AlertScreen
@@ -74,7 +77,6 @@ import io.gitlab.kazualex.m3clock.ui.sound.icon
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.theme.seed
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     look: Look,
@@ -88,23 +90,54 @@ fun SettingsScreen(
     var isSoundOpen by rememberSaveable { mutableStateOf(false) }
     var isAboutOpen by rememberSaveable { mutableStateOf(false) }
     val scroll = rememberScrollState()
-    if (isSoundOpen) {
-        AlertScreen(
-            title = stringResource(R.string.default_sound),
-            alert = defaultAlert,
-            onChange = { onChange { _, _ -> copy(defaultAlert = it) } },
-            onClose = { isSoundOpen = false },
-            modifier = modifier
-        )
-        return
+    val page = when {
+        isSoundOpen -> SettingsPage.Sound
+        isAboutOpen -> SettingsPage.About
+        else -> SettingsPage.Main
     }
-    if (isAboutOpen) {
-        AboutScreen(onClose = { isAboutOpen = false }, modifier)
-        return
+    AnimatedPages(page, modifier, transform = { _, to -> slideThrough(to != SettingsPage.Main) }) { shown ->
+        when (shown) {
+            SettingsPage.Sound -> AlertScreen(
+                title = stringResource(R.string.default_sound),
+                alert = defaultAlert,
+                onChange = { onChange { _, _ -> copy(defaultAlert = it) } },
+                onClose = { isSoundOpen = false }
+            )
+
+            SettingsPage.About -> AboutScreen(onClose = { isAboutOpen = false })
+
+            SettingsPage.Main -> MainSettings(
+                look = look,
+                color = color,
+                matchIcon = matchIcon,
+                defaultAlert = defaultAlert,
+                scroll = scroll,
+                onChange = onChange,
+                onOpenSound = { isSoundOpen = true },
+                onOpenAbout = { isAboutOpen = true },
+                onBack = onBack
+            )
+        }
     }
+}
+
+private enum class SettingsPage { Main, Sound, About }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MainSettings(
+    look: Look,
+    color: ThemeColor,
+    matchIcon: Boolean,
+    defaultAlert: Alert,
+    scroll: ScrollState,
+    onChange: (StateChange) -> Unit,
+    onOpenSound: () -> Unit,
+    onOpenAbout: () -> Unit,
+    onBack: () -> Unit
+) {
     BackHandler(onBack = onBack)
     Scaffold(
-        modifier = modifier,
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.settings)) },
@@ -154,7 +187,7 @@ fun SettingsScreen(
                     shape = groupShape(0, 3),
                     modifier = Modifier
                         .background(MaterialTheme.colorScheme.surfaceContainer)
-                        .clickable { isSoundOpen = true }
+                        .clickable(onClick = onOpenSound)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_chevron_right),
@@ -172,7 +205,7 @@ fun SettingsScreen(
                 )
                 LanguageRow(groupShape(2, 3))
             }
-            About(onOpen = { isAboutOpen = true })
+            About(onOpenAbout)
         }
     }
 }

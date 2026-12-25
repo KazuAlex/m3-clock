@@ -2,7 +2,6 @@
 package io.gitlab.kazualex.m3clock.ui.ring
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -16,7 +15,7 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.ActiveAlarm
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.MathLevel
-import io.gitlab.kazualex.m3clock.ui.components.fadeThrough
+import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 
 private enum class Step { Ring, Math, Scan, Awake }
 
@@ -48,12 +47,7 @@ fun AlarmFlow(
     // There is no way out of the alarm and of the question other than the buttons.
     BackHandler { if (shownStep == Step.Math || shownStep == Step.Scan) leaveChallenge() }
 
-    AnimatedContent(
-        targetState = shownStep,
-        modifier = modifier.background(MaterialTheme.colorScheme.surface),
-        transitionSpec = { fadeThrough() },
-        label = "step"
-    ) { shown ->
+    AnimatedPages(shownStep, modifier.background(MaterialTheme.colorScheme.surface)) { shown ->
         when (shown) {
             Step.Ring -> RingScreen(
                 active = active,
