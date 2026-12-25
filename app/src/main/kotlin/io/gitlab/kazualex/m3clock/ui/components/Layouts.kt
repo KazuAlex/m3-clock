@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.gitlab.kazualex.m3clock.R
@@ -138,11 +140,13 @@ fun PageTopBar(
     val start = if (navigationIcon == null) 8.dp else 4.dp
     TopAppBar(
         title = {
+            val style = if (isTablet) MaterialTheme.typography.headlineSmall else LocalTextStyle.current
             Text(
                 text = title,
-                style = if (isTablet) MaterialTheme.typography.headlineSmall else LocalTextStyle.current,
+                style = style,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = style.fontSize)
             )
         },
         modifier = if (isTablet) modifier.padding(start = start, end = 8.dp, top = 8.dp) else modifier,
