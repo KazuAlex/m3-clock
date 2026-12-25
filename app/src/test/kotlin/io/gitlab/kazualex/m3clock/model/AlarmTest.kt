@@ -110,6 +110,50 @@ class AlarmTest {
     }
 
     @Test
+    fun stoppedAlarm_isOverOnceTheUserIsAwake() {
+        val stopped = ringing().stopRinging(1, now)
+        assertFalse(stopped.isRinging)
+        assertEquals(1, stopped.shownAlarm?.alarm?.id)
+        assertEquals("a double tap does not answer", stopped, stopped.confirmAwake(now + 300).snooze(1, now + 300))
+        assertTrue(stopped.confirmAwake(now + 1_000).active.isEmpty())
+        assertEquals("nothing to stop", stopped, stopped.stopRinging(1, now + 1_000))
+    }
+
+    @Test
+    fun withoutAnswer_theAlarmIsSnoozed() {
+        val stopped = ringing(alarm.copy(snooze = Snooze(minutes = 5, maxTimes = 1))).stopRinging(1, now)
+        val end = now + ANSWER_LIMIT
+        assertEquals(end, stopped.nextOtherEventAt(now, PARIS))
+        assertEquals(stopped, stopped.advance(end - 1, PARIS).state)
+
+        val snoozed = stopped.advance(end, PARIS).state
+        assertNull(snoozed.shownAlarm)
+        assertEquals(end + 5 * MINUTE, snoozed.nextAlarmAt)
+        assertEquals(snoozed, snoozed.advance(end, PARIS).state)
+        assertEquals("as with the button", stopped.snooze(1, end).active, snoozed.active)
+
+        // No snooze left: it rings again right away.
+        val again = snoozed.advance(end + 5 * MINUTE, PARIS).state.stopRinging(1, end + 6 * MINUTE)
+        assertTrue(again.advance(end + 7 * MINUTE, PARIS).state.isRinging)
+    }
+
+    @Test
+    fun withoutAnswer_theAlarmGoesOnWhateverTheClock() {
+        val stopped = ringing().stopRinging(1, now)
+        assertNull("the clock went back", stopped.advance(now - 60 * MINUTE, PARIS).state.shownAlarm)
+        val late = stopped.advance(now + 60 * MINUTE, PARIS)
+        assertEquals("the phone was off", listOf(1), late.missed.map { it.id })
+    }
+
+    @Test
+    fun oneAnswer_isEnoughForSeveralAlarms() {
+        val state = AppState().saveAlarm(alarm, now, PARIS).saveAlarm(alarm, now, PARIS)
+            .advance(at("2026-12-21T06:45"), PARIS).state.stopRinging(1, now)
+        assertEquals("the second one rings first", 2, state.shownAlarm?.alarm?.id)
+        assertTrue(state.stopRinging(2, now).confirmAwake(now + 1_000).active.isEmpty())
+    }
+
+    @Test
     fun ringingForTooLong_isMissed() {
         val state = ringing(alarm.copy(alert = Alert(stopAfterMinutes = 5)))
         assertEquals(at("2026-12-21T06:50"), state.nextOtherEventAt(at("2026-12-21T06:46"), PARIS))
@@ -142,6 +186,16 @@ class AlarmTest {
         val restarted = ringing().restarted(now)
         assertEquals("rings through a new system alarm", now, restarted.nextAlarmAt)
         assertTrue(restarted.advance(now, PARIS).state.isRinging)
+    }
+
+    @Test
+    fun restartingThePhone_doesNotAnswerTheQuestion() {
+        val restartedAt = now + 2 * MINUTE
+        val lastTime = ringing(alarm.copy(snooze = Snooze(enabled = false))).stopRinging(1, now).restarted(restartedAt)
+        assertEquals("rings through a new system alarm", restartedAt, lastTime.nextAlarmAt)
+
+        val snoozed = ringing().stopRinging(1, now).restarted(restartedAt).advance(restartedAt, PARIS).state
+        assertEquals(restartedAt + 10 * MINUTE, snoozed.nextAlarmAt)
     }
 
     @Test

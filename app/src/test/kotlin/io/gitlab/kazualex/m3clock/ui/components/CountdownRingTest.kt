@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package io.gitlab.kazualex.m3clock.ui.timer
+package io.gitlab.kazualex.m3clock.ui.components
 
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
@@ -14,8 +14,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
-import io.gitlab.kazualex.m3clock.ui.components.wavyArc
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.timer.TimerScreen
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -26,7 +26,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class TimerWaveTest {
+class CountdownRingTest {
     @get:Rule
     val rule = createComposeRule()
 

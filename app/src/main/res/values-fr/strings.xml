@@ -157,6 +157,10 @@
     <string name="solve_to_dismiss">Résoudre pour arrêter</string>
     <string name="scan_to_dismiss">Scanner pour arrêter</string>
     <string name="are_you_awake">Bien réveillé ?</string>
+    <string name="i_am_up">Je suis debout</string>
+    <string name="no_answer_snooze">Sans réponse, l\'alarme sera repoussée de %1$d min.</string>
+    <string name="no_answer_ring">Sans réponse, l\'alarme sonnera de nouveau.</string>
+    <string name="do_the_math">Un petit calcul</string>
     <string name="solve_this">Résolvez ce calcul pour arrêter l\'alarme.</string>
     <string name="wrong_answer">Pas tout à fait. Réessayez.</string>
     <string name="right_answer">Correct. Au suivant.</string>

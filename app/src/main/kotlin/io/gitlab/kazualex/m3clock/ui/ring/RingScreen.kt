@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.center
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -103,12 +104,17 @@ private fun BoxScope.TurningClock(scale: DesignScale) {
 }
 
 @Composable
-private fun SnoozeButton(active: ActiveAlarm, onSnooze: () -> Unit) {
+internal fun SnoozeButton(
+    active: ActiveAlarm,
+    onSnooze: () -> Unit,
+    color: Color = MaterialTheme.colorScheme.surface,
+    detailColor: Color = MaterialTheme.colorScheme.onSurfaceVariant
+) {
     BigButton(
         onClick = onSnooze,
         height = 72.dp,
         radius = 28.dp,
-        color = MaterialTheme.colorScheme.surface,
+        color = color,
         modifier = Modifier.fillMaxWidth()
     ) {
         Icon(painterResource(R.drawable.ic_snooze), null)
@@ -123,7 +129,7 @@ private fun SnoozeButton(active: ActiveAlarm, onSnooze: () -> Unit) {
                 Text(
                     text = pluralStringResource(R.plurals.snoozes_left, it, it),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = detailColor
                 )
             }
         }

@@ -151,6 +151,10 @@
     <string name="solve_to_dismiss">Zum Ausschalten lösen</string>
     <string name="scan_to_dismiss">Zum Ausschalten scannen</string>
     <string name="are_you_awake">Bist du wach?</string>
+    <string name="i_am_up">Ich bin wach</string>
+    <string name="no_answer_snooze">Ohne Antwort schlummert der Wecker %1$d min.</string>
+    <string name="no_answer_ring">Ohne Antwort klingelt der Wecker wieder.</string>
+    <string name="do_the_math">Eine kleine Rechnung</string>
     <string name="solve_this">Löse diese Aufgabe, um den Wecker auszuschalten.</string>
     <string name="wrong_answer">Nicht ganz. Versuch es noch einmal.</string>
     <string name="right_answer">Richtig. Die nächste.</string>

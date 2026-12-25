@@ -31,6 +31,8 @@ class FormatTest {
         assertEquals("06:12", formatCountdown(372_000))
         assertEquals("the last second counts until it is over", "00:01", formatCountdown(1))
         assertEquals("1:00:00", formatCountdown(3_600_000))
+        assertEquals("0:42", formatShortCountdown(41_001))
+        assertEquals("1:00", formatShortCountdown(60_000))
         assertEquals("01:01,24", formatLap(61_240, ','))
     }
 

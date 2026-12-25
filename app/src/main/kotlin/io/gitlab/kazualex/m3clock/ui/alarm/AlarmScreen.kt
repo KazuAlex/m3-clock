@@ -80,7 +80,7 @@ fun AlarmScreen(
                     PermissionCard(missingPermission, onFixPermission, Modifier.animateItem())
                 }
             }
-            items(state.active.filter { !it.isRinging }, key = { "snoozed ${it.alarm.id}" }) {
+            items(state.active.filter { it.snoozedUntil != null }, key = { "snoozed ${it.alarm.id}" }) {
                 SnoozedCard(it, onDismissSnooze, Modifier.animateItem())
             }
             items(state.alarms, key = { it.id }) { alarm ->

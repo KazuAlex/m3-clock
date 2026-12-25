@@ -72,16 +72,22 @@ data class Snooze(
     }
 }
 
-/** An alarm that went off and has not been dismissed yet: it is either ringing or snoozed. */
+/**
+ * An alarm that went off and is not over yet. It rings, then the app asks "Are you awake?". Until the answer is yes,
+ * it can be snoozed and ring again.
+ */
 @Serializable
 data class ActiveAlarm(
     /** The alarm as it was when it went off, so that editing it does not change the challenge. */
     val alarm: Alarm,
     val ringingSince: Long,
     val snoozedUntil: Long? = null,
-    val snoozesLeft: Int? = alarm.snooze.maxTimes
+    val snoozesLeft: Int? = alarm.snooze.maxTimes,
+    /** How long the app waits for the answer. */
+    val askedUntil: Long? = null
 ) {
-    val isRinging get() = snoozedUntil == null
+    val isRinging get() = snoozedUntil == null && askedUntil == null
+    val isAsking get() = askedUntil != null
 
     /** When it gives up. Null when it rings until it is dismissed. */
     val missedAt get() = if (isRinging) alarm.alert.stopAfterMinutes?.let { ringingSince + it * MINUTE } else null
@@ -89,8 +95,16 @@ data class ActiveAlarm(
 
     fun snoozed(now: Long) = copy(
         snoozedUntil = now + alarm.snooze.minutes * MINUTE,
-        snoozesLeft = snoozesLeft?.minus(1)
+        snoozesLeft = snoozesLeft?.minus(1),
+        askedUntil = null
     )
+
+    /** False right after the question appears, so that a double tap on the previous button does not answer it. */
+    fun canAnswer(now: Long) = askedUntil != null && now - (askedUntil - ANSWER_LIMIT) !in 0..<DOUBLE_TAP
 }
 
 internal const val MINUTE = 60_000L
+
+/** Without an answer to "Are you awake?" after that, the alarm goes on. */
+internal const val ANSWER_LIMIT = MINUTE
+private const val DOUBLE_TAP = 700L

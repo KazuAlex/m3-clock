@@ -157,6 +157,10 @@
     <string name="solve_to_dismiss">Resolver para detener</string>
     <string name="scan_to_dismiss">Escanear para detener</string>
     <string name="are_you_awake">¿Ya te has despertado?</string>
+    <string name="i_am_up">Ya estoy en pie</string>
+    <string name="no_answer_snooze">Si no respondes, la alarma se pospondrá %1$d min.</string>
+    <string name="no_answer_ring">Si no respondes, la alarma volverá a sonar.</string>
+    <string name="do_the_math">Un pequeño cálculo</string>
     <string name="solve_this">Resuelve esta operación para detener la alarma.</string>
     <string name="wrong_answer">No es correcto. Inténtalo de nuevo.</string>
     <string name="right_answer">Correcto. La siguiente.</string>

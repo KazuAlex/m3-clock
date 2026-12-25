@@ -152,6 +152,10 @@
     <string name="solve_to_dismiss">Solve to dismiss</string>
     <string name="scan_to_dismiss">Scan to dismiss</string>
     <string name="are_you_awake">Are you awake?</string>
+    <string name="i_am_up">I\'m up</string>
+    <string name="no_answer_snooze">If you don\'t answer, the alarm snoozes for %1$d min.</string>
+    <string name="no_answer_ring">If you don\'t answer, the alarm rings again.</string>
+    <string name="do_the_math">Do the math</string>
     <string name="solve_this">Solve this to dismiss the alarm.</string>
     <string name="wrong_answer">Not quite. Try again.</string>
     <string name="right_answer">Correct. Next one.</string>

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package io.gitlab.kazualex.m3clock.ui.timer
+package io.gitlab.kazualex.m3clock.ui.components
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.MaterialTheme
@@ -17,11 +17,8 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.gitlab.kazualex.m3clock.model.CountdownTimer
-import io.gitlab.kazualex.m3clock.ui.components.areAnimationsOn
-import io.gitlab.kazualex.m3clock.ui.components.wavyArc
 
-internal enum class RingSize(
+enum class RingSize(
     val diameter: Dp,
     val radius: Dp,
     val stroke: Dp,
@@ -35,11 +32,11 @@ internal enum class RingSize(
     Small(diameter = 128.dp, radius = 56.dp, stroke = 8.dp, amplitude = 2.2.dp, waves = 12, gap = 18f)
 }
 
-/** What is left, as a wavy line that moves while the timer runs, and what is over, as a plain one. */
+/** What is [left] of [total], as a wavy line that moves along with it, and what is over, as a plain one. */
 @Composable
-internal fun TimerRing(
-    timer: CountdownTimer,
-    now: () -> Long,
+fun CountdownRing(
+    total: Long,
+    left: () -> Long,
     ringSize: RingSize,
     modifier: Modifier = Modifier,
     overColor: Color = MaterialTheme.colorScheme.secondaryContainer
@@ -54,9 +51,9 @@ internal fun TimerRing(
             val stroke = Stroke(ringSize.stroke.toPx() * scale, cap = StrokeCap.Round, join = StrokeJoin.Round)
             val leftPath = Path()
             onDrawBehind {
-                val left = timer.leftAt(now())
-                val sweep = if (left == 0L) 0f else (360f * left / timer.total).coerceAtLeast(MIN_SWEEP)
-                val gap = if (left == 0L) 0f else ringSize.gap
+                val millis = left()
+                val sweep = if (millis == 0L) 0f else (360f * millis / total).coerceAtLeast(MIN_SWEEP)
+                val gap = if (millis == 0L) 0f else ringSize.gap
                 val overSweep = 360 - sweep - 2 * gap
                 if (overSweep > 0) {
                     drawArc(
@@ -69,8 +66,8 @@ internal fun TimerRing(
                         style = stroke
                     )
                 }
-                if (left == 0L) return@onDrawBehind
-                val shift = if (isWaving) waveShift(left) else 0f
+                if (millis == 0L) return@onDrawBehind
+                val shift = if (isWaving) waveShift(millis) else 0f
                 leftPath.wavyArc(size.center, radius, amplitude, ringSize.waves, sweep, shift)
                 drawPath(leftPath, leftColor, style = stroke)
             }

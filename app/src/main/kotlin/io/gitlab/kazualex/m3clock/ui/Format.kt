@@ -3,6 +3,7 @@ package io.gitlab.kazualex.m3clock.ui
 
 import android.content.Context
 import io.gitlab.kazualex.m3clock.R
+import io.gitlab.kazualex.m3clock.model.ActiveAlarm
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
@@ -40,6 +41,12 @@ fun formatCountdown(millis: Long): String {
     return (if (hours > 0) "$hours:" else "") + "${twoDigits(seconds / 60 % 60)}:${twoDigits(seconds % 60)}"
 }
 
+/** "0:42", for less than an hour. The last second counts until it is over. */
+fun formatShortCountdown(millis: Long): String {
+    val seconds = (millis + 999) / 1000
+    return "${seconds / 60}:${twoDigits(seconds % 60)}"
+}
+
 /** Minutes and seconds, then hundredths. */
 fun stopwatchParts(millis: Long) =
     "${twoDigits(millis / MINUTE)}:${twoDigits(millis / 1000 % 60)}" to twoDigits(millis / 10 % 100)
@@ -59,6 +66,16 @@ fun Context.span(millis: Long): String {
         hours > 0 -> getString(R.string.duration_hours, hours, minutes % HOUR_MINUTES)
         else -> getString(R.string.duration_minutes, minutes)
     }
+}
+
+/** What happens without an answer to "Are you awake?". */
+fun Context.withoutAnswer(active: ActiveAlarm): String = if (active.canSnooze) {
+    getString(
+        R.string.no_answer_snooze,
+        active.alarm.snooze.minutes
+    )
+} else {
+    getString(R.string.no_answer_ring)
 }
 
 fun Context.nameOf(alarm: Alarm): String = alarm.label.ifBlank { getString(R.string.tab_alarm) }

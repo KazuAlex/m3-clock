@@ -27,11 +27,12 @@ class AlarmFlowTest {
 
     private val events = mutableListOf<String>()
 
-    private fun show(alarm: Alarm, snoozedUntil: Long? = null) = rule.setContent {
+    private fun show(alarm: Alarm, snoozedUntil: Long? = null, askedUntil: Long? = null) = rule.setContent {
         AlarmFlow(
-            active = ActiveAlarm(alarm, ringingSince = 0, snoozedUntil = snoozedUntil),
+            active = ActiveAlarm(alarm, ringingSince = 0, snoozedUntil = snoozedUntil, askedUntil = askedUntil),
             onSnooze = { events += "snooze" },
             onDismiss = { events += "dismiss" },
+            onAwake = { events += "awake" },
             onClose = { events += "close" }
         )
     }
@@ -76,7 +77,23 @@ class AlarmFlowTest {
     @Test
     fun snoozedAlarm_goesStraightToItsChallenge() {
         show(Alarm(challenge = Challenge(ChallengeType.Math)), snoozedUntil = 1)
+        rule.onNodeWithText("Do the math").assertIsDisplayed()
+    }
+
+    @Test
+    fun stoppedAlarm_asksWhetherTheUserIsAwake() {
+        show(Alarm(challenge = Challenge(ChallengeType.Math)), askedUntil = System.currentTimeMillis() + 30_000)
         rule.onNodeWithText("Are you awake?").assertIsDisplayed()
+        rule.onNodeWithText("If you don't answer, the alarm snoozes for 10 min.").assertIsDisplayed()
+        press("Snooze 10 min", "I'm up")
+        assertEquals(listOf("snooze", "awake"), events)
+    }
+
+    @Test
+    fun stoppedAlarmWithoutSnooze_warnsThatItRingsAgain() {
+        show(Alarm(snooze = Snooze(enabled = false)), askedUntil = System.currentTimeMillis() + 30_000)
+        rule.onNodeWithText("If you don't answer, the alarm rings again.").assertIsDisplayed()
+        rule.onNodeWithText("Snooze", substring = true).assertDoesNotExist()
     }
 
     @Test

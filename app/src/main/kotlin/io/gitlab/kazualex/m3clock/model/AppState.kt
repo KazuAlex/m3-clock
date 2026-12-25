@@ -30,6 +30,9 @@ data class AppState(
 ) {
     val iconColor get() = if (matchIcon) color else DEFAULT_COLOR
     val ringingAlarm get() = active.firstOrNull { it.isRinging }
+
+    /** The alarm that takes the whole screen: the one that rings, or else the one that waits for an answer. */
+    val shownAlarm get() = ringingAlarm ?: active.firstOrNull { it.isAsking }
     val isRinging get() = ringingAlarm != null || timers.any { it.ringingSince != null }
 
     /** The next alarm to ring, whether scheduled or snoozed, and when. */
@@ -57,8 +60,20 @@ data class AppState(
     fun previewAlarm(alarm: Alarm, now: Long) = ring(alarm.copy(id = Alarm.PREVIEW_ID), now)
 
     fun snooze(id: Int, now: Long) = copy(
-        active = active.map { if (it.alarm.id == id && it.isRinging && it.canSnooze) it.snoozed(now) else it }
+        active = active.map {
+            if (it.alarm.id == id && it.canSnooze && (it.isRinging || it.canAnswer(now))) it.snoozed(now) else it
+        }
     )
+
+    /** Silences an alarm, and asks whether the user is awake. */
+    fun stopRinging(id: Int, now: Long) = copy(
+        active = active.map {
+            if (it.alarm.id == id && it.isRinging) it.copy(askedUntil = now + ANSWER_LIMIT) else it
+        }
+    )
+
+    /** One answer is enough for all the alarms that wait for it. */
+    fun confirmAwake(now: Long) = copy(active = active.filterNot { it.canAnswer(now) })
 
     fun dismiss(id: Int) = copy(active = active.filter { it.alarm.id != id })
 
@@ -100,7 +115,12 @@ data class AppState(
      * After a restart, whatever was ringing has to ring again. It goes through the system alarm like
      * any other, because Android mutes sounds started by a boot receiver.
      */
-    fun restarted(now: Long) = copy(active = active.map { if (it.isRinging) it.copy(snoozedUntil = now) else it })
+    fun restarted(now: Long) = copy(
+        active = active.map {
+            val ringsAgain = it.isRinging || (it.isAsking && !it.canSnooze)
+            if (ringsAgain) it.copy(snoozedUntil = now, askedUntil = null) else it
+        }
+    )
 
     internal fun ring(alarm: Alarm, now: Long) = copy(
         active =

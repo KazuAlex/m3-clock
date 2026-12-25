@@ -24,6 +24,12 @@ fun AppState.advance(now: Long, zone: ZoneId): Advanced {
             item.snoozedUntil != null && now - item.snoozedUntil < LATE_LIMIT ->
                 item.copy(snoozedUntil = null, ringingSince = now)
 
+            // The start is checked too, in case the clock went back.
+            item.askedUntil != null && now in item.askedUntil - ANSWER_LIMIT..<item.askedUntil -> item
+
+            item.askedUntil != null && now - item.askedUntil < LATE_LIMIT ->
+                if (item.canSnooze) item.snoozed(now) else item.copy(askedUntil = null, ringingSince = now)
+
             else -> {
                 missed += item.alarm
                 null
@@ -69,7 +75,7 @@ private fun CountdownTimer.advance(now: Long): CountdownTimer = when {
 
 /** The next time [advance] has something to do, other than [AppState.nextAlarmAt]. */
 fun AppState.nextOtherEventAt(now: Long, zone: ZoneId): Long? = listOfNotNull(
-    active.mapNotNull { it.missedAt }.minOrNull(),
+    active.mapNotNull { it.missedAt ?: it.askedUntil }.minOrNull(),
     timers.filter { it.isRunning }.minOfOrNull { it.endAt },
     timers.mapNotNull { it.ringingSince }.minOrNull()?.plus(RING_LIMIT),
     bedtime.remindAt,

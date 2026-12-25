@@ -14,6 +14,7 @@ No ads, no tracking, and no access to the Internet.
 
 - **Alarms** that show on the lock screen and ring after a restart, even before the phone is unlocked
 - **Challenges** to dismiss an alarm: solve sums, or scan a QR code you chose
+- **"Are you awake?"** once an alarm is stopped: without an answer within a minute, it is snoozed
 - **Sound and vibration** for each alarm: the phone's alarm sounds or your own file, rising volume, four vibrations
 - **World clock** with a city search that works offline
 - Several **timers** at once, with presets, and **stopwatch** with the fastest and slowest laps

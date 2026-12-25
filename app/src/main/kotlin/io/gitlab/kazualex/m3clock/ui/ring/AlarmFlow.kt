@@ -2,6 +2,9 @@
 package io.gitlab.kazualex.m3clock.ui.ring
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,8 +16,9 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.ActiveAlarm
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.MathLevel
+import io.gitlab.kazualex.m3clock.ui.components.fadeThrough
 
-private enum class Step { Ring, Math, Scan }
+private enum class Step { Ring, Math, Scan, Awake }
 
 private val ActiveAlarm.challengeStep
     get() = when (alarm.challenge.type) {
@@ -23,12 +27,13 @@ private val ActiveAlarm.challengeStep
         ChallengeType.Qr -> Step.Scan
     }
 
-/** From the ringing alarm to its challenge. A snoozed alarm goes straight to the challenge. */
+/** From the ringing alarm to its challenge, then to "Are you awake?". A snoozed alarm goes straight to the challenge. */
 @Composable
 fun AlarmFlow(
     active: ActiveAlarm,
     onSnooze: () -> Unit,
     onDismiss: () -> Unit,
+    onAwake: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -38,35 +43,43 @@ fun AlarmFlow(
 
     fun leaveChallenge() = if (active.isRinging) step = Step.Ring else onClose()
 
-    // While it rings, there is no way out other than the buttons.
-    BackHandler { if (step != Step.Ring) leaveChallenge() }
+    val shownStep = if (active.isAsking) Step.Awake else step
 
-    when (step) {
-        Step.Ring -> RingScreen(
-            active = active,
-            onSnooze = onSnooze,
-            onStop = { if (challenge.type == ChallengeType.None) onDismiss() else step = active.challengeStep },
-            modifier = modifier
-        )
+    // There is no way out of the alarm and of the question other than the buttons.
+    BackHandler { if (shownStep == Step.Math || shownStep == Step.Scan) leaveChallenge() }
 
-        Step.Math -> {
-            // Someone who cannot scan gets the same sums whatever the alarm.
-            val isMath = challenge.type == ChallengeType.Math
-            MathScreen(
-                level = if (isMath) challenge.level else MathLevel.Medium,
-                count = challenge.sums,
-                onSolve = onDismiss,
-                modifier = modifier
+    AnimatedContent(
+        targetState = shownStep,
+        modifier = modifier.background(MaterialTheme.colorScheme.surface),
+        transitionSpec = { fadeThrough() },
+        label = "step"
+    ) { shown ->
+        when (shown) {
+            Step.Ring -> RingScreen(
+                active = active,
+                onSnooze = onSnooze,
+                onStop = { if (challenge.type == ChallengeType.None) onDismiss() else step = active.challengeStep }
+            )
+
+            Step.Awake -> AwakeScreen(active, onSnooze, onAwake)
+
+            Step.Math -> {
+                // Someone who cannot scan gets the same sums whatever the alarm.
+                val isMath = challenge.type == ChallengeType.Math
+                MathScreen(
+                    level = if (isMath) challenge.level else MathLevel.Medium,
+                    count = challenge.sums,
+                    onSolve = onDismiss
+                )
+            }
+
+            Step.Scan -> ScanScreen(
+                title = stringResource(R.string.scan_your_code),
+                text = stringResource(if (isWrongCode) R.string.scan_wrong_code else R.string.scan_your_code_text),
+                onCode = { if (it == challenge.qrCode) onDismiss() else isWrongCode = true },
+                onClose = ::leaveChallenge,
+                onCannotScan = { step = Step.Math }
             )
         }
-
-        Step.Scan -> ScanScreen(
-            title = stringResource(R.string.scan_your_code),
-            text = stringResource(if (isWrongCode) R.string.scan_wrong_code else R.string.scan_your_code_text),
-            onCode = { if (it == challenge.qrCode) onDismiss() else isWrongCode = true },
-            onClose = ::leaveChallenge,
-            onCannotScan = { step = Step.Math },
-            modifier = modifier
-        )
     }
 }

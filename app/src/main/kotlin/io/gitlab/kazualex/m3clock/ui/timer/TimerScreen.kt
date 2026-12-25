@@ -52,7 +52,9 @@ import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.CountdownTimer.Phase
 import io.gitlab.kazualex.m3clock.model.TimerPreset
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
+import io.gitlab.kazualex.m3clock.ui.components.CountdownRing
 import io.gitlab.kazualex.m3clock.ui.components.DesignScale
+import io.gitlab.kazualex.m3clock.ui.components.RingSize
 import io.gitlab.kazualex.m3clock.ui.components.ScaledBox
 import io.gitlab.kazualex.m3clock.ui.components.frameMillis
 import io.gitlab.kazualex.m3clock.ui.formatCountdown
@@ -109,7 +111,7 @@ private fun SingleTimer(
                 ScaledBox(designSize = RingSize.Large.diameter) { scale ->
                     val now by frameMillis(timer.isRunning)
                     val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
-                    TimerRing(timer, { now }, RingSize.Large, Modifier.matchParentSize())
+                    CountdownRing(timer.total, { timer.leftAt(now) }, RingSize.Large, Modifier.matchParentSize())
                     TimerTexts(timer, left, scale)
                 }
             }
@@ -192,7 +194,13 @@ private fun TimerCard(
                 val now by frameMillis(timer.isRunning)
                 val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
                 Box(Modifier.size(RingSize.Small.diameter), contentAlignment = Alignment.Center) {
-                    TimerRing(timer, { now }, RingSize.Small, Modifier.matchParentSize(), overColor = partColor)
+                    CountdownRing(
+                        total = timer.total,
+                        left = { timer.leftAt(now) },
+                        ringSize = RingSize.Small,
+                        modifier = Modifier.matchParentSize(),
+                        overColor = partColor
+                    )
                     ActionIcon(timer, Modifier.size(48.dp))
                 }
                 Column(Modifier.weight(1f).heightIn(min = 136.dp), verticalArrangement = Arrangement.SpaceBetween) {

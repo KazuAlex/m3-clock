@@ -31,6 +31,7 @@ import io.gitlab.kazualex.m3clock.ui.formatDuration
 import io.gitlab.kazualex.m3clock.ui.formatTime
 import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.theme.lightScheme
+import io.gitlab.kazualex.m3clock.ui.withoutAnswer
 
 class ClockNotifications(private val app: Context) {
     private val manager = NotificationManagerCompat.from(app)
@@ -46,6 +47,8 @@ class ClockNotifications(private val app: Context) {
         val isNightSettled = state.bedtimeModeUntil != null || (state.bedtime.skippedUntil ?: 0) > now
         if (isNightSettled) manager.cancel(BEDTIME_SOON)
         if (state.ringingAlarm == null) manager.cancel(ALARM)
+        val asking = state.shownAlarm?.takeIf { it.isAsking }
+        showOrCancel(AWAKE, asking?.let { awake(state, it) })
     }
 
     fun showTimers(state: AppState, now: Long) {
@@ -91,6 +94,26 @@ class ClockNotifications(private val app: Context) {
             ChallengeType.Qr -> R.string.scan_to_dismiss to open
         }
         return builder.addAction(0, context.getString(stop.first), stop.second).build()
+    }
+
+    /** "Are you awake?" It only opens or floats when the alarm was stopped from its notification. */
+    private fun awake(state: AppState, active: ActiveAlarm): Notification {
+        val isSeen = active.ringingSince == RingService.seenAlarm.value
+        val open = AlarmActivity.pendingIntent(app)
+        val builder = builder(if (isSeen) ONGOING_CHANNEL else RINGING_CHANNEL, state)
+            .setContentTitle(context.getString(R.string.are_you_awake))
+            .setContentText(context.withoutAnswer(active))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setOngoing(true)
+            .setContentIntent(open)
+            .addAction(0, context.getString(R.string.i_am_up), ClockAction.ConfirmAwake.pendingIntent(app))
+        if (!isSeen) builder.setFullScreenIntent(open, true)
+        if (active.canSnooze) {
+            val snooze = ClockAction.SnoozeAlarm.pendingIntent(app, active.alarm.id)
+            builder.addAction(0, context.getString(R.string.snooze), snooze)
+        }
+        return builder.build()
     }
 
     /** The notification of a timer and its number, unless it has nothing to say. */
@@ -314,6 +337,7 @@ class ClockNotifications(private val app: Context) {
 
         // Another number, as Android keeps a floating notification on the screen when it only changes.
         private const val SEEN_ALARM = 20
+        private const val AWAKE = 21
         private const val STOPWATCH = 5
         private const val BEDTIME_SOON = 6
         private const val BEDTIME_ON = 7

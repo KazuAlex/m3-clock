@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
             val state = clockApplication.repository.states.first()
             SoundFiles(clockApplication).update(state, System.currentTimeMillis())
             // Not while the alarm covers this screen: nothing must disturb it.
-            if (!state.isRinging) setLauncherIcon(clockApplication, state.iconColor)
+            if (!state.isRinging && state.shownAlarm == null) setLauncherIcon(clockApplication, state.iconColor)
         }
     }
 
@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 clockApplication.repository.states
-                    .map { it.ringingAlarm?.alarm?.id }
+                    .map { it.shownAlarm?.alarm?.id }
                     .distinctUntilChanged()
                     .collect { if (it != null) startActivity(AlarmActivity.intent(this@MainActivity)) }
             }

@@ -74,7 +74,7 @@ fun MathScreen(
     SpreadColumn(modifier.background(MaterialTheme.colorScheme.surface).safeDrawingPadding()) {
         Column(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 24.dp)) {
             Text(
-                text = stringResource(R.string.are_you_awake),
+                text = stringResource(R.string.do_the_math),
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )

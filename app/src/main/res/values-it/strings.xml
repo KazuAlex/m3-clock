@@ -157,6 +157,10 @@
     <string name="solve_to_dismiss">Risolvi per disattivare</string>
     <string name="scan_to_dismiss">Scansiona per disattivare</string>
     <string name="are_you_awake">Sei in piedi?</string>
+    <string name="i_am_up">Sono in piedi</string>
+    <string name="no_answer_snooze">Se non rispondi, la sveglia verrà posticipata di %1$d min.</string>
+    <string name="no_answer_ring">Se non rispondi, la sveglia suonerà di nuovo.</string>
+    <string name="do_the_math">Un piccolo calcolo</string>
     <string name="solve_this">Risolvi questo calcolo per disattivare la sveglia.</string>
     <string name="wrong_answer">Non proprio. Riprova.</string>
     <string name="right_answer">Esatto. Il prossimo.</string>

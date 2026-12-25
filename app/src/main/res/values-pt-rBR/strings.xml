@@ -157,6 +157,10 @@
     <string name="solve_to_dismiss">Resolver para desligar</string>
     <string name="scan_to_dismiss">Escanear para desligar</string>
     <string name="are_you_awake">Você já acordou?</string>
+    <string name="i_am_up">Já estou de pé</string>
+    <string name="no_answer_snooze">Sem resposta, o alarme entra em soneca por %1$d min.</string>
+    <string name="no_answer_ring">Sem resposta, o alarme vai tocar de novo.</string>
+    <string name="do_the_math">Uma continha</string>
     <string name="solve_this">Resolva esta conta para desligar o alarme.</string>
     <string name="wrong_answer">Não é isso. Tente de novo.</string>
     <string name="right_answer">Certo. Próxima.</string>

@@ -17,12 +17,15 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.gitlab.kazualex.m3clock.model.ActiveAlarm
 import io.gitlab.kazualex.m3clock.system.RingService
 import io.gitlab.kazualex.m3clock.ui.ring.AlarmFlow
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
- * The ringing alarm. It opens over the lock screen, where it can be snoozed or dismissed without
+ * The ringing alarm, then "Are you awake?". It opens over the lock screen, where it can be snoozed or dismissed without
  * unlocking the phone. It also shows the challenge of a snoozed alarm dismissed from the app.
  */
 class AlarmActivity : AppCompatActivity() {
@@ -37,20 +40,28 @@ class AlarmActivity : AppCompatActivity() {
         setContent {
             val state by clockApplication.repository.states.collectAsStateWithLifecycle(null)
             state?.let { state ->
-                val active = state.ringingAlarm ?: state.active.find { it.alarm.id == snoozedId }
+                val active = state.shownAlarm ?: state.active.find { it.alarm.id == snoozedId }
                 if (active == null) {
-                    // Dismissed, snoozed or given up, from here or from the notification.
+                    // Over, snoozed or given up, from here or from the notification.
                     LaunchedEffect(Unit) { finish() }
                 } else {
                     if (active.isRinging) {
                         LaunchedEffect(active.ringingSince) { RingService.seenAlarm.value = active.ringingSince }
+                    }
+                    active.askedUntil?.let { end ->
+                        // The planned wake-up does the same, but Android can delay it a little.
+                        LaunchedEffect(end) {
+                            delay(end - System.currentTimeMillis())
+                            clockApplication.scope.launch { clockApplication.repository.tick() }
+                        }
                     }
                     M3ClockTheme(state.look, state.color) {
                         key(active.alarm.id, active.ringingSince) {
                             AlarmFlow(
                                 active = active,
                                 onSnooze = { clockApplication.update { now, _ -> snooze(active.alarm.id, now) } },
-                                onDismiss = { dismiss(active.alarm.id) },
+                                onDismiss = { dismiss(active) },
+                                onAwake = { confirmAwake(active) },
                                 onClose = ::finish
                             )
                         }
@@ -70,8 +81,24 @@ class AlarmActivity : AppCompatActivity() {
         snoozedId = intent.getIntExtra(SNOOZED_ID, -1).takeIf { intent.hasExtra(SNOOZED_ID) }
     }
 
-    private fun dismiss(id: Int) {
-        clockApplication.update { _, _ -> dismiss(id) }
+    private fun dismiss(active: ActiveAlarm) {
+        val id = active.alarm.id
+        if (active.snoozedUntil == null) {
+            clockApplication.update { now, _ -> stopRinging(id, now) }
+        } else {
+            // Someone who comes here by themselves is awake.
+            clockApplication.update { _, _ -> dismiss(id) }
+            sayDismissed()
+        }
+    }
+
+    private fun confirmAwake(active: ActiveAlarm) {
+        if (!active.canAnswer(System.currentTimeMillis())) return
+        clockApplication.update { now, _ -> confirmAwake(now) }
+        sayDismissed()
+    }
+
+    private fun sayDismissed() {
         Toast.makeText(this, R.string.alarm_dismissed, Toast.LENGTH_SHORT).show()
     }
 

@@ -97,6 +97,21 @@ class AndroidClockSystemTest {
     }
 
     @Test
+    fun alarmStoppedFromItsNotification_opensTheQuestion() {
+        val ringing = AppState().previewAlarm(Alarm(label = "Work"), now)
+        val stopped = ClockAction.DismissAlarm.changeFor(Alarm.PREVIEW_ID)(ringing, now, zone)
+        apply(stopped)
+        val notification = shown().single()
+        assertEquals("Are you awake?", notification.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals(listOf("I'm up", "Snooze"), actions(notification))
+        assertNotNull(notification.fullScreenIntent)
+        assertEquals(now + 60_000, planned.single().triggerAtMs)
+
+        apply(ClockAction.ConfirmAwake.changeFor(0)(stopped, now + 1_000, zone))
+        assertTrue(shown().isEmpty())
+    }
+
+    @Test
     fun timerAndStopwatch_haveTheirNotification() {
         val timer = CountdownTimer.started(now, 60_000, TimerPreset.Tea)
         apply(AppState(timers = listOf(timer), stopwatch = Stopwatch(startedAt = now, laps = listOf(5L))))
