@@ -2,10 +2,12 @@
 package io.gitlab.kazualex.m3clock.ui.timer
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
@@ -22,6 +24,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.TIMER_DIGITS
 import io.gitlab.kazualex.m3clock.model.TimerPreset
@@ -31,6 +34,7 @@ import io.gitlab.kazualex.m3clock.ui.components.BigButton
 import io.gitlab.kazualex.m3clock.ui.components.DeleteKey
 import io.gitlab.kazualex.m3clock.ui.components.DigitKey
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
+import io.gitlab.kazualex.m3clock.ui.components.KEY_HEIGHT
 import io.gitlab.kazualex.m3clock.ui.components.Keypad
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
 import io.gitlab.kazualex.m3clock.ui.nameRes
@@ -42,48 +46,69 @@ internal fun NewTimer(onStart: (duration: Long, preset: TimerPreset?) -> Unit, m
     var digits by rememberSaveable { mutableStateOf("") }
     var preset by rememberSaveable { mutableStateOf<TimerPreset?>(null) }
 
-    val isAlwaysShown = windowLayout() == WindowLayout.WideTablet
+    val layout = windowLayout()
+    val isAlwaysShown = layout == WindowLayout.WideTablet
 
     fun type(newDigits: String) {
         digits = newDigits.trimStart('0').take(TIMER_DIGITS)
         preset = null
     }
 
-    SpreadColumn(modifier) {
-        TypedTime(digits)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TimerPreset.entries.forEach {
-                SuggestionChip(
-                    onClick = {
-                        digits = "${it.minutes}00"
-                        preset = it
-                    },
-                    label = {
-                        Text(stringResource(R.string.preset_with_minutes, stringResource(it.nameRes), it.minutes))
-                    }
-                )
+    BoxWithConstraints(modifier) {
+        // On a small tablet, the button must remain visible under the keys.
+        val keyHeight =
+            if (layout.isTablet) ((maxHeight - AROUND_KEYS) / 4).coerceIn(48.dp, KEY_HEIGHT) else KEY_HEIGHT
+        SpreadColumn {
+            TypedTime(digits)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TimerPreset.entries.forEach {
+                    SuggestionChip(
+                        onClick = {
+                            digits = "${it.minutes}00"
+                            preset = it
+                        },
+                        label = {
+                            Text(
+                                text = stringResource(
+                                    R.string.preset_with_minutes,
+                                    stringResource(it.nameRes),
+                                    it.minutes
+                                ),
+                                maxLines = 1,
+                                autoSize = TextAutoSize.StepBased(
+                                    minFontSize = 10.sp,
+                                    maxFontSize = MaterialTheme.typography.labelLarge.fontSize
+                                )
+                            )
+                        }
+                    )
+                }
             }
+            Keypad(
+                keyHeight = keyHeight,
+                onDigit = { type(digits + it) },
+                bottomStart = { DigitKey("00", onClick = { type(digits + "00") }, modifier = it) },
+                bottomEnd = { DeleteKey(onClick = { type(digits.dropLast(1)) }, modifier = it) }
+            )
+            BigButton(
+                onClick = {
+                    onStart(timerDigitsToMillis(digits), preset)
+                    // The keypad remains next to the timers, ready for another one.
+                    if (isAlwaysShown) type("")
+                },
+                height = 72.dp,
+                enabled = timerDigitsToMillis(digits) > 0,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                IconAndText(R.drawable.ic_play, stringResource(R.string.start), MaterialTheme.typography.titleLarge)
+            }
+            Spacer(Modifier.height(4.dp))
         }
-        Keypad(
-            onDigit = { type(digits + it) },
-            bottomStart = { DigitKey("00", onClick = { type(digits + "00") }, modifier = it) },
-            bottomEnd = { DeleteKey(onClick = { type(digits.dropLast(1)) }, modifier = it) }
-        )
-        BigButton(
-            onClick = {
-                onStart(timerDigitsToMillis(digits), preset)
-                // The keypad remains next to the timers, ready for another one.
-                if (isAlwaysShown) type("")
-            },
-            height = 72.dp,
-            enabled = timerDigitsToMillis(digits) > 0,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            IconAndText(R.drawable.ic_play, stringResource(R.string.start), MaterialTheme.typography.titleLarge)
-        }
-        Spacer(Modifier.height(4.dp))
     }
 }
+
+/** The height of everything but the keys. */
+private val AROUND_KEYS = 260.dp
 
 /** "00h 09m 00s", with small units. */
 @Composable

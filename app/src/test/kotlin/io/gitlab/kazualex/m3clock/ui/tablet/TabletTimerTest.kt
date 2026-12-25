@@ -4,11 +4,14 @@ package io.gitlab.kazualex.m3clock.ui.tablet
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.AppState
@@ -64,6 +67,14 @@ class TabletTimerTest {
         assertEquals(listOf(tea), app.state.timers)
         app.click(R.string.reset)
         assertEquals(240_000, app.state.timers.single().left)
+    }
+
+    @Test
+    fun smallTablet_showsTheButtonUnderTheKeys() {
+        val app = open(pasta)
+        val height = 600.dp
+        app.resize(DpSize(960.dp, height))
+        assertTrue(app.button("Start").getUnclippedBoundsInRoot().bottom <= height)
     }
 
     @Test

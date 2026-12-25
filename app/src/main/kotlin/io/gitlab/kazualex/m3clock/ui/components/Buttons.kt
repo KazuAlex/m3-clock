@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -27,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.gitlab.kazualex.m3clock.R
 
 @Composable
@@ -61,7 +63,13 @@ fun BigButton(
 internal fun RowScope.IconAndText(@DrawableRes icon: Int, text: String, style: TextStyle, iconSize: Dp = 28.dp) {
     ChangingIcon(icon, contentDescription = null, modifier = Modifier.size(iconSize))
     Spacer(Modifier.width(12.dp))
-    Text(text, style = style, maxLines = 1)
+    Text(
+        text = text,
+        style = style,
+        maxLines = 1,
+        // Some languages have long words for small buttons.
+        autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize)
+    )
 }
 
 @Composable
@@ -168,4 +176,4 @@ fun DeleteKey(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconKey(R.drawable.ic_backspace, stringResource(R.string.delete_digit), onClick, modifier)
 }
 
-private val KEY_HEIGHT = 80.dp
+internal val KEY_HEIGHT = 80.dp

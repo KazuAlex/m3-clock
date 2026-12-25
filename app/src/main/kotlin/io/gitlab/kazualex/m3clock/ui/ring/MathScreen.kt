@@ -44,6 +44,7 @@ import io.gitlab.kazualex.m3clock.ui.WindowLayout
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.DeleteKey
 import io.gitlab.kazualex.m3clock.ui.components.IconKey
+import io.gitlab.kazualex.m3clock.ui.components.KEY_HEIGHT
 import io.gitlab.kazualex.m3clock.ui.components.Keypad
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
 import io.gitlab.kazualex.m3clock.ui.tablet.COLUMN_WIDTH
@@ -116,7 +117,7 @@ fun MathScreen(
     }
     val keypad = @Composable {
         Keypad(
-            keyHeight = if (layout.isTablet) 104.dp else 80.dp,
+            keyHeight = if (layout.isTablet) 104.dp else KEY_HEIGHT,
             onDigit = {
                 answer = ((if (isWrong) "" else answer) + it).take(MAX_DIGITS)
                 isWrong = false
