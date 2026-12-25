@@ -6,20 +6,23 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +30,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +39,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -45,19 +48,23 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.Challenge
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.Snooze
+import io.gitlab.kazualex.m3clock.ui.WindowLayout
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
+import io.gitlab.kazualex.m3clock.ui.components.CoverScreen
 import io.gitlab.kazualex.m3clock.ui.components.DayPicker
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
 import io.gitlab.kazualex.m3clock.ui.components.OptionRow
+import io.gitlab.kazualex.m3clock.ui.components.PageTopBar
+import io.gitlab.kazualex.m3clock.ui.components.SpaceBetweenAtLeast
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
 import io.gitlab.kazualex.m3clock.ui.components.fadeOver
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
@@ -69,6 +76,7 @@ import io.gitlab.kazualex.m3clock.ui.sound.AlertScreen
 import io.gitlab.kazualex.m3clock.ui.sound.alertText
 import io.gitlab.kazualex.m3clock.ui.sound.icon
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import kotlinx.serialization.json.Json
 
 val AlarmSaver = Saver<Alarm, String>({ Json.encodeToString(it) }, { Json.decodeFromString<Alarm>(it) })
@@ -76,43 +84,49 @@ val AlarmSaver = Saver<Alarm, String>({ Json.encodeToString(it) }, { Json.decode
 /** What is open over the editor. */
 private enum class EditPart { None, Sound, Challenge, Snooze, Scan }
 
+/** The [draft] is the alarm being edited. It belongs to the caller, which can keep it while this screen moves. */
 @Composable
 fun EditAlarmScreen(
-    alarm: Alarm,
+    draft: Alarm,
+    onChange: (Alarm) -> Unit,
     onSave: (Alarm) -> Unit,
     onDelete: (Alarm) -> Unit,
     onPreview: (Alarm) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var draft by rememberSaveable(stateSaver = AlarmSaver) { mutableStateOf(alarm) }
     // To go back to it when the sheet is closed before a QR code is scanned.
-    var before by rememberSaveable(stateSaver = AlarmSaver) { mutableStateOf(alarm) }
+    var before by rememberSaveable(stateSaver = AlarmSaver) { mutableStateOf(draft) }
     var part by rememberSaveable { mutableStateOf(EditPart.None) }
     // To find it as it was, scrolled at the same place, after a page that covers it.
     val editor = rememberSaveableStateHolder()
 
-    // The sheets open over the editor, the other parts take its place.
-    val page = part.takeIf { it == EditPart.Scan || it == EditPart.Sound } ?: EditPart.None
+    val scanner = @Composable {
+        ScanScreen(
+            title = stringResource(R.string.save_a_code),
+            text = stringResource(R.string.save_a_code_text),
+            onCode = {
+                onChange(draft.copy(challenge = draft.challenge.copy(qrCode = it)))
+                part = EditPart.Challenge
+            },
+            onClose = { part = EditPart.Challenge }
+        )
+    }
+    val isTablet = windowLayout().isTablet
+
+    // The sheets open over the editor, the other parts take its place. The camera covers the whole tablet.
+    val page = part.takeIf { it == EditPart.Sound || (it == EditPart.Scan && !isTablet) } ?: EditPart.None
     AnimatedPages(page, modifier, transform = { _, to -> slideThrough(to != EditPart.None) }) { shown ->
         when (shown) {
             EditPart.Scan -> {
                 BackHandler { part = EditPart.Challenge }
-                ScanScreen(
-                    title = stringResource(R.string.save_a_code),
-                    text = stringResource(R.string.save_a_code_text),
-                    onCode = {
-                        draft = draft.copy(challenge = draft.challenge.copy(qrCode = it))
-                        part = EditPart.Challenge
-                    },
-                    onClose = { part = EditPart.Challenge }
-                )
+                scanner()
             }
 
             EditPart.Sound -> AlertScreen(
                 title = stringResource(R.string.sound_and_vibration),
                 alert = draft.alert,
-                onChange = { draft = draft.copy(alert = it) },
+                onChange = { onChange(draft.copy(alert = it)) },
                 onClose = { part = EditPart.None }
             )
 
@@ -121,7 +135,7 @@ fun EditAlarmScreen(
                 editor.SaveableStateProvider("editor") {
                     EditAlarm(
                         draft = draft,
-                        onChange = { draft = it },
+                        onChange = onChange,
                         onOpen = {
                             before = draft
                             part = it
@@ -144,32 +158,30 @@ fun EditAlarmScreen(
     when (part) {
         EditPart.Challenge -> ChallengeSheet(
             challenge = draft.challenge,
-            onChange = { draft = draft.copy(challenge = it) },
+            onChange = { onChange(draft.copy(challenge = it)) },
             onScan = { part = EditPart.Scan },
             onDismiss = {
-                if (!draft.challenge.isReady) draft = draft.copy(challenge = before.challenge)
+                if (!draft.challenge.isReady) onChange(draft.copy(challenge = before.challenge))
                 part = EditPart.None
             }
         )
 
         EditPart.Snooze -> SnoozeSheet(
             snooze = draft.snooze,
-            onChange = { draft = draft.copy(snooze = it) },
+            onChange = { onChange(draft.copy(snooze = it)) },
             onDismiss = { part = EditPart.None }
         )
+
+        EditPart.Scan -> if (isTablet) CoverScreen(onDismiss = { part = EditPart.Challenge }) { scanner() }
 
         else -> Unit
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EditTopBar(isNew: Boolean, onSave: () -> Unit, onDelete: () -> Unit, onClose: () -> Unit) {
-    TopAppBar(
-        title = {
-            val title = stringResource(if (isNew) R.string.new_alarm else R.string.edit_alarm)
-            Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        },
+    PageTopBar(
+        title = stringResource(if (isNew) R.string.new_alarm else R.string.edit_alarm),
         navigationIcon = {
             IconButton(onClose) {
                 Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close_without_saving))
@@ -186,6 +198,7 @@ private fun EditTopBar(isNew: Boolean, onSave: () -> Unit, onDelete: () -> Unit,
     )
 }
 
+/** In one column, or in two on a tablet with enough room. */
 @Composable
 private fun EditAlarm(
     draft: Alarm,
@@ -196,82 +209,151 @@ private fun EditAlarm(
     topBar: @Composable () -> Unit
 ) {
     var isMinuteShown by rememberSaveable { mutableStateOf(false) }
+    val time: @Composable ColumnScope.(Float) -> Unit = { dialScale ->
+        TimeChoice(draft, onChange, isMinuteShown, onShowMinute = { isMinuteShown = it }, dialScale)
+    }
+    val layout = windowLayout()
     Scaffold(modifier, topBar) { innerPadding ->
-        SpreadColumn(Modifier.padding(innerPadding).imePadding()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TimePart(
-                    value = draft.hour,
-                    description = stringResource(R.string.set_hour, "${draft.hour}"),
-                    isSelected = !isMinuteShown,
-                    onClick = { isMinuteShown = false }
-                )
-                Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) {
-                    Text(":", style = MaterialTheme.typography.displayLarge)
+        BoxWithConstraints(
+            modifier = Modifier.padding(innerPadding).imePadding().fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            when {
+                !layout.isTablet -> SpreadColumn {
+                    time(1f)
+                    AlarmOptions(draft, onChange, onOpen, onPreview, isTablet = false)
+                    Spacer(Modifier.height(4.dp))
                 }
-                TimePart(
-                    value = draft.minute,
-                    description = stringResource(R.string.set_minutes, "${draft.minute}"),
-                    isSelected = isMinuteShown,
-                    onClick = { isMinuteShown = true }
-                )
-            }
-            AnimatedPages(isMinuteShown, transform = { _, _ -> fadeOver() }) { isMinute ->
-                if (isMinute) {
-                    MinuteDial(draft.minute, onPick = { onChange(draft.copy(minute = it)) })
-                } else {
-                    HourDial(
-                        hour = draft.hour,
-                        onTurn = { onChange(draft.copy(hour = it)) },
-                        onPick = {
-                            onChange(draft.copy(hour = it))
-                            isMinuteShown = true
-                        }
-                    )
+
+                layout != WindowLayout.WideTablet || maxWidth < TWO_COLUMNS_WIDTH -> SpreadColumn(
+                    modifier = Modifier.widthIn(max = 592.dp),
+                    arrangement = SpaceBetweenAtLeast(12.dp)
+                ) {
+                    time(1.25f)
+                    AlarmOptions(draft, onChange, onOpen, onPreview, isTablet = true)
+                    Spacer(Modifier.height(8.dp))
+                }
+
+                else -> Row(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 24.dp)) {
+                    SpreadColumn(
+                        modifier = Modifier.width(minOf(354.dp, this@BoxWithConstraints.maxWidth - 16.dp - DAYS_WIDTH)),
+                        arrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically)
+                    ) { time(1.15f) }
+                    SpreadColumn(Modifier.weight(1f), SpaceBetweenAtLeast(16.dp)) {
+                        AlarmOptions(draft, onChange, onOpen, onPreview, isTablet = true)
+                    }
                 }
             }
-            OutlinedTextField(
-                value = draft.label,
-                onValueChange = { onChange(draft.copy(label = it)) },
-                label = { Text(stringResource(R.string.label)) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                modifier = Modifier.fillMaxWidth()
-            )
-            DayPicker(draft.days, onChange = { onChange(draft.copy(days = it)) })
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                OpenRow(
-                    icon = draft.alert.icon,
-                    title = stringResource(R.string.sound),
-                    subtitle = alertText(draft.alert),
-                    index = 0,
-                    onClick = { onOpen(EditPart.Sound) }
-                )
-                OpenRow(
-                    icon = draft.challenge.type.icon,
-                    title = stringResource(R.string.challenge),
-                    subtitle = challengeText(draft.challenge),
-                    index = 1,
-                    onClick = { onOpen(EditPart.Challenge) }
-                )
-                OpenRow(
-                    icon = R.drawable.ic_snooze,
-                    title = stringResource(R.string.snooze),
-                    subtitle = snoozeText(draft.snooze),
-                    index = 2,
-                    onClick = { onOpen(EditPart.Snooze) }
-                )
-            }
-            BigButton(
-                onClick = onPreview,
-                height = 56.dp,
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                val style = MaterialTheme.typography.titleMedium
-                IconAndText(R.drawable.ic_play, stringResource(R.string.preview_alarm), style, iconSize = 24.dp)
-            }
-            Spacer(Modifier.height(4.dp))
         }
+    }
+}
+
+private val TWO_COLUMNS_WIDTH = 660.dp
+
+/** The seven days next to each other. */
+private val DAYS_WIDTH = 368.dp
+
+@Composable
+private fun ColumnScope.TimeChoice(
+    draft: Alarm,
+    onChange: (Alarm) -> Unit,
+    isMinuteShown: Boolean,
+    onShowMinute: (Boolean) -> Unit,
+    dialScale: Float
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        TimePart(
+            value = draft.hour,
+            description = stringResource(R.string.set_hour, "${draft.hour}"),
+            isSelected = !isMinuteShown,
+            onClick = { onShowMinute(false) }
+        )
+        Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) {
+            Text(":", style = MaterialTheme.typography.displayLarge)
+        }
+        TimePart(
+            value = draft.minute,
+            description = stringResource(R.string.set_minutes, "${draft.minute}"),
+            isSelected = isMinuteShown,
+            onClick = { onShowMinute(true) }
+        )
+    }
+    AnimatedPages(isMinuteShown, transform = { _, _ -> fadeOver() }) { isMinute ->
+        if (isMinute) {
+            MinuteDial(draft.minute, onPick = { onChange(draft.copy(minute = it)) }, maxScale = dialScale)
+        } else {
+            HourDial(
+                hour = draft.hour,
+                onTurn = { onChange(draft.copy(hour = it)) },
+                onPick = {
+                    onChange(draft.copy(hour = it))
+                    onShowMinute(true)
+                },
+                maxScale = dialScale
+            )
+        }
+    }
+}
+
+/** On a tablet, there is room for the choices of the snooze. */
+@Composable
+private fun ColumnScope.AlarmOptions(
+    draft: Alarm,
+    onChange: (Alarm) -> Unit,
+    onOpen: (EditPart) -> Unit,
+    onPreview: () -> Unit,
+    isTablet: Boolean
+) {
+    OutlinedTextField(
+        value = draft.label,
+        onValueChange = { onChange(draft.copy(label = it)) },
+        label = { Text(stringResource(R.string.label)) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+        modifier = Modifier.fillMaxWidth()
+    )
+    DayPicker(draft.days, onChange = { onChange(draft.copy(days = it)) })
+    val rows = if (isTablet) 2 else 3
+    val rowHeight = if (isTablet) 68.dp else 60.dp
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        OpenRow(
+            icon = draft.alert.icon,
+            title = stringResource(R.string.sound),
+            subtitle = alertText(draft.alert),
+            shape = groupShape(0, rows),
+            minHeight = rowHeight,
+            onClick = { onOpen(EditPart.Sound) }
+        )
+        OpenRow(
+            icon = draft.challenge.type.icon,
+            title = stringResource(R.string.challenge),
+            subtitle = challengeText(draft.challenge),
+            shape = groupShape(1, rows),
+            minHeight = rowHeight,
+            onClick = { onOpen(EditPart.Challenge) }
+        )
+        if (!isTablet) {
+            OpenRow(
+                icon = R.drawable.ic_snooze,
+                title = stringResource(R.string.snooze),
+                subtitle = snoozeText(draft.snooze),
+                shape = groupShape(2, rows),
+                minHeight = rowHeight,
+                onClick = { onOpen(EditPart.Snooze) }
+            )
+        }
+    }
+    if (isTablet) {
+        SnoozeCard(draft.snooze, snoozeText(draft.snooze), onChange = { onChange(draft.copy(snooze = it)) })
+    }
+    BigButton(
+        onClick = onPreview,
+        height = 56.dp,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        val style = MaterialTheme.typography.titleMedium
+        IconAndText(R.drawable.ic_play, stringResource(R.string.preview_alarm), style, iconSize = 24.dp)
     }
 }
 
@@ -299,13 +381,13 @@ private fun TimePart(value: Int, description: String, isSelected: Boolean, onCli
 }
 
 @Composable
-private fun OpenRow(icon: Int, title: String, subtitle: String, index: Int, onClick: () -> Unit) {
+private fun OpenRow(icon: Int, title: String, subtitle: String, shape: Shape, minHeight: Dp, onClick: () -> Unit) {
     OptionRow(
         icon = icon,
         title = title,
         subtitle = subtitle,
-        shape = groupShape(index, 3),
-        minHeight = 60.dp,
+        shape = shape,
+        minHeight = minHeight,
         modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer).clickable(onClick = onClick)
     ) {
         Icon(painterResource(R.drawable.ic_chevron_right), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -330,5 +412,7 @@ private fun snoozeText(snooze: Snooze) = when {
 @PreviewLightDark
 @Composable
 private fun EditAlarmPreview() {
-    M3ClockTheme { EditAlarmScreen(Alarm(id = 1), onSave = {}, onDelete = {}, onPreview = {}, onClose = {}) }
+    M3ClockTheme {
+        EditAlarmScreen(Alarm(id = 1), onChange = {}, onSave = {}, onDelete = {}, onPreview = {}, onClose = {})
+    }
 }

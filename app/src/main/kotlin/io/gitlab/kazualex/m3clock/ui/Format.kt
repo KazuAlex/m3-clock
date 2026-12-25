@@ -2,6 +2,7 @@
 package io.gitlab.kazualex.m3clock.ui
 
 import android.content.Context
+import android.text.format.DateFormat
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.ActiveAlarm
 import io.gitlab.kazualex.m3clock.model.Alarm
@@ -10,6 +11,7 @@ import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 import kotlin.math.abs
@@ -29,6 +31,12 @@ val Alarm.time get() = formatTime(hour * HOUR_MINUTES + minute)
 /** The phone's time at [millis]. */
 fun clockTime(millis: Long, zone: ZoneId = ZoneId.systemDefault()): String =
     Instant.ofEpochMilli(millis).atZone(zone).run { formatTime(hour * HOUR_MINUTES + minute) }
+
+/** "Sunday, December 21", in the order of the language. */
+fun longDate(now: Long, locale: Locale): String {
+    val format = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
+    return format.format(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault())).capitalized(locale)
+}
 
 /** "8 h" or "7 h 30", from minutes. */
 fun formatDuration(minutes: Int) =

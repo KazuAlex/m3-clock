@@ -2,8 +2,6 @@
 package io.gitlab.kazualex.m3clock.ui
 
 import android.Manifest
-import android.app.NotificationManager
-import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -43,11 +41,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -59,59 +57,28 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.getSystemService
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import io.gitlab.kazualex.m3clock.AlarmActivity
 import io.gitlab.kazualex.m3clock.R
-import io.gitlab.kazualex.m3clock.clockApplication
 import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.AppState
-import io.gitlab.kazualex.m3clock.model.ChallengeType
-import io.gitlab.kazualex.m3clock.model.City
-import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.TimerPreset
-import io.gitlab.kazualex.m3clock.ui.alarm.AlarmPermission
-import io.gitlab.kazualex.m3clock.ui.alarm.AlarmScreen
+import io.gitlab.kazualex.m3clock.ui.alarm.AlarmSaver
 import io.gitlab.kazualex.m3clock.ui.alarm.EditAlarmScreen
-import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeScreen
 import io.gitlab.kazualex.m3clock.ui.changelog.WhatsNew
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
 import io.gitlab.kazualex.m3clock.ui.splash.SplashScreen
 import io.gitlab.kazualex.m3clock.ui.stopwatch.StopwatchScreen
+import io.gitlab.kazualex.m3clock.ui.tablet.Place
+import io.gitlab.kazualex.m3clock.ui.tablet.TabletScreen
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.timer.NewTimer
 import io.gitlab.kazualex.m3clock.ui.timer.TimerScreen
 import io.gitlab.kazualex.m3clock.ui.world.AddCityScreen
 import io.gitlab.kazualex.m3clock.ui.world.EditClocks
-import io.gitlab.kazualex.m3clock.ui.world.WorldScreen
 import java.time.ZoneId
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-
-@Serializable
-private sealed interface Screen {
-    @Serializable
-    data object Splash : Screen
-
-    @Serializable
-    data object Home : Screen
-
-    @Serializable
-    data object Settings : Screen
-
-    @Serializable
-    data object AddCity : Screen
-
-    @Serializable
-    data class Edit(val alarm: Alarm) : Screen
-}
-
-private val ScreenSaver =
-    Saver<Screen, String>({ Json.encodeToString(it) }, { Json.decodeFromString<Screen>(it) })
 
 @Composable
 fun M3ClockApp(
@@ -124,6 +91,8 @@ fun M3ClockApp(
     // Saved, so the splash screen does not come back on rotation.
     var screen by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf(Screen.Splash) }
     var currentTab by rememberSaveable { mutableStateOf(Tab.Alarm) }
+    // Here rather than in the editor, to survive a folding phone that opens or closes.
+    var draft by rememberSaveable(stateSaver = AlarmSaver) { mutableStateOf(Alarm()) }
     val currentOnRequestedTabShow by rememberUpdatedState(onRequestedTabShow)
     LaunchedEffect(requestedTab) {
         if (requestedTab != null) {
@@ -162,49 +131,95 @@ fun M3ClockApp(
 
     val askNotifications = rememberNotificationRequest()
 
+    val events = HomeEvents(
+        onChange = onChange,
+        onNeedNotifications = askNotifications,
+        onOpenSettings = { screen = Screen.Settings },
+        onEdit = { alarm ->
+            // On a tablet, the list remains next to the editor: nothing is lost by tapping the same alarm again.
+            if ((screen as? Screen.Edit)?.alarm?.id != alarm.id) {
+                draft = alarm
+                screen = Screen.Edit(alarm)
+            }
+        },
+        onEnable = { alarm, isEnabled ->
+            onChange { now, zone -> setAlarmEnabled(alarm.id, isEnabled, now, zone) }
+            if (isEnabled) {
+                askNotifications()
+                sayWhenRinging(alarm)
+            } else {
+                snackbar.currentSnackbarData?.dismiss()
+            }
+        },
+        onAddCity = { screen = Screen.AddCity },
+        onRemoveCity = { city ->
+            val index = state.cities.indexOf(city.id)
+            val name = city.nameIn(resources.configuration.locales[0])
+            offerUndo(resources.getString(R.string.city_removed, name)) { _, _ -> restoreCity(city.id, index) }
+            onChange { _, _ -> removeCity(city.id) }
+        },
+        onRemoveTimer = { timer ->
+            val index = state.timers.indexOf(timer)
+            offerUndo(resources.getString(R.string.timer_deleted)) { _, _ -> restoreTimer(timer, index) }
+            onChange { _, _ -> removeTimer(timer.id) }
+        }
+    )
+    val editor = @Composable { edited: Alarm ->
+        key(edited.id) {
+            EditAlarmScreen(
+                draft = draft,
+                onChange = { draft = it },
+                onSave = { alarm ->
+                    onChange { now, zone -> saveAlarm(alarm, now, zone) }
+                    askNotifications()
+                    sayWhenRinging(alarm)
+                    screen = Screen.Home
+                },
+                onDelete = { alarm ->
+                    onChange { _, _ -> deleteAlarm(alarm.id) }
+                    say(resources.getString(R.string.alarm_deleted))
+                    screen = Screen.Home
+                },
+                onPreview = { alarm -> onChange { now, _ -> previewAlarm(alarm, now) } },
+                onClose = { screen = Screen.Home }
+            )
+        }
+    }
+
+    val layout = windowLayout()
     M3ClockTheme(state.look, state.color) {
         AnimatedPages(
             page = screen,
             modifier = modifier.background(MaterialTheme.colorScheme.surface),
             transform = { from, to ->
                 if (from == Screen.Splash) fadeIn() togetherWith fadeOut() else slideThrough(to != Screen.Home)
-            }
+            },
+            // On a tablet, only the panes change.
+            contentKey = { if (layout.isTablet) it == Screen.Splash else it }
         ) { shown ->
             when (shown) {
                 // Always in the colors of the logo, like the system splash screen before it.
                 Screen.Splash -> M3ClockTheme(state.look) { SplashScreen(onFinish = { screen = Screen.Home }) }
 
+                else if (layout.isTablet) -> TabletScreen(
+                    isWide = layout == WindowLayout.WideTablet,
+                    state = state,
+                    place = Place(currentTab, shown),
+                    events = events,
+                    onSelectTab = {
+                        currentTab = it
+                        screen = Screen.Home
+                    },
+                    onGoHome = { screen = Screen.Home },
+                    editor = editor,
+                    snackbarHost = { SnackbarHost(snackbar) }
+                )
+
                 Screen.Home -> HomeScreen(
                     state = state,
-                    onChange = onChange,
                     currentTab = currentTab,
                     onSelectTab = { currentTab = it },
-                    onNeedNotifications = askNotifications,
-                    onOpenSettings = { screen = Screen.Settings },
-                    onEdit = { screen = Screen.Edit(it) },
-                    onAddCity = { screen = Screen.AddCity },
-                    onRemoveCity = { city ->
-                        val index = state.cities.indexOf(city.id)
-                        val name = city.nameIn(resources.configuration.locales[0])
-                        offerUndo(resources.getString(R.string.city_removed, name)) { _, _ ->
-                            restoreCity(city.id, index)
-                        }
-                        onChange { _, _ -> removeCity(city.id) }
-                    },
-                    onRemoveTimer = { timer ->
-                        val index = state.timers.indexOf(timer)
-                        offerUndo(resources.getString(R.string.timer_deleted)) { _, _ -> restoreTimer(timer, index) }
-                        onChange { _, _ -> removeTimer(timer.id) }
-                    },
-                    onEnable = { alarm, isEnabled ->
-                        onChange { now, zone -> setAlarmEnabled(alarm.id, isEnabled, now, zone) }
-                        if (isEnabled) {
-                            askNotifications()
-                            sayWhenRinging(alarm)
-                        } else {
-                            snackbar.currentSnackbarData?.dismiss()
-                        }
-                    },
+                    events = events,
                     snackbarHost = { SnackbarHost(snackbar) }
                 )
 
@@ -221,32 +236,15 @@ fun M3ClockApp(
                     BackHandler { screen = Screen.Home }
                     AddCityScreen(
                         chosen = state.cities,
-                        onChoose = { city, isChosen ->
-                            onChange { _, _ -> if (isChosen) addCity(city.id) else removeCity(city.id) }
-                        },
+                        onChoose = { city, isChosen -> onChange { _, _ -> chooseCity(city.id, isChosen) } },
                         onClose = { screen = Screen.Home }
                     )
                 }
 
-                is Screen.Edit -> EditAlarmScreen(
-                    alarm = shown.alarm,
-                    onSave = { alarm ->
-                        onChange { now, zone -> saveAlarm(alarm, now, zone) }
-                        askNotifications()
-                        sayWhenRinging(alarm)
-                        screen = Screen.Home
-                    },
-                    onDelete = { alarm ->
-                        onChange { _, _ -> deleteAlarm(alarm.id) }
-                        say(resources.getString(R.string.alarm_deleted))
-                        screen = Screen.Home
-                    },
-                    onPreview = { alarm -> onChange { now, _ -> previewAlarm(alarm, now) } },
-                    onClose = { screen = Screen.Home }
-                )
+                is Screen.Edit -> editor(shown.alarm)
             }
         }
-        if (screen == Screen.Home) {
+        if (screen != Screen.Splash && (layout.isTablet || screen == Screen.Home)) {
             WhatsNew(state.seenVersion, onSee = { version -> onChange { _, _ -> copy(seenVersion = version) } })
         }
     }
@@ -282,16 +280,9 @@ private enum class HomePage(@StringRes val title: Int) {
 @Composable
 private fun HomeScreen(
     state: AppState,
-    onChange: (StateChange) -> Unit,
     currentTab: Tab,
     onSelectTab: (Tab) -> Unit,
-    onNeedNotifications: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onEdit: (Alarm) -> Unit,
-    onAddCity: () -> Unit,
-    onRemoveCity: (City) -> Unit,
-    onRemoveTimer: (CountdownTimer) -> Unit,
-    onEnable: (Alarm, isEnabled: Boolean) -> Unit,
+    events: HomeEvents,
     snackbarHost: @Composable () -> Unit
 ) {
     var wantsToEditClocks by rememberSaveable { mutableStateOf(false) }
@@ -346,7 +337,7 @@ private fun HomeScreen(
                                 onEditClocks = {
                                     wantsToEditClocks = true
                                 }.takeIf { page == HomePage.World && hasClocks },
-                                onOpenSettings = onOpenSettings
+                                onOpenSettings = events.onOpenSettings
                             )
                         }
                     }
@@ -370,8 +361,8 @@ private fun HomeScreen(
             }
             AddButton(description, onClick = {
                 when (page) {
-                    HomePage.Alarms -> onEdit(Alarm(alert = state.defaultAlert))
-                    HomePage.World -> onAddCity()
+                    HomePage.Alarms -> events.onEdit(Alarm(alert = state.defaultAlert))
+                    HomePage.World -> events.onAddCity()
                     HomePage.Timers -> wantsToAddTimer = true
                     else -> Unit
                 }
@@ -381,19 +372,12 @@ private fun HomeScreen(
         PageContent(
             page = page,
             state = state,
-            onChange = onChange,
-            onNeedNotifications = onNeedNotifications,
-            onEdit = onEdit,
-            onEnable = onEnable,
-            modifier = Modifier.padding(innerPadding),
-            onAddCity = onAddCity,
-            onRemoveCity = onRemoveCity,
-            onRemoveTimer = onRemoveTimer,
+            events = events,
             onStartTimer = { duration, preset ->
-                onNeedNotifications()
-                onChange { now, _ -> startTimer(now, duration, preset) }
+                events.startTimer(duration, preset)
                 wantsToAddTimer = false
-            }
+            },
+            modifier = Modifier.padding(innerPadding)
         )
     }
 }
@@ -417,72 +401,19 @@ private fun HomeActions(onEditClocks: (() -> Unit)?, onOpenSettings: () -> Unit)
 private fun PageContent(
     page: HomePage,
     state: AppState,
-    onChange: (StateChange) -> Unit,
-    onNeedNotifications: () -> Unit,
-    onEdit: (Alarm) -> Unit,
-    onEnable: (Alarm, isEnabled: Boolean) -> Unit,
-    onAddCity: () -> Unit,
-    onRemoveCity: (City) -> Unit,
-    onRemoveTimer: (CountdownTimer) -> Unit,
+    events: HomeEvents,
     onStartTimer: (duration: Long, preset: TimerPreset?) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    // Read again when coming back from the phone's settings.
-    var missingPermission by remember { mutableStateOf(AlarmPermission.firstMissing(context)) }
-    var canSetDoNotDisturb by remember { mutableStateOf(false) }
-    LifecycleResumeEffect(Unit) {
-        missingPermission = AlarmPermission.firstMissing(context)
-        canSetDoNotDisturb = context.getSystemService<NotificationManager>()!!.isNotificationPolicyAccessGranted
-        onPauseOrDispose {}
-    }
-
     AnimatedPages(page, modifier) { shown ->
         when (shown) {
-            HomePage.Alarms -> AlarmScreen(
-                state = state,
-                missingPermission = missingPermission,
-                onFixPermission = { context.startActivity(it.settings(context)) },
-                onEdit = onEdit,
-                onEnable = onEnable,
-                onDismissSnooze = { active ->
-                    if (active.alarm.challenge.type == ChallengeType.None) {
-                        onChange { _, _ -> dismiss(active.alarm.id) }
-                    } else {
-                        context.startActivity(AlarmActivity.intent(context, active.alarm.id))
-                    }
-                }
-            )
-
-            HomePage.World, HomePage.EditClocks -> {
-                val catalog = LocalContext.current.clockApplication.cityCatalog
-                val cities = remember(state.cities, catalog) { catalog.withIds(state.cities) }
-                if (shown == HomePage.World) {
-                    WorldScreen(cities, onAddCity)
-                } else {
-                    EditClocks(
-                        cities = cities,
-                        onReorder = { order -> onChange { _, _ -> copy(cities = order.map { it.id }) } },
-                        onRemove = onRemoveCity
-                    )
-                }
-            }
-
-            HomePage.Timers -> TimerScreen(state.timers, onChange, onRemoveTimer)
-
+            HomePage.Alarms -> Alarms(state, events)
+            HomePage.World -> Clocks(state, isEditing = false, events)
+            HomePage.EditClocks -> Clocks(state, isEditing = true, events)
+            HomePage.Timers -> TimerScreen(state.timers, events.onChange, events.onRemoveTimer)
             HomePage.FirstTimer, HomePage.NewTimer -> NewTimer(onStartTimer)
-
-            HomePage.Stopwatch -> StopwatchScreen(state.stopwatch, onChange, onNeedNotifications)
-
-            HomePage.Bedtime -> BedtimeScreen(
-                bedtime = state.bedtime,
-                canSetDoNotDisturb = canSetDoNotDisturb,
-                onChange = onChange,
-                onNeedNotifications = onNeedNotifications,
-                onNeedDoNotDisturb = {
-                    context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
-                }
-            )
+            HomePage.Stopwatch -> StopwatchScreen(state.stopwatch, events.onChange, events.onNeedNotifications)
+            HomePage.Bedtime -> Sleep(state, events)
         }
     }
 }
@@ -536,16 +467,9 @@ private fun HomePreview() {
     M3ClockTheme {
         HomeScreen(
             state = AppState(),
-            onChange = {},
             currentTab = Tab.Alarm,
             onSelectTab = {},
-            onNeedNotifications = {},
-            onOpenSettings = {},
-            onEdit = {},
-            onAddCity = {},
-            onRemoveCity = {},
-            onRemoveTimer = {},
-            onEnable = { _, _ -> },
+            events = HomeEvents({}, {}, {}, {}, { _, _ -> }, {}, {}, {}),
             snackbarHost = {}
         )
     }

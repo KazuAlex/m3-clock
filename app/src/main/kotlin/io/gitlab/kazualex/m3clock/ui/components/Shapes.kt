@@ -4,9 +4,7 @@ package io.gitlab.kazualex.m3clock.ui.components
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,18 +49,19 @@ fun groupShape(index: Int, count: Int): RoundedCornerShape {
 }
 
 /**
- * A square of at most [designSize], smaller on narrow screens. The content gets the scale to apply
- * to what it draws.
+ * A square of [designSize], smaller where there is less room, and up to [maxScale] times larger. The content gets the
+ * scale to apply to what it draws.
  */
 @Composable
 fun ScaledBox(
     designSize: Dp,
     modifier: Modifier = Modifier,
+    maxScale: Float = 1f,
     content: @Composable BoxScope.(scale: DesignScale) -> Unit
 ) {
-    BoxWithConstraints(modifier.widthIn(max = designSize).fillMaxWidth().aspectRatio(1f)) {
-        val scale = DesignScale(minOf(maxWidth / designSize, 1f))
-        Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) { content(scale) }
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        val side = minOf(maxWidth, maxHeight, designSize * maxScale)
+        Box(Modifier.size(side), contentAlignment = Alignment.Center) { content(DesignScale(side / designSize)) }
     }
 }
 

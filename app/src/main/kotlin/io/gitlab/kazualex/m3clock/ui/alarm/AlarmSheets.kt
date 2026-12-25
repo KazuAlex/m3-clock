@@ -3,6 +3,7 @@ package io.gitlab.kazualex.m3clock.ui.alarm
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
@@ -19,11 +21,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -41,6 +45,7 @@ import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
 import io.gitlab.kazualex.m3clock.ui.components.Sheet
 import io.gitlab.kazualex.m3clock.ui.components.SheetGroup
+import io.gitlab.kazualex.m3clock.ui.components.SwitchRow
 import io.gitlab.kazualex.m3clock.ui.components.TitleAndSubtitle
 import io.gitlab.kazualex.m3clock.ui.components.Unfolding
 import io.gitlab.kazualex.m3clock.ui.descriptionRes
@@ -202,20 +207,7 @@ fun SnoozeSheet(snooze: Snooze, onChange: (Snooze) -> Unit, onDismiss: () -> Uni
         }
         Unfolding(snooze.enabled) {
             SheetGroup(Modifier.padding(horizontal = 24.dp)) {
-                GroupTitle(stringResource(R.string.snooze_duration))
-                SegmentedChoice(
-                    segments = Snooze.MINUTES.map { Segment(it, "$it", stringResource(R.string.duration_minutes, it)) },
-                    selected = snooze.minutes,
-                    onSelect = { onChange(snooze.copy(minutes = it)) }
-                )
-                GroupTitle(stringResource(R.string.snooze_max_times), Modifier.padding(top = 8.dp))
-                SegmentedChoice(
-                    segments = Snooze.MAX_TIMES.map {
-                        if (it == null) Segment(null, "∞", stringResource(R.string.no_limit)) else Segment(it, "$it")
-                    },
-                    selected = snooze.maxTimes,
-                    onSelect = { onChange(snooze.copy(maxTimes = it)) }
-                )
+                SnoozeChoices(snooze, onChange)
             }
         }
         MainButton(
@@ -223,5 +215,46 @@ fun SnoozeSheet(snooze: Snooze, onChange: (Snooze) -> Unit, onDismiss: () -> Uni
             onClick = close,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp)
         )
+    }
+}
+
+@Composable
+private fun ColumnScope.SnoozeChoices(snooze: Snooze, onChange: (Snooze) -> Unit) {
+    GroupTitle(stringResource(R.string.snooze_duration))
+    SegmentedChoice(
+        segments = Snooze.MINUTES.map { Segment(it, "$it", stringResource(R.string.duration_minutes, it)) },
+        selected = snooze.minutes,
+        onSelect = { onChange(snooze.copy(minutes = it)) }
+    )
+    GroupTitle(stringResource(R.string.snooze_max_times), Modifier.padding(top = 8.dp))
+    SegmentedChoice(
+        segments = Snooze.MAX_TIMES.map {
+            if (it == null) Segment(null, "∞", stringResource(R.string.no_limit)) else Segment(it, "$it")
+        },
+        selected = snooze.maxTimes,
+        onSelect = { onChange(snooze.copy(maxTimes = it)) }
+    )
+}
+
+/** The same choices as in [SnoozeSheet], straight in the editor. */
+@Composable
+internal fun SnoozeCard(snooze: Snooze, text: String, onChange: (Snooze) -> Unit, modifier: Modifier = Modifier) {
+    Surface(modifier, shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column {
+            SwitchRow(
+                icon = R.drawable.ic_snooze,
+                title = stringResource(R.string.snooze),
+                subtitle = text,
+                checked = snooze.enabled,
+                onChange = { onChange(snooze.copy(enabled = it)) },
+                shape = RectangleShape
+            )
+            Unfolding(snooze.enabled) {
+                Column(
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) { SnoozeChoices(snooze, onChange) }
+            }
+        }
     }
 }

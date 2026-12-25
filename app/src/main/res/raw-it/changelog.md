@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Sui tablet le schede sono a lato e ogni schermata sfrutta tutto lo spazio, in verticale e in orizzontale.
+
 ## 0.2.0 - 2026-12-25
 
 ### Added

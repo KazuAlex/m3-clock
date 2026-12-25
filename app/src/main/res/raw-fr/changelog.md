@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Sur tablette, les onglets sont sur le côté et chaque écran profite de toute la place, en portrait comme en paysage.
+
 ## 0.2.0 - 2026-12-25
 
 ### Added

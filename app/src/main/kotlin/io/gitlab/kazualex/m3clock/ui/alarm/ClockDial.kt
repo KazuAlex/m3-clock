@@ -47,7 +47,13 @@ import kotlin.math.roundToInt
  * goes through while it is dragged, [onPick] the one it is left on, or that is tapped.
  */
 @Composable
-fun HourDial(hour: Int, onTurn: (Int) -> Unit, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun HourDial(
+    hour: Int,
+    onTurn: (Int) -> Unit,
+    onPick: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    maxScale: Float = 1f
+) {
     val isInner = hour == 0 || hour > 12
     val hand = DialHand(hour % 12f, start = 0f, end = (if (isInner) INNER_RADIUS else OUTER_RADIUS).value)
     Dial(
@@ -56,6 +62,7 @@ fun HourDial(hour: Int, onTurn: (Int) -> Unit, onPick: (Int) -> Unit, modifier: 
         valueAt = ::hourAt,
         onTurn = onTurn,
         onRelease = onPick,
+        maxScale = maxScale,
         modifier = modifier
     ) { scale ->
         for (position in 0 until 12) {
@@ -90,13 +97,14 @@ private fun hourAt(position: Float, isOuter: Boolean): Int {
 
 /** Every five minutes around. The hand and the buttons also give the minutes in between. */
 @Composable
-fun MinuteDial(minute: Int, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun MinuteDial(minute: Int, onPick: (Int) -> Unit, modifier: Modifier = Modifier, maxScale: Float = 1f) {
     Dial(
         value = minute,
         hand = DialHand(minute / 5f, start = 66f, end = OUTER_RADIUS.value),
         valueAt = { position, _ -> (position * 5).roundToInt() % 60 },
         onTurn = onPick,
         onRelease = onPick,
+        maxScale = maxScale,
         modifier = modifier
     ) { scale ->
         for (position in 0 until 12) {
@@ -131,6 +139,7 @@ private fun Dial(
     valueAt: (position: Float, isOuter: Boolean) -> Int,
     onTurn: (Int) -> Unit,
     onRelease: (Int) -> Unit,
+    maxScale: Float,
     modifier: Modifier = Modifier,
     numbers: @Composable BoxScope.(scale: DesignScale) -> Unit
 ) {
@@ -163,7 +172,7 @@ private fun Dial(
             onRelease = { currentOnRelease(turned) }
         )
     }
-    ScaledBox(designSize = DIAL_SIZE, modifier = modifier.then(drag)) { scale ->
+    ScaledBox(DIAL_SIZE, modifier.then(drag), maxScale) { scale ->
         val handColor = MaterialTheme.colorScheme.primary
         Box(Modifier.matchParentSize().background(MaterialTheme.colorScheme.surfaceContainerHighest, CircleShape))
         Canvas(Modifier.matchParentSize()) {

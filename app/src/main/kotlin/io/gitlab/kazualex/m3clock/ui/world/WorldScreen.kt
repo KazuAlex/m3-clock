@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.ui.world
 
-import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +37,6 @@ import androidx.compose.ui.unit.sp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.model.Region
-import io.gitlab.kazualex.m3clock.ui.capitalized
 import io.gitlab.kazualex.m3clock.ui.clockTime
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
@@ -46,12 +44,9 @@ import io.gitlab.kazualex.m3clock.ui.components.IconAndText
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.isDaytimeAt
+import io.gitlab.kazualex.m3clock.ui.longDate
 import io.gitlab.kazualex.m3clock.ui.offsetAndDayText
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 @Composable
 fun WorldScreen(cities: List<City>, onAdd: () -> Unit, modifier: Modifier = Modifier) {
@@ -93,11 +88,6 @@ private fun LocalTime(now: Long) {
             Text(longDate(now, LocalConfiguration.current.locales[0]), style = MaterialTheme.typography.bodyLarge)
         }
     }
-}
-
-private fun longDate(now: Long, locale: Locale): String {
-    val format = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
-    return format.format(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault())).capitalized(locale)
 }
 
 @Composable

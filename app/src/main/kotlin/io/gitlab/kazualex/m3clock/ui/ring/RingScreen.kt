@@ -3,7 +3,6 @@ package io.gitlab.kazualex.m3clock.ui.ring
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,10 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -33,16 +29,12 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.ActiveAlarm
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.ChallengeType
-import io.gitlab.kazualex.m3clock.ui.clockTime
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
-import io.gitlab.kazualex.m3clock.ui.components.DesignScale
 import io.gitlab.kazualex.m3clock.ui.components.IconAndText
-import io.gitlab.kazualex.m3clock.ui.components.ScaledBox
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
+import io.gitlab.kazualex.m3clock.ui.components.WavyClock
 import io.gitlab.kazualex.m3clock.ui.components.areAnimationsOn
-import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.components.frameMillis
-import io.gitlab.kazualex.m3clock.ui.components.wavyCircle
 import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 
@@ -56,7 +48,7 @@ fun RingScreen(active: ActiveAlarm, onSnooze: () -> Unit, onStop: () -> Unit, mo
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 40.dp)
         )
-        ScaledBox(designSize = 380.dp) { TurningClock(it) }
+        TurningClock()
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (active.canSnooze) SnoozeButton(active, onSnooze)
             BigButton(onStop, height = 96.dp, modifier = Modifier.fillMaxWidth()) {
@@ -73,34 +65,10 @@ fun RingScreen(active: ActiveAlarm, onSnooze: () -> Unit, onStop: () -> Unit, mo
 }
 
 @Composable
-private fun BoxScope.TurningClock(scale: DesignScale) {
+private fun TurningClock() {
     val isTurning = remember { areAnimationsOn() }
     val now by frameMillis(isTurning)
-    val color = MaterialTheme.colorScheme.primary
-    Spacer(
-        Modifier.matchParentSize().drawWithCache {
-            val shape =
-                wavyCircle(
-                    size.center,
-                    178.dp.toPx() * scale.factor,
-                    amplitude = 9.dp.toPx() * scale.factor,
-                    waves = 12
-                )
-            onDrawBehind {
-                val turn = if (isTurning) now % TURN_MILLIS * 360f / TURN_MILLIS else 0f
-                rotate(turn) { drawPath(shape, color) }
-            }
-        }
-    )
-    Text(
-        text = clockTime(currentMillis()),
-        style = MaterialTheme.typography.displayLarge.copy(
-            fontSize = scale.text(112.dp),
-            lineHeight = scale.text(112.dp)
-        ),
-        color = MaterialTheme.colorScheme.onPrimary,
-        maxLines = 1
-    )
+    WavyClock(turn = { if (isTurning) now % TURN_MILLIS * 360f / TURN_MILLIS else 0f })
 }
 
 @Composable

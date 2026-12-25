@@ -84,6 +84,8 @@ data class AppState(
 
     fun removeCity(id: String) = copy(cities = cities - id)
 
+    fun chooseCity(id: String, isChosen: Boolean) = if (isChosen) addCity(id) else removeCity(id)
+
     /** Puts back a city that was removed from [index]. */
     fun restoreCity(id: String, index: Int) =
         copy(cities = (cities - id).toMutableList().apply { add(index.coerceAtMost(size), id) })

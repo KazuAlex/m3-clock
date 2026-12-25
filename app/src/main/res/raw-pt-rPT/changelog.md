@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Nos tablets, os separadores ficam na parte lateral e cada ecrã aproveita todo o espaço, na vertical e na horizontal.
+
 ## 0.2.0 - 2026-12-25
 
 ### Added

@@ -2,6 +2,7 @@
 package io.gitlab.kazualex.m3clock.ui.alarm
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,8 +12,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -42,6 +46,7 @@ import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Challenge
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.ui.clockTime
+import io.gitlab.kazualex.m3clock.ui.components.ColumnsUpTo
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameOf
@@ -50,6 +55,7 @@ import io.gitlab.kazualex.m3clock.ui.repeatText
 import io.gitlab.kazualex.m3clock.ui.span
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.time
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import java.time.DayOfWeek
 
 @Composable
@@ -60,32 +66,44 @@ fun AlarmScreen(
     onEdit: (Alarm) -> Unit,
     onEnable: (Alarm, isEnabled: Boolean) -> Unit,
     onDismissSnooze: (ActiveAlarm) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectedId: Int? = null
 ) {
-    Column(modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+    val isTablet = windowLayout().isTablet
+    Column(modifier.fillMaxSize()) {
         val now = currentMillis()
         Text(
             text =
                 state.nextAlarmAt?.let { stringResource(R.string.next_alarm_in, LocalContext.current.span(it - now)) }
                     ?: stringResource(R.string.no_upcoming_alarm),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = if (isTablet) 24.dp else 16.dp)
         )
-        LazyColumn(
-            contentPadding = PaddingValues(top = 16.dp, bottom = 112.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        LazyVerticalGrid(
+            columns = if (isTablet) ColumnsUpTo(2, minWidth = 280.dp) else GridCells.Fixed(1),
+            contentPadding =
+                PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (isTablet) 16.dp else 112.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            val wholeLine: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
             if (missingPermission != null && state.alarms.isNotEmpty()) {
-                item(key = "permission") {
+                item(key = "permission", span = wholeLine) {
                     PermissionCard(missingPermission, onFixPermission, Modifier.animateItem())
                 }
             }
-            items(state.active.filter { it.snoozedUntil != null }, key = { "snoozed ${it.alarm.id}" }) {
+            items(
+                items = state.active.filter { it.snoozedUntil != null },
+                key = { "snoozed ${it.alarm.id}" },
+                span = { wholeLine() }
+            ) {
                 SnoozedCard(it, onDismissSnooze, Modifier.animateItem())
             }
             items(state.alarms, key = { it.id }) { alarm ->
                 AlarmCard(
                     alarm = alarm,
+                    isSelected = alarm.id == selectedId,
                     onEdit = { onEdit(alarm) },
                     onEnable = { onEnable(alarm, it) },
                     modifier = Modifier.animateItem()
@@ -163,7 +181,13 @@ private fun ActionCard(
 }
 
 @Composable
-private fun AlarmCard(alarm: Alarm, onEdit: () -> Unit, onEnable: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+private fun AlarmCard(
+    alarm: Alarm,
+    isSelected: Boolean,
+    onEdit: () -> Unit,
+    onEnable: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
     val name = context.nameOf(alarm)
     val color by animateColorAsState(
@@ -173,7 +197,8 @@ private fun AlarmCard(alarm: Alarm, onEdit: () -> Unit, onEnable: (Boolean) -> U
         modifier = modifier,
         shape = RoundedCornerShape(28.dp),
         color = color,
-        contentColor = MaterialTheme.colorScheme.run { if (alarm.enabled) onPrimaryContainer else onSurfaceVariant }
+        contentColor = MaterialTheme.colorScheme.run { if (alarm.enabled) onPrimaryContainer else onSurfaceVariant },
+        border = if (isSelected) BorderStroke(3.dp, MaterialTheme.colorScheme.primary) else null
     ) {
         val editLabel = stringResource(R.string.edit_alarm_named, name, alarm.time)
         Row(
