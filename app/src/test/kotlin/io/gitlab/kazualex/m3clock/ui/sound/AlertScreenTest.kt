@@ -5,11 +5,14 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alarm
@@ -18,12 +21,17 @@ import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.system.FakePhoneSounds
 import io.gitlab.kazualex.m3clock.ui.AppRobot
+import io.gitlab.kazualex.m3clock.ui.tablet.TABLET
+import io.gitlab.kazualex.m3clock.ui.tablet.TALL
+import io.gitlab.kazualex.m3clock.ui.tablet.isLeftOf
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowMediaPlayer
 
 @RunWith(AndroidJUnit4::class)
@@ -40,8 +48,8 @@ class AlertScreenTest {
     @After
     fun tearDown() = ShadowMediaPlayer.resetStaticState()
 
-    private fun openSoundOf(alert: Alert): AppRobot {
-        val app = AppRobot(rule, AppState(listOf(Alarm(1, 6, 45, alert = alert))))
+    private fun openSoundOf(alert: Alert, window: DpSize? = null): AppRobot {
+        val app = AppRobot(rule, AppState(listOf(Alarm(1, 6, 45, alert = alert))), window)
         rule.onNodeWithText("06:45").performClick()
         rule.mainClock.advanceTimeBy(1_000)
         app.scrollAndClick("Sound")
@@ -120,5 +128,30 @@ class AlertScreenTest {
         app.click(R.string.add_alarm)
         app.click(R.string.save)
         assertEquals(listOf(Buzz.Pulse, Buzz.Strong), app.state.alarms.sortedBy { it.id }.map { it.alert.buzz })
+    }
+
+    @Test
+    @Config(qualifiers = TABLET)
+    fun tablet_showsTheListNextToTheOptions() {
+        val app = openSoundOf(Alert(), TALL)
+        assertTrue(app.button("Heartbeat") isLeftOf app.button("Argon"))
+        rule.onNodeWithText("From your tablet").assertIsDisplayed()
+
+        app.scrollAndClick("Neon")
+        app.scrollAndClick("Heartbeat")
+        rule.onAllNodesWithContentDescription("Stop the sound")[0].assertExists()
+        app.click(R.string.back)
+        app.click(R.string.save)
+        val alert = app.state.alarms.single().alert
+        assertEquals(FakePhoneSounds.sound("Neon"), alert.sound)
+        assertEquals(Buzz.Heartbeat, alert.buzz)
+    }
+
+    @Test
+    @Config(qualifiers = TABLET)
+    fun smallTablet_hasNoRoomForTheListNextToTheOptions() {
+        val app = openSoundOf(Alert(), DpSize(600.dp, 960.dp))
+        rule.onNodeWithText("Neon").assertDoesNotExist()
+        app.button("Heartbeat").assertExists()
     }
 }

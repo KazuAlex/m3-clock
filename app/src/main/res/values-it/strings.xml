@@ -82,6 +82,7 @@
     <string name="no_sound_no_vibration">Nessun suono, nessuna vibrazione</string>
     <string name="choose_file">Scegli un file audio</string>
     <string name="choose_file_text">Dal tuo telefono</string>
+    <string name="choose_file_text_tablet">Dal tuo tablet</string>
     <string name="unreadable_file">Impossibile riprodurre questo file</string>
     <string name="volume">Volume</string>
     <string name="percent">%1$d%%</string>

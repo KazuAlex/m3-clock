@@ -79,6 +79,7 @@
     <string name="no_sound_no_vibration">Kein Ton, keine Vibration</string>
     <string name="choose_file">Audiodatei auswählen</string>
     <string name="choose_file_text">Von deinem Smartphone</string>
+    <string name="choose_file_text_tablet">Von deinem Tablet</string>
     <string name="unreadable_file">Diese Datei kann nicht abgespielt werden</string>
     <string name="volume">Lautstärke</string>
     <string name="percent">%1$d %%</string>

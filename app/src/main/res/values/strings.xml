@@ -80,6 +80,7 @@
     <string name="no_sound_no_vibration">No sound, no vibration</string>
     <string name="choose_file">Choose an audio file</string>
     <string name="choose_file_text">From your phone</string>
+    <string name="choose_file_text_tablet">From your tablet</string>
     <string name="unreadable_file">This file cannot be played</string>
     <string name="volume">Volume</string>
     <string name="percent">%1$d%%</string>

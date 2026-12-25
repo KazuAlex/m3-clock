@@ -44,11 +44,11 @@ import io.gitlab.kazualex.m3clock.system.SoundFiles
 import io.gitlab.kazualex.m3clock.ui.components.Page
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The alarm sounds of the phone, a file of the user, or none. */
 @Composable
 internal fun SoundListScreen(
     alert: Alert,
@@ -57,6 +57,19 @@ internal fun SoundListScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    Page(stringResource(R.string.choose_sound), onClose, modifier) {
+        SoundList(
+            alert = alert,
+            onChange = onChange,
+            preview = preview,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp)
+        )
+    }
+}
+
+/** The alarm sounds of the phone, a file of the user, or none. */
+@Composable
+internal fun SoundList(alert: Alert, onChange: (Alert) -> Unit, preview: SoundPreview, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val currentAlert by rememberUpdatedState(alert)
@@ -78,59 +91,55 @@ internal fun SoundListScreen(
         }
     }
 
-    Page(stringResource(R.string.choose_sound), onClose, modifier) {
-        Column(
-            Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+    val isTablet = windowLayout().isTablet
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        val file = alert.sound as? Sound.File
+        SoundRow(
+            name = file?.name ?: stringResource(R.string.choose_file),
+            subtitle = stringResource(if (isTablet) R.string.choose_file_text_tablet else R.string.choose_file_text),
+            isSelected = file != null,
+            onClick = {
+                preview.stop()
+                filePicker.launch("audio/*")
+            },
+            shape = groupShape(0, 2)
         ) {
-            val file = alert.sound as? Sound.File
-            SoundRow(
-                name = file?.name ?: stringResource(R.string.choose_file),
-                subtitle = stringResource(R.string.choose_file_text),
-                isSelected = file != null,
-                onClick = {
-                    preview.stop()
-                    filePicker.launch("audio/*")
-                },
-                shape = groupShape(0, 2)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_folder),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 12.dp)
-                )
-            }
-            SoundRow(
-                name = stringResource(R.string.no_sound),
-                subtitle = stringResource(R.string.vibration_only),
-                isSelected = alert.sound == null,
-                onClick = {
-                    preview.stop()
-                    onChange(alert.copy(sound = null))
-                },
-                shape = groupShape(1, 2)
+            Icon(
+                painter = painterResource(R.drawable.ic_folder),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(end = 12.dp)
             )
-            Spacer(Modifier.height(14.dp))
-            val selected = if (alert.sound == Sound.Default) defaultPhoneSound() else alert.sound
-            val sounds = context.clockApplication.phoneSounds.all
-            sounds.forEachIndexed { index, sound ->
-                val isPlaying = preview.playing == sound
-                SoundRow(
+        }
+        SoundRow(
+            name = stringResource(R.string.no_sound),
+            subtitle = stringResource(R.string.vibration_only),
+            isSelected = alert.sound == null,
+            onClick = {
+                preview.stop()
+                onChange(alert.copy(sound = null))
+            },
+            shape = groupShape(1, 2)
+        )
+        Spacer(Modifier.height(14.dp))
+        val selected = if (alert.sound == Sound.Default) defaultPhoneSound() else alert.sound
+        val sounds = context.clockApplication.phoneSounds.all
+        sounds.forEachIndexed { index, sound ->
+            val isPlaying = preview.playing == sound
+            SoundRow(
+                name = sound.name,
+                isSelected = sound == selected,
+                onClick = {
+                    onChange(alert.copy(sound = sound))
+                    listen(sound)
+                },
+                shape = groupShape(index, sounds.size)
+            ) {
+                PlayButton(
+                    isPlaying = isPlaying,
                     name = sound.name,
-                    isSelected = sound == selected,
-                    onClick = {
-                        onChange(alert.copy(sound = sound))
-                        listen(sound)
-                    },
-                    shape = groupShape(index, sounds.size)
-                ) {
-                    PlayButton(
-                        isPlaying = isPlaying,
-                        name = sound.name,
-                        onClick = { if (isPlaying) preview.stop() else listen(sound) }
-                    )
-                }
+                    onClick = { if (isPlaying) preview.stop() else listen(sound) }
+                )
             }
         }
     }

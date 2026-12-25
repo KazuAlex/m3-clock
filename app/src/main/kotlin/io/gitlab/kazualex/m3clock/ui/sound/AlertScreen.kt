@@ -5,17 +5,24 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -35,8 +42,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,8 +55,10 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
+import io.gitlab.kazualex.m3clock.ui.components.BackButton
 import io.gitlab.kazualex.m3clock.ui.components.ChangingIcon
 import io.gitlab.kazualex.m3clock.ui.components.Page
+import io.gitlab.kazualex.m3clock.ui.components.PageTopBar
 import io.gitlab.kazualex.m3clock.ui.components.Segment
 import io.gitlab.kazualex.m3clock.ui.components.SegmentedChoice
 import io.gitlab.kazualex.m3clock.ui.components.TitleAndSubtitle
@@ -55,6 +66,7 @@ import io.gitlab.kazualex.m3clock.ui.components.Unfolding
 import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.windowLayout
 import kotlin.math.roundToInt
 
 /** Sound, volume and vibration, of one alarm or of the new ones. */
@@ -66,55 +78,141 @@ fun AlertScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var isChoosingSound by rememberSaveable { mutableStateOf(false) }
     val preview = rememberSoundPreview()
+    BoxWithConstraints(modifier) {
+        if (windowLayout().isTablet && maxWidth >= TWO_COLUMNS_WIDTH) {
+            BackHandler(onBack = onClose)
+            AlertColumns(title, alert, preview, onChange, onClose)
+        } else {
+            AlertPages(title, alert, preview, onChange, onClose)
+        }
+    }
+}
+
+private val TWO_COLUMNS_WIDTH = 640.dp
+
+/** The list of the sounds on its own page. */
+@Composable
+private fun AlertPages(
+    title: String,
+    alert: Alert,
+    preview: SoundPreview,
+    onChange: (Alert) -> Unit,
+    onClose: () -> Unit
+) {
+    var isChoosingSound by rememberSaveable { mutableStateOf(false) }
     fun open(isList: Boolean) {
         preview.stop()
         isChoosingSound = isList
     }
 
-    AnimatedPages(isChoosingSound, modifier, transform = { _, isList -> slideThrough(isList) }) { isList ->
+    AnimatedPages(isChoosingSound, transform = { _, isList -> slideThrough(isList) }) { isList ->
         BackHandler { if (isList) open(isList = false) else onClose() }
         if (isList) {
             SoundListScreen(alert, onChange, preview, onClose = { open(isList = false) })
         } else {
-            AlertOptions(title, alert, preview, onChange, onOpenList = { open(isList = true) }, onClose)
+            Page(title, onClose) {
+                AlertOptions(
+                    alert = alert,
+                    preview = preview,
+                    onChange = onChange,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp)
+                ) { SoundCard(alert, preview, onOpen = { open(isList = true) }) }
+            }
         }
+    }
+}
+
+/** The options on the left, and the list of the sounds on the right. */
+@Composable
+private fun AlertColumns(
+    title: String,
+    alert: Alert,
+    preview: SoundPreview,
+    onChange: (Alert) -> Unit,
+    onClose: () -> Unit
+) {
+    Column {
+        PageTopBar(
+            title = title,
+            navigationIcon = { BackButton(onClose) },
+            actions = { if (alert.sound != null) ListenButton(alert, preview) }
+        )
+        Row {
+            AlertOptions(
+                alert = alert,
+                preview = preview,
+                onChange = onChange,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 24.dp)
+            )
+            SoundList(
+                alert = alert,
+                onChange = onChange,
+                preview = preview,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 8.dp, end = 16.dp, top = 4.dp, bottom = 24.dp)
+            )
+        }
+    }
+}
+
+/** Plays the alert as it will ring, with its name. */
+@Composable
+private fun ListenButton(alert: Alert, preview: SoundPreview) {
+    val name = soundName(alert.sound)
+    val isPlaying = preview.playing != null
+    val description = playDescription(isPlaying, name)
+    Button(
+        onClick = { if (isPlaying) preview.stop() else preview.play(alert) },
+        modifier = Modifier
+            .padding(start = 8.dp, end = 12.dp)
+            .widthIn(max = 240.dp)
+            .clearAndSetSemantics {
+                contentDescription = description
+                role = Role.Button
+                onClick {
+                    if (isPlaying) preview.stop() else preview.play(alert)
+                    true
+                }
+            },
+        contentPadding = ButtonDefaults.ButtonWithIconContentPadding
+    ) {
+        ChangingIcon(if (isPlaying) R.drawable.ic_stop else R.drawable.ic_play, null, Modifier.size(20.dp))
+        Text(name, Modifier.padding(start = 8.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
 @Composable
 private fun AlertOptions(
-    title: String,
     alert: Alert,
     preview: SoundPreview,
     onChange: (Alert) -> Unit,
-    onOpenList: () -> Unit,
-    onClose: () -> Unit
+    modifier: Modifier = Modifier,
+    soundCard: (@Composable () -> Unit)? = null
 ) {
-    Page(title, onClose) {
-        Column(
-            Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Column {
-                SoundCard(alert, preview, onOpenList)
-                Unfolding(alert.sound != null) {
-                    Spacer(Modifier.height(12.dp))
-                    VolumeCard(alert, preview, onChange = {
-                        preview.alert = it
-                        onChange(it)
-                    })
-                }
-            }
-            VibrationCard(alert, onChange, onBuzz = preview::buzz)
-            Column {
-                LimitsCard(alert, onChange)
-                Unfolding(alert.isMute) {
-                    Spacer(Modifier.height(12.dp))
-                    MuteWarning()
-                }
-            }
+    Column(modifier) {
+        soundCard?.invoke()
+        Unfolding(alert.sound != null) {
+            if (soundCard != null) Spacer(Modifier.height(12.dp))
+            VolumeCard(alert, preview, onChange = {
+                preview.alert = it
+                onChange(it)
+            })
+        }
+        if (soundCard != null || alert.sound != null) Spacer(Modifier.height(12.dp))
+        VibrationCard(alert, onChange, onBuzz = preview::buzz)
+        Spacer(Modifier.height(12.dp))
+        LimitsCard(alert, onChange)
+        Unfolding(alert.isMute) {
+            Spacer(Modifier.height(12.dp))
+            MuteWarning()
         }
     }
 }
