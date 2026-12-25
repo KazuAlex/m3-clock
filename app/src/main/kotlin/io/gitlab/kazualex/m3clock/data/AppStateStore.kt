@@ -14,6 +14,10 @@ import java.io.OutputStream
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.modules.SerializersModule
 
 /** Kept in device-protected storage, so that alarms still ring after a restart, before the first unlock. */
@@ -40,7 +44,8 @@ internal object AppStateSerializer : Serializer<AppState> {
     override val defaultValue = AppState()
 
     override suspend fun readFrom(input: InputStream): AppState = try {
-        json.decodeFromString<AppState>(input.readBytes().decodeToString()).withCurrentCities()
+        val saved = json.parseToJsonElement(input.readBytes().decodeToString())
+        json.decodeFromJsonElement<AppState>(saved.withTimers()).withCurrentCities()
     } catch (e: SerializationException) {
         throw CorruptionException("Unreadable state", e)
     }
@@ -48,6 +53,12 @@ internal object AppStateSerializer : Serializer<AppState> {
     override suspend fun writeTo(t: AppState, output: OutputStream) {
         output.write(json.encodeToString(t).encodeToByteArray())
     }
+}
+
+/** The first versions only had one timer. Without a duration, it was not in use. */
+private fun JsonElement.withTimers(): JsonElement {
+    val timer = (this as? JsonObject)?.get("timer") as? JsonObject
+    return if (timer == null || "total" !in timer) this else JsonObject(this + ("timers" to JsonArray(listOf(timer))))
 }
 
 /** The only cities of the first versions, and what they are called now. */

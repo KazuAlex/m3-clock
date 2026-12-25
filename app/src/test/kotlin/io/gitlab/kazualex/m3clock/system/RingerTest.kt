@@ -135,8 +135,22 @@ class RingerTest {
 
     @Test
     fun timer_soundsEvenWithoutAPhoneSound() {
-        ringer.follow(AppState(timer = CountdownTimer(phase = CountdownTimer.Phase.Done, ringingSince = 1)))
+        ringer.follow(AppState(timers = listOf(CountdownTimer(phase = CountdownTimer.Phase.Done, ringingSince = 1))))
         assertEquals(fallback, playing)
         assertTrue(vibrator.isVibrating)
+    }
+
+    @Test
+    fun secondTimer_doesNotStartTheSoundAgain() {
+        val first = CountdownTimer(id = 1, phase = CountdownTimer.Phase.Done, ringingSince = 1)
+        val second = first.copy(id = 2, ringingSince = 2)
+        ringer.follow(AppState(timers = listOf(first)))
+        ringer.follow(AppState(timers = listOf(second, first)))
+        ringer.follow(AppState(timers = listOf(second)))
+        assertEquals(1, players.size)
+        assertTrue(vibrator.isVibrating)
+
+        ringer.follow(AppState())
+        assertFalse(vibrator.isVibrating)
     }
 }

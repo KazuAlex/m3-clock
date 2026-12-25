@@ -14,14 +14,13 @@ import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import io.gitlab.kazualex.m3clock.clockApplication
 import io.gitlab.kazualex.m3clock.model.AppState
-import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
-/** Runs while an alarm or a timer rings, or a timer counts down. It follows the saved state. */
+/** Runs while an alarm or a timer rings, or while timers count down. It follows the saved state. */
 class RingService : LifecycleService() {
     private val notifications by lazy { ClockNotifications(this) }
     private val ringer by lazy { Ringer(this, lifecycleScope) }
@@ -72,9 +71,10 @@ class RingService : LifecycleService() {
             enterForeground(id, notification)
         }
         notifications.show(state, System.currentTimeMillis())
-        while (state.timer.phase == CountdownTimer.Phase.Running) {
-            delay((state.timer.total / PROGRESS_STEPS).coerceAtLeast(MIN_PROGRESS_DELAY))
-            notifications.showTimer(state, System.currentTimeMillis())
+        val shortest = state.timers.filter { it.isRunning }.minOfOrNull { it.total } ?: return
+        while (true) {
+            delay((shortest / PROGRESS_STEPS).coerceAtLeast(MIN_PROGRESS_DELAY))
+            notifications.showTimers(state, System.currentTimeMillis())
         }
     }
 
@@ -119,7 +119,7 @@ class RingService : LifecycleService() {
         /** When the alarm already shown on the whole screen started to ring. */
         val seenAlarm = MutableStateFlow<Long?>(null)
 
-        fun isNeeded(state: AppState) = state.isRinging || state.timer.phase == CountdownTimer.Phase.Running
+        fun isNeeded(state: AppState) = state.isRinging || state.timers.any { it.isRunning }
 
         fun intent(context: Context) = Intent(context, RingService::class.java)
     }

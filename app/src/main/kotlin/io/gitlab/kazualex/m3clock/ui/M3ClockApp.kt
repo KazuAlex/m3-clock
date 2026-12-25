@@ -57,6 +57,7 @@ import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.City
+import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmPermission
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmScreen
 import io.gitlab.kazualex.m3clock.ui.alarm.EditAlarmScreen
@@ -65,6 +66,7 @@ import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
 import io.gitlab.kazualex.m3clock.ui.splash.SplashScreen
 import io.gitlab.kazualex.m3clock.ui.stopwatch.StopwatchScreen
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.timer.NewTimer
 import io.gitlab.kazualex.m3clock.ui.timer.TimerScreen
 import io.gitlab.kazualex.m3clock.ui.world.AddCityScreen
 import io.gitlab.kazualex.m3clock.ui.world.EditClocks
@@ -125,15 +127,15 @@ fun M3ClockApp(
             snackbar.showSnackbar(message)
         }
     }
-    fun sayRemoved(city: City, index: Int) {
+    fun offerUndo(message: String, undo: StateChange) {
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
             val result = snackbar.showSnackbar(
-                message = resources.getString(R.string.city_removed, city.nameIn(resources.configuration.locales[0])),
+                message = message,
                 actionLabel = resources.getString(R.string.undo),
                 duration = SnackbarDuration.Long
             )
-            if (result == SnackbarResult.ActionPerformed) onChange { _, _ -> restoreCity(city.id, index) }
+            if (result == SnackbarResult.ActionPerformed) onChange(undo)
         }
     }
     fun sayWhenRinging(alarm: Alarm) {
@@ -164,8 +166,17 @@ fun M3ClockApp(
                     onEdit = { screen = Screen.Edit(it) },
                     onAddCity = { screen = Screen.AddCity },
                     onRemoveCity = { city ->
-                        sayRemoved(city, state.cities.indexOf(city.id))
+                        val index = state.cities.indexOf(city.id)
+                        val name = city.nameIn(resources.configuration.locales[0])
+                        offerUndo(resources.getString(R.string.city_removed, name)) { _, _ ->
+                            restoreCity(city.id, index)
+                        }
                         onChange { _, _ -> removeCity(city.id) }
+                    },
+                    onRemoveTimer = { timer ->
+                        val index = state.timers.indexOf(timer)
+                        offerUndo(resources.getString(R.string.timer_deleted)) { _, _ -> restoreTimer(timer, index) }
+                        onChange { _, _ -> removeTimer(timer.id) }
                     },
                     onEnable = { alarm, isEnabled ->
                         onChange { now, zone -> setAlarmEnabled(alarm.id, isEnabled, now, zone) }
@@ -246,20 +257,42 @@ private fun HomeScreen(
     onEdit: (Alarm) -> Unit,
     onAddCity: () -> Unit,
     onRemoveCity: (City) -> Unit,
+    onRemoveTimer: (CountdownTimer) -> Unit,
     onEnable: (Alarm, isEnabled: Boolean) -> Unit,
     snackbarHost: @Composable () -> Unit
 ) {
     var wantsToEditClocks by rememberSaveable { mutableStateOf(false) }
     val hasClocks = currentTab == Tab.World && state.cities.isNotEmpty()
     val isEditingClocks = wantsToEditClocks && hasClocks
+    var wantsToAddTimer by rememberSaveable { mutableStateOf(false) }
+    val hasTimers = currentTab == Tab.Timer && state.timers.isNotEmpty()
+    val isAddingTimer = wantsToAddTimer && hasTimers
     BackHandler(enabled = currentTab != Tab.Alarm) {
-        if (isEditingClocks) wantsToEditClocks = false else onSelectTab(Tab.Alarm)
+        when {
+            isEditingClocks -> wantsToEditClocks = false
+            isAddingTimer -> wantsToAddTimer = false
+            else -> onSelectTab(Tab.Alarm)
+        }
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(if (isEditingClocks) R.string.edit_clocks else currentTab.title)) },
+                title = {
+                    val title = when {
+                        isEditingClocks -> R.string.edit_clocks
+                        isAddingTimer -> R.string.new_timer
+                        else -> currentTab.title
+                    }
+                    Text(stringResource(title))
+                },
+                navigationIcon = {
+                    if (isAddingTimer) {
+                        IconButton(onClick = { wantsToAddTimer = false }) {
+                            Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
+                        }
+                    }
+                },
                 actions = {
                     if (isEditingClocks) {
                         Button(onClick = { wantsToEditClocks = false }, Modifier.padding(horizontal = 8.dp)) {
@@ -281,6 +314,7 @@ private fun HomeScreen(
         bottomBar = {
             TabBar(currentTab, onSelect = {
                 wantsToEditClocks = false
+                wantsToAddTimer = false
                 onSelectTab(it)
             })
         },
@@ -293,6 +327,9 @@ private fun HomeScreen(
                     })
 
                 hasClocks && !isEditingClocks -> AddButton(stringResource(R.string.add_city), onAddCity)
+
+                hasTimers && !isAddingTimer ->
+                    AddButton(stringResource(R.string.add_timer), onClick = { wantsToAddTimer = true })
             }
         }
     ) { innerPadding ->
@@ -304,6 +341,20 @@ private fun HomeScreen(
             onEdit = onEdit,
             onEnable = onEnable,
             modifier = Modifier.padding(innerPadding),
+            timers = { modifier ->
+                if (hasTimers && !isAddingTimer) {
+                    TimerScreen(state.timers, onChange, onRemoveTimer, modifier)
+                } else {
+                    NewTimer(
+                        onStart = { duration, preset ->
+                            onNeedNotifications()
+                            onChange { now, _ -> startTimer(now, duration, preset) }
+                            wantsToAddTimer = false
+                        },
+                        modifier = modifier
+                    )
+                }
+            },
             worldClock = { modifier ->
                 val catalog = LocalContext.current.clockApplication.cityCatalog
                 val cities = remember(state.cities, catalog) { catalog.withIds(state.cities) }
@@ -330,6 +381,7 @@ private fun TabContent(
     onNeedNotifications: () -> Unit,
     onEdit: (Alarm) -> Unit,
     onEnable: (Alarm, isEnabled: Boolean) -> Unit,
+    timers: @Composable (modifier: Modifier) -> Unit,
     modifier: Modifier = Modifier,
     worldClock: @Composable (modifier: Modifier) -> Unit
 ) {
@@ -362,7 +414,7 @@ private fun TabContent(
 
         Tab.World -> worldClock(modifier)
 
-        Tab.Timer -> TimerScreen(state.timer, onChange, onNeedNotifications, modifier)
+        Tab.Timer -> timers(modifier)
 
         Tab.Stopwatch -> StopwatchScreen(state.stopwatch, onChange, onNeedNotifications, modifier)
 
@@ -428,6 +480,7 @@ private fun HomePreview() {
             onEdit = {},
             onAddCity = {},
             onRemoveCity = {},
+            onRemoveTimer = {},
             onEnable = { _, _ -> },
             snackbarHost = {}
         )

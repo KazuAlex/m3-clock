@@ -8,7 +8,7 @@ Alarmas
 
 Y además
 • Reloj mundial, con una búsqueda de ciudades que funciona sin conexión
-• Temporizador, con tiempos preparados para el té, la pasta y la siesta
+• Varios temporizadores a la vez, con tiempos preparados para el té, la pasta y la siesta
 • Cronómetro, con la vuelta más rápida y la más lenta
 • Hora de dormir, con un recordatorio y el modo No molestar
 • Siete widgets y un salvapantallas

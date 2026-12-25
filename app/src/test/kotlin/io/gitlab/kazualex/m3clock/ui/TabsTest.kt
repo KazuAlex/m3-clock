@@ -6,8 +6,6 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -18,11 +16,9 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.AppState
-import io.gitlab.kazualex.m3clock.model.CountdownTimer.Phase
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.Stopwatch
 import io.gitlab.kazualex.m3clock.model.ThemeColor
-import io.gitlab.kazualex.m3clock.model.TimerPreset
 import java.time.DayOfWeek
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -55,39 +51,6 @@ class TabsTest {
             rule.onAllNodes(isTab and isSelected()).assertCountEquals(1)
             rule.onAllNodes(hasText(app.string(tab.title)) and !hasClickAction())[0].assertIsDisplayed()
         }
-    }
-
-    @Test
-    fun timer_startsFromTypedDigits() {
-        val app = AppRobot(rule)
-        app.click(R.string.tab_timer)
-        app.button("Start").assertIsNotEnabled()
-
-        listOf("1", "3", "00", "Delete last digit").forEach(app::click)
-        app.button("Start").assertIsEnabled()
-        app.click(R.string.start)
-
-        assertEquals(Phase.Running, app.state.timer.phase)
-        assertEquals(90_000, app.state.timer.total)
-    }
-
-    @Test
-    fun timer_startsFromAPresetThenPausesAndResets() {
-        val app = AppRobot(rule)
-        app.click(R.string.tab_timer)
-        app.click("Pasta 9 min")
-        app.click(R.string.start)
-
-        assertEquals(TimerPreset.Pasta, app.state.timer.preset)
-        assertEquals(540_000, app.state.timer.total)
-
-        app.click(R.string.pause)
-        assertEquals(Phase.Paused, app.state.timer.phase)
-        app.click(R.string.add_minute)
-        // A little less than a minute more: some time passed before the pause.
-        assertTrue(app.state.timer.total in 599_000..600_000)
-        app.click(R.string.reset_timer)
-        app.button("Start").assertIsDisplayed()
     }
 
     @Test

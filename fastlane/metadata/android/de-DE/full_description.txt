@@ -8,7 +8,7 @@ Wecker
 
 Und außerdem
 • Weltuhr mit einer Städtesuche, die offline funktioniert
-• Timer mit fertigen Zeiten für Tee, Nudeln und Nickerchen
+• Mehrere Timer gleichzeitig, mit fertigen Zeiten für Tee, Nudeln und Nickerchen
 • Stoppuhr mit der schnellsten und der langsamsten Runde
 • Schlafenszeit mit Erinnerung und „Bitte nicht stören“
 • Sieben Widgets und ein Bildschirmschoner

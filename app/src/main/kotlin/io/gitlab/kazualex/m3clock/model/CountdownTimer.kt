@@ -5,8 +5,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CountdownTimer(
-    val phase: Phase = Phase.Idle,
+    val id: Int = 0,
+    val phase: Phase = Phase.Paused,
+    /** What a full ring stands for: [initial], or more once minutes were added. */
     val total: Long = 0,
+    /** The duration chosen at first. */
+    val initial: Long = total,
     /** End of the countdown in epoch milliseconds, while running. */
     val endAt: Long = 0,
     /** Time left, while paused. */
@@ -15,33 +19,41 @@ data class CountdownTimer(
     /** Set while the end of the timer is ringing. */
     val ringingSince: Long? = null
 ) {
-    enum class Phase { Idle, Running, Paused, Done }
+    enum class Phase { Running, Paused, Done }
+
+    val isRunning get() = phase == Phase.Running
+    val isDone get() = phase == Phase.Done
+
+    /** Back to the duration chosen at first, and not started again. */
+    val isReset get() = this == reset()
 
     fun leftAt(now: Long): Long = when (phase) {
-        Phase.Running -> (endAt - now).coerceAtLeast(0)
+        Phase.Running -> (endAt - now).coerceIn(0, total)
         Phase.Paused -> left
-        Phase.Idle, Phase.Done -> 0
+        Phase.Done -> 0
     }
-
-    fun start(now: Long, duration: Long = total, preset: TimerPreset? = this.preset) =
-        CountdownTimer(Phase.Running, total = duration, endAt = now + duration, preset = preset)
 
     /** Pauses, resumes or restarts, depending on the phase. */
     fun toggle(now: Long): CountdownTimer = when (phase) {
-        Phase.Idle -> this
-        Phase.Running -> copy(phase = Phase.Paused, left = leftAt(now))
+        Phase.Running -> copy(phase = Phase.Paused, left = leftAt(now), endAt = 0)
         Phase.Paused -> copy(phase = Phase.Running, endAt = now + left)
-        Phase.Done -> start(now)
+        Phase.Done -> reset().toggle(now)
     }
+
+    fun reset() = copy(phase = Phase.Paused, total = initial, endAt = 0, left = initial, ringingSince = null)
 
     fun addMinute(now: Long): CountdownTimer {
         val newLeft = leftAt(now) + MINUTE
         return when (phase) {
-            Phase.Idle -> this
             Phase.Running -> copy(endAt = now + newLeft, total = maxOf(total, newLeft))
             Phase.Paused -> copy(left = newLeft, total = maxOf(total, newLeft))
-            Phase.Done -> start(now, MINUTE)
+            Phase.Done -> copy(phase = Phase.Running, endAt = now + MINUTE, total = MINUTE, ringingSince = null)
         }
+    }
+
+    companion object {
+        fun started(now: Long, duration: Long, preset: TimerPreset? = null, id: Int = 0) =
+            CountdownTimer(id, total = duration, left = duration, preset = preset).toggle(now)
     }
 }
 

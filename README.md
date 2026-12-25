@@ -16,7 +16,7 @@ No ads, no tracking, and no access to the Internet.
 - **Challenges** to dismiss an alarm: solve sums, or scan a QR code you chose
 - **Sound and vibration** for each alarm: the phone's alarm sounds or your own file, rising volume, four vibrations
 - **World clock** with a city search that works offline
-- **Timer** with presets, and **stopwatch** with the fastest and slowest laps
+- Several **timers** at once, with presets, and **stopwatch** with the fastest and slowest laps
 - **Bedtime** with a reminder and Do Not Disturb
 - **Seven widgets** and a screen saver
 - **Twelve colors**, light and dark themes, and an app icon that can match

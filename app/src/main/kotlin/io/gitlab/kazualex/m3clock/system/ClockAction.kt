@@ -7,7 +7,6 @@ import android.content.Intent
 import androidx.core.net.toUri
 import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.model.AppState
-import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Stopwatch
 import io.gitlab.kazualex.m3clock.model.advance
 import java.time.ZoneId
@@ -19,9 +18,9 @@ enum class ClockAction(private val change: AppState.(id: Int, now: Long, zone: Z
     RefreshWidgets({ _, _, _ -> this }),
     SnoozeAlarm({ id, now, _ -> snooze(id, now) }),
     DismissAlarm({ id, _, _ -> dismiss(id) }),
-    ToggleTimer({ _, now, _ -> copy(timer = timer.toggle(now)) }),
-    AddTimerMinute({ _, now, _ -> copy(timer = timer.addMinute(now)) }),
-    ResetTimer({ _, _, _ -> copy(timer = CountdownTimer()) }),
+    ToggleTimer({ id, now, _ -> changeTimer(id) { toggle(now) } }),
+    AddTimerMinute({ id, now, _ -> changeTimer(id) { addMinute(now) } }),
+    ResetTimer({ id, _, _ -> changeTimer(id) { reset() } }),
     ToggleStopwatch({ _, now, _ -> copy(stopwatch = stopwatch.toggle(now)) }),
     AddLap({ _, now, _ -> copy(stopwatch = stopwatch.lap(now)) }),
     ResetStopwatch({ _, _, _ -> copy(stopwatch = Stopwatch()) }),

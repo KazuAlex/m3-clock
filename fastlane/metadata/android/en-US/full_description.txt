@@ -8,7 +8,7 @@ Alarms
 
 And also
 • World clock, with a city search that works offline
-• Timer, with presets for tea, pasta and naps
+• Several timers at once, with presets for tea, pasta and naps
 • Stopwatch, with the fastest and slowest laps
 • Bedtime, with a reminder and Do Not Disturb
 • Seven widgets and a screen saver

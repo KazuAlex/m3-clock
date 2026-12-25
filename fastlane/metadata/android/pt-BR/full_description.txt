@@ -8,7 +8,7 @@ Alarmes
 
 E também
 • Relógio mundial, com uma busca de cidades que funciona sem conexão
-• Timer, com tempos prontos para chá, massa e cochilo
+• Vários timers ao mesmo tempo, com tempos prontos para chá, massa e cochilo
 • Cronômetro, com a volta mais rápida e a mais lenta
 • Hora de dormir, com um lembrete e o modo Não perturbe
 • Sete widgets e um protetor de tela

@@ -6,15 +6,11 @@ import androidx.annotation.StringRes
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Buzz
 import io.gitlab.kazualex.m3clock.model.ChallengeType
-import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.MathLevel
 import io.gitlab.kazualex.m3clock.model.Region
 import io.gitlab.kazualex.m3clock.model.ThemeColor
 import io.gitlab.kazualex.m3clock.model.TimerPreset
-
-@get:StringRes
-val CountdownTimer.nameRes get() = preset?.nameRes ?: R.string.tab_timer
 
 @get:StringRes
 val TimerPreset.nameRes

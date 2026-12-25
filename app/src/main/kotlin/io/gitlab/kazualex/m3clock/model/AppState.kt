@@ -17,7 +17,8 @@ data class AppState(
     val defaultAlert: Alert = Alert(),
     /** The [ids][City.id] of the cities of the world clock, in the chosen order. */
     val cities: List<String> = listOf("Montreal CA", "Dakar SN", "Tokyo JP", "Nouméa NC"),
-    val timer: CountdownTimer = CountdownTimer(),
+    /** The last one added comes first. */
+    val timers: List<CountdownTimer> = emptyList(),
     val stopwatch: Stopwatch = Stopwatch(),
     val bedtime: Bedtime = Bedtime(),
     /** When the bedtime mode going on ends. Null when it is off: the app then leaves Do Not Disturb alone. */
@@ -29,7 +30,7 @@ data class AppState(
 ) {
     val iconColor get() = if (matchIcon) color else DEFAULT_COLOR
     val ringingAlarm get() = active.firstOrNull { it.isRinging }
-    val isRinging get() = ringingAlarm != null || timer.ringingSince != null
+    val isRinging get() = ringingAlarm != null || timers.any { it.ringingSince != null }
 
     /** The next alarm to ring, whether scheduled or snoozed, and when. */
     val nextAlarm: Pair<Long, Alarm>? get() {
@@ -69,6 +70,23 @@ data class AppState(
     /** Puts back a city that was removed from [index]. */
     fun restoreCity(id: String, index: Int) =
         copy(cities = (cities - id).toMutableList().apply { add(index.coerceAtMost(size), id) })
+
+    fun startTimer(now: Long, duration: Long, preset: TimerPreset? = null) =
+        copy(timers = listOf(CountdownTimer.started(now, duration, preset, newTimerId())) + timers)
+
+    fun changeTimer(id: Int, change: CountdownTimer.() -> CountdownTimer) =
+        copy(timers = timers.map { if (it.id == id) it.change() else it })
+
+    fun removeTimer(id: Int) = copy(timers = timers.filter { it.id != id })
+
+    /** Puts back a timer that was removed from [index], but does not make it ring again. */
+    fun restoreTimer(timer: CountdownTimer, index: Int): AppState {
+        val id = if (timers.any { it.id == timer.id }) newTimerId() else timer.id
+        val restored = timer.copy(id = id, ringingSince = null)
+        return copy(timers = timers.toMutableList().apply { add(index.coerceIn(0, size), restored) })
+    }
+
+    private fun newTimerId() = (timers.maxOfOrNull { it.id } ?: 0) + 1
 
     fun withBedtime(bedtime: Bedtime, now: Long, zone: ZoneId) =
         copy(bedtime = bedtime.copy(remindAt = bedtime.nextReminder(now, zone)))

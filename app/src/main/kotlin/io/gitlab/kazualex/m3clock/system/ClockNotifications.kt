@@ -30,7 +30,6 @@ import io.gitlab.kazualex.m3clock.ui.formatCountdown
 import io.gitlab.kazualex.m3clock.ui.formatDuration
 import io.gitlab.kazualex.m3clock.ui.formatTime
 import io.gitlab.kazualex.m3clock.ui.nameOf
-import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.theme.lightScheme
 
 class ClockNotifications(private val app: Context) {
@@ -41,7 +40,7 @@ class ClockNotifications(private val app: Context) {
 
     /** Shows what [state] calls for and removes the rest. The alarm is left to [RingService]. */
     fun show(state: AppState, now: Long) {
-        showTimer(state, now)
+        showTimers(state, now)
         showOrCancel(STOPWATCH, stopwatch(state, now))
         showOrCancel(BEDTIME_ON, state.bedtimeModeUntil?.let { bedtimeOn(state, it) })
         val isNightSettled = state.bedtimeModeUntil != null || (state.bedtime.skippedUntil ?: 0) > now
@@ -49,20 +48,22 @@ class ClockNotifications(private val app: Context) {
         if (state.ringingAlarm == null) manager.cancel(ALARM)
     }
 
-    fun showTimer(state: AppState, now: Long) {
-        val isDone = state.timer.phase == CountdownTimer.Phase.Done
-        showOrCancel(TIMER, if (isDone) null else timer(state, now))
-        showOrCancel(TIMER_DONE, if (state.timer.ringingSince != null) timerDone(state) else null)
+    fun showTimers(state: AppState, now: Long) {
+        val wanted = state.timers.mapNotNull { timer(state, it, now) }.toMap()
+        // Those of the timers removed or reset in the meantime.
+        manager.activeNotifications.map { it.id }.filter { it >= FIRST_TIMER && it !in wanted }.forEach(manager::cancel)
+        wanted.forEach(::post)
     }
 
     /** The notification that keeps [RingService] running. */
     fun foreground(state: AppState, now: Long, isAlarmSeen: Boolean = false): Pair<Int, Notification>? {
         val alarm = state.ringingAlarm
-        return when {
-            alarm != null -> (if (isAlarmSeen) SEEN_ALARM else ALARM) to alarm(state, alarm, now, isAlarmSeen)
-            state.timer.ringingSince != null -> TIMER_DONE to timerDone(state)
-            else -> timer(state, now)?.let { TIMER to it }
+        if (alarm != null) return (if (isAlarmSeen) SEEN_ALARM else ALARM) to alarm(state, alarm, now, isAlarmSeen)
+        // The oldest one, so that adding a timer does not change it.
+        val timer = state.timers.run {
+            findLast { it.ringingSince != null } ?: findLast { it.isRunning }
         }
+        return timer?.let { timer(state, it, now) }
     }
 
     fun placeholder(): Pair<Int, Notification> = PLACEHOLDER to
@@ -92,13 +93,17 @@ class ClockNotifications(private val app: Context) {
         return builder.addAction(0, context.getString(stop.first), stop.second).build()
     }
 
-    private fun timer(state: AppState, now: Long): Notification? {
-        val timer = state.timer
-        val isRunning = timer.phase == CountdownTimer.Phase.Running
-        if (!isRunning && timer.phase != CountdownTimer.Phase.Paused) return null
+    /** The notification of a timer and its number, unless it has nothing to say. */
+    private fun timer(state: AppState, timer: CountdownTimer, now: Long): Pair<Int, Notification>? = when {
+        timer.ringingSince != null -> FIRST_TIMER_DONE + timer.id to timerDone(state, timer)
+        timer.isDone || timer.isReset -> null
+        else -> FIRST_TIMER + timer.id to timerGoingOn(state, timer, now)
+    }
+
+    private fun timerGoingOn(state: AppState, timer: CountdownTimer, now: Long): Notification {
         val left = timer.leftAt(now)
-        val title = context.getString(timer.nameRes)
-        val text = if (isRunning) {
+        val title = context.nameOf(timer)
+        val text = if (timer.isRunning) {
             context.getString(
                 R.string.ends_at,
                 clockTime(timer.endAt)
@@ -106,31 +111,35 @@ class ClockNotifications(private val app: Context) {
         } else {
             context.getString(R.string.paused)
         }
-        val toggle = if (isRunning) R.string.pause else R.string.resume
+        val toggle = if (timer.isRunning) R.string.pause else R.string.resume
         return ongoing(
             state,
             Tab.Timer,
             title,
             text,
-            Count(left, isRunning, isDown = true, progress = left.toFloat() / timer.total)
+            Count(left, timer.isRunning, isDown = true, progress = left.toFloat() / timer.total)
         )
-            .addAction(0, context.getString(toggle), ClockAction.ToggleTimer.pendingIntent(app))
-            .addAction(0, context.getString(R.string.add_one_min), ClockAction.AddTimerMinute.pendingIntent(app))
-            .addAction(0, context.getString(R.string.reset), ClockAction.ResetTimer.pendingIntent(app))
+            .addAction(0, context.getString(toggle), ClockAction.ToggleTimer.pendingIntent(app, timer.id))
+            .addAction(
+                0,
+                context.getString(R.string.add_one_min),
+                ClockAction.AddTimerMinute.pendingIntent(app, timer.id)
+            )
+            .addAction(0, context.getString(R.string.reset), ClockAction.ResetTimer.pendingIntent(app, timer.id))
             .build()
     }
 
-    private fun timerDone(state: AppState) = builder(RINGING_CHANNEL, state)
+    private fun timerDone(state: AppState, timer: CountdownTimer) = builder(RINGING_CHANNEL, state)
         .setSmallIcon(R.drawable.ic_alarm_filled)
         .setSubText(context.getString(Tab.Timer.title))
         .setContentTitle(context.getString(R.string.time_is_up))
-        .setContentText(context.getString(state.timer.nameRes))
+        .setContentText(context.nameOf(timer))
         .setCategory(NotificationCompat.CATEGORY_ALARM)
         .setPriority(NotificationCompat.PRIORITY_MAX)
         .setOngoing(true)
         .setContentIntent(MainActivity.pendingIntent(app, Tab.Timer))
-        .addAction(0, context.getString(R.string.stop), ClockAction.ResetTimer.pendingIntent(app))
-        .addAction(0, context.getString(R.string.add_one_min), ClockAction.AddTimerMinute.pendingIntent(app))
+        .addAction(0, context.getString(R.string.stop), ClockAction.ResetTimer.pendingIntent(app, timer.id))
+        .addAction(0, context.getString(R.string.add_one_min), ClockAction.AddTimerMinute.pendingIntent(app, timer.id))
         .build()
 
     private fun stopwatch(state: AppState, now: Long): Notification? {
@@ -305,12 +314,14 @@ class ClockNotifications(private val app: Context) {
 
         // Another number, as Android keeps a floating notification on the screen when it only changes.
         private const val SEEN_ALARM = 20
-        private const val TIMER = 3
-        private const val TIMER_DONE = 4
         private const val STOPWATCH = 5
         private const val BEDTIME_SOON = 6
         private const val BEDTIME_ON = 7
         private const val FIRST_MISSED = 100
+
+        // Each timer has its own numbers, above all the others.
+        private const val FIRST_TIMER = 1_000_000
+        private const val FIRST_TIMER_DONE = 2_000_000
 
         private const val PROGRESS_MAX = 1000
     }

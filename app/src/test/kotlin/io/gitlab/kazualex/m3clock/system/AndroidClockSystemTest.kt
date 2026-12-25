@@ -53,6 +53,8 @@ class AndroidClockSystemTest {
 
     private fun shown() = shadowOf(context.getSystemService<NotificationManager>()!!).allNotifications
 
+    private fun titles() = shown().map { it.extras.getString(Notification.EXTRA_TITLE) }.toSet()
+
     @Test
     fun nextAlarm_isPlannedAsAnAlarmClockThenCancelled() {
         apply(AppState(listOf(Alarm(1, nextAt = now + 5_000), Alarm(2, nextAt = now + 9_000))))
@@ -66,7 +68,7 @@ class AndroidClockSystemTest {
 
     @Test
     fun alarmAndTimer_arePlannedSeparately() {
-        apply(AppState(listOf(Alarm(1, nextAt = now + 5_000)), timer = CountdownTimer().start(now, 60_000)))
+        apply(AppState(listOf(Alarm(1, nextAt = now + 5_000)), timers = listOf(CountdownTimer.started(now, 60_000))))
         assertEquals(setOf(now + 5_000, now + 60_000), planned.map { it.triggerAtMs }.toSet())
     }
 
@@ -96,12 +98,48 @@ class AndroidClockSystemTest {
 
     @Test
     fun timerAndStopwatch_haveTheirNotification() {
-        val timer = CountdownTimer().start(now, 60_000, TimerPreset.Tea)
-        apply(AppState(timer = timer, stopwatch = Stopwatch(startedAt = now, laps = listOf(5L))))
-        assertEquals(setOf("Tea", "Lap 2"), shown().map { it.extras.getString(Notification.EXTRA_TITLE) }.toSet())
+        val timer = CountdownTimer.started(now, 60_000, TimerPreset.Tea)
+        apply(AppState(timers = listOf(timer), stopwatch = Stopwatch(startedAt = now, laps = listOf(5L))))
+        assertEquals(setOf("Tea, 1m", "Lap 2"), titles())
 
         apply(AppState())
         assertTrue(shown().isEmpty())
+    }
+
+    @Test
+    fun eachTimer_hasItsNotification() {
+        val both = AppState().startTimer(now, 60_000).startTimer(now, 30_000)
+        val (short, long) = both.timers
+        apply(both)
+        assertEquals(setOf("1m timer", "30s timer"), titles())
+        val pause = shown().first { it.extras.getString(Notification.EXTRA_TITLE) == "30s timer" }.actions.first()
+        assertEquals(
+            ClockAction.ToggleTimer to short.id,
+            ClockAction.from(shadowOf(pause.actionIntent).savedIntent)
+        )
+
+        apply(both.changeTimer(short.id) { copy(phase = CountdownTimer.Phase.Done, ringingSince = now) })
+        assertEquals(setOf("1m timer", "Time's up"), titles())
+
+        apply(both.changeTimer(short.id) { reset() })
+        assertEquals("nothing to say about a timer that is reset", setOf("1m timer"), titles())
+
+        apply(both.removeTimer(long.id))
+        assertEquals(setOf("30s timer"), titles())
+    }
+
+    @Test
+    fun service_followsARingingTimerFirst() {
+        val state = AppState().startTimer(now, 60_000).startTimer(now, 30_000)
+        fun title(state: AppState) =
+            ClockNotifications(context).foreground(state, now)?.second?.extras?.getString(Notification.EXTRA_TITLE)
+        assertEquals("1m timer", title(state))
+
+        val ringing = state.changeTimer(state.timers.first().id) {
+            copy(phase = CountdownTimer.Phase.Done, ringingSince = now)
+        }
+        assertEquals("Time's up", title(ringing))
+        assertNull(title(state.run { copy(timers = timers.map { it.toggle(now) }) }))
     }
 
     @Test

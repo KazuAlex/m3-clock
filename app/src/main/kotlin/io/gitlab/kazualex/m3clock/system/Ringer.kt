@@ -17,19 +17,20 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Makes the phone ring for the alarm or the timer that is due. */
+/** Makes the phone ring for the alarm or the timers that are due. */
 class Ringer(private val context: Context, private val scope: CoroutineScope) {
     private val player = AlertPlayer(context)
     private val fallback = context.rawUri(R.raw.alarm_fallback)
     private var rise: Job? = null
 
-    /** What rings, and since when. */
+    /** What rings, and since when. The timers are one and the same: a second one does not start the sound again. */
     private var current: Pair<Int?, Long>? = null
 
     /** Can be called again at any time: what already rings goes on. */
     fun follow(state: AppState) {
         val active = state.ringingAlarm
-        val since = active?.ringingSince ?: state.timer.ringingSince ?: return stop()
+        if (!state.isRinging) return stop()
+        val since = active?.ringingSince ?: 0
         val next = active?.alarm?.id to since
         if (next == current) return
         stop()

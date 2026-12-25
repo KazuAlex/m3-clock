@@ -4,6 +4,8 @@ package io.gitlab.kazualex.m3clock.ui
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3clock.model.CountdownTimer
+import io.gitlab.kazualex.m3clock.model.TimerPreset
 import java.time.DayOfWeek
 import java.time.DayOfWeek.FRIDAY
 import java.time.DayOfWeek.MONDAY
@@ -56,6 +58,20 @@ class FormatTest {
     @Test
     @Config(qualifiers = "de")
     fun repeats_inGerman() = assertEquals("Mo, Fr", context.repeatText(setOf(MONDAY, FRIDAY), Locale.GERMAN))
+
+    @Test
+    fun timerNames() {
+        fun name(millis: Long, preset: TimerPreset? = null) =
+            context.nameOf(CountdownTimer.started(0, millis, preset).addMinute(0))
+        assertEquals("5m timer", name(300_000))
+        assertEquals("1h 30s timer", name(3_630_000))
+        assertEquals("Pasta, 9m", name(540_000, TimerPreset.Pasta))
+    }
+
+    @Test
+    @Config(qualifiers = "fr")
+    fun timerNames_inFrench() =
+        assertEquals("Minuteur 1 h 30 min", context.nameOf(CountdownTimer.started(0, 5_400_000)))
 
     @Test
     fun cityOffsets() {

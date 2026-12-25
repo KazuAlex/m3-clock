@@ -8,7 +8,7 @@ Sveglie
 
 E inoltre
 • Orologio mondiale, con una ricerca delle città che funziona offline
-• Timer, con tempi pronti per tè, pasta e pisolino
+• Più timer insieme, con tempi pronti per tè, pasta e pisolino
 • Cronometro, con il giro più veloce e il più lento
 • Sonno, con un promemoria e la modalità Non disturbare
 • Sette widget e un salvaschermo

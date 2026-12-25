@@ -1,275 +1,297 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.ui.timer
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.center
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.CountdownTimer.Phase
-import io.gitlab.kazualex.m3clock.model.TIMER_DIGITS
 import io.gitlab.kazualex.m3clock.model.TimerPreset
-import io.gitlab.kazualex.m3clock.model.timerDigitsToMillis
-import io.gitlab.kazualex.m3clock.ui.clockTime
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
-import io.gitlab.kazualex.m3clock.ui.components.ControlButtons
-import io.gitlab.kazualex.m3clock.ui.components.DeleteKey
 import io.gitlab.kazualex.m3clock.ui.components.DesignScale
-import io.gitlab.kazualex.m3clock.ui.components.DigitKey
-import io.gitlab.kazualex.m3clock.ui.components.IconAndText
-import io.gitlab.kazualex.m3clock.ui.components.Keypad
 import io.gitlab.kazualex.m3clock.ui.components.ScaledBox
-import io.gitlab.kazualex.m3clock.ui.components.SideButton
-import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
-import io.gitlab.kazualex.m3clock.ui.components.areAnimationsOn
-import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.components.frameMillis
-import io.gitlab.kazualex.m3clock.ui.components.wavyArc
 import io.gitlab.kazualex.m3clock.ui.formatCountdown
-import io.gitlab.kazualex.m3clock.ui.nameRes
+import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 
+/** A single timer takes the whole screen. From two, they become a list. */
 @Composable
 fun TimerScreen(
-    timer: CountdownTimer,
+    timers: List<CountdownTimer>,
     onChange: (StateChange) -> Unit,
-    onNeedNotifications: () -> Unit,
+    onRemove: (CountdownTimer) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    if (timer.phase == Phase.Idle) {
-        NewTimer(
-            onStart = { duration, preset ->
-                onNeedNotifications()
-                onChange { now, _ -> copy(timer = CountdownTimer().start(now, duration, preset)) }
-            },
-            modifier = modifier
-        )
-    } else {
-        StartedTimer(timer, onChange, modifier)
+    fun change(timer: CountdownTimer, change: CountdownTimer.(now: Long) -> CountdownTimer) =
+        onChange { now, _ -> changeTimer(timer.id) { change(now) } }
+
+    if (timers.size == 1) {
+        SingleTimer(timers.single(), ::change, onRemove, modifier)
+        return
+    }
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = ADD_BUTTON_SPACE),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(timers, key = { it.id }) { TimerCard(it, ::change, onRemove, Modifier.animateItem()) }
     }
 }
 
 @Composable
-private fun NewTimer(onStart: (duration: Long, preset: TimerPreset?) -> Unit, modifier: Modifier = Modifier) {
-    var digits by rememberSaveable { mutableStateOf("") }
-    var preset by rememberSaveable { mutableStateOf<TimerPreset?>(null) }
-
-    fun type(newDigits: String) {
-        digits = newDigits.trimStart('0').take(TIMER_DIGITS)
-        preset = null
-    }
-
-    SpreadColumn(modifier) {
-        TypedTime(digits)
+private fun SingleTimer(
+    timer: CountdownTimer,
+    onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit,
+    onRemove: (CountdownTimer) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = ADD_BUTTON_SPACE),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
+    ) {
+        Box {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(48.dp))
+                    .clickable(role = Role.Button) { onChange(timer) { toggle(it) } }
+                    .padding(vertical = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                ScaledBox(designSize = RingSize.Large.diameter) { scale ->
+                    val now by frameMillis(timer.isRunning)
+                    val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
+                    TimerRing(timer, { now }, RingSize.Large, Modifier.matchParentSize())
+                    TimerTexts(timer, left, scale)
+                }
+            }
+            RemoveButton({ onRemove(timer) }, Modifier.align(Alignment.TopEnd).offset(x = 12.dp))
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TimerPreset.entries.forEach {
-                SuggestionChip(
-                    onClick = {
-                        digits = "${it.minutes}00"
-                        preset = it
-                    },
-                    label = {
-                        Text(stringResource(R.string.preset_with_minutes, stringResource(it.nameRes), it.minutes))
-                    }
-                )
+            val color = MaterialTheme.colorScheme.secondaryContainer
+            val textStyle = MaterialTheme.typography.titleMedium
+            BigButton(
+                onClick = { onChange(timer) { reset() } },
+                height = 72.dp,
+                radius = 28.dp,
+                color = color,
+                modifier = Modifier.weight(1f)
+            ) {
+                Icon(painterResource(R.drawable.ic_replay), null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.reset), style = textStyle, maxLines = 1)
+            }
+            val description = stringResource(R.string.add_minute)
+            BigButton(
+                onClick = { onChange(timer) { addMinute(it) } },
+                height = 72.dp,
+                radius = 28.dp,
+                color = color,
+                modifier = Modifier.weight(1f).semantics { contentDescription = description }
+            ) {
+                Text(stringResource(R.string.plus_minute), style = textStyle, maxLines = 1)
             }
         }
-        Keypad(
-            onDigit = { type(digits + it) },
-            bottomStart = { DigitKey("00", onClick = { type(digits + "00") }, modifier = it) },
-            bottomEnd = { DeleteKey(onClick = { type(digits.dropLast(1)) }, modifier = it) }
-        )
-        BigButton(
-            onClick = { onStart(timerDigitsToMillis(digits), preset) },
-            height = 72.dp,
-            enabled = timerDigitsToMillis(digits) > 0,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            IconAndText(R.drawable.ic_play, stringResource(R.string.start), MaterialTheme.typography.titleLarge)
-        }
-        Spacer(Modifier.height(4.dp))
     }
 }
 
-/** "00h 09m 00s", with small units. */
 @Composable
-private fun TypedTime(digits: String) {
-    val units = listOf(R.string.unit_hours, R.string.unit_minutes, R.string.unit_seconds)
-    val unitStyle = MaterialTheme.typography.titleLarge
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        digits.padStart(TIMER_DIGITS, '0').chunked(2).zip(units).forEach { (value, unit) ->
+private fun TimerTexts(timer: CountdownTimer, left: String, scale: DesignScale) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = timer.label(),
+            style = TextStyle(fontSize = scale.text(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant),
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 56.dp)
+        )
+        Text(
+            text = left,
+            style = MaterialTheme.typography.displayLarge.copy(
+                fontSize = scale.text(if (left.length > MINUTES_LENGTH) 64.dp else 80.dp),
+                lineHeight = scale.text(84.dp)
+            ),
+            maxLines = 1,
+            modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
+        )
+        ActionIcon(timer, Modifier.size(56.dp * scale.factor))
+    }
+}
+
+@Composable
+private fun TimerCard(
+    timer: CountdownTimer,
+    onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit,
+    onRemove: (CountdownTimer) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = MaterialTheme.colorScheme
+    val partColor = if (timer.isDone) colors.surface else colors.secondaryContainer
+    Box(modifier) {
+        Surface(
+            onClick = { onChange(timer) { toggle(it) } },
+            modifier = Modifier.semantics { role = Role.Button },
+            shape = RoundedCornerShape(28.dp),
+            color = if (timer.isDone) colors.primaryContainer else colors.surfaceContainer,
+            contentColor = if (timer.isDone) colors.onPrimaryContainer else colors.onSurface
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val now by frameMillis(timer.isRunning)
+                val left by remember(timer) { derivedStateOf { formatCountdown(timer.leftAt(now)) } }
+                Box(Modifier.size(RingSize.Small.diameter), contentAlignment = Alignment.Center) {
+                    TimerRing(timer, { now }, RingSize.Small, Modifier.matchParentSize(), overColor = partColor)
+                    ActionIcon(timer, Modifier.size(48.dp))
+                }
+                Column(Modifier.weight(1f).heightIn(min = 136.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                    Text(
+                        text = timer.label(),
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(end = 36.dp)
+                    )
+                    Text(
+                        text = left,
+                        style = MaterialTheme.typography.displayMedium,
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 45.sp)
+                    )
+                    CardButtons(timer, onChange)
+                }
+            }
+        }
+        RemoveButton({ onRemove(timer) }, Modifier.align(Alignment.TopEnd).padding(4.dp))
+    }
+}
+
+@Composable
+private fun CardButtons(
+    timer: CountdownTimer,
+    onChange: (CountdownTimer, CountdownTimer.(now: Long) -> CountdownTimer) -> Unit
+) {
+    val color = MaterialTheme.colorScheme.run { if (timer.isDone) surface else secondaryContainer }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        BigButton({ onChange(timer) { reset() } }, height = 48.dp, Modifier.weight(1f), color = color) {
+            Icon(painterResource(R.drawable.ic_replay), stringResource(R.string.reset_timer))
+        }
+        val description = stringResource(R.string.add_minute)
+        BigButton(
+            onClick = { onChange(timer) { addMinute(it) } },
+            height = 48.dp,
+            color = color,
+            modifier = Modifier.weight(1f).semantics { contentDescription = description }
+        ) {
             Text(
-                text = buildAnnotatedString {
-                    append(value)
-                    withStyle(SpanStyle(fontSize = unitStyle.fontSize)) { append(stringResource(unit)) }
-                },
-                style = MaterialTheme.typography.displayLarge,
-                color = MaterialTheme.colorScheme.run { if (digits.isEmpty()) onSurfaceVariant else primary },
-                maxLines = 1
+                text = stringResource(R.string.plus_minute),
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp)
             )
         }
     }
 }
 
 @Composable
-private fun StartedTimer(timer: CountdownTimer, onChange: (StateChange) -> Unit, modifier: Modifier = Modifier) {
-    val isRunning = timer.phase == Phase.Running
-    val action = when (timer.phase) {
-        Phase.Running -> R.string.pause
-        Phase.Paused -> R.string.resume
-        else -> R.string.restart
-    }
-    SpreadColumn(modifier) {
-        Spacer(Modifier.height(4.dp))
-        ScaledBox(designSize = 340.dp) { scale ->
-            TimerRing(timer, scale)
-            TimerTexts(timer, scale)
-        }
-        ControlButtons(
-            isRunning = isRunning,
-            action = stringResource(action),
-            resetDescription = stringResource(R.string.reset_timer),
-            onReset = { onChange { _, _ -> copy(timer = CountdownTimer()) } },
-            onToggle = { onChange { now, _ -> copy(timer = this.timer.toggle(now)) } }
-        ) { buttonModifier ->
-            val description = stringResource(R.string.add_minute)
-            SideButton(
-                onClick = { onChange { now, _ -> copy(timer = this.timer.addMinute(now)) } },
-                modifier = buttonModifier.semantics { contentDescription = description }
-            ) {
-                Text(stringResource(R.string.plus_minute), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-            }
-        }
-        Spacer(Modifier.height(4.dp))
+private fun RemoveButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(onClick, modifier) {
+        Icon(painterResource(R.drawable.ic_close), stringResource(R.string.delete_timer))
     }
 }
 
+/** What a click on the timer does. */
 @Composable
-private fun TimerTexts(timer: CountdownTimer, scale: DesignScale) {
-    val isRunning = timer.phase == Phase.Running
-    val now = currentMillis(period = if (isRunning) 100 else 60_000)
-    val left = timer.leftAt(now).coerceAtMost(timer.total)
-    val status = when (timer.phase) {
-        Phase.Running -> stringResource(R.string.ends_at, clockTime(timer.endAt))
-        Phase.Paused -> stringResource(R.string.paused)
-        else -> stringResource(R.string.time_is_up)
+private fun ActionIcon(timer: CountdownTimer, modifier: Modifier = Modifier) {
+    val action = when {
+        timer.isRunning -> R.string.pause
+        timer.isDone -> R.string.restart
+        timer.isReset -> R.string.start
+        else -> R.string.resume
     }
-    val small = TextStyle(fontSize = scale.text(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(timer.nameRes), style = small, fontWeight = FontWeight.Medium)
-        Text(
-            text = formatCountdown(left),
-            style = MaterialTheme.typography.displayLarge.copy(
-                fontSize = scale.text(if (left > HOUR) 64.dp else 80.dp),
-                lineHeight = scale.text(92.dp)
-            ),
-            maxLines = 1
-        )
-        Text(status, style = small)
-    }
-}
-
-/** What is left, as a wavy line that moves while the timer runs, and what is over, as a plain one. */
-@Composable
-private fun BoxScope.TimerRing(timer: CountdownTimer, scale: DesignScale) {
-    val now by frameMillis(timer.phase == Phase.Running)
-    val isWaving = remember { areAnimationsOn() }
-    val leftColor = MaterialTheme.colorScheme.primary
-    val overColor = MaterialTheme.colorScheme.secondaryContainer
-    Spacer(
-        Modifier.matchParentSize().drawWithCache {
-            val radius = 156.dp.toPx() * scale.factor
-            val stroke = Stroke(10.dp.toPx() * scale.factor, cap = StrokeCap.Round)
-            val amplitude = 4.dp.toPx() * scale.factor
-            val leftPath = Path()
-            onDrawBehind {
-                val leftMillis = timer.leftAt(now)
-                val left = if (timer.total == 0L) 0f else leftMillis.toFloat() / timer.total
-                if (left < 1 - 2 * RING_GAP) {
-                    drawArc(
-                        color = overColor,
-                        startAngle = 360 * (left + RING_GAP) - 90,
-                        sweepAngle = 360 * (1 - 2 * RING_GAP - left),
-                        useCenter = false,
-                        topLeft = size.center - Offset(radius, radius),
-                        size = Size(radius * 2, radius * 2),
-                        style = stroke
-                    )
-                }
-                leftPath.wavyArc(
-                    size.center,
-                    radius,
-                    amplitude,
-                    waves = 20,
-                    sweep = 360 * left.coerceIn(MIN_LEFT, 1f),
-                    shift = if (isWaving) waveShift(leftMillis) else 0f
-                )
-                drawPath(leftPath, leftColor, style = stroke)
-            }
-        }
+    Icon(
+        painter = painterResource(if (timer.isRunning) R.drawable.ic_pause else R.drawable.ic_play),
+        contentDescription = stringResource(action),
+        modifier = modifier,
+        tint = MaterialTheme.colorScheme.primary
     )
 }
 
-/**
- * How far the waves have moved, from 0 to 1 wave. It depends on the time left only, so that they stop during a pause
- * and go on from the same place. Adding a minute does not make them jump either.
- */
-internal fun waveShift(left: Long) = (-left).mod(WAVE_MILLIS) / WAVE_MILLIS.toFloat()
+@Composable
+private fun CountdownTimer.label() =
+    if (isDone) stringResource(R.string.time_is_up) else LocalContext.current.nameOf(this)
 
-/** The time to move by one wave. A minute must be a multiple of it. */
-private const val WAVE_MILLIS = 1_000L
+/** So that the button to add a timer never hides the last one. */
+private val ADD_BUTTON_SPACE = 112.dp
 
-private const val HOUR = 3_600_000L
-
-/** Between the two lines, as a part of the whole circle. */
-private const val RING_GAP = 0.03f
-
-/** Keeps a dot at the top once the time is up. */
-private const val MIN_LEFT = 0.0001f
+/** Without hours: "59:59". */
+private const val MINUTES_LENGTH = 5
 
 @PreviewLightDark
 @Composable
-private fun NewTimerPreview() {
-    M3ClockTheme { Surface { TimerScreen(CountdownTimer(), onChange = {}, onNeedNotifications = {}) } }
+private fun SingleTimerPreview() {
+    val timer = CountdownTimer(total = 300_000, left = 222_000)
+    M3ClockTheme { Surface { TimerScreen(listOf(timer), onChange = {}, onRemove = {}) } }
 }
 
 @PreviewLightDark
 @Composable
-private fun StartedTimerPreview() {
-    val timer = CountdownTimer(Phase.Paused, total = 540_000, left = 372_000, preset = TimerPreset.Pasta)
-    M3ClockTheme { Surface { TimerScreen(timer, onChange = {}, onNeedNotifications = {}) } }
+private fun TimersPreview() {
+    val timers = listOf(
+        CountdownTimer(id = 3, total = 300_000, left = 222_000),
+        CountdownTimer(id = 2, total = 5_400_000, left = 4_210_000),
+        CountdownTimer(id = 1, Phase.Done, total = 240_000, preset = TimerPreset.Tea)
+    )
+    M3ClockTheme { Surface { TimerScreen(timers, onChange = {}, onRemove = {}) } }
 }

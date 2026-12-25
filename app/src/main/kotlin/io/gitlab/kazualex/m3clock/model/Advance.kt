@@ -50,7 +50,7 @@ fun AppState.advance(now: Long, zone: ZoneId): Advanced {
             state.ring(alarm, now)
         }
             .copy(
-                timer = timer.advance(now),
+                timers = timers.map { it.advance(now) },
                 bedtime = if (isReminderDue) bedtime.copy(remindAt = bedtime.nextReminder(now, zone)) else bedtime
             ),
         missed = missed.filter { !it.isPreview },
@@ -59,7 +59,7 @@ fun AppState.advance(now: Long, zone: ZoneId): Advanced {
 }
 
 private fun CountdownTimer.advance(now: Long): CountdownTimer = when {
-    phase == CountdownTimer.Phase.Running && endAt <= now ->
+    isRunning && endAt <= now ->
         copy(phase = CountdownTimer.Phase.Done, ringingSince = now.takeIf { now - endAt < LATE_LIMIT })
 
     ringingSince != null && now - ringingSince >= RING_LIMIT -> copy(ringingSince = null)
@@ -70,8 +70,8 @@ private fun CountdownTimer.advance(now: Long): CountdownTimer = when {
 /** The next time [advance] has something to do, other than [AppState.nextAlarmAt]. */
 fun AppState.nextOtherEventAt(now: Long, zone: ZoneId): Long? = listOfNotNull(
     active.mapNotNull { it.missedAt }.minOrNull(),
-    timer.endAt.takeIf { timer.phase == CountdownTimer.Phase.Running },
-    timer.ringingSince?.plus(RING_LIMIT),
+    timers.filter { it.isRunning }.minOfOrNull { it.endAt },
+    timers.mapNotNull { it.ringingSince }.minOrNull()?.plus(RING_LIMIT),
     bedtime.remindAt,
     bedtime.nextDoNotDisturbChange(now, zone)
 ).minOrNull()

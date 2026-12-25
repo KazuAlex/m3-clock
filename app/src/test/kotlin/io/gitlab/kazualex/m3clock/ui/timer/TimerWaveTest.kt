@@ -31,24 +31,24 @@ class TimerWaveTest {
     val rule = createComposeRule()
 
     @Test
-    fun waves_moveForwardAsTimePasses() {
-        assertEquals(0f, waveShift(5_000), 0.001f)
-        assertEquals(0.25f, waveShift(4_750), 0.001f)
-        assertEquals(0.75f, waveShift(4_250), 0.001f)
+    fun waves_goBackToTheTopAsTimePasses() {
+        assertEquals(60f, waveShift(4_000), 0.001f)
+        assertEquals(45f, waveShift(3_000), 0.001f)
         assertEquals("time is up", 0f, waveShift(0), 0.001f)
     }
 
     @Test
     fun waves_doNotJumpWhenAMinuteIsAdded() {
-        val timer = CountdownTimer().start(now = 0, duration = 90_000)
-        assertEquals(waveShift(timer.leftAt(12_345)), waveShift(timer.addMinute(12_345).leftAt(12_345)), 0.001f)
+        val timer = CountdownTimer.started(now = 0, duration = 90_000)
+        val jump = waveShift(timer.addMinute(12_345).leftAt(12_345)) - waveShift(timer.leftAt(12_345))
+        for (size in RingSize.entries) assertEquals(size.name, 0f, jump % (360f / size.waves), 0.001f)
     }
 
     @Test
     fun arc_keepsItsEndsWhileItsWavesMove() {
         // One wave out of four is a quarter of a circle: half of it brings a hollow where there was a top.
         val still = arc(shift = 0f)
-        val moved = arc(shift = 0.5f)
+        val moved = arc(shift = 45f)
 
         assertOffset(Offset(0f, -110f), still.getPosition(0f))
         assertOffset(Offset(110f, 0f), still.getPosition(still.length))
@@ -59,10 +59,10 @@ class TimerWaveTest {
     @Test
     fun ring_movesWhileTheTimerRunsOnly() {
         // Ten hours: too long for the length of the line to change by itself.
-        val running = CountdownTimer().start(System.currentTimeMillis(), duration = 36_000_000)
+        val running = CountdownTimer.started(System.currentTimeMillis(), duration = 36_000_000)
         var timer by mutableStateOf(running)
         rule.mainClock.autoAdvance = false
-        rule.setContent { M3ClockTheme { Surface { TimerScreen(timer, onChange = {}, onNeedNotifications = {}) } } }
+        rule.setContent { M3ClockTheme { Surface { TimerScreen(listOf(timer), onChange = {}, onRemove = {}) } } }
 
         assertFalse("running", ringPixels().contentEquals(ringPixelsLater()))
 

@@ -29,14 +29,14 @@ fun wavyCircle(center: Offset, radius: Float, amplitude: Float, waves: Int) = Pa
 }
 
 /**
- * Replaces this path with the first [sweep] degrees of a [wavyCircle]. The waves are moved clockwise by [shift],
- * where 1 is the length of a wave, while both ends of the line stay at the same angle.
+ * Replaces this path with the first [sweep] degrees of a [wavyCircle]. The waves are moved clockwise by [shift]
+ * degrees, while both ends of the line stay at the same angle.
  */
 fun Path.wavyArc(center: Offset, radius: Float, amplitude: Float, waves: Int, sweep: Float, shift: Float = 0f) {
     rewind()
     for (step in 0..ceil(sweep).toInt()) {
         val angle = minOf(step.toFloat(), sweep) * PI / 180
-        val distance = radius + amplitude * cos(waves * angle - shift * 2 * PI)
+        val distance = radius + amplitude * cos(waves * (angle - shift * PI / 180))
         val x = center.x + (distance * sin(angle)).toFloat()
         val y = center.y - (distance * cos(angle)).toFloat()
         if (step == 0) moveTo(x, y) else lineTo(x, y)

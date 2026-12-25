@@ -5,6 +5,7 @@ import android.content.Context
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.City
+import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
@@ -61,6 +62,18 @@ fun Context.span(millis: Long): String {
 }
 
 fun Context.nameOf(alarm: Alarm): String = alarm.label.ifBlank { getString(R.string.tab_alarm) }
+
+/** "5m timer", or "Pasta, 9m" when it comes from a preset. */
+fun Context.nameOf(timer: CountdownTimer): String {
+    val seconds = (timer.initial / 1000).toInt()
+    val duration = listOf(
+        R.string.timer_hours to seconds / 3600,
+        R.string.timer_minutes to seconds / 60 % 60,
+        R.string.timer_seconds to seconds % 60
+    ).filter { (_, value) -> value > 0 }.joinToString(" ") { (unit, value) -> getString(unit, value) }
+    val preset = timer.preset ?: return getString(R.string.timer_of, duration)
+    return getString(R.string.timer_preset, getString(preset.nameRes), duration)
+}
 
 fun Context.repeatText(days: Set<DayOfWeek>, locale: Locale): String {
     val weekend = setOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)

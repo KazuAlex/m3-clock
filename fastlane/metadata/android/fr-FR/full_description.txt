@@ -8,7 +8,7 @@ Alarmes
 
 Et aussi
 • Horloges mondiales, avec une recherche de villes qui marche hors connexion
-• Minuteur, avec des durées prêtes pour le thé, les pâtes et la sieste
+• Plusieurs minuteurs à la fois, avec des durées prêtes pour le thé, les pâtes et la sieste
 • Chrono, avec le tour le plus rapide et le plus lent
 • Coucher, avec un rappel et le mode Ne pas déranger
 • Sept widgets et un économiseur d'écran

@@ -8,8 +8,10 @@ import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Buzz
+import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.Sound
+import io.gitlab.kazualex.m3clock.model.TimerPreset
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -49,6 +51,33 @@ class AppStateStoreTest {
         val saved = """{"alarms":[{"id":1,"hour":6,"alert":{"sound":{"type":"tune","tune":"Piano"},"volume":45}}]}"""
         val alarm = AppStateSerializer.readFrom(saved.byteInputStream()).alarms.single()
         assertEquals(Alarm(id = 1, hour = 6, alert = Alert(Sound.Default, volume = 45)), alarm)
+    }
+
+    @Test
+    fun timerOfTheFirstVersions_isKept() = runTest {
+        suspend fun timersOf(saved: String) = AppStateSerializer.readFrom(saved.byteInputStream()).timers
+
+        val running = """{"timer":{"phase":"Running","total":540000,"endAt":1800000000000,"preset":"Pasta"}}"""
+        val timer = CountdownTimer(
+            phase = CountdownTimer.Phase.Running,
+            total = 540_000,
+            initial = 540_000,
+            endAt = 1_800_000_000_000,
+            preset = TimerPreset.Pasta
+        )
+        assertEquals(listOf(timer), timersOf(running))
+        assertTrue(timersOf("""{"timer":{}}""").isEmpty())
+        assertTrue(timersOf("{}").isEmpty())
+    }
+
+    @Test
+    fun timers_areSaved() = runTest {
+        val state = AppState().startTimer(0, 60_000).startTimer(0, 30_000, TimerPreset.Tea).run {
+            changeTimer(timers.first().id) { addMinute(5_000).toggle(6_000) }
+        }
+        val output = ByteArrayOutputStream()
+        AppStateSerializer.writeTo(state, output)
+        assertEquals(state, AppStateSerializer.readFrom(output.toByteArray().inputStream()))
     }
 
     @Test

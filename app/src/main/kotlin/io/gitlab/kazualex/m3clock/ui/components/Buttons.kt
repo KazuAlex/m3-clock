@@ -71,7 +71,7 @@ fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     }
 }
 
-/** The three buttons under a running timer or stopwatch. */
+/** The three buttons under the stopwatch. */
 @Composable
 fun ControlButtons(
     isRunning: Boolean,
