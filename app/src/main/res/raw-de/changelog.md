@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-25
+
 ### Added
 
 - Auf Tablets stehen die Tabs an der Seite, und jede Seite nutzt den ganzen Platz, im Hoch- und im Querformat.

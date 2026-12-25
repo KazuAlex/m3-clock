@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-25
+
 ### Added
 
 - Nos tablets, as abas ficam na lateral e cada tela aproveita todo o espaço, na vertical e na horizontal.

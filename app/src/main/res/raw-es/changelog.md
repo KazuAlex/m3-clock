@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-25
+
 ### Added
 
 - En las tabletas, las pestañas están a un lado y cada pantalla aprovecha todo el espacio, en vertical y en horizontal.

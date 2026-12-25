@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-25
+
 ### Added
 
 - On tablets, the tabs are on the side, and each screen uses all the room there is, upright or on its side.
