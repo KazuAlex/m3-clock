@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-27
+
 ### Added
 
 - Des rappels : ils sonnent une seule fois, à la date choisie, et sont au-dessus des alarmes.

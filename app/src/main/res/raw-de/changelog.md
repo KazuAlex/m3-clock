@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-27
+
 ### Added
 
 - Erinnerungen: Sie klingeln einmal am gewählten Datum und stehen über den Weckern.

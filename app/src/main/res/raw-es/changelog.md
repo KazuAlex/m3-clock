@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-27
+
 ### Added
 
 - Recordatorios: suenan una sola vez, en la fecha que elijas, y aparecen encima de las alarmas.

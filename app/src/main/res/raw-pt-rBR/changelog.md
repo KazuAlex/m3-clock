@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-27
+
 ### Added
 
 - Lembretes: tocam uma única vez, na data escolhida, e ficam acima dos alarmes.

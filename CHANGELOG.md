@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-27
+
 ### Added
 
 - Reminders: they ring once, on the date you pick, and are at the top of the alarms.

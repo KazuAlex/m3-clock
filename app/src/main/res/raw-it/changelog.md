@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-27
+
 ### Added
 
 - Promemoria: suonano una sola volta, nella data scelta, e si trovano sopra le sveglie.
