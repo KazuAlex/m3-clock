@@ -22,18 +22,25 @@ data class Alarm(
     /** The first day it can ring again, for an alarm that repeats. */
     @Serializable(with = DaySerializer::class)
     val pausedUntil: LocalDate? = null,
+    /** The only day it rings, for a reminder. */
+    @Serializable(with = DaySerializer::class)
+    val date: LocalDate? = null,
     /** When it rings next, in epoch milliseconds. Null when it is off. */
     val nextAt: Long? = null
 ) {
     val isPreview get() = id == PREVIEW_ID
+
+    /** Rings on its [date], then disappears. */
+    val isReminder get() = date != null
 
     /** An alarm that rings once is turned off instead. */
     val canPause get() = days.isNotEmpty()
 
     fun isPausedAt(now: Long, zone: ZoneId) = canPause && pausedUntil != null && dayAt(now, zone) < pausedUntil
 
-    /** The first time this alarm rings strictly after [now]. */
-    fun nextAfter(now: Long, zone: ZoneId): Long {
+    /** The first time this alarm rings strictly after [now]. Null for a reminder of the past. */
+    fun nextAfter(now: Long, zone: ZoneId): Long? {
+        if (date != null) return timeOn(date, zone).takeIf { it > now }
         val today = dayAt(now, zone)
         val first = maxOf(today, pausedUntil ?: today)
         return (0L..7L)
@@ -43,7 +50,7 @@ data class Alarm(
             .first { it > now }
     }
 
-    private fun timeOn(day: LocalDate, zone: ZoneId) =
+    internal fun timeOn(day: LocalDate, zone: ZoneId) =
         day.atTime(LocalTime.of(hour, minute)).atZone(zone).toInstant().toEpochMilli()
 
     /** The first day a pause can cover: tomorrow, once it has rung today. */
@@ -59,6 +66,9 @@ data class Alarm(
     companion object {
         const val NEW_ID = 0
         const val PREVIEW_ID = -1
+
+        /** What a new reminder starts with: tomorrow morning. */
+        fun newReminder(today: LocalDate, alert: Alert) = Alarm(hour = 9, date = today.plusDays(1), alert = alert)
 
         /** The longest pause, in days. */
         const val MAX_PAUSE = 365L

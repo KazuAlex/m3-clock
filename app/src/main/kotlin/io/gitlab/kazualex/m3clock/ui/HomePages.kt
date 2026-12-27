@@ -14,9 +14,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.getSystemService
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.gitlab.kazualex.m3clock.AlarmActivity
+import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.clockApplication
 import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.model.Alarm
+import io.gitlab.kazualex.m3clock.model.Alert
 import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.City
@@ -26,10 +28,12 @@ import io.gitlab.kazualex.m3clock.ui.alarm.AlarmPermission
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmScreen
 import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeScreen
 import io.gitlab.kazualex.m3clock.ui.bedtime.BedtimeSettings
+import io.gitlab.kazualex.m3clock.ui.components.AddChoice
 import io.gitlab.kazualex.m3clock.ui.tablet.BedtimePanes
 import io.gitlab.kazualex.m3clock.ui.world.ClockGrid
 import io.gitlab.kazualex.m3clock.ui.world.EditClocks
 import io.gitlab.kazualex.m3clock.ui.world.WorldScreen
+import java.time.LocalDate
 
 /** What the tabs ask for, on a phone and on a tablet. */
 internal class HomeEvents(
@@ -42,6 +46,14 @@ internal class HomeEvents(
     val onRemoveCity: (City) -> Unit,
     val onRemoveTimer: (CountdownTimer) -> Unit
 ) {
+    /** For the button that adds something to the tab of the alarms, the closest to it first. */
+    fun alarmChoices(alert: Alert) = listOf(
+        AddChoice(R.string.tab_alarm, R.drawable.ic_alarm) { onEdit(Alarm(alert = alert)) },
+        AddChoice(R.string.reminder, R.drawable.ic_event) {
+            onEdit(Alarm.newReminder(LocalDate.now(), alert))
+        }
+    )
+
     fun startTimer(duration: Long, preset: TimerPreset?) {
         onNeedNotifications()
         onChange { now, _ -> startTimer(now, duration, preset) }

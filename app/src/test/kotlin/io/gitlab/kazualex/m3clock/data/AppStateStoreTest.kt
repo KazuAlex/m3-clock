@@ -104,10 +104,14 @@ class AppStateStoreTest {
     }
 
     @Test
-    fun pause_isSaved() = runTest {
-        val alarm = Alarm(id = 1, days = setOf(DayOfWeek.MONDAY), pausedUntil = LocalDate.of(2027, 1, 4))
+    fun days_areSaved() = runTest {
+        val day = LocalDate.of(2027, 1, 4)
+        val alarms = listOf(
+            Alarm(id = 1, days = setOf(DayOfWeek.MONDAY), pausedUntil = day),
+            Alarm(id = 2, date = day)
+        )
         val output = ByteArrayOutputStream()
-        AppStateSerializer.writeTo(AppState(listOf(alarm)), output)
-        assertEquals(alarm, AppStateSerializer.readFrom(output.toByteArray().inputStream()).alarms.single())
+        AppStateSerializer.writeTo(AppState(alarms), output)
+        assertEquals(alarms, AppStateSerializer.readFrom(output.toByteArray().inputStream()).alarms)
     }
 }

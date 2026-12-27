@@ -42,7 +42,11 @@ import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.ui.Tab
 
 /** The button that adds something to the tab, at the top of the rail. */
-internal class AddAction(@get:StringRes val description: Int, val onClick: () -> Unit)
+internal class AddAction(
+    @get:StringRes val description: Int,
+    val modifier: Modifier = Modifier,
+    val onClick: () -> Unit
+)
 
 /** The tabs on the side, with the settings at the bottom. Without a [currentTab], the settings are open. */
 @Composable
@@ -103,7 +107,7 @@ private fun AddButton(action: AddAction?) {
     AnimatedVisibility(action != null, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
         FloatingActionButton(
             onClick = { action?.onClick?.invoke() },
-            modifier = Modifier.size(64.dp),
+            modifier = Modifier.size(64.dp).then(lastAction?.modifier ?: Modifier),
             shape = RoundedCornerShape(20.dp),
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,

@@ -11,7 +11,7 @@ val DEFAULT_COLOR = ThemeColor.Indigo
 /** Everything the app remembers. Screens, notifications and system alarms are all derived from it. */
 @Serializable
 data class AppState(
-    /** Sorted by time of day. */
+    /** Sorted by time of day. The [reminders] are among them. */
     val alarms: List<Alarm> = emptyList(),
     val active: List<ActiveAlarm> = emptyList(),
     /** What a new alarm starts with. */
@@ -38,6 +38,9 @@ data class AppState(
     val shownAlarm get() = ringingAlarm ?: active.firstOrNull { it.isAsking }
     val isRinging get() = ringingAlarm != null || timers.any { it.ringingSince != null }
 
+    /** The next ones first. */
+    val reminders get() = alarms.filter { it.isReminder }.sortedBy { it.date }
+
     /** The next alarm to ring, whether scheduled or snoozed, and when. */
     val nextAlarm: Pair<Long, Alarm>? get() {
         val scheduled = alarms.mapNotNull { alarm -> alarm.nextAt?.let { it to alarm } }
@@ -47,10 +50,13 @@ data class AppState(
     val nextAlarmAt get() = nextAlarm?.first
 
     fun saveAlarm(alarm: Alarm, now: Long, zone: ZoneId): AppState {
-        val id = if (alarm.id == Alarm.NEW_ID) (alarms.maxOfOrNull { it.id } ?: 0) + 1 else alarm.id
+        val id = if (alarm.id == Alarm.NEW_ID) newAlarmId() else alarm.id
         val saved = alarm.copy(id = id, pausedUntil = alarm.pausedUntil.takeIf { alarm.canPause }).turnedOn(now, zone)
         return copy(alarms = (alarms.filter { it.id != id } + saved).sortedBy { it.hour * 60 + it.minute })
     }
+
+    /** A reminder that rings or is snoozed is no longer in the list, but keeps its number. */
+    private fun newAlarmId() = ((alarms + active.map { it.alarm }).maxOfOrNull { it.id } ?: 0).coerceAtLeast(0) + 1
 
     fun deleteAlarm(id: Int) = copy(alarms = alarms.filter { it.id != id })
 
@@ -69,7 +75,11 @@ data class AppState(
         alarms = alarms.map { if (it.id == id) it.copy(pausedUntil = until).turnedOn(now, zone) else it }
     )
 
-    private fun Alarm.turnedOn(now: Long, zone: ZoneId) = copy(enabled = true, nextAt = nextAfter(now, zone))
+    /** A reminder of the past remains off. */
+    private fun Alarm.turnedOn(now: Long, zone: ZoneId): Alarm {
+        val next = nextAfter(now, zone)
+        return copy(enabled = next != null, nextAt = next)
+    }
 
     fun previewAlarm(alarm: Alarm, now: Long) = ring(alarm.copy(id = Alarm.PREVIEW_ID), now)
 
@@ -79,10 +89,14 @@ data class AppState(
         }
     )
 
-    /** Silences an alarm, and asks whether the user is awake. */
+    /** Silences an alarm, and asks whether the user is awake. A reminder is over at once: it does not wake anyone. */
     fun stopRinging(id: Int, now: Long) = copy(
-        active = active.map {
-            if (it.alarm.id == id && it.isRinging) it.copy(askedUntil = now + ANSWER_LIMIT) else it
+        active = active.mapNotNull {
+            when {
+                it.alarm.id != id || !it.isRinging -> it
+                it.alarm.isReminder -> null
+                else -> it.copy(askedUntil = now + ANSWER_LIMIT)
+            }
         }
     )
 
@@ -124,7 +138,16 @@ data class AppState(
 
     /** Recomputes what depends on the wall clock, after the time or the time zone changed. */
     fun rescheduled(now: Long, zone: ZoneId) = copy(
-        alarms = alarms.map { if (it.enabled) it.copy(nextAt = it.nextAfter(now, zone)) else it }
+        alarms = alarms.map {
+            when {
+                !it.enabled -> it
+
+                // Even in the past, to ring late or to be reported as missed.
+                it.date != null -> it.copy(nextAt = it.timeOn(it.date, zone))
+
+                else -> it.copy(nextAt = it.nextAfter(now, zone))
+            }
+        }
     ).withBedtime(bedtime, now, zone)
 
     /**

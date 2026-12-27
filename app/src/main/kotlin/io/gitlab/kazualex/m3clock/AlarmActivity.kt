@@ -85,6 +85,7 @@ class AlarmActivity : AppCompatActivity() {
         val id = active.alarm.id
         if (active.snoozedUntil == null) {
             clockApplication.update { now, _ -> stopRinging(id, now) }
+            if (active.alarm.isReminder) sayDismissed()
         } else {
             // Someone who comes here by themselves is awake.
             clockApplication.update { _, _ -> dismiss(id) }

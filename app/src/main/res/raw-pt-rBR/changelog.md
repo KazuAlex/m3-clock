@@ -4,6 +4,7 @@
 
 ### Added
 
+- Lembretes: tocam uma única vez, na data escolhida, e ficam acima dos alarmes.
 - Um alarme que se repete pode ser pausado, nas férias, por exemplo. Ele volta sozinho no dia escolhido.
 
 ## 0.3.0 - 2026-12-25

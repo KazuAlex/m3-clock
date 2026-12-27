@@ -45,7 +45,8 @@ class EditAlarmTest {
     @Test
     fun newAlarm_isSavedWithItsTimeDaysAndLabel() {
         val app = AppRobot(rule)
-        app.click(R.string.add_alarm)
+        app.click(R.string.add)
+        app.click(R.string.tab_alarm)
         app.click("18 hours")
         app.click("30 minutes")
         app.click("One minute more")

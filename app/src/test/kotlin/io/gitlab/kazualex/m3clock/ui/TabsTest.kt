@@ -95,7 +95,7 @@ class TabsTest {
         app.button("Teal").assertIsSelected()
 
         app.click(R.string.back)
-        app.button("Add alarm").assertIsDisplayed()
+        app.button("Add").assertIsDisplayed()
     }
 
     private companion object {

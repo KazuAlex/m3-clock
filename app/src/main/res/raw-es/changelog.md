@@ -4,6 +4,7 @@
 
 ### Added
 
+- Recordatorios: suenan una sola vez, en la fecha que elijas, y aparecen encima de las alarmas.
 - Las alarmas que se repiten se pueden pausar, por ejemplo durante las vacaciones. Vuelven a activarse solas el día que elijas.
 
 ## 0.3.0 - 2026-12-25

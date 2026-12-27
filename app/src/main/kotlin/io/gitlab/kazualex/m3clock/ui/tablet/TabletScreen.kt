@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -35,7 +36,11 @@ import io.gitlab.kazualex.m3clock.ui.HomeEvents
 import io.gitlab.kazualex.m3clock.ui.Screen
 import io.gitlab.kazualex.m3clock.ui.Sleep
 import io.gitlab.kazualex.m3clock.ui.Tab
+import io.gitlab.kazualex.m3clock.ui.components.AddMenu
+import io.gitlab.kazualex.m3clock.ui.components.AddMenuState
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
+import io.gitlab.kazualex.m3clock.ui.components.opens
+import io.gitlab.kazualex.m3clock.ui.components.under
 
 /** Where the user is. The settings cover the tab, the other screens belong to it. */
 internal data class Place(val tab: Tab, val screen: Screen) {
@@ -71,12 +76,13 @@ internal fun TabletScreen(
         }
     }
 
+    val addMenu = remember { AddMenuState() }
     val isHome = place.screen == Screen.Home
     val addAction = when (place.shownTab) {
-        Tab.Alarm -> AddAction(R.string.add_alarm) { events.onEdit(Alarm(alert = state.defaultAlert)) }
+        Tab.Alarm -> AddAction(R.string.add, Modifier.opens(addMenu)) { addMenu.isOpen = true }
             .takeIf { isWide || isHome }
 
-        Tab.World -> AddAction(R.string.add_city, events.onAddCity)
+        Tab.World -> AddAction(R.string.add_city, onClick = events.onAddCity)
             .takeIf { !isWide && isHome && state.cities.isNotEmpty() }
 
         Tab.Timer -> AddAction(R.string.add_timer) { isAddingTimer = true }
@@ -89,6 +95,7 @@ internal fun TabletScreen(
     Row(
         Modifier
             .fillMaxSize()
+            .under(addMenu)
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).union(margins))
     ) {
@@ -122,6 +129,7 @@ internal fun TabletScreen(
             Box(Modifier.align(Alignment.BottomCenter).widthIn(max = 420.dp).padding(bottom = 16.dp)) { snackbarHost() }
         }
     }
+    AddMenu(addMenu, events.alarmChoices(state.defaultAlert), isBelow = true)
 }
 
 /** The way in and out of the editing of the clocks. */

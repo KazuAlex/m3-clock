@@ -4,6 +4,7 @@
 
 ### Added
 
+- Des rappels : ils sonnent une seule fois, à la date choisie, et sont au-dessus des alarmes.
 - Une alarme qui se répète peut être mise en pause, pendant les vacances par exemple. Elle reprend d'elle-même le jour choisi.
 
 ## 0.3.0 - 2026-12-25

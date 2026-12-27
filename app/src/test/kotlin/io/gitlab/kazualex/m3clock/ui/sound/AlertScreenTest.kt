@@ -125,7 +125,8 @@ class AlertScreenTest {
         app.scrollAndClick("Strong")
         app.click(R.string.back)
         app.click(R.string.back)
-        app.click(R.string.add_alarm)
+        app.click(R.string.add)
+        app.click(R.string.tab_alarm)
         app.click(R.string.save)
         assertEquals(listOf(Buzz.Pulse, Buzz.Strong), app.state.alarms.sortedBy { it.id }.map { it.alert.buzz })
     }

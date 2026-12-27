@@ -47,7 +47,8 @@ class TabletNavigationTest {
     @Test
     fun rail_remainsNextToEveryPage() {
         val app = AppRobot(rule, AppState(cities = listOf("Paris FR")), window = TALL)
-        app.click("Add alarm")
+        app.click("Add")
+        app.click("Alarm")
         railItem("Alarm").assertIsSelected()
 
         app.click("World")

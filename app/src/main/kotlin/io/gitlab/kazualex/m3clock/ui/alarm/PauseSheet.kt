@@ -83,7 +83,7 @@ fun PauseSheet(alarm: Alarm, onPause: (LocalDate?) -> Unit, onDismiss: () -> Uni
                 hint = stringResource(R.string.pause_hint)
             )
             Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
-                val back = dayAt(alarm.copy(pausedUntil = end).nextAfter(now, zone), zone)
+                val back = alarm.copy(pausedUntil = end).nextAfter(now, zone)?.let { dayAt(it, zone) } ?: end
                 Text(
                     text = stringResource(R.string.rings_again_on, context.dayInSentence(back, today), alarm.time),
                     style = MaterialTheme.typography.titleMedium

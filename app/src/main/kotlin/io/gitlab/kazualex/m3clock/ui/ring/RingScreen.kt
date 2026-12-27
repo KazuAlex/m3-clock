@@ -4,6 +4,7 @@ package io.gitlab.kazualex.m3clock.ui.ring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,12 +15,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -39,14 +42,7 @@ import io.gitlab.kazualex.m3clock.ui.windowLayout
 @Composable
 fun RingScreen(active: ActiveAlarm, onSnooze: () -> Unit, onStop: () -> Unit, modifier: Modifier = Modifier) {
     RingLayout(
-        title = { style ->
-            Text(
-                text = LocalContext.current.nameOf(active.alarm),
-                style = style,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                textAlign = TextAlign.Center
-            )
-        },
+        title = { style -> RingTitle(active.alarm, style) },
         drawing = { TurningClock(it) },
         modifier = modifier.background(MaterialTheme.colorScheme.primaryContainer)
     ) {
@@ -62,6 +58,24 @@ fun RingScreen(active: ActiveAlarm, onSnooze: () -> Unit, onStop: () -> Unit, mo
             }
             Spacer(Modifier.height(16.dp))
         }
+    }
+}
+
+@Composable
+private fun RingTitle(alarm: Alarm, style: TextStyle) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        val color = MaterialTheme.colorScheme.onPrimaryContainer
+        if (alarm.isReminder) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_event), null, tint = color)
+                Text(
+                    text = stringResource(R.string.reminder_today),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = color
+                )
+            }
+        }
+        Text(LocalContext.current.nameOf(alarm), style = style, color = color, textAlign = TextAlign.Center)
     }
 }
 

@@ -88,7 +88,7 @@ import kotlinx.serialization.json.Json
 val AlarmSaver = Saver<Alarm, String>({ Json.encodeToString(it) }, { Json.decodeFromString<Alarm>(it) })
 
 /** What is open over the editor. */
-private enum class EditPart { None, Sound, Challenge, Snooze, Pause, Scan }
+private enum class EditPart { None, Sound, Challenge, Snooze, Pause, Date, Scan }
 
 /** The [draft] is the alarm being edited. It belongs to the caller, which can keep it while this screen moves. */
 @Composable
@@ -149,7 +149,7 @@ fun EditAlarmScreen(
                         onPreview = { onPreview(draft) },
                         topBar = {
                             EditTopBar(
-                                isNew = draft.id == Alarm.NEW_ID,
+                                draft = draft,
                                 onSave = { onSave(draft.copy(label = draft.label.trim())) },
                                 onDelete = { onDelete(draft) },
                                 onClose = onClose
@@ -184,6 +184,12 @@ fun EditAlarmScreen(
             onDismiss = { part = EditPart.None }
         )
 
+        EditPart.Date -> ReminderDateSheet(
+            reminder = draft,
+            onChange = { onChange(draft.copy(date = it)) },
+            onDismiss = { part = EditPart.None }
+        )
+
         EditPart.Scan -> if (isTablet) CoverScreen(onDismiss = { part = EditPart.Challenge }) { scanner() }
 
         else -> Unit
@@ -191,9 +197,14 @@ fun EditAlarmScreen(
 }
 
 @Composable
-private fun EditTopBar(isNew: Boolean, onSave: () -> Unit, onDelete: () -> Unit, onClose: () -> Unit) {
+private fun EditTopBar(draft: Alarm, onSave: () -> Unit, onDelete: () -> Unit, onClose: () -> Unit) {
+    val isNew = draft.id == Alarm.NEW_ID
+    val title = when {
+        draft.isReminder -> if (isNew) R.string.new_reminder else R.string.edit_reminder
+        else -> if (isNew) R.string.new_alarm else R.string.edit_alarm
+    }
     PageTopBar(
-        title = stringResource(if (isNew) R.string.new_alarm else R.string.edit_alarm),
+        title = stringResource(title),
         navigationIcon = {
             IconButton(onClose) {
                 Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close_without_saving))
@@ -202,10 +213,13 @@ private fun EditTopBar(isNew: Boolean, onSave: () -> Unit, onDelete: () -> Unit,
         actions = {
             if (!isNew) {
                 IconButton(onDelete) {
-                    Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete_alarm))
+                    val description = if (draft.isReminder) R.string.delete_reminder else R.string.delete_alarm
+                    Icon(painterResource(R.drawable.ic_delete), stringResource(description))
                 }
             }
-            Button(onSave, Modifier.padding(start = 8.dp, end = 12.dp)) { Text(stringResource(R.string.save)) }
+            Button(onSave, Modifier.padding(start = 8.dp, end = 12.dp), enabled = !draft.isTooLate()) {
+                Text(stringResource(R.string.save))
+            }
         }
     )
 }
@@ -324,7 +338,11 @@ private fun ColumnScope.AlarmOptions(
         keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
         modifier = Modifier.fillMaxWidth()
     )
-    DayPicker(draft.days, onChange = { onChange(draft.copy(days = it)) })
+    if (draft.date == null) {
+        DayPicker(draft.days, onChange = { onChange(draft.copy(days = it)) })
+    } else {
+        ReminderDate(draft, onChange = { onChange(draft.copy(date = it)) }, onOpenCalendar = { onOpen(EditPart.Date) })
+    }
     val rows = if (isTablet) 2 else 3
     val rowHeight = if (isTablet) 68.dp else 60.dp
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -365,7 +383,15 @@ private fun ColumnScope.AlarmOptions(
             color = MaterialTheme.colorScheme.secondaryContainer,
             modifier = Modifier.weight(1f)
         ) {
-            val text = stringResource(if (draft.canPause) R.string.try_out else R.string.preview_alarm)
+            val text = stringResource(
+                if (draft.canPause ||
+                    draft.isReminder
+                ) {
+                    R.string.try_out
+                } else {
+                    R.string.preview_alarm
+                }
+            )
             IconAndText(R.drawable.ic_play, text, MaterialTheme.typography.titleMedium, iconSize = 24.dp)
         }
         if (draft.canPause) PauseButton(draft, onClick = { onOpen(EditPart.Pause) }, Modifier.weight(1f))
@@ -377,11 +403,8 @@ private fun ColumnScope.AlarmOptions(
 private fun PauseButton(draft: Alarm, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val now = currentMillis()
     val zone = ZoneId.systemDefault()
-    val back = if (draft.isPausedAt(now, zone)) {
-        shortDate(dayAt(draft.nextAfter(now, zone), zone), dayAt(now, zone), LocalConfiguration.current.locales[0])
-    } else {
-        null
-    }
+    val back = draft.takeIf { it.isPausedAt(now, zone) }?.nextAfter(now, zone)
+        ?.let { shortDate(dayAt(it, zone), dayAt(now, zone), LocalConfiguration.current.locales[0]) }
     val description = listOfNotNull(
         stringResource(R.string.pause_alarm),
         back?.let { stringResource(R.string.back_on, it) }

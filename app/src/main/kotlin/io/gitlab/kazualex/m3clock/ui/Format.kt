@@ -47,11 +47,18 @@ fun longDate(now: Long, locale: Locale): String {
 fun shortDate(day: LocalDate, today: LocalDate, locale: Locale) =
     shortDateInSentence(day, today, locale).capitalized(locale)
 
-/** The same, but some languages write the days of the week without a capital. */
-private fun shortDateInSentence(day: LocalDate, today: LocalDate, locale: Locale): String {
+/** The same after other words: some languages write the days of the week without a capital. */
+fun shortDateInSentence(day: LocalDate, today: LocalDate, locale: Locale): String {
     val skeleton = if (ChronoUnit.DAYS.between(today, day) > FAR_DAYS) "EEEdMMMy" else "EEEdMMM"
     val format = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
     return format.format(day)
+}
+
+/** "Tomorrow", or "Mon, Jan 4". */
+fun Context.dayText(day: LocalDate, today: LocalDate): String = when (day) {
+    today -> getString(R.string.today)
+    today.plusDays(1) -> getString(R.string.tomorrow)
+    else -> shortDate(day, today, resources.configuration.locales[0])
 }
 
 /** "tomorrow", or "Mon, Jan 4" with what has to come before a date in the language, like "le" in French. */
@@ -112,7 +119,8 @@ fun Context.withoutAnswer(active: ActiveAlarm): String = if (active.canSnooze) {
     getString(R.string.no_answer_ring)
 }
 
-fun Context.nameOf(alarm: Alarm): String = alarm.label.ifBlank { getString(R.string.tab_alarm) }
+fun Context.nameOf(alarm: Alarm): String =
+    alarm.label.ifBlank { getString(if (alarm.isReminder) R.string.reminder else R.string.tab_alarm) }
 
 /** "5m timer", or "Pasta, 9m" when it comes from a preset. */
 fun Context.nameOf(timer: CountdownTimer): String {

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Erinnerungen: Sie klingeln einmal am gewählten Datum und stehen über den Weckern.
 - Ein Wecker, der sich wiederholt, lässt sich pausieren, zum Beispiel im Urlaub. Am gewählten Tag schaltet er sich von selbst wieder ein.
 
 ## 0.3.0 - 2026-12-25

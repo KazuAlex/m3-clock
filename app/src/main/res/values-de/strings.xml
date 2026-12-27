@@ -15,6 +15,8 @@
     </plurals>
     <string name="duration_hours">%1$d h %2$d min</string>
     <string name="duration_minutes">%1$d min</string>
+    <string name="today">Heute</string>
+    <string name="tomorrow">Morgen</string>
     <plurals name="days">
         <item quantity="one">%1$d Tag</item>
         <item quantity="other">%1$d Tage</item>
@@ -37,13 +39,18 @@
     <!-- Alarm list -->
     <string name="next_alarm_in">Nächster Wecker in %1$s</string>
     <string name="no_upcoming_alarm">Keine anstehenden Wecker</string>
-    <string name="add_alarm">Wecker hinzufügen</string>
+    <string name="add">Hinzufügen</string>
     <string name="edit_alarm_named">%1$s, %2$s bearbeiten</string>
     <string name="turn_on_alarm">%1$s einschalten</string>
     <string name="alarm_set_for">Der Wecker klingelt in %1$s</string>
     <string name="alarm_deleted">Wecker gelöscht</string>
     <string name="alarm_dismissed">Wecker ausgeschaltet</string>
     <string name="alarm_off">Wecker ausgeschaltet</string>
+    <string name="reminder">Erinnerung</string>
+    <string name="reminders">Erinnerungen</string>
+    <string name="reminder_set_for">Die Erinnerung klingelt %1$s um %2$s</string>
+    <string name="reminder_deleted">Erinnerung gelöscht</string>
+    <string name="show_all">Alle %1$d anzeigen</string>
     <string name="rings_again_at">Klingelt wieder um %1$s</string>
     <string name="repeat_once">Einmal</string>
     <string name="repeat_every_day">Jeden Tag</string>
@@ -95,6 +102,14 @@
     <string name="resume_now">Jetzt fortsetzen</string>
     <string name="resume_alarm">%1$s fortsetzen</string>
     <string name="back_on">Wieder ab %1$s</string>
+    <string name="new_reminder">Neue Erinnerung</string>
+    <string name="edit_reminder">Erinnerung bearbeiten</string>
+    <string name="delete_reminder">Erinnerung löschen</string>
+    <string name="pick_date">Datum wählen</string>
+    <string name="reminder_too_late">Dieser Zeitpunkt ist schon vorbei. Wähle einen späteren.</string>
+    <string name="reminder_date">Datum der Erinnerung</string>
+    <string name="rings_once_at">Klingelt einmal, um %1$s</string>
+    <string name="rings_on">Klingelt %1$s um %2$s</string>
     <string name="paused_until">Pausiert. Klingelt wieder %1$s</string>
 
     <!-- Sound and vibration -->
@@ -177,6 +192,7 @@
         <item quantity="other">Noch %1$d-mal</item>
     </plurals>
     <string name="dismiss">Ausschalten</string>
+    <string name="reminder_today">Erinnerung, heute</string>
     <string name="solve_to_dismiss">Zum Ausschalten lösen</string>
     <string name="scan_to_dismiss">Zum Ausschalten scannen</string>
     <string name="are_you_awake">Bist du wach?</string>
@@ -351,6 +367,7 @@
     <string name="channel_ongoing">Laufende Timer und Stoppuhr</string>
     <string name="channel_reminders">Schlafenszeit und verpasste Wecker</string>
     <string name="missed_alarm">Verpasster Wecker</string>
+    <string name="missed_reminder">Verpasste Erinnerung</string>
     <string name="alarm_and_time">%1$s, %2$s</string>
     <string name="stop">Stoppen</string>
     <string name="reset">Zurücksetzen</string>
@@ -367,6 +384,10 @@
     <!-- Widgets and night clock -->
     <string name="no_alarm">Kein Wecker</string>
     <string name="in_duration">in %1$s</string>
+    <plurals name="in_days">
+        <item quantity="one">In %1$d Tag</item>
+        <item quantity="other">In %1$d Tagen</item>
+    </plurals>
     <string name="open_clock">Uhr öffnen</string>
     <string name="open_alarms">Wecker öffnen</string>
     <string name="widget_large">Große Uhr</string>

@@ -37,6 +37,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.ui.fullName
@@ -50,9 +51,18 @@ data class Segment<T>(
     @param:DrawableRes val icon: Int? = null
 )
 
-/** Choices side by side. The chosen one takes the shape of a pill. */
+/**
+ * Choices side by side. The chosen one takes the shape of a pill. With [isLastWide], the last one takes all the room the
+ * others do not need.
+ */
 @Composable
-fun <T> SegmentedChoice(segments: List<Segment<T>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+fun <T> SegmentedChoice(
+    segments: List<Segment<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    isLastWide: Boolean = false
+) {
     Row(modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         segments.forEachIndexed { index, segment ->
             val isSelected = segment.value == selected
@@ -65,13 +75,13 @@ fun <T> SegmentedChoice(segments: List<Segment<T>>, selected: T, onSelect: (T) -
                 color = color,
                 contentColor = MaterialTheme.colorScheme.run { if (isSelected) onPrimary else onSurfaceVariant },
                 shape = RoundedCornerShape(topStart = start, bottomStart = start, topEnd = end, bottomEnd = end),
-                modifier = Modifier.weight(1f)
+                modifier = if (isLastWide && index < segments.lastIndex) Modifier else Modifier.weight(1f)
             ) {
                 Row(
                     modifier = Modifier
                         .selectable(isSelected, role = Role.RadioButton) { onSelect(segment.value) }
                         .height(48.dp)
-                        .padding(horizontal = 4.dp),
+                        .padding(horizontal = if (isLastWide) 14.dp else 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -80,6 +90,7 @@ fun <T> SegmentedChoice(segments: List<Segment<T>>, selected: T, onSelect: (T) -
                         text = segment.label,
                         style = MaterialTheme.typography.labelLarge,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = if (segment.description == segment.label) {
                             Modifier
                         } else {

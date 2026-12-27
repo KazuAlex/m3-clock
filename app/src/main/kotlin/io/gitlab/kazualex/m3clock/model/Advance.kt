@@ -41,7 +41,7 @@ fun AppState.advance(now: Long, zone: ZoneId): Advanced {
     val (late, onTime) = due.partition { now - it.nextAt!! >= LATE_LIMIT }
     missed += late
 
-    val advancedAlarms = alarms.map {
+    val advancedAlarms = alarms.filterNot { it.isReminder && it in due }.map {
         when {
             it !in due -> it
             it.days.isEmpty() -> it.copy(enabled = false, nextAt = null)

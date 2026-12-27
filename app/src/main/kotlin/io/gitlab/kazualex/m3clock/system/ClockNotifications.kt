@@ -227,7 +227,9 @@ class ClockNotifications(private val app: Context) {
         )
         val notification = builder(REMINDERS_CHANNEL, AppState())
             .setSmallIcon(R.drawable.ic_alarm_filled)
-            .setContentTitle(context.getString(R.string.missed_alarm))
+            .setContentTitle(
+                context.getString(if (alarm.isReminder) R.string.missed_reminder else R.string.missed_alarm)
+            )
             .setContentText(text)
             .setContentIntent(MainActivity.pendingIntent(app, Tab.Alarm))
             .setAutoCancel(true)

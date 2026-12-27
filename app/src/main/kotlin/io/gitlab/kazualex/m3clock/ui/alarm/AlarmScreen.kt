@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -54,7 +56,7 @@ import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.repeatText
-import io.gitlab.kazualex.m3clock.ui.shortDate
+import io.gitlab.kazualex.m3clock.ui.shortDateInSentence
 import io.gitlab.kazualex.m3clock.ui.span
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.time
@@ -87,11 +89,13 @@ fun AlarmScreen(
         LazyVerticalGrid(
             columns = if (isTablet) ColumnsUpTo(2, minWidth = 280.dp) else GridCells.Fixed(1),
             contentPadding =
-                PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (isTablet) 16.dp else 112.dp),
+                PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = if (isTablet) 16.dp else 112.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             val wholeLine: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+            // The list stays on its first item: without this one, what is added at the top would be out of sight.
+            item(key = "top", span = wholeLine) { Spacer(Modifier.fillMaxWidth()) }
             if (missingPermission != null && state.alarms.isNotEmpty()) {
                 item(key = "permission", span = wholeLine) {
                     PermissionCard(missingPermission, onFixPermission, Modifier.animateItem())
@@ -104,7 +108,13 @@ fun AlarmScreen(
             ) {
                 SnoozedCard(it, onDismissSnooze, Modifier.animateItem())
             }
-            items(state.alarms, key = { it.id }) { alarm ->
+            val reminders = state.reminders
+            if (reminders.isNotEmpty()) {
+                item(key = "reminders", span = wholeLine) {
+                    ReminderList(reminders, selectedId, onEdit, onEnable, Modifier.animateItem())
+                }
+            }
+            items(state.alarms.filterNot { it.isReminder }, key = { it.id }) { alarm ->
                 AlarmCard(
                     alarm = alarm,
                     backAt = alarm.nextAt.takeIf { alarm.isPausedAt(now, ZoneId.systemDefault()) },
@@ -257,7 +267,7 @@ private fun AlarmCard(
 private fun PauseLabel(backAt: Long) {
     val zone = ZoneId.systemDefault()
     val today = dayAt(currentMillis(), zone)
-    val day = shortDate(dayAt(backAt, zone), today, LocalConfiguration.current.locales[0])
+    val day = shortDateInSentence(dayAt(backAt, zone), today, LocalConfiguration.current.locales[0])
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(painterResource(R.drawable.ic_pause_outline), null, Modifier.size(18.dp))
         Text(stringResource(R.string.back_on, day), style = MaterialTheme.typography.bodyMedium)

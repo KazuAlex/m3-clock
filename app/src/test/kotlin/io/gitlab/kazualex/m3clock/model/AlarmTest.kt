@@ -269,4 +269,74 @@ class AlarmTest {
         assertEquals(2, weekly.skippedBetween(today, today.plusDays(7)))
         assertEquals(0, weekly.skippedBetween(today.plusDays(1), today.plusDays(4)))
     }
+
+    private val reminder = Alarm(hour = 9, label = "Dentist", date = LocalDate.of(2026, 12, 28))
+    private val reminded = AppState().saveAlarm(reminder, now, PARIS)
+
+    @Test
+    fun reminder_ringsOnItsDayThenLeavesTheList() {
+        assertEquals(at("2026-12-28T09:00"), reminded.nextAlarmAt)
+        val before = at("2026-12-28T08:59")
+        assertEquals(reminded, reminded.advance(before, PARIS).state)
+
+        val state = reminded.advance(at("2026-12-28T09:00"), PARIS).state
+        assertTrue(state.isRinging)
+        assertTrue(state.alarms.isEmpty())
+        assertEquals(state, state.advance(at("2026-12-28T09:00"), PARIS).state)
+    }
+
+    @Test
+    fun reminder_isSnoozedButDoesNotAskWhetherTheUserIsAwake() {
+        val rang = at("2026-12-28T09:00")
+        val snoozed = reminded.advance(rang, PARIS).state.snooze(1, rang)
+        assertEquals(rang + 10 * MINUTE, snoozed.nextAlarmAt)
+
+        val again = snoozed.advance(rang + 10 * MINUTE, PARIS).state
+        assertTrue(again.isRinging)
+        assertTrue(again.stopRinging(1, rang + 11 * MINUTE).active.isEmpty())
+    }
+
+    @Test
+    fun reminderMissedWhileThePhoneWasOff_isReported() {
+        val advanced = reminded.advance(at("2026-12-28T10:00"), PARIS)
+        assertEquals(listOf("Dentist"), advanced.missed.map { it.label })
+        assertTrue(advanced.state.alarms.isEmpty())
+        assertFalse(advanced.state.isRinging)
+    }
+
+    @Test
+    fun reminderOfThePast_cannotBeTurnedOn() {
+        val later = at("2026-12-29T07:00")
+        assertNull(reminder.nextAfter(later, PARIS))
+        val off = reminded.setAlarmEnabled(1, false, now, PARIS)
+        assertNull(off.nextAlarmAt)
+        assertFalse(off.setAlarmEnabled(1, true, later, PARIS).alarms.single().enabled)
+        assertTrue(off.setAlarmEnabled(1, true, now, PARIS).alarms.single().enabled)
+    }
+
+    @Test
+    fun reminderThatATimeChangeMovesToThePast_isNotForgotten() {
+        val tokyo = ZoneId.of("Asia/Tokyo")
+        val landed = at("2026-12-28T01:10")
+        val moved = reminded.rescheduled(landed, tokyo)
+        assertEquals(at("2026-12-28T01:00"), moved.nextAlarmAt)
+        assertTrue(moved.advance(landed, tokyo).state.isRinging)
+    }
+
+    @Test
+    fun reminders_areSortedByDay() {
+        val state = AppState()
+            .saveAlarm(reminder.copy(label = "Late", hour = 8, date = reminder.date?.plusDays(1)), now, PARIS)
+            .saveAlarm(reminder.copy(label = "Noon", hour = 12), now, PARIS)
+            .saveAlarm(reminder, now, PARIS)
+            .saveAlarm(alarm, now, PARIS)
+        assertEquals(listOf("Dentist", "Noon", "Late"), state.reminders.map { it.label })
+    }
+
+    @Test
+    fun alarmAddedWhileAReminderIsSnoozed_doesNotReplaceIt() {
+        val rang = at("2026-12-28T09:00")
+        val state = reminded.advance(rang, PARIS).state.snooze(1, rang).saveAlarm(alarm, rang, PARIS)
+        assertEquals(2, state.alarms.single().id)
+    }
 }

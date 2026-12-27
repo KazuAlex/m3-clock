@@ -67,8 +67,12 @@ import io.gitlab.kazualex.m3clock.ui.alarm.AlarmSaver
 import io.gitlab.kazualex.m3clock.ui.alarm.EditAlarmScreen
 import io.gitlab.kazualex.m3clock.ui.alarm.PauseSheet
 import io.gitlab.kazualex.m3clock.ui.changelog.WhatsNew
+import io.gitlab.kazualex.m3clock.ui.components.AddMenu
+import io.gitlab.kazualex.m3clock.ui.components.AddMenuState
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
+import io.gitlab.kazualex.m3clock.ui.components.opens
 import io.gitlab.kazualex.m3clock.ui.components.slideThrough
+import io.gitlab.kazualex.m3clock.ui.components.under
 import io.gitlab.kazualex.m3clock.ui.settings.SettingsScreen
 import io.gitlab.kazualex.m3clock.ui.splash.SplashScreen
 import io.gitlab.kazualex.m3clock.ui.stopwatch.StopwatchScreen
@@ -128,33 +132,41 @@ fun M3ClockApp(
     fun sayWhenRinging(alarm: Alarm) {
         val now = System.currentTimeMillis()
         val zone = ZoneId.systemDefault()
-        val next = alarm.nextAfter(now, zone)
+        val next = alarm.nextAfter(now, zone) ?: return
+        val day = context.dayInSentence(dayAt(next, zone), dayAt(now, zone))
         say(
-            if (alarm.isPausedAt(now, zone)) {
-                val day = context.dayInSentence(dayAt(next, zone), dayAt(now, zone))
-                resources.getString(R.string.paused_until, day)
-            } else {
-                resources.getString(R.string.alarm_set_for, context.span(next - now))
+            when {
+                alarm.isReminder -> resources.getString(R.string.reminder_set_for, day, alarm.time)
+                alarm.isPausedAt(now, zone) -> resources.getString(R.string.paused_until, day)
+                else -> resources.getString(R.string.alarm_set_for, context.span(next - now))
             }
         )
     }
 
     val askNotifications = rememberNotificationRequest()
 
+    fun edit(alarm: Alarm) {
+        // On a tablet, the list remains next to the editor: nothing is lost by tapping the same alarm again.
+        val edited = (screen as? Screen.Edit)?.alarm
+        if (edited?.id != alarm.id || edited.isReminder != alarm.isReminder) {
+            draft = alarm
+            screen = Screen.Edit(alarm)
+        }
+    }
+
     val events = HomeEvents(
         onChange = onChange,
         onNeedNotifications = askNotifications,
         onOpenSettings = { screen = Screen.Settings },
-        onEdit = { alarm ->
-            // On a tablet, the list remains next to the editor: nothing is lost by tapping the same alarm again.
-            if ((screen as? Screen.Edit)?.alarm?.id != alarm.id) {
-                draft = alarm
-                screen = Screen.Edit(alarm)
-            }
-        },
+        onEdit = ::edit,
         onEnable = { alarm, isEnabled ->
-            onChange { now, zone -> setAlarmEnabled(alarm.id, isEnabled, now, zone) }
-            if (isEnabled) {
+            val isTooLate = isEnabled &&
+                alarm.nextAfter(System.currentTimeMillis(), ZoneId.systemDefault()) == null
+            if (!isTooLate) onChange { now, zone -> setAlarmEnabled(alarm.id, isEnabled, now, zone) }
+            if (isTooLate) {
+                // To choose another day.
+                edit(alarm)
+            } else if (isEnabled) {
                 askNotifications()
                 sayWhenRinging(alarm.copy(pausedUntil = null))
             } else if (alarm.canPause) {
@@ -179,7 +191,7 @@ fun M3ClockApp(
         }
     )
     val editor = @Composable { edited: Alarm ->
-        key(edited.id) {
+        key(edited.id, edited.isReminder) {
             EditAlarmScreen(
                 draft = draft,
                 onChange = { draft = it },
@@ -191,7 +203,11 @@ fun M3ClockApp(
                 },
                 onDelete = { alarm ->
                     onChange { _, _ -> deleteAlarm(alarm.id) }
-                    say(resources.getString(R.string.alarm_deleted))
+                    say(
+                        resources.getString(
+                            if (alarm.isReminder) R.string.reminder_deleted else R.string.alarm_deleted
+                        )
+                    )
                     screen = Screen.Home
                 },
                 onPreview = { alarm -> onChange { now, _ -> previewAlarm(alarm, now) } },
@@ -335,7 +351,9 @@ private fun HomeScreen(
         }
     }
 
+    val addMenu = remember { AddMenuState() }
     Scaffold(
+        modifier = Modifier.under(addMenu),
         topBar = {
             TopAppBar(
                 title = { AnimatedPages(page.title) { Text(stringResource(it)) } },
@@ -378,14 +396,14 @@ private fun HomeScreen(
         snackbarHost = snackbarHost,
         floatingActionButton = {
             val description = when (page) {
-                HomePage.Alarms -> R.string.add_alarm
+                HomePage.Alarms -> R.string.add
                 HomePage.World -> R.string.add_city.takeIf { hasClocks }
                 HomePage.Timers -> R.string.add_timer
                 else -> null
             }
-            AddButton(description, onClick = {
+            AddButton(description, modifier = Modifier.opens(addMenu), onClick = {
                 when (page) {
-                    HomePage.Alarms -> events.onEdit(Alarm(alert = state.defaultAlert))
+                    HomePage.Alarms -> addMenu.isOpen = true
                     HomePage.World -> events.onAddCity()
                     HomePage.Timers -> wantsToAddTimer = true
                     else -> Unit
@@ -404,6 +422,7 @@ private fun HomeScreen(
             modifier = Modifier.padding(innerPadding)
         )
     }
+    AddMenu(addMenu, events.alarmChoices(state.defaultAlert), elevation = 6.dp)
 }
 
 /** The buttons at the top right. The one to edit the clocks is only there with [onEditClocks]. */
@@ -445,7 +464,7 @@ private fun PageContent(
 /** Without a [description], it goes away. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun AddButton(@StringRes description: Int?, onClick: () -> Unit) {
+private fun AddButton(@StringRes description: Int?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var lastDescription by remember { mutableStateOf(description) }
     if (description != null) lastDescription = description
     AnimatedVisibility(
@@ -455,6 +474,7 @@ private fun AddButton(@StringRes description: Int?, onClick: () -> Unit) {
     ) {
         MediumFloatingActionButton(
             onClick = onClick,
+            modifier = modifier,
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary
         ) {

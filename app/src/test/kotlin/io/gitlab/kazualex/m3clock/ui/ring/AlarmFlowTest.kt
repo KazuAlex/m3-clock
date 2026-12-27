@@ -15,6 +15,7 @@ import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.MathLevel
 import io.gitlab.kazualex.m3clock.model.MathSum
 import io.gitlab.kazualex.m3clock.model.Snooze
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -47,6 +48,13 @@ class AlarmFlowTest {
         rule.onNodeWithText("Work").assertIsDisplayed()
         press("Snooze 10 min", "Dismiss")
         assertEquals(listOf("snooze", "dismiss"), events)
+    }
+
+    @Test
+    fun reminder_isToldFromAnAlarm() {
+        show(Alarm(label = "Dentist", date = LocalDate.of(2026, 12, 28)))
+        rule.onNodeWithText("Reminder, today").assertExists()
+        rule.onNodeWithText("Dentist").assertExists()
     }
 
     @Test
