@@ -7,6 +7,7 @@
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="done">Done</string>
+    <string name="close">Close</string>
     <string name="settings">Settings</string>
     <string name="delete_digit">Delete last digit</string>
     <plurals name="duration_days">
@@ -15,6 +16,15 @@
     </plurals>
     <string name="duration_hours">%1$d h %2$d min</string>
     <string name="duration_minutes">%1$d min</string>
+    <plurals name="days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="today_in_sentence">today</string>
+    <string name="tomorrow_in_sentence">tomorrow</string>
+    <string name="on_day">%1$s</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
 
     <!-- Tabs -->
     <string name="tab_alarm">Alarm</string>
@@ -34,6 +44,7 @@
     <string name="alarm_set_for">Alarm set for %1$s from now</string>
     <string name="alarm_deleted">Alarm deleted</string>
     <string name="alarm_dismissed">Alarm dismissed</string>
+    <string name="alarm_off">Alarm off</string>
     <string name="rings_again_at">Rings again at %1$s</string>
     <string name="repeat_once">Once</string>
     <string name="repeat_every_day">Every day</string>
@@ -69,6 +80,23 @@
     <string name="minute_more">One minute more</string>
     <string name="label">Label</string>
     <string name="preview_alarm">Preview alarm</string>
+    <string name="try_out">Preview</string>
+    <string name="pause_alarm">Pause alarm</string>
+    <string name="pause_instead">Pause instead</string>
+    <string name="pause_for">Pause for</string>
+    <string name="day_less">One day less</string>
+    <string name="day_more">One day more</string>
+    <string name="pause_hint">Or tap the day it can ring again</string>
+    <string name="rings_again_on">Rings again %1$s at %2$s</string>
+    <plurals name="alarms_skipped">
+        <item quantity="one">%1$d alarm skipped</item>
+        <item quantity="other">%1$d alarms skipped</item>
+    </plurals>
+    <string name="no_alarm_skipped">No alarm falls in this period</string>
+    <string name="resume_now">Resume now</string>
+    <string name="resume_alarm">Resume %1$s</string>
+    <string name="back_on">Back %1$s</string>
+    <string name="paused_until">Paused. Rings again %1$s</string>
 
     <!-- Sound and vibration -->
     <string name="sound">Sound</string>

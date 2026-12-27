@@ -10,15 +10,20 @@ import io.gitlab.kazualex.m3clock.model.City
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import java.time.DayOfWeek
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.abs
 
 private const val MINUTE = 60_000L
 private const val HOUR_MINUTES = 60
 private const val DAY_MINUTES = 24 * HOUR_MINUTES
+
+/** Past that, a date without its year could be mistaken for one of this year. */
+private const val FAR_DAYS = 300
 
 /** Digits, the same in every language. */
 private fun twoDigits(value: Number) = value.toString().padStart(2, '0')
@@ -36,6 +41,27 @@ fun clockTime(millis: Long, zone: ZoneId = ZoneId.systemDefault()): String =
 fun longDate(now: Long, locale: Locale): String {
     val format = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
     return format.format(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault())).capitalized(locale)
+}
+
+/** "Mon, Jan 4", in the order of the language. With the year too when it is far from [today]. */
+fun shortDate(day: LocalDate, today: LocalDate, locale: Locale) =
+    shortDateInSentence(day, today, locale).capitalized(locale)
+
+/** The same, but some languages write the days of the week without a capital. */
+private fun shortDateInSentence(day: LocalDate, today: LocalDate, locale: Locale): String {
+    val skeleton = if (ChronoUnit.DAYS.between(today, day) > FAR_DAYS) "EEEdMMMy" else "EEEdMMM"
+    val format = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+    return format.format(day)
+}
+
+/** "tomorrow", or "Mon, Jan 4" with what has to come before a date in the language, like "le" in French. */
+fun Context.dayInSentence(day: LocalDate, today: LocalDate): String {
+    val locale = resources.configuration.locales[0]
+    return when (day) {
+        today -> getString(R.string.today_in_sentence)
+        today.plusDays(1) -> getString(R.string.tomorrow_in_sentence)
+        else -> getString(R.string.on_day, shortDateInSentence(day, today, locale))
+    }
 }
 
 /** "8 h" or "7 h 30", from minutes. */

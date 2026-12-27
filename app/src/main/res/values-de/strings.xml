@@ -6,6 +6,7 @@
     <string name="back">Zurück</string>
     <string name="cancel">Abbrechen</string>
     <string name="done">Fertig</string>
+    <string name="close">Schließen</string>
     <string name="settings">Einstellungen</string>
     <string name="delete_digit">Letzte Ziffer löschen</string>
     <plurals name="duration_days">
@@ -14,6 +15,15 @@
     </plurals>
     <string name="duration_hours">%1$d h %2$d min</string>
     <string name="duration_minutes">%1$d min</string>
+    <plurals name="days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <string name="today_in_sentence">heute</string>
+    <string name="tomorrow_in_sentence">morgen</string>
+    <string name="on_day">am %1$s</string>
+    <string name="previous_month">Vorheriger Monat</string>
+    <string name="next_month">Nächster Monat</string>
 
     <!-- Tabs -->
     <string name="tab_alarm">Wecker</string>
@@ -33,6 +43,7 @@
     <string name="alarm_set_for">Der Wecker klingelt in %1$s</string>
     <string name="alarm_deleted">Wecker gelöscht</string>
     <string name="alarm_dismissed">Wecker ausgeschaltet</string>
+    <string name="alarm_off">Wecker ausgeschaltet</string>
     <string name="rings_again_at">Klingelt wieder um %1$s</string>
     <string name="repeat_once">Einmal</string>
     <string name="repeat_every_day">Jeden Tag</string>
@@ -68,6 +79,23 @@
     <string name="minute_more">Eine Minute mehr</string>
     <string name="label">Name</string>
     <string name="preview_alarm">Wecker testen</string>
+    <string name="try_out">Testen</string>
+    <string name="pause_alarm">Wecker pausieren</string>
+    <string name="pause_instead">Nur pausieren</string>
+    <string name="pause_for">Pause für</string>
+    <string name="day_less">Ein Tag weniger</string>
+    <string name="day_more">Ein Tag mehr</string>
+    <string name="pause_hint">Oder auf den ersten Wecktag danach tippen</string>
+    <string name="rings_again_on">Klingelt wieder %1$s um %2$s</string>
+    <plurals name="alarms_skipped">
+        <item quantity="one">%1$d Wecker fällt aus</item>
+        <item quantity="other">%1$d Wecker fallen aus</item>
+    </plurals>
+    <string name="no_alarm_skipped">In dieser Zeit klingelt kein Wecker</string>
+    <string name="resume_now">Jetzt fortsetzen</string>
+    <string name="resume_alarm">%1$s fortsetzen</string>
+    <string name="back_on">Wieder ab %1$s</string>
+    <string name="paused_until">Pausiert. Klingelt wieder %1$s</string>
 
     <!-- Sound and vibration -->
     <string name="sound">Ton</string>

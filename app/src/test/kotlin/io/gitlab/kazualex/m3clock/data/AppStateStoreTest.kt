@@ -13,6 +13,8 @@ import io.gitlab.kazualex.m3clock.model.Look
 import io.gitlab.kazualex.m3clock.model.Sound
 import io.gitlab.kazualex.m3clock.model.TimerPreset
 import java.io.ByteArrayOutputStream
+import java.time.DayOfWeek
+import java.time.LocalDate
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -99,5 +101,13 @@ class AppStateStoreTest {
         val output = ByteArrayOutputStream()
         AppStateSerializer.writeTo(state, output)
         assertEquals(state, AppStateSerializer.readFrom(output.toByteArray().inputStream()))
+    }
+
+    @Test
+    fun pause_isSaved() = runTest {
+        val alarm = Alarm(id = 1, days = setOf(DayOfWeek.MONDAY), pausedUntil = LocalDate.of(2027, 1, 4))
+        val output = ByteArrayOutputStream()
+        AppStateSerializer.writeTo(AppState(listOf(alarm)), output)
+        assertEquals(alarm, AppStateSerializer.readFrom(output.toByteArray().inputStream()).alarms.single())
     }
 }

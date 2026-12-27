@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Las alarmas que se repiten se pueden pausar, por ejemplo durante las vacaciones. Vuelven a activarse solas el día que elijas.
+
 ## 0.3.0 - 2026-12-25
 
 ### Added

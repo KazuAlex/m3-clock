@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- An alarm that repeats can be paused, during your holidays for example. It turns on again by itself on the day you choose.
+
 ## 0.3.0 - 2026-12-25
 
 ### Added

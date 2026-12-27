@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -73,7 +74,10 @@ class SpaceBetweenAtLeast(override val spacing: Dp) : Arrangement.Vertical by Ar
     override fun toString() = "SpaceBetweenAtLeast($spacing)"
 }
 
-/** A bottom sheet that opens fully, with a title. On a tablet, a dialog in the middle. */
+/**
+ * A bottom sheet that opens fully, with a title. On a tablet, a dialog in the middle. With a [subtitle], it also has a
+ * button to close it.
+ */
 // The content starts again when a phone is unfolded: the sheets keep nothing for themselves.
 @Suppress("ktlint:compose:content-slot-reused")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -82,12 +86,14 @@ fun Sheet(
     title: String,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    dialogWidth: Dp = 480.dp,
     content: @Composable ColumnScope.(close: () -> Unit) -> Unit
 ) {
     if (windowLayout().isTablet) {
-        BasicAlertDialog(onDismiss, modifier.width(480.dp), DialogProperties(usePlatformDefaultWidth = false)) {
+        BasicAlertDialog(onDismiss, modifier.width(dialogWidth), DialogProperties(usePlatformDefaultWidth = false)) {
             Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                SheetContent(title, Modifier.padding(vertical = 24.dp)) { content(onDismiss) }
+                SheetContent(title, subtitle, onDismiss, Modifier.padding(vertical = 24.dp)) { content(onDismiss) }
             }
         }
         return
@@ -102,20 +108,35 @@ fun Sheet(
         modifier = modifier,
         sheetState = sheetState
     ) {
-        SheetContent(title, Modifier.padding(bottom = 16.dp)) {
-            content { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
-        }
+        val close: () -> Unit = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
+        SheetContent(title, subtitle, close, Modifier.padding(bottom = 16.dp)) { content(close) }
     }
 }
 
 @Composable
-private fun SheetContent(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+private fun SheetContent(
+    title: String,
+    subtitle: String?,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
     Column(Modifier.verticalScroll(rememberScrollState()).then(modifier)) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 8.dp)
-        )
+        Row(Modifier.padding(start = 24.dp, end = if (subtitle == null) 24.dp else 12.dp, bottom = 8.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.headlineSmall)
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            if (subtitle != null) {
+                IconButton(onClose) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close)) }
+            }
+        }
         content()
     }
 }

@@ -62,8 +62,10 @@ import io.gitlab.kazualex.m3clock.data.StateChange
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.TimerPreset
+import io.gitlab.kazualex.m3clock.model.dayAt
 import io.gitlab.kazualex.m3clock.ui.alarm.AlarmSaver
 import io.gitlab.kazualex.m3clock.ui.alarm.EditAlarmScreen
+import io.gitlab.kazualex.m3clock.ui.alarm.PauseSheet
 import io.gitlab.kazualex.m3clock.ui.changelog.WhatsNew
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.slideThrough
@@ -93,6 +95,8 @@ fun M3ClockApp(
     var currentTab by rememberSaveable { mutableStateOf(Tab.Alarm) }
     // Here rather than in the editor, to survive a folding phone that opens or closes.
     var draft by rememberSaveable(stateSaver = AlarmSaver) { mutableStateOf(Alarm()) }
+    // The alarm to pause instead of turning it off.
+    var pausingId by rememberSaveable { mutableStateOf<Int?>(null) }
     val currentOnRequestedTabShow by rememberUpdatedState(onRequestedTabShow)
     LaunchedEffect(requestedTab) {
         if (requestedTab != null) {
@@ -112,21 +116,27 @@ fun M3ClockApp(
             snackbar.showSnackbar(message)
         }
     }
-    fun offerUndo(message: String, undo: StateChange) {
+    fun offer(message: String, action: String, onAct: () -> Unit) {
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            val result = snackbar.showSnackbar(
-                message = message,
-                actionLabel = resources.getString(R.string.undo),
-                duration = SnackbarDuration.Long
-            )
-            if (result == SnackbarResult.ActionPerformed) onChange(undo)
+            val result = snackbar.showSnackbar(message, action, duration = SnackbarDuration.Long)
+            if (result == SnackbarResult.ActionPerformed) onAct()
         }
     }
+    fun offerUndo(message: String, undo: StateChange) =
+        offer(message, resources.getString(R.string.undo)) { onChange(undo) }
     fun sayWhenRinging(alarm: Alarm) {
         val now = System.currentTimeMillis()
-        val left = context.span(alarm.nextAfter(now, ZoneId.systemDefault()) - now)
-        say(resources.getString(R.string.alarm_set_for, left))
+        val zone = ZoneId.systemDefault()
+        val next = alarm.nextAfter(now, zone)
+        say(
+            if (alarm.isPausedAt(now, zone)) {
+                val day = context.dayInSentence(dayAt(next, zone), dayAt(now, zone))
+                resources.getString(R.string.paused_until, day)
+            } else {
+                resources.getString(R.string.alarm_set_for, context.span(next - now))
+            }
+        )
     }
 
     val askNotifications = rememberNotificationRequest()
@@ -146,7 +156,11 @@ fun M3ClockApp(
             onChange { now, zone -> setAlarmEnabled(alarm.id, isEnabled, now, zone) }
             if (isEnabled) {
                 askNotifications()
-                sayWhenRinging(alarm)
+                sayWhenRinging(alarm.copy(pausedUntil = null))
+            } else if (alarm.canPause) {
+                offer(resources.getString(R.string.alarm_off), resources.getString(R.string.pause_instead)) {
+                    pausingId = alarm.id
+                }
             } else {
                 snackbar.currentSnackbarData?.dismiss()
             }
@@ -243,6 +257,16 @@ fun M3ClockApp(
 
                 is Screen.Edit -> editor(shown.alarm)
             }
+        }
+        state.alarms.find { it.id == pausingId && it.canPause }?.let { alarm ->
+            PauseSheet(
+                alarm = alarm,
+                onPause = { until ->
+                    onChange { now, zone -> pauseAlarm(alarm.id, until, now, zone) }
+                    sayWhenRinging(alarm.copy(pausedUntil = until))
+                },
+                onDismiss = { pausingId = null }
+            )
         }
         if (screen != Screen.Splash && (layout.isTablet || screen == Screen.Home)) {
             WhatsNew(state.seenVersion, onSee = { version -> onChange { _, _ -> copy(seenVersion = version) } })

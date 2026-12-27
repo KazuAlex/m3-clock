@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3clock.model
 
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.serialization.Serializable
 
@@ -47,7 +48,7 @@ data class AppState(
 
     fun saveAlarm(alarm: Alarm, now: Long, zone: ZoneId): AppState {
         val id = if (alarm.id == Alarm.NEW_ID) (alarms.maxOfOrNull { it.id } ?: 0) + 1 else alarm.id
-        val saved = alarm.copy(id = id, enabled = true, nextAt = alarm.nextAfter(now, zone))
+        val saved = alarm.copy(id = id, pausedUntil = alarm.pausedUntil.takeIf { alarm.canPause }).turnedOn(now, zone)
         return copy(alarms = (alarms.filter { it.id != id } + saved).sortedBy { it.hour * 60 + it.minute })
     }
 
@@ -55,9 +56,20 @@ data class AppState(
 
     fun setAlarmEnabled(id: Int, enabled: Boolean, now: Long, zone: ZoneId) = copy(
         alarms = alarms.map {
-            if (it.id == id) it.copy(enabled = enabled, nextAt = if (enabled) it.nextAfter(now, zone) else null) else it
+            when {
+                it.id != id -> it
+                enabled -> it.copy(pausedUntil = null).turnedOn(now, zone)
+                else -> it.copy(enabled = false, pausedUntil = null, nextAt = null)
+            }
         }
     )
+
+    /** Silences an alarm that repeats until this day. Without one, it is no longer paused. */
+    fun pauseAlarm(id: Int, until: LocalDate?, now: Long, zone: ZoneId) = copy(
+        alarms = alarms.map { if (it.id == id) it.copy(pausedUntil = until).turnedOn(now, zone) else it }
+    )
+
+    private fun Alarm.turnedOn(now: Long, zone: ZoneId) = copy(enabled = true, nextAt = nextAfter(now, zone))
 
     fun previewAlarm(alarm: Alarm, now: Long) = ring(alarm.copy(id = Alarm.PREVIEW_ID), now)
 

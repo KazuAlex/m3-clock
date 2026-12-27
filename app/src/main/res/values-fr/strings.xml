@@ -6,6 +6,7 @@
     <string name="back">Retour</string>
     <string name="cancel">Annuler</string>
     <string name="done">Terminé</string>
+    <string name="close">Fermer</string>
     <string name="settings">Paramètres</string>
     <string name="delete_digit">Effacer le dernier chiffre</string>
     <plurals name="duration_days">
@@ -15,6 +16,16 @@
     </plurals>
     <string name="duration_hours">%1$d h %2$d min</string>
     <string name="duration_minutes">%1$d min</string>
+    <plurals name="days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <string name="today_in_sentence">aujourd\'hui</string>
+    <string name="tomorrow_in_sentence">demain</string>
+    <string name="on_day">le %1$s</string>
+    <string name="previous_month">Mois précédent</string>
+    <string name="next_month">Mois suivant</string>
 
     <!-- Tabs -->
     <string name="tab_alarm">Alarme</string>
@@ -34,6 +45,7 @@
     <string name="alarm_set_for">L\'alarme sonnera dans %1$s</string>
     <string name="alarm_deleted">Alarme supprimée</string>
     <string name="alarm_dismissed">Alarme arrêtée</string>
+    <string name="alarm_off">Alarme désactivée</string>
     <string name="rings_again_at">Sonnera à %1$s</string>
     <string name="repeat_once">Une fois</string>
     <string name="repeat_every_day">Tous les jours</string>
@@ -71,6 +83,24 @@
     <string name="minute_more">Une minute de plus</string>
     <string name="label">Nom</string>
     <string name="preview_alarm">Tester l\'alarme</string>
+    <string name="try_out">Tester</string>
+    <string name="pause_alarm">Mettre l\'alarme en pause</string>
+    <string name="pause_instead">Mettre en pause</string>
+    <string name="pause_for">Pendant</string>
+    <string name="day_less">Un jour de moins</string>
+    <string name="day_more">Un jour de plus</string>
+    <string name="pause_hint">Ou touchez le jour de reprise</string>
+    <string name="rings_again_on">Sonnera de nouveau %1$s à %2$s</string>
+    <plurals name="alarms_skipped">
+        <item quantity="one">%1$d sonnerie sautée</item>
+        <item quantity="many">%1$d sonneries sautées</item>
+        <item quantity="other">%1$d sonneries sautées</item>
+    </plurals>
+    <string name="no_alarm_skipped">Aucune sonnerie sur cette période</string>
+    <string name="resume_now">Reprendre</string>
+    <string name="resume_alarm">Reprendre %1$s</string>
+    <string name="back_on">Reprise %1$s</string>
+    <string name="paused_until">En pause. Reprise %1$s</string>
 
     <!-- Sound and vibration -->
     <string name="sound">Son</string>

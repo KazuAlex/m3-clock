@@ -2,7 +2,7 @@
 package io.gitlab.kazualex.m3clock.model
 
 import java.time.DayOfWeek
-import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.serialization.Serializable
@@ -19,24 +19,49 @@ data class Alarm(
     val challenge: Challenge = Challenge(),
     val snooze: Snooze = Snooze(),
     val alert: Alert = Alert(),
+    /** The first day it can ring again, for an alarm that repeats. */
+    @Serializable(with = DaySerializer::class)
+    val pausedUntil: LocalDate? = null,
     /** When it rings next, in epoch milliseconds. Null when it is off. */
     val nextAt: Long? = null
 ) {
     val isPreview get() = id == PREVIEW_ID
 
+    /** An alarm that rings once is turned off instead. */
+    val canPause get() = days.isNotEmpty()
+
+    fun isPausedAt(now: Long, zone: ZoneId) = canPause && pausedUntil != null && dayAt(now, zone) < pausedUntil
+
     /** The first time this alarm rings strictly after [now]. */
     fun nextAfter(now: Long, zone: ZoneId): Long {
-        val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+        val today = dayAt(now, zone)
+        val first = maxOf(today, pausedUntil ?: today)
         return (0L..7L)
-            .map(today::plusDays)
+            .map(first::plusDays)
             .filter { days.isEmpty() || it.dayOfWeek in days }
-            .map { it.atTime(LocalTime.of(hour, minute)).atZone(zone).toInstant().toEpochMilli() }
+            .map { timeOn(it, zone) }
             .first { it > now }
     }
+
+    private fun timeOn(day: LocalDate, zone: ZoneId) =
+        day.atTime(LocalTime.of(hour, minute)).atZone(zone).toInstant().toEpochMilli()
+
+    /** The first day a pause can cover: tomorrow, once it has rung today. */
+    fun pauseStart(now: Long, zone: ZoneId): LocalDate {
+        val today = dayAt(now, zone)
+        return if (timeOn(today, zone) > now) today else today.plusDays(1)
+    }
+
+    /** How many times it does not ring when it is paused from [start], until it can ring again on [end]. */
+    fun skippedBetween(start: LocalDate, end: LocalDate) =
+        generateSequence(start) { it.plusDays(1) }.takeWhile { it < end }.count { it.dayOfWeek in days }
 
     companion object {
         const val NEW_ID = 0
         const val PREVIEW_ID = -1
+
+        /** The longest pause, in days. */
+        const val MAX_PAUSE = 365L
     }
 }
 

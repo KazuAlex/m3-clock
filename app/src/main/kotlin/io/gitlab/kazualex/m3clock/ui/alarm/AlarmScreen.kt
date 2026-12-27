@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -45,6 +46,7 @@ import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.AppState
 import io.gitlab.kazualex.m3clock.model.Challenge
 import io.gitlab.kazualex.m3clock.model.ChallengeType
+import io.gitlab.kazualex.m3clock.model.dayAt
 import io.gitlab.kazualex.m3clock.ui.clockTime
 import io.gitlab.kazualex.m3clock.ui.components.ColumnsUpTo
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
@@ -52,11 +54,13 @@ import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.repeatText
+import io.gitlab.kazualex.m3clock.ui.shortDate
 import io.gitlab.kazualex.m3clock.ui.span
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.time
 import io.gitlab.kazualex.m3clock.ui.windowLayout
 import java.time.DayOfWeek
+import java.time.ZoneId
 
 @Composable
 fun AlarmScreen(
@@ -103,6 +107,7 @@ fun AlarmScreen(
             items(state.alarms, key = { it.id }) { alarm ->
                 AlarmCard(
                     alarm = alarm,
+                    backAt = alarm.nextAt.takeIf { alarm.isPausedAt(now, ZoneId.systemDefault()) },
                     isSelected = alarm.id == selectedId,
                     onEdit = { onEdit(alarm) },
                     onEnable = { onEnable(alarm, it) },
@@ -180,9 +185,11 @@ private fun ActionCard(
     }
 }
 
+/** With [backAt], the alarm is paused until then. */
 @Composable
 private fun AlarmCard(
     alarm: Alarm,
+    backAt: Long?,
     isSelected: Boolean,
     onEdit: () -> Unit,
     onEnable: (Boolean) -> Unit,
@@ -190,14 +197,15 @@ private fun AlarmCard(
 ) {
     val context = LocalContext.current
     val name = context.nameOf(alarm)
+    val isActive = alarm.enabled && backAt == null
     val color by animateColorAsState(
-        MaterialTheme.colorScheme.run { if (alarm.enabled) primaryContainer else surfaceContainerHigh }
+        MaterialTheme.colorScheme.run { if (isActive) primaryContainer else surfaceContainerHigh }
     )
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(28.dp),
         color = color,
-        contentColor = MaterialTheme.colorScheme.run { if (alarm.enabled) onPrimaryContainer else onSurfaceVariant },
+        contentColor = MaterialTheme.colorScheme.run { if (isActive) onPrimaryContainer else onSurfaceVariant },
         border = if (isSelected) BorderStroke(3.dp, MaterialTheme.colorScheme.primary) else null
     ) {
         val editLabel = stringResource(R.string.edit_alarm_named, name, alarm.time)
@@ -212,21 +220,47 @@ private fun AlarmCard(
                 Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 Text(alarm.time, style = MaterialTheme.typography.displayLarge, maxLines = 1)
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text(
-                        text = context.repeatText(alarm.days, LocalConfiguration.current.locales[0]),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    if (alarm.challenge.type != ChallengeType.None) ChallengeLabel(alarm.challenge)
+                    if (backAt != null) {
+                        PauseLabel(backAt)
+                    } else {
+                        Text(
+                            text = context.repeatText(alarm.days, LocalConfiguration.current.locales[0]),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        if (alarm.challenge.type != ChallengeType.None) ChallengeLabel(alarm.challenge)
+                    }
                 }
             }
-            val switchLabel = stringResource(R.string.turn_on_alarm, name)
-            Switch(
-                checked = alarm.enabled,
-                onCheckedChange = onEnable,
-                modifier = Modifier.semantics { contentDescription = switchLabel }
-            )
+            if (backAt != null) {
+                val resumeLabel = stringResource(R.string.resume_alarm, name)
+                FilledTonalButton(
+                    onClick = { onEnable(true) },
+                    contentPadding = PaddingValues(horizontal = 20.dp),
+                    modifier = Modifier.semantics { contentDescription = resumeLabel }
+                ) {
+                    Text(stringResource(R.string.resume))
+                }
+            } else {
+                val switchLabel = stringResource(R.string.turn_on_alarm, name)
+                Switch(
+                    checked = alarm.enabled,
+                    onCheckedChange = onEnable,
+                    modifier = Modifier.semantics { contentDescription = switchLabel }
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun PauseLabel(backAt: Long) {
+    val zone = ZoneId.systemDefault()
+    val today = dayAt(currentMillis(), zone)
+    val day = shortDate(dayAt(backAt, zone), today, LocalConfiguration.current.locales[0])
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(R.drawable.ic_pause_outline), null, Modifier.size(18.dp))
+        Text(stringResource(R.string.back_on, day), style = MaterialTheme.typography.bodyMedium)
     }
 }
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Una sveglia che si ripete può essere messa in pausa, per esempio durante le vacanze. Si riattiva da sola nel giorno scelto.
+
 ## 0.3.0 - 2026-12-25
 
 ### Added

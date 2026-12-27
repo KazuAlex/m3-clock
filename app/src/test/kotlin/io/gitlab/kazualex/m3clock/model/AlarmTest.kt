@@ -3,6 +3,8 @@ package io.gitlab.kazualex.m3clock.model
 
 import java.time.DayOfWeek.FRIDAY
 import java.time.DayOfWeek.MONDAY
+import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -212,5 +214,59 @@ class AlarmTest {
         assertTrue(state.alarms.isEmpty())
         val end = state.copy(active = state.active.map { it.copy(snoozesLeft = 0) }).advance(now + RING_LIMIT, PARIS)
         assertTrue("a preview is never missed", end.missed.isEmpty() && end.state.active.isEmpty())
+    }
+
+    private val weekly = alarm.copy(id = 1, days = setOf(MONDAY, FRIDAY))
+    private val paused = AppState(listOf(weekly)).pauseAlarm(1, LocalDate.of(2026, 12, 31), now, PARIS)
+
+    @Test
+    fun pausedAlarm_staysSilentUntilItsDay() {
+        val alarm = paused.alarms.single()
+        assertEquals(at("2027-01-01T06:45"), alarm.nextAt)
+        assertTrue(alarm.isPausedAt(at("2026-12-30T23:59"), PARIS))
+        assertFalse(alarm.isPausedAt(at("2026-12-31T00:00"), PARIS))
+        assertEquals(paused, paused.advance(at("2026-12-28T07:00"), PARIS).state)
+    }
+
+    @Test
+    fun pausedAlarm_ringsAgainThenForgetsThePause() {
+        val state = paused.advance(at("2027-01-01T06:45"), PARIS).state
+        assertTrue(state.isRinging)
+        assertNull(state.alarms.single().pausedUntil)
+        assertEquals(at("2027-01-04T06:45"), state.alarms.single().nextAt)
+    }
+
+    @Test
+    fun anotherTimeZone_keepsThePause() {
+        val newYork = ZoneId.of("America/New_York")
+        val alarm = paused.rescheduled(now, newYork).alarms.single()
+        assertEquals(at("2027-01-01T12:45"), alarm.nextAt)
+    }
+
+    @Test
+    fun resumingOrTurningOff_endsThePause() {
+        val resumed = paused.pauseAlarm(1, null, now, PARIS).alarms.single()
+        assertEquals(at("2026-12-21T06:45"), resumed.nextAt)
+        assertEquals(resumed, paused.setAlarmEnabled(1, true, now, PARIS).alarms.single())
+
+        val off = paused.setAlarmEnabled(1, false, now, PARIS).alarms.single()
+        assertNull(off.pausedUntil)
+        assertNull(off.nextAt)
+    }
+
+    @Test
+    fun alarmThatNoLongerRepeats_isNoLongerPaused() {
+        val state = paused.saveAlarm(paused.alarms.single().copy(days = emptySet()), now, PARIS)
+        assertNull(state.alarms.single().pausedUntil)
+        assertEquals(at("2026-12-21T06:45"), state.alarms.single().nextAt)
+    }
+
+    @Test
+    fun pause_startsTomorrowOnceTheAlarmHasRung() {
+        val today = LocalDate.of(2026, 12, 21)
+        assertEquals(today, weekly.pauseStart(now, PARIS))
+        assertEquals(today.plusDays(1), weekly.pauseStart(at("2026-12-21T06:45"), PARIS))
+        assertEquals(2, weekly.skippedBetween(today, today.plusDays(7)))
+        assertEquals(0, weekly.skippedBetween(today.plusDays(1), today.plusDays(4)))
     }
 }

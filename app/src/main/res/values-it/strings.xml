@@ -6,6 +6,7 @@
     <string name="back">Indietro</string>
     <string name="cancel">Annulla</string>
     <string name="done">Fine</string>
+    <string name="close">Chiudi</string>
     <string name="settings">Impostazioni</string>
     <string name="delete_digit">Cancella l\'ultima cifra</string>
     <plurals name="duration_days">
@@ -15,6 +16,16 @@
     </plurals>
     <string name="duration_hours">%1$d h %2$d min</string>
     <string name="duration_minutes">%1$d min</string>
+    <plurals name="days">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="many">%1$d giorni</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <string name="today_in_sentence">oggi</string>
+    <string name="tomorrow_in_sentence">domani</string>
+    <string name="on_day">%1$s</string>
+    <string name="previous_month">Mese precedente</string>
+    <string name="next_month">Mese successivo</string>
 
     <!-- Tabs -->
     <string name="tab_alarm">Sveglia</string>
@@ -34,6 +45,7 @@
     <string name="alarm_set_for">La sveglia suonerà tra %1$s</string>
     <string name="alarm_deleted">Sveglia eliminata</string>
     <string name="alarm_dismissed">Sveglia disattivata</string>
+    <string name="alarm_off">Sveglia disattivata</string>
     <string name="rings_again_at">Suonerà di nuovo alle %1$s</string>
     <string name="repeat_once">Una volta</string>
     <string name="repeat_every_day">Ogni giorno</string>
@@ -71,6 +83,24 @@
     <string name="minute_more">Un minuto in più</string>
     <string name="label">Nome</string>
     <string name="preview_alarm">Prova la sveglia</string>
+    <string name="try_out">Prova</string>
+    <string name="pause_alarm">Metti in pausa la sveglia</string>
+    <string name="pause_instead">Metti in pausa</string>
+    <string name="pause_for">In pausa per</string>
+    <string name="day_less">Un giorno in meno</string>
+    <string name="day_more">Un giorno in più</string>
+    <string name="pause_hint">O tocca il giorno in cui riprende</string>
+    <string name="rings_again_on">Suonerà di nuovo %1$s alle %2$s</string>
+    <plurals name="alarms_skipped">
+        <item quantity="one">%1$d sveglia saltata</item>
+        <item quantity="many">%1$d sveglie saltate</item>
+        <item quantity="other">%1$d sveglie saltate</item>
+    </plurals>
+    <string name="no_alarm_skipped">Nessuna sveglia in questo periodo</string>
+    <string name="resume_now">Riprendi ora</string>
+    <string name="resume_alarm">Riprendi %1$s</string>
+    <string name="back_on">Riprende %1$s</string>
+    <string name="paused_until">In pausa. Suonerà di nuovo %1$s</string>
 
     <!-- Sound and vibration -->
     <string name="sound">Suono</string>

@@ -40,12 +40,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -56,6 +58,7 @@ import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.Challenge
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.Snooze
+import io.gitlab.kazualex.m3clock.model.dayAt
 import io.gitlab.kazualex.m3clock.ui.WindowLayout
 import io.gitlab.kazualex.m3clock.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
@@ -66,23 +69,26 @@ import io.gitlab.kazualex.m3clock.ui.components.OptionRow
 import io.gitlab.kazualex.m3clock.ui.components.PageTopBar
 import io.gitlab.kazualex.m3clock.ui.components.SpaceBetweenAtLeast
 import io.gitlab.kazualex.m3clock.ui.components.SpreadColumn
+import io.gitlab.kazualex.m3clock.ui.components.currentMillis
 import io.gitlab.kazualex.m3clock.ui.components.fadeOver
 import io.gitlab.kazualex.m3clock.ui.components.groupShape
 import io.gitlab.kazualex.m3clock.ui.components.slideThrough
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameRes
 import io.gitlab.kazualex.m3clock.ui.ring.ScanScreen
+import io.gitlab.kazualex.m3clock.ui.shortDate
 import io.gitlab.kazualex.m3clock.ui.sound.AlertScreen
 import io.gitlab.kazualex.m3clock.ui.sound.alertText
 import io.gitlab.kazualex.m3clock.ui.sound.icon
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.windowLayout
+import java.time.ZoneId
 import kotlinx.serialization.json.Json
 
 val AlarmSaver = Saver<Alarm, String>({ Json.encodeToString(it) }, { Json.decodeFromString<Alarm>(it) })
 
 /** What is open over the editor. */
-private enum class EditPart { None, Sound, Challenge, Snooze, Scan }
+private enum class EditPart { None, Sound, Challenge, Snooze, Pause, Scan }
 
 /** The [draft] is the alarm being edited. It belongs to the caller, which can keep it while this screen moves. */
 @Composable
@@ -169,6 +175,12 @@ fun EditAlarmScreen(
         EditPart.Snooze -> SnoozeSheet(
             snooze = draft.snooze,
             onChange = { onChange(draft.copy(snooze = it)) },
+            onDismiss = { part = EditPart.None }
+        )
+
+        EditPart.Pause -> PauseSheet(
+            alarm = draft,
+            onPause = { onChange(draft.copy(pausedUntil = it)) },
             onDismiss = { part = EditPart.None }
         )
 
@@ -346,14 +358,42 @@ private fun ColumnScope.AlarmOptions(
     if (isTablet) {
         SnoozeCard(draft.snooze, snoozeText(draft.snooze), onChange = { onChange(draft.copy(snooze = it)) })
     }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        BigButton(
+            onClick = onPreview,
+            height = 56.dp,
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            modifier = Modifier.weight(1f)
+        ) {
+            val text = stringResource(if (draft.canPause) R.string.try_out else R.string.preview_alarm)
+            IconAndText(R.drawable.ic_play, text, MaterialTheme.typography.titleMedium, iconSize = 24.dp)
+        }
+        if (draft.canPause) PauseButton(draft, onClick = { onOpen(EditPart.Pause) }, Modifier.weight(1f))
+    }
+}
+
+/** Tells when the alarm rings again, if it is paused. */
+@Composable
+private fun PauseButton(draft: Alarm, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val now = currentMillis()
+    val zone = ZoneId.systemDefault()
+    val back = if (draft.isPausedAt(now, zone)) {
+        shortDate(dayAt(draft.nextAfter(now, zone), zone), dayAt(now, zone), LocalConfiguration.current.locales[0])
+    } else {
+        null
+    }
+    val description = listOfNotNull(
+        stringResource(R.string.pause_alarm),
+        back?.let { stringResource(R.string.back_on, it) }
+    ).joinToString()
     BigButton(
-        onClick = onPreview,
+        onClick = onClick,
         height = 56.dp,
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        modifier = Modifier.fillMaxWidth()
+        color = MaterialTheme.colorScheme.run { if (back == null) secondaryContainer else tertiaryContainer },
+        modifier = modifier.semantics { contentDescription = description }
     ) {
-        val style = MaterialTheme.typography.titleMedium
-        IconAndText(R.drawable.ic_play, stringResource(R.string.preview_alarm), style, iconSize = 24.dp)
+        val text = back ?: stringResource(R.string.pause)
+        IconAndText(R.drawable.ic_pause_outline, text, MaterialTheme.typography.titleMedium, iconSize = 24.dp)
     }
 }
 
