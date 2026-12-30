@@ -376,8 +376,14 @@
     <string name="channel_ringing">Alarms and timers</string>
     <string name="channel_ongoing">Running timer and stopwatch</string>
     <string name="channel_reminders">Bedtime and missed alarms</string>
+    <string name="channel_upcoming">Upcoming alarms</string>
     <string name="missed_alarm">Missed alarm</string>
     <string name="missed_reminder">Missed reminder</string>
+    <string name="upcoming_alarm">Upcoming alarm</string>
+    <string name="rings_in">Rings in %1$s</string>
+    <string name="skip_this_time">Skip this time</string>
+    <string name="alarm_skipped">%1$s skipped</string>
+    <string name="rings_again_day">Rings again %1$s</string>
     <string name="alarm_and_time">%1$s, %2$s</string>
     <string name="stop">Stop</string>
     <string name="reset">Reset</string>

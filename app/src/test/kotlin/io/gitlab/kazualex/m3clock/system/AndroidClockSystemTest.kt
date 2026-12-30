@@ -16,6 +16,7 @@ import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Stopwatch
 import io.gitlab.kazualex.m3clock.model.TimerPreset
+import java.time.DayOfWeek
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -109,6 +110,40 @@ class AndroidClockSystemTest {
 
         apply(ClockAction.ConfirmAwake.changeFor(0)(stopped, now + 1_000, zone))
         assertTrue(shown().isEmpty())
+    }
+
+    @Test
+    fun alarmThatRingsSoon_isSkippedThenBackFromItsNotification() {
+        // It is 09:00 in Paris.
+        val everyDay = Alarm(hour = 10, label = "Work", days = DayOfWeek.entries.toSet())
+        val state = AppState().saveAlarm(everyDay, now, zone)
+        apply(state)
+        val upcoming = shown().single()
+        assertEquals("Work", upcoming.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals("Rings in 1 h 0 min", upcoming.extras.getString(Notification.EXTRA_TEXT))
+        assertEquals(listOf("Skip this time"), actions(upcoming))
+        val channel = context.getSystemService<NotificationManager>()!!.getNotificationChannel(upcoming.channelId)
+        assertNull("silent", channel.sound)
+
+        val (skip, id) = ClockAction.from(shadowOf(upcoming.actions.single().actionIntent).savedIntent)!!
+        val skipped = skip.changeFor(id)(state, now, zone)
+        apply(skipped)
+        val notification = shown().single()
+        assertEquals("Work skipped", notification.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals("Rings again tomorrow", notification.extras.getString(Notification.EXTRA_TEXT))
+        assertEquals(listOf("Undo"), actions(notification))
+        assertEquals("to remove it", setOf(now + 3_600_000, now + 90_000_000), planned.map { it.triggerAtMs }.toSet())
+
+        val (undo, sameId) = ClockAction.from(shadowOf(notification.actions.single().actionIntent).savedIntent)!!
+        assertEquals(state, undo.changeFor(sameId)(skipped, now, zone))
+    }
+
+    @Test
+    fun alarmThatRingsLater_isAnnouncedByAWakeUp() {
+        val everyDay = Alarm(hour = 12, days = DayOfWeek.entries.toSet())
+        apply(AppState().saveAlarm(everyDay, now, zone))
+        assertTrue(shown().isEmpty())
+        assertEquals(setOf(now + 3_600_000, now + 3 * 3_600_000), planned.map { it.triggerAtMs }.toSet())
     }
 
     @Test

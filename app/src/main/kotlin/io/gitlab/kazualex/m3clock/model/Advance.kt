@@ -6,6 +6,9 @@ import java.time.ZoneId
 /** How long a timer rings before giving up. An alarm has its own [limit][Alert.stopAfterMinutes]. */
 const val RING_LIMIT = 10 * MINUTE
 
+/** How long before it rings an alarm that repeats shows a notification, to skip this ring from there. */
+const val NOTICE_TIME = 120 * MINUTE
+
 /** Past this delay, when the phone was off for example, an alarm is reported as missed instead of ringing. */
 const val LATE_LIMIT = 30 * MINUTE
 
@@ -57,6 +60,7 @@ fun AppState.advance(now: Long, zone: ZoneId): Advanced {
         }
             .copy(
                 timers = timers.map { it.advance(now) },
+                skipNotice = skipNotice.takeIf { noticedSkip(now, zone) != null },
                 bedtime = if (isReminderDue) bedtime.copy(remindAt = bedtime.nextReminder(now, zone)) else bedtime
             ),
         missed = missed.filter { !it.isPreview },
@@ -79,5 +83,12 @@ fun AppState.nextOtherEventAt(now: Long, zone: ZoneId): Long? = listOfNotNull(
     timers.filter { it.isRunning }.minOfOrNull { it.endAt },
     timers.mapNotNull { it.ringingSince }.minOrNull()?.plus(RING_LIMIT),
     bedtime.remindAt,
-    bedtime.nextDoNotDisturbChange(now, zone)
+    bedtime.nextDoNotDisturbChange(now, zone),
+    nextNoticeChange(now, zone)
 ).minOrNull()
+
+/** When the notification of the alarm that rings soon appears, or when the one of a skipped ring goes away. */
+private fun AppState.nextNoticeChange(now: Long, zone: ZoneId): Long? {
+    val next = alarms.filter { it.canPause }.mapNotNull { it.nextAt }.minOrNull()
+    return listOfNotNull(next?.minus(NOTICE_TIME)?.takeIf { it > now }, noticedSkip(now, zone)?.skippedAt).minOrNull()
+}

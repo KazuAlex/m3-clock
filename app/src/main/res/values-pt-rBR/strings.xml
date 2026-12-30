@@ -385,8 +385,14 @@
     <string name="channel_ringing">Alarmes e timers</string>
     <string name="channel_ongoing">Timer e cronômetro em andamento</string>
     <string name="channel_reminders">Hora de dormir e alarmes perdidos</string>
+    <string name="channel_upcoming">Próximos alarmes</string>
     <string name="missed_alarm">Alarme perdido</string>
     <string name="missed_reminder">Lembrete perdido</string>
+    <string name="upcoming_alarm">Próximo alarme</string>
+    <string name="rings_in">Vai tocar em %1$s</string>
+    <string name="skip_this_time">Ignorar desta vez</string>
+    <string name="alarm_skipped">%1$s: alarme ignorado</string>
+    <string name="rings_again_day">Vai tocar de novo %1$s</string>
     <string name="alarm_and_time">%1$s, %2$s</string>
     <string name="stop">Parar</string>
     <string name="reset">Zerar</string>

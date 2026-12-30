@@ -9,6 +9,7 @@
 - Promemoria: suonano una sola volta, nella data scelta, e si trovano sopra le sveglie.
 - Una sveglia che si ripete può essere messa in pausa, per esempio durante le vacanze. Si riattiva da sola nel giorno scelto.
 - Una sveglia che si ripete può saltare solo il prossimo squillo, con il pulsante «Salta una volta» della sua scheda. Suona di nuovo la volta successiva.
+- Due ore prima di una sveglia che si ripete, una notifica permette di saltarla questa volta.
 
 ## 0.3.0 - 2026-12-25
 

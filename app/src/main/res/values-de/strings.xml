@@ -374,8 +374,14 @@
     <string name="channel_ringing">Wecker und Timer</string>
     <string name="channel_ongoing">Laufende Timer und Stoppuhr</string>
     <string name="channel_reminders">Schlafenszeit und verpasste Wecker</string>
+    <string name="channel_upcoming">Nächste Wecker</string>
     <string name="missed_alarm">Verpasster Wecker</string>
     <string name="missed_reminder">Verpasste Erinnerung</string>
+    <string name="upcoming_alarm">Nächster Wecker</string>
+    <string name="rings_in">Klingelt in %1$s</string>
+    <string name="skip_this_time">Dieses Mal aussetzen</string>
+    <string name="alarm_skipped">%1$s fällt aus</string>
+    <string name="rings_again_day">Klingelt wieder %1$s</string>
     <string name="alarm_and_time">%1$s, %2$s</string>
     <string name="stop">Stoppen</string>
     <string name="reset">Zurücksetzen</string>

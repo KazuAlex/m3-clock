@@ -385,8 +385,14 @@
     <string name="channel_ringing">Sveglie e timer</string>
     <string name="channel_ongoing">Timer e cronometro in corso</string>
     <string name="channel_reminders">Ora di dormire e sveglie perse</string>
+    <string name="channel_upcoming">Prossime sveglie</string>
     <string name="missed_alarm">Sveglia persa</string>
     <string name="missed_reminder">Promemoria perso</string>
+    <string name="upcoming_alarm">Prossima sveglia</string>
+    <string name="rings_in">Suonerà tra %1$s</string>
+    <string name="skip_this_time">Salta questa volta</string>
+    <string name="alarm_skipped">%1$s: sveglia saltata</string>
+    <string name="rings_again_day">Suonerà di nuovo %1$s</string>
     <string name="alarm_and_time">%1$s, %2$s</string>
     <string name="stop">Ferma</string>
     <string name="reset">Azzera</string>

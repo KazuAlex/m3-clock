@@ -19,6 +19,8 @@ enum class ClockAction(private val change: AppState.(id: Int, now: Long, zone: Z
     SnoozeAlarm({ id, now, _ -> snooze(id, now) }),
     DismissAlarm({ id, now, _ -> stopRinging(id, now) }),
     ConfirmAwake({ _, now, _ -> confirmAwake(now) }),
+    SkipAlarm({ id, now, zone -> skipFromNotice(id, now, zone) }),
+    UndoSkip({ _, now, zone -> undoNoticedSkip(now, zone) }),
     ToggleTimer({ id, now, _ -> changeTimer(id) { toggle(now) } }),
     AddTimerMinute({ id, now, _ -> changeTimer(id) { addMinute(now) } }),
     ResetTimer({ id, _, _ -> changeTimer(id) { reset() } }),

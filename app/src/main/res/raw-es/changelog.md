@@ -9,6 +9,7 @@
 - Recordatorios: suenan una sola vez, en la fecha que elijas, y aparecen encima de las alarmas.
 - Las alarmas que se repiten se pueden pausar, por ejemplo durante las vacaciones. Vuelven a activarse solas el día que elijas.
 - Las alarmas que se repiten pueden omitir solo su próximo aviso, con el botón «Omitir una vez» de su tarjeta. Vuelven a sonar la vez siguiente.
+- Dos horas antes de una alarma que se repite, una notificación permite omitirla esta vez.
 
 ## 0.3.0 - 2026-12-25
 

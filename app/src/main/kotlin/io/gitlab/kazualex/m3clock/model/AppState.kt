@@ -24,6 +24,8 @@ data class AppState(
     val bedtime: Bedtime = Bedtime(),
     /** When the bedtime mode going on ends. Null when it is off: the app then leaves Do Not Disturb alone. */
     val bedtimeModeUntil: Long? = null,
+    /** The alarm that was skipped from its notification, which offers to undo it until the time of that ring. */
+    val skipNotice: Int? = null,
     val look: Look = Look.System,
     val color: ThemeColor = DEFAULT_COLOR,
     /** Whether the app's icon has the main color too. */
@@ -79,6 +81,28 @@ data class AppState(
     fun skipAlarm(id: Int, now: Long, zone: ZoneId) = copy(
         alarms = alarms.map { if (it.id == id && it.canPause) it.skippingNext(now, zone).turnedOn(now, zone) else it }
     )
+
+    /**
+     * The next alarm, when it repeats and rings within [NOTICE_TIME]: its notification offers to skip this ring. Not
+     * while another alarm is snoozed, which rings first.
+     */
+    fun upcomingAlarm(now: Long): Alarm? {
+        val next = alarms.filter { it.nextAt != null }.minByOrNull { it.nextAt!! } ?: return null
+        val isSoon = next.nextAt!! in now + 1..now + NOTICE_TIME
+        return next.takeIf { it.canPause && isSoon && active.none { item -> item.snoozedUntil != null } }
+    }
+
+    /** The alarm of [skipNotice], as long as the ring it skips is still to come. */
+    fun noticedSkip(now: Long, zone: ZoneId) = alarms.find { it.id == skipNotice && it.isSkippingAt(now, zone) }
+
+    /** Does nothing for a notification that is out of date, as it would skip the ring after the one it was for. */
+    fun skipFromNotice(id: Int, now: Long, zone: ZoneId) =
+        if (upcomingAlarm(now)?.id == id) skipAlarm(id, now, zone).copy(skipNotice = id) else this
+
+    fun undoNoticedSkip(now: Long, zone: ZoneId): AppState {
+        val alarm = noticedSkip(now, zone) ?: return this
+        return setAlarmEnabled(alarm.id, true, now, zone).copy(skipNotice = null)
+    }
 
     /** A reminder of the past remains off. */
     private fun Alarm.turnedOn(now: Long, zone: ZoneId): Alarm {

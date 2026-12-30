@@ -26,7 +26,7 @@ class AndroidClockSystem(private val context: Context) : ClockSystem {
         planAlarm(state.nextAlarmAt)
         planOtherEvent(state.nextOtherEventAt(now, zone))
         if (RingService.isNeeded(state) && !RingService.isRunning && !isBoot) startService()
-        notifications.show(state, now)
+        notifications.show(state, now, zone)
         ClockWidgets.update(context, state, now)
     }
 

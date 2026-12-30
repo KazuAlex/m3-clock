@@ -385,8 +385,14 @@
     <string name="channel_ringing">Alarmes et minuteurs</string>
     <string name="channel_ongoing">Minuteur et chronomètre en cours</string>
     <string name="channel_reminders">Coucher et alarmes manquées</string>
+    <string name="channel_upcoming">Alarmes à venir</string>
     <string name="missed_alarm">Alarme manquée</string>
     <string name="missed_reminder">Rappel manqué</string>
+    <string name="upcoming_alarm">Alarme à venir</string>
+    <string name="rings_in">Sonne dans %1$s</string>
+    <string name="skip_this_time">Sauter cette fois</string>
+    <string name="alarm_skipped">%1$s, sonnerie sautée</string>
+    <string name="rings_again_day">Reprise %1$s</string>
     <string name="alarm_and_time">%1$s, %2$s</string>
     <string name="stop">Arrêter</string>
     <string name="reset">Effacer</string>

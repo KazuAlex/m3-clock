@@ -24,14 +24,19 @@ import io.gitlab.kazualex.m3clock.model.Bedtime
 import io.gitlab.kazualex.m3clock.model.ChallengeType
 import io.gitlab.kazualex.m3clock.model.CountdownTimer
 import io.gitlab.kazualex.m3clock.model.Stopwatch
+import io.gitlab.kazualex.m3clock.model.dayAt
 import io.gitlab.kazualex.m3clock.ui.Tab
 import io.gitlab.kazualex.m3clock.ui.clockTime
+import io.gitlab.kazualex.m3clock.ui.dayInSentence
 import io.gitlab.kazualex.m3clock.ui.formatCountdown
 import io.gitlab.kazualex.m3clock.ui.formatDuration
 import io.gitlab.kazualex.m3clock.ui.formatTime
 import io.gitlab.kazualex.m3clock.ui.nameOf
+import io.gitlab.kazualex.m3clock.ui.span
 import io.gitlab.kazualex.m3clock.ui.theme.lightScheme
+import io.gitlab.kazualex.m3clock.ui.time
 import io.gitlab.kazualex.m3clock.ui.withoutAnswer
+import java.time.ZoneId
 
 class ClockNotifications(private val app: Context) {
     private val manager = NotificationManagerCompat.from(app)
@@ -40,8 +45,10 @@ class ClockNotifications(private val app: Context) {
     private val context get() = ContextCompat.getContextForLanguage(app)
 
     /** Shows what [state] calls for and removes the rest. The alarm is left to [RingService]. */
-    fun show(state: AppState, now: Long) {
+    fun show(state: AppState, now: Long, zone: ZoneId = ZoneId.systemDefault()) {
         showTimers(state, now)
+        val skipped = state.noticedSkip(now, zone)?.let { skippedAlarm(state, it, now, zone) }
+        showOrCancel(UPCOMING, skipped ?: state.upcomingAlarm(now)?.let { upcomingAlarm(state, it, now) })
         showOrCancel(STOPWATCH, stopwatch(state, now))
         showOrCancel(BEDTIME_ON, state.bedtimeModeUntil?.let { bedtimeOn(state, it) })
         val isNightSettled = state.bedtimeModeUntil != null || (state.bedtime.skippedUntil ?: 0) > now
@@ -95,6 +102,53 @@ class ClockNotifications(private val app: Context) {
         }
         return builder.addAction(0, context.getString(stop.first), stop.second).build()
     }
+
+    /** Before an alarm that repeats, to skip this ring. It counts down by itself, without waking the phone up. */
+    private fun upcomingAlarm(state: AppState, alarm: Alarm, now: Long): Notification {
+        val left = (alarm.nextAt ?: now) - now
+        val title = context.nameOf(alarm)
+        val views = RemoteViews(app.packageName, R.layout.notification_count).apply {
+            setTextViewText(R.id.title, title)
+            setViewVisibility(R.id.text, View.GONE)
+            setViewVisibility(R.id.text_count, View.VISIBLE)
+            val end = SystemClock.elapsedRealtime() + left
+            setChronometer(R.id.text_count, end, context.getString(R.string.rings_in), true)
+            setChronometerCountDown(R.id.text_count, true)
+            setViewVisibility(R.id.chronometer, View.GONE)
+            setViewVisibility(R.id.time, View.VISIBLE)
+            setTextViewText(R.id.time, alarm.time)
+        }
+        return upcoming(state)
+            .setContentTitle(title)
+            // Where the phone does not show the count.
+            .setContentText(context.getString(R.string.rings_in, context.span(left)))
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(views)
+            .addAction(
+                0,
+                context.getString(R.string.skip_this_time),
+                ClockAction.SkipAlarm.pendingIntent(app, alarm.id)
+            )
+            .build()
+    }
+
+    /** In place of the one before, once its ring is skipped from there. */
+    private fun skippedAlarm(state: AppState, alarm: Alarm, now: Long, zone: ZoneId): Notification {
+        val back = context.dayInSentence(dayAt(alarm.nextAt ?: now, zone), dayAt(now, zone))
+        return upcoming(state)
+            .setSmallIcon(R.drawable.ic_skip_next)
+            .setContentTitle(context.getString(R.string.alarm_skipped, context.nameOf(alarm)))
+            .setContentText(context.getString(R.string.rings_again_day, back))
+            .addAction(0, context.getString(R.string.undo), ClockAction.UndoSkip.pendingIntent(app, alarm.id))
+            .build()
+    }
+
+    private fun upcoming(state: AppState) = builder(UPCOMING_CHANNEL, state)
+        .setSubText(context.getString(R.string.upcoming_alarm))
+        .setCategory(NotificationCompat.CATEGORY_REMINDER)
+        .setOngoing(true)
+        .setSilent(true)
+        .setContentIntent(MainActivity.pendingIntent(app, Tab.Alarm))
 
     /** "Are you awake?" It only opens or floats when the alarm was stopped from its notification. */
     private fun awake(state: AppState, active: ActiveAlarm): Notification {
@@ -314,6 +368,11 @@ class ClockNotifications(private val app: Context) {
                     .setSound(null, null)
                     .build(),
                 channel(REMINDERS_CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT, R.string.channel_reminders)
+                    .build(),
+                // Early in the morning for most alarms: it must not wake anyone up.
+                channel(UPCOMING_CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT, R.string.channel_upcoming)
+                    .setSound(null, null)
+                    .setVibrationEnabled(false)
                     .build()
             )
         )
@@ -333,6 +392,7 @@ class ClockNotifications(private val app: Context) {
         const val RINGING_CHANNEL = "ringing"
         private const val ONGOING_CHANNEL = "ongoing"
         private const val REMINDERS_CHANNEL = "reminders"
+        private const val UPCOMING_CHANNEL = "upcoming"
 
         private const val PLACEHOLDER = 1
         private const val ALARM = 2
@@ -343,6 +403,7 @@ class ClockNotifications(private val app: Context) {
         private const val STOPWATCH = 5
         private const val BEDTIME_SOON = 6
         private const val BEDTIME_ON = 7
+        private const val UPCOMING = 8
         private const val FIRST_MISSED = 100
 
         // Each timer has its own numbers, above all the others.

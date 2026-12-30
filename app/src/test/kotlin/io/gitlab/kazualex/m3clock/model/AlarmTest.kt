@@ -356,6 +356,62 @@ class AlarmTest {
         assertEquals(at("2026-12-25T12:45"), alarm.nextAt)
     }
 
+    private val early = at("2026-12-21T04:00")
+    private val planned = AppState().saveAlarm(weekly, early, PARIS)
+
+    @Test
+    fun alarmThatRepeats_isAnnouncedTwoHoursBefore() {
+        assertNull(planned.upcomingAlarm(at("2026-12-21T04:44")))
+        assertEquals(at("2026-12-21T04:45"), planned.nextOtherEventAt(early, PARIS))
+        assertEquals(1, planned.upcomingAlarm(at("2026-12-21T04:45"))?.id)
+        assertNull(planned.nextOtherEventAt(at("2026-12-21T04:45"), PARIS))
+        assertEquals(planned, planned.advance(at("2026-12-21T04:45"), PARIS).state)
+        assertNull("it rings", planned.upcomingAlarm(at("2026-12-21T06:45")))
+    }
+
+    @Test
+    fun onlyTheNextAlarm_isAnnouncedAndOnlyIfItRepeats() {
+        assertNull(AppState().saveAlarm(alarm, now, PARIS).upcomingAlarm(now))
+        val withOnce = planned.saveAlarm(alarm.copy(minute = 30), now, PARIS)
+        assertNull(withOnce.upcomingAlarm(now))
+        val later = withOnce.advance(at("2026-12-21T06:30"), PARIS).state
+        assertEquals(1, later.upcomingAlarm(at("2026-12-21T06:30"))?.id)
+
+        val snoozed = later.snooze(2, at("2026-12-21T06:31"))
+        assertNull(snoozed.upcomingAlarm(at("2026-12-21T06:31")))
+    }
+
+    @Test
+    fun ringSkippedFromItsNotification_canBeUndoneUntilItsTime() {
+        val skipped = planned.skipFromNotice(1, now, PARIS)
+        assertEquals(at("2026-12-25T06:45"), skipped.nextAlarmAt)
+        assertEquals(1, skipped.noticedSkip(now, PARIS)?.id)
+        assertNull(skipped.upcomingAlarm(now))
+        assertEquals(at("2026-12-21T06:45"), skipped.nextOtherEventAt(now, PARIS))
+        assertEquals(skipped, skipped.advance(at("2026-12-21T06:44"), PARIS).state)
+
+        assertEquals(planned, skipped.undoNoticedSkip(now, PARIS))
+
+        val over = skipped.advance(at("2026-12-21T06:45"), PARIS).state
+        assertNull(over.skipNotice)
+        assertFalse(over.isRinging)
+        assertEquals(over, over.undoNoticedSkip(at("2026-12-21T06:45"), PARIS))
+    }
+
+    @Test
+    fun notificationOutOfDate_skipsNothing() {
+        assertEquals(planned, planned.skipFromNotice(1, early, PARIS))
+        val rung = planned.advance(at("2026-12-21T06:45"), PARIS).state
+        assertEquals(rung, rung.skipFromNotice(1, at("2026-12-21T06:45"), PARIS))
+    }
+
+    @Test
+    fun ringSkippedInTheApp_hasNoNotification() {
+        val skipped = planned.skipAlarm(1, now, PARIS)
+        assertNull(skipped.noticedSkip(now, PARIS))
+        assertNull(skipped.upcomingAlarm(now))
+    }
+
     private val reminder = Alarm(hour = 9, label = "Dentist", date = LocalDate.of(2026, 12, 28))
     private val reminded = AppState().saveAlarm(reminder, now, PARIS)
 

@@ -9,6 +9,7 @@
 - Erinnerungen: Sie klingeln einmal am gewählten Datum und stehen über den Weckern.
 - Ein Wecker, der sich wiederholt, lässt sich pausieren, zum Beispiel im Urlaub. Am gewählten Tag schaltet er sich von selbst wieder ein.
 - Ein Wecker, der sich wiederholt, kann nur das nächste Klingeln auslassen, mit der Schaltfläche „Einmal aussetzen“ auf seiner Karte. Beim Mal darauf klingelt er wieder.
+- Zwei Stunden vor einem Wecker, der sich wiederholt, lässt er sich über eine Benachrichtigung dieses Mal aussetzen.
 
 ## 0.3.0 - 2026-12-25
 
