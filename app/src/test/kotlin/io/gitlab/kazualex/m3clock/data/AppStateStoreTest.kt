@@ -107,7 +107,7 @@ class AppStateStoreTest {
     fun days_areSaved() = runTest {
         val day = LocalDate.of(2027, 1, 4)
         val alarms = listOf(
-            Alarm(id = 1, days = setOf(DayOfWeek.MONDAY), pausedUntil = day),
+            Alarm(id = 1, days = setOf(DayOfWeek.MONDAY), pausedUntil = day, skippedAt = 1_800_000_000_000),
             Alarm(id = 2, date = day)
         )
         val output = ByteArrayOutputStream()

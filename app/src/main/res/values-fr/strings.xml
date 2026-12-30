@@ -107,6 +107,14 @@
     <string name="resume_now">Reprendre</string>
     <string name="resume_alarm">Reprendre %1$s</string>
     <string name="back_on">Reprise %1$s</string>
+    <string name="skip_once">Sauter 1 fois</string>
+    <string name="skip_once_named">Sauter une fois\u00a0: %1$s, %2$s à %3$s</string>
+    <string name="skip_only_next">Sauter seulement la prochaine</string>
+    <string name="day_at_time">%1$s à %2$s</string>
+    <string name="skips_day">Saute %1$s</string>
+    <string name="skips_day_back">Saute %1$s, reprise %2$s</string>
+    <string name="next_skipped">Prochaine sautée. Reprise %1$s</string>
+    <string name="ring_anyway">Sonner quand même\u00a0: %1$s</string>
     <string name="new_reminder">Nouveau rappel</string>
     <string name="edit_reminder">Modifier</string>
     <string name="delete_reminder">Supprimer le rappel</string>

@@ -22,6 +22,8 @@ data class Alarm(
     /** The first day it can ring again, for an alarm that repeats. */
     @Serializable(with = DaySerializer::class)
     val pausedUntil: LocalDate? = null,
+    /** When the only ring that the pause is for would have been, if it skips one. In epoch milliseconds. */
+    val skippedAt: Long? = null,
     /** The only day it rings, for a reminder. */
     @Serializable(with = DaySerializer::class)
     val date: LocalDate? = null,
@@ -36,7 +38,32 @@ data class Alarm(
     /** An alarm that rings once is turned off instead. */
     val canPause get() = days.isNotEmpty()
 
-    fun isPausedAt(now: Long, zone: ZoneId) = canPause && pausedUntil != null && dayAt(now, zone) < pausedUntil
+    /** Until the day it can ring again. A pause that skips one ring is already over at the time of that ring. */
+    fun isPausedAt(now: Long, zone: ZoneId) = canPause && pausedUntil != null && dayAt(now, zone) < pausedUntil &&
+        (skippedAt == null || skippedAt > now)
+
+    /** Paused for its next ring only. */
+    fun isSkippingAt(now: Long, zone: ZoneId) = skippedAt != null && isPausedAt(now, zone)
+
+    /** Without a day, it is no longer paused. */
+    fun withPause(until: LocalDate?) = copy(pausedUntil = until, skippedAt = null)
+
+    /** Does not ring the next time. Another pause gives way to this one. */
+    fun skippingNext(now: Long, zone: ZoneId): Alarm {
+        val next = withPause(null).nextAfter(now, zone)
+        if (!canPause || next == null) return this
+        return copy(pausedUntil = dayAt(next, zone).plusDays(1), skippedAt = next)
+    }
+
+    /**
+     * Forgets a pause that is over, and moves a skip to what is now the next ring: the time, the days or the time
+     * zone may have changed since it was chosen.
+     */
+    fun withFreshPause(now: Long, zone: ZoneId) = when {
+        !isPausedAt(now, zone) -> withPause(null)
+        skippedAt != null -> skippingNext(now, zone)
+        else -> this
+    }
 
     /** The first time this alarm rings strictly after [now]. Null for a reminder of the past. */
     fun nextAfter(now: Long, zone: ZoneId): Long? {

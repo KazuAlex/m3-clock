@@ -102,6 +102,14 @@
     <string name="resume_now">Jetzt fortsetzen</string>
     <string name="resume_alarm">%1$s fortsetzen</string>
     <string name="back_on">Wieder ab %1$s</string>
+    <string name="skip_once">Einmal aussetzen</string>
+    <string name="skip_once_named">Einmal aussetzen: %1$s, %2$s um %3$s</string>
+    <string name="skip_only_next">Nur den nächsten aussetzen</string>
+    <string name="day_at_time">%1$s um %2$s</string>
+    <string name="skips_day">Fällt %1$s aus</string>
+    <string name="skips_day_back">Fällt %1$s aus, wieder ab %2$s</string>
+    <string name="next_skipped">Der nächste fällt aus. Klingelt wieder %1$s</string>
+    <string name="ring_anyway">Trotzdem klingeln: %1$s</string>
     <string name="new_reminder">Neue Erinnerung</string>
     <string name="edit_reminder">Erinnerung bearbeiten</string>
     <string name="delete_reminder">Erinnerung löschen</string>

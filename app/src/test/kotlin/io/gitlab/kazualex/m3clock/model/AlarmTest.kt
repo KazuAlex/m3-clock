@@ -270,6 +270,92 @@ class AlarmTest {
         assertEquals(0, weekly.skippedBetween(today.plusDays(1), today.plusDays(4)))
     }
 
+    private val skipped = AppState().saveAlarm(weekly, now, PARIS).skipAlarm(1, now, PARIS)
+
+    @Test
+    fun skippedAlarm_missesOneRingOnly() {
+        val alarm = skipped.alarms.single()
+        assertEquals(at("2026-12-21T06:45"), alarm.skippedAt)
+        assertEquals(at("2026-12-25T06:45"), alarm.nextAt)
+        assertTrue(alarm.isSkippingAt(at("2026-12-21T06:44"), PARIS))
+        assertEquals(skipped, skipped.advance(at("2026-12-21T06:45"), PARIS).state)
+    }
+
+    @Test
+    fun skippedAlarm_isAsBeforeOnceThatRingIsPast() {
+        val alarm = skipped.alarms.single()
+        val later = at("2026-12-21T06:45")
+        assertFalse(alarm.isPausedAt(later, PARIS))
+        assertFalse(alarm.isSkippingAt(later, PARIS))
+        assertEquals(at("2026-12-25T06:45"), alarm.nextAfter(later, PARIS))
+
+        val rung = skipped.advance(at("2026-12-25T06:45"), PARIS).state
+        assertTrue(rung.isRinging)
+        assertNull(rung.alarms.single().skippedAt)
+        assertNull(rung.alarms.single().pausedUntil)
+    }
+
+    @Test
+    fun skippingAgainLater_skipsTheFollowingRing() {
+        val later = at("2026-12-21T07:00")
+        val alarm = skipped.skipAlarm(1, later, PARIS).alarms.single()
+        assertEquals(at("2026-12-25T06:45"), alarm.skippedAt)
+        assertEquals(at("2026-12-28T06:45"), alarm.nextAt)
+    }
+
+    @Test
+    fun skip_takesThePlaceOfAPauseAndTurnsTheAlarmOn() {
+        assertEquals(skipped, paused.skipAlarm(1, now, PARIS))
+        val off = skipped.setAlarmEnabled(1, false, now, PARIS)
+        assertNull(off.alarms.single().skippedAt)
+        assertEquals(skipped, off.skipAlarm(1, now, PARIS))
+    }
+
+    @Test
+    fun pausingOrResuming_endsTheSkip() {
+        val resumed = skipped.setAlarmEnabled(1, true, now, PARIS).alarms.single()
+        assertNull(resumed.skippedAt)
+        assertEquals(at("2026-12-21T06:45"), resumed.nextAt)
+        assertEquals(paused, skipped.pauseAlarm(1, LocalDate.of(2026, 12, 31), now, PARIS))
+    }
+
+    @Test
+    fun alarmThatRingsOnce_cannotBeSkipped() {
+        val state = AppState().saveAlarm(alarm, now, PARIS)
+        assertEquals(state, state.skipAlarm(1, now, PARIS))
+    }
+
+    @Test
+    fun savedSkip_followsTheNewTimeAndDays() {
+        val alarm = skipped.alarms.single()
+        // 05:00 is already past today: the next ring is the one of Friday.
+        val earlier = skipped.saveAlarm(alarm.copy(hour = 5, minute = 0), now, PARIS).alarms.single()
+        assertEquals(at("2026-12-25T05:00"), earlier.skippedAt)
+        assertEquals(at("2026-12-28T05:00"), earlier.nextAt)
+
+        val once = skipped.saveAlarm(alarm.copy(days = emptySet()), now, PARIS).alarms.single()
+        assertNull(once.skippedAt)
+        assertNull(once.pausedUntil)
+        assertEquals(at("2026-12-21T06:45"), once.nextAt)
+    }
+
+    @Test
+    fun savedAlarm_forgetsASkipThatIsOver() {
+        val later = at("2026-12-21T07:00")
+        val moved = skipped.saveAlarm(skipped.alarms.single().copy(hour = 8), later, PARIS).alarms.single()
+        assertNull(moved.skippedAt)
+        assertNull(moved.pausedUntil)
+        assertEquals(at("2026-12-21T08:45"), moved.nextAt)
+    }
+
+    @Test
+    fun anotherTimeZone_movesTheSkipToTheSameRingThere() {
+        val newYork = ZoneId.of("America/New_York")
+        val alarm = skipped.rescheduled(now, newYork).alarms.single()
+        assertEquals(at("2026-12-21T12:45"), alarm.skippedAt)
+        assertEquals(at("2026-12-25T12:45"), alarm.nextAt)
+    }
+
     private val reminder = Alarm(hour = 9, label = "Dentist", date = LocalDate.of(2026, 12, 28))
     private val reminded = AppState().saveAlarm(reminder, now, PARIS)
 

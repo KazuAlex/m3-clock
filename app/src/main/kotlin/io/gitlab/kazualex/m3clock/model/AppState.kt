@@ -51,7 +51,7 @@ data class AppState(
 
     fun saveAlarm(alarm: Alarm, now: Long, zone: ZoneId): AppState {
         val id = if (alarm.id == Alarm.NEW_ID) newAlarmId() else alarm.id
-        val saved = alarm.copy(id = id, pausedUntil = alarm.pausedUntil.takeIf { alarm.canPause }).turnedOn(now, zone)
+        val saved = alarm.copy(id = id).withFreshPause(now, zone).turnedOn(now, zone)
         return copy(alarms = (alarms.filter { it.id != id } + saved).sortedBy { it.hour * 60 + it.minute })
     }
 
@@ -64,15 +64,20 @@ data class AppState(
         alarms = alarms.map {
             when {
                 it.id != id -> it
-                enabled -> it.copy(pausedUntil = null).turnedOn(now, zone)
-                else -> it.copy(enabled = false, pausedUntil = null, nextAt = null)
+                enabled -> it.withPause(null).turnedOn(now, zone)
+                else -> it.withPause(null).copy(enabled = false, nextAt = null)
             }
         }
     )
 
     /** Silences an alarm that repeats until this day. Without one, it is no longer paused. */
     fun pauseAlarm(id: Int, until: LocalDate?, now: Long, zone: ZoneId) = copy(
-        alarms = alarms.map { if (it.id == id) it.copy(pausedUntil = until).turnedOn(now, zone) else it }
+        alarms = alarms.map { if (it.id == id) it.withPause(until).turnedOn(now, zone) else it }
+    )
+
+    /** Silences the next ring of an alarm that repeats, and only that one. Another pause gives way to it. */
+    fun skipAlarm(id: Int, now: Long, zone: ZoneId) = copy(
+        alarms = alarms.map { if (it.id == id && it.canPause) it.skippingNext(now, zone).turnedOn(now, zone) else it }
     )
 
     /** A reminder of the past remains off. */
@@ -145,7 +150,7 @@ data class AppState(
                 // Even in the past, to ring late or to be reported as missed.
                 it.date != null -> it.copy(nextAt = it.timeOn(it.date, zone))
 
-                else -> it.copy(nextAt = it.nextAfter(now, zone))
+                else -> it.withFreshPause(now, zone).run { copy(nextAt = nextAfter(now, zone)) }
             }
         }
     ).withBedtime(bedtime, now, zone)

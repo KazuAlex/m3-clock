@@ -45,7 +45,7 @@ fun AppState.advance(now: Long, zone: ZoneId): Advanced {
         when {
             it !in due -> it
             it.days.isEmpty() -> it.copy(enabled = false, nextAt = null)
-            else -> it.copy(pausedUntil = null).run { copy(nextAt = nextAfter(now, zone)) }
+            else -> it.withPause(null).run { copy(nextAt = nextAfter(now, zone)) }
         }
     }
 

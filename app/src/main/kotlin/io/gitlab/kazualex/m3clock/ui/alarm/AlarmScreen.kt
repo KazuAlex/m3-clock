@@ -6,14 +6,18 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
@@ -24,16 +28,19 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -41,7 +48,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.ActiveAlarm
 import io.gitlab.kazualex.m3clock.model.Alarm
@@ -52,6 +61,8 @@ import io.gitlab.kazualex.m3clock.model.dayAt
 import io.gitlab.kazualex.m3clock.ui.clockTime
 import io.gitlab.kazualex.m3clock.ui.components.ColumnsUpTo
 import io.gitlab.kazualex.m3clock.ui.components.currentMillis
+import io.gitlab.kazualex.m3clock.ui.dayAfterWord
+import io.gitlab.kazualex.m3clock.ui.dayInSentence
 import io.gitlab.kazualex.m3clock.ui.icon
 import io.gitlab.kazualex.m3clock.ui.nameOf
 import io.gitlab.kazualex.m3clock.ui.nameRes
@@ -60,6 +71,7 @@ import io.gitlab.kazualex.m3clock.ui.shortDateInSentence
 import io.gitlab.kazualex.m3clock.ui.span
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
 import io.gitlab.kazualex.m3clock.ui.time
+import io.gitlab.kazualex.m3clock.ui.weekdayInSentence
 import io.gitlab.kazualex.m3clock.ui.windowLayout
 import java.time.DayOfWeek
 import java.time.ZoneId
@@ -71,6 +83,7 @@ fun AlarmScreen(
     onFixPermission: (AlarmPermission) -> Unit,
     onEdit: (Alarm) -> Unit,
     onEnable: (Alarm, isEnabled: Boolean) -> Unit,
+    onSkip: (Alarm) -> Unit,
     onDismissSnooze: (ActiveAlarm) -> Unit,
     modifier: Modifier = Modifier,
     selectedId: Int? = null
@@ -117,10 +130,11 @@ fun AlarmScreen(
             items(state.alarms.filterNot { it.isReminder }, key = { it.id }) { alarm ->
                 AlarmCard(
                     alarm = alarm,
-                    backAt = alarm.nextAt.takeIf { alarm.isPausedAt(now, ZoneId.systemDefault()) },
+                    now = now,
                     isSelected = alarm.id == selectedId,
                     onEdit = { onEdit(alarm) },
                     onEnable = { onEnable(alarm, it) },
+                    onSkip = { onSkip(alarm) },
                     modifier = Modifier.animateItem()
                 )
             }
@@ -195,33 +209,46 @@ private fun ActionCard(
     }
 }
 
-/** With [backAt], the alarm is paused until then. */
+/** An alarm that is paused or skips a ring shows when it is back, and the button that ends this. */
 @Composable
 private fun AlarmCard(
     alarm: Alarm,
-    backAt: Long?,
+    now: Long,
     isSelected: Boolean,
     onEdit: () -> Unit,
     onEnable: (Boolean) -> Unit,
+    onSkip: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val zone = ZoneId.systemDefault()
     val name = context.nameOf(alarm)
-    val isActive = alarm.enabled && backAt == null
+    val backAt = alarm.nextAt.takeIf { alarm.isPausedAt(now, zone) }
+    val skipped = alarm.skippedAt.takeIf { backAt != null }
+    val colors = MaterialTheme.colorScheme
     val color by animateColorAsState(
-        MaterialTheme.colorScheme.run { if (isActive) primaryContainer else surfaceContainerHigh }
+        when {
+            skipped != null -> colors.secondaryContainer
+            alarm.enabled && backAt == null -> colors.primaryContainer
+            else -> colors.surfaceContainerHigh
+        }
     )
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(28.dp),
         color = color,
-        contentColor = MaterialTheme.colorScheme.run { if (isActive) onPrimaryContainer else onSurfaceVariant },
-        border = if (isSelected) BorderStroke(3.dp, MaterialTheme.colorScheme.primary) else null
+        contentColor = when {
+            skipped != null -> colors.onSecondaryContainer
+            alarm.enabled && backAt == null -> colors.onPrimaryContainer
+            else -> colors.onSurfaceVariant
+        },
+        border = if (isSelected) BorderStroke(3.dp, colors.primary) else null
     ) {
         val editLabel = stringResource(R.string.edit_alarm_named, name, alarm.time)
         Row(
             modifier = Modifier
                 .clickable(onClickLabel = editLabel, onClick = onEdit)
+                .height(IntrinsicSize.Min)
                 .padding(start = 24.dp, end = 20.dp, top = 16.dp, bottom = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -231,7 +258,7 @@ private fun AlarmCard(
                 Text(alarm.time, style = MaterialTheme.typography.displayLarge, maxLines = 1)
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     if (backAt != null) {
-                        PauseLabel(backAt)
+                        HoldLabel(backAt, skipped, now)
                     } else {
                         Text(
                             text = context.repeatText(alarm.days, LocalConfiguration.current.locales[0]),
@@ -243,34 +270,83 @@ private fun AlarmCard(
                 }
             }
             if (backAt != null) {
-                val resumeLabel = stringResource(R.string.resume_alarm, name)
+                val label = stringResource(if (skipped != null) R.string.ring_anyway else R.string.resume_alarm, name)
                 FilledTonalButton(
                     onClick = { onEnable(true) },
+                    colors = if (skipped != null) {
+                        ButtonDefaults.filledTonalButtonColors(colors.surface, colors.onSurface)
+                    } else {
+                        ButtonDefaults.filledTonalButtonColors()
+                    },
                     contentPadding = PaddingValues(horizontal = 20.dp),
-                    modifier = Modifier.semantics { contentDescription = resumeLabel }
+                    modifier = Modifier.semantics { contentDescription = label }
                 ) {
-                    Text(stringResource(R.string.resume))
+                    Text(stringResource(if (skipped != null) R.string.undo else R.string.resume))
                 }
             } else {
-                val switchLabel = stringResource(R.string.turn_on_alarm, name)
-                Switch(
-                    checked = alarm.enabled,
-                    onCheckedChange = onEnable,
-                    modifier = Modifier.semantics { contentDescription = switchLabel }
-                )
+                Column(
+                    modifier = Modifier.fillMaxHeight(),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.End
+                ) {
+                    val switchLabel = stringResource(R.string.turn_on_alarm, name)
+                    Switch(
+                        checked = alarm.enabled,
+                        onCheckedChange = onEnable,
+                        modifier = Modifier.semantics { contentDescription = switchLabel }
+                    )
+                    if (alarm.enabled && alarm.canPause) SkipButton(alarm, name, now, onSkip)
+                }
             }
         }
     }
 }
 
+/** Under the switch, in the corner of the card. */
 @Composable
-private fun PauseLabel(backAt: Long) {
+private fun SkipButton(alarm: Alarm, name: String, now: Long, onClick: () -> Unit) {
     val zone = ZoneId.systemDefault()
-    val today = dayAt(currentMillis(), zone)
-    val day = shortDateInSentence(dayAt(backAt, zone), today, LocalConfiguration.current.locales[0])
+    val day = LocalContext.current.dayInSentence(dayAt(alarm.nextAt ?: now, zone), dayAt(now, zone))
+    val label = stringResource(R.string.skip_once_named, name, day, alarm.time)
+    TextButton(
+        onClick = onClick,
+        colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current),
+        contentPadding = PaddingValues(start = 8.dp, end = 12.dp),
+        modifier = Modifier
+            .overflow(12.dp)
+            .height(48.dp)
+            .semantics { contentDescription = label }
+    ) {
+        Icon(painterResource(R.drawable.ic_skip_next), null, Modifier.size(20.dp))
+        Spacer(Modifier.width(4.dp))
+        Text(stringResource(R.string.skip_once), maxLines = 1)
+    }
+}
+
+/** Lets a button go this far over the padding at the end and at the bottom of what holds it. */
+private fun Modifier.overflow(size: Dp) = layout { measurable, constraints ->
+    val extra = size.roundToPx()
+    val placeable = measurable.measure(constraints.offset(extra, extra))
+    layout(placeable.width - extra, placeable.height - extra) { placeable.placeRelative(0, 0) }
+}
+
+/** "Back Mon, Jan 4" for an alarm that is paused, "Skips today, back tomorrow" when it [skipped] only one ring. */
+@Composable
+private fun HoldLabel(backAt: Long, skipped: Long?, now: Long) {
+    val context = LocalContext.current
+    val zone = ZoneId.systemDefault()
+    val today = dayAt(now, zone)
+    val back = dayAt(backAt, zone)
+    val text = if (skipped != null) {
+        val day = context.weekdayInSentence(dayAt(skipped, zone), today)
+        stringResource(R.string.skips_day_back, day, context.dayAfterWord(back, today))
+    } else {
+        stringResource(R.string.back_on, shortDateInSentence(back, today, LocalConfiguration.current.locales[0]))
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(painterResource(R.drawable.ic_pause_outline), null, Modifier.size(18.dp))
-        Text(stringResource(R.string.back_on, day), style = MaterialTheme.typography.bodyMedium)
+        val icon = if (skipped != null) R.drawable.ic_skip_next else R.drawable.ic_pause_outline
+        Icon(painterResource(icon), null, Modifier.size(18.dp))
+        Text(text, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -296,6 +372,7 @@ private fun AlarmPreview() {
                 onFixPermission = {},
                 onEdit = {},
                 onEnable = { _, _ -> },
+                onSkip = {},
                 onDismissSnooze = {}
             )
         }

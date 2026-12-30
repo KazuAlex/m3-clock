@@ -107,6 +107,14 @@
     <string name="resume_now">Retomar agora</string>
     <string name="resume_alarm">Retomar %1$s</string>
     <string name="back_on">Volta %1$s</string>
+    <string name="skip_once">Ignorar uma vez</string>
+    <string name="skip_once_named">Ignorar uma vez: %1$s, %2$s às %3$s</string>
+    <string name="skip_only_next">Ignorar só o próximo</string>
+    <string name="day_at_time">%1$s às %2$s</string>
+    <string name="skips_day">Não toca %1$s</string>
+    <string name="skips_day_back">Não toca %1$s, volta %2$s</string>
+    <string name="next_skipped">Próximo ignorado. Volta a tocar %1$s</string>
+    <string name="ring_anyway">Tocar mesmo assim: %1$s</string>
     <string name="new_reminder">Novo lembrete</string>
     <string name="edit_reminder">Editar lembrete</string>
     <string name="delete_reminder">Eliminar lembrete</string>

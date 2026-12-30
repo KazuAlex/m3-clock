@@ -107,6 +107,14 @@
     <string name="resume_now">Reanudar ya</string>
     <string name="resume_alarm">Reanudar %1$s</string>
     <string name="back_on">Vuelve: %1$s</string>
+    <string name="skip_once">Omitir una vez</string>
+    <string name="skip_once_named">Omitir una vez: %1$s, %2$s a las %3$s</string>
+    <string name="skip_only_next">Omitir solo la próxima</string>
+    <string name="day_at_time">%1$s a las %2$s</string>
+    <string name="skips_day">No suena %1$s</string>
+    <string name="skips_day_back">No suena %1$s, vuelve %2$s</string>
+    <string name="next_skipped">Próxima omitida. Volverá a sonar %1$s</string>
+    <string name="ring_anyway">Sonar igualmente: %1$s</string>
     <string name="new_reminder">Nuevo recordatorio</string>
     <string name="edit_reminder">Editar recordatorio</string>
     <string name="delete_reminder">Eliminar recordatorio</string>

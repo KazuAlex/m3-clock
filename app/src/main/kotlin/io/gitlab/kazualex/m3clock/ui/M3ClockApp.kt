@@ -129,18 +129,34 @@ fun M3ClockApp(
     }
     fun offerUndo(message: String, undo: StateChange) =
         offer(message, resources.getString(R.string.undo)) { onChange(undo) }
+    fun skippedText(alarm: Alarm): String {
+        val now = System.currentTimeMillis()
+        val zone = ZoneId.systemDefault()
+        val back = alarm.skippingNext(now, zone).nextAfter(now, zone) ?: now
+        return resources.getString(R.string.next_skipped, context.dayInSentence(dayAt(back, zone), dayAt(now, zone)))
+    }
+
     fun sayWhenRinging(alarm: Alarm) {
         val now = System.currentTimeMillis()
         val zone = ZoneId.systemDefault()
-        val next = alarm.nextAfter(now, zone) ?: return
+        // As it is saved.
+        val saved = alarm.withFreshPause(now, zone)
+        val next = saved.nextAfter(now, zone) ?: return
         val day = context.dayInSentence(dayAt(next, zone), dayAt(now, zone))
         say(
             when {
-                alarm.isReminder -> resources.getString(R.string.reminder_set_for, day, alarm.time)
-                alarm.isPausedAt(now, zone) -> resources.getString(R.string.paused_until, day)
+                saved.isReminder -> resources.getString(R.string.reminder_set_for, day, saved.time)
+                saved.isSkippingAt(now, zone) -> resources.getString(R.string.next_skipped, day)
+                saved.isPausedAt(now, zone) -> resources.getString(R.string.paused_until, day)
                 else -> resources.getString(R.string.alarm_set_for, context.span(next - now))
             }
         )
+    }
+
+    /** Undoing it leaves the alarm on, even when it was off before a pause was offered instead. */
+    fun skip(alarm: Alarm) {
+        onChange { now, zone -> skipAlarm(alarm.id, now, zone) }
+        offerUndo(skippedText(alarm)) { now, zone -> setAlarmEnabled(alarm.id, true, now, zone) }
     }
 
     val askNotifications = rememberNotificationRequest()
@@ -168,7 +184,7 @@ fun M3ClockApp(
                 edit(alarm)
             } else if (isEnabled) {
                 askNotifications()
-                sayWhenRinging(alarm.copy(pausedUntil = null))
+                sayWhenRinging(alarm.withPause(null))
             } else if (alarm.canPause) {
                 offer(resources.getString(R.string.alarm_off), resources.getString(R.string.pause_instead)) {
                     pausingId = alarm.id
@@ -177,6 +193,7 @@ fun M3ClockApp(
                 snackbar.currentSnackbarData?.dismiss()
             }
         },
+        onSkip = ::skip,
         onAddCity = { screen = Screen.AddCity },
         onRemoveCity = { city ->
             val index = state.cities.indexOf(city.id)
@@ -279,8 +296,9 @@ fun M3ClockApp(
                 alarm = alarm,
                 onPause = { until ->
                     onChange { now, zone -> pauseAlarm(alarm.id, until, now, zone) }
-                    sayWhenRinging(alarm.copy(pausedUntil = until))
+                    sayWhenRinging(alarm.withPause(until))
                 },
+                onSkip = { skip(alarm) },
                 onDismiss = { pausingId = null }
             )
         }
@@ -513,7 +531,7 @@ private fun HomePreview() {
             state = AppState(),
             currentTab = Tab.Alarm,
             onSelectTab = {},
-            events = HomeEvents({}, {}, {}, {}, { _, _ -> }, {}, {}, {}),
+            events = HomeEvents({}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}),
             snackbarHost = {}
         )
     }

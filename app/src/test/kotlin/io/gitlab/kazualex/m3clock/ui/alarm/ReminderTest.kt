@@ -86,6 +86,7 @@ class ReminderTest {
                     onFixPermission = {},
                     onEdit = {},
                     onEnable = { _, _ -> },
+                    onSkip = {},
                     onDismissSnooze = {}
                 )
             }

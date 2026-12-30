@@ -42,6 +42,7 @@ internal class HomeEvents(
     val onOpenSettings: () -> Unit,
     val onEdit: (Alarm) -> Unit,
     val onEnable: (Alarm, isEnabled: Boolean) -> Unit,
+    val onSkip: (Alarm) -> Unit,
     val onAddCity: () -> Unit,
     val onRemoveCity: (City) -> Unit,
     val onRemoveTimer: (CountdownTimer) -> Unit
@@ -75,6 +76,7 @@ internal fun Alarms(state: AppState, events: HomeEvents, modifier: Modifier = Mo
         onFixPermission = { context.startActivity(it.settings(context)) },
         onEdit = events.onEdit,
         onEnable = events.onEnable,
+        onSkip = events.onSkip,
         onDismissSnooze = { active ->
             if (active.alarm.challenge.type == ChallengeType.None) {
                 events.onChange { _, _ -> dismiss(active.alarm.id) }

@@ -103,6 +103,14 @@
     <string name="resume_now">Resume now</string>
     <string name="resume_alarm">Resume %1$s</string>
     <string name="back_on">Back %1$s</string>
+    <string name="skip_once">Skip once</string>
+    <string name="skip_once_named">Skip once: %1$s, %2$s at %3$s</string>
+    <string name="skip_only_next">Skip only the next one</string>
+    <string name="day_at_time">%1$s at %2$s</string>
+    <string name="skips_day">Skips %1$s</string>
+    <string name="skips_day_back">Skips %1$s, back %2$s</string>
+    <string name="next_skipped">Next one skipped. Rings again %1$s</string>
+    <string name="ring_anyway">Ring anyway: %1$s</string>
     <string name="new_reminder">New reminder</string>
     <string name="edit_reminder">Edit reminder</string>
     <string name="delete_reminder">Delete reminder</string>

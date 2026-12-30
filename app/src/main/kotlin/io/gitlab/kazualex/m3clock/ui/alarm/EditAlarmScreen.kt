@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -81,6 +82,7 @@ import io.gitlab.kazualex.m3clock.ui.sound.AlertScreen
 import io.gitlab.kazualex.m3clock.ui.sound.alertText
 import io.gitlab.kazualex.m3clock.ui.sound.icon
 import io.gitlab.kazualex.m3clock.ui.theme.M3ClockTheme
+import io.gitlab.kazualex.m3clock.ui.weekdayInSentence
 import io.gitlab.kazualex.m3clock.ui.windowLayout
 import java.time.ZoneId
 import kotlinx.serialization.json.Json
@@ -180,7 +182,8 @@ fun EditAlarmScreen(
 
         EditPart.Pause -> PauseSheet(
             alarm = draft,
-            onPause = { onChange(draft.copy(pausedUntil = it)) },
+            onPause = { onChange(draft.withPause(it)) },
+            onSkip = { onChange(draft.skippingNext(System.currentTimeMillis(), ZoneId.systemDefault())) },
             onDismiss = { part = EditPart.None }
         )
 
@@ -398,24 +401,30 @@ private fun ColumnScope.AlarmOptions(
     }
 }
 
-/** Tells when the alarm rings again, if it is paused. */
+/** Tells when the alarm rings again if it is paused, or the day of the ring it skips. */
 @Composable
 private fun PauseButton(draft: Alarm, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val now = currentMillis()
     val zone = ZoneId.systemDefault()
-    val back = draft.takeIf { it.isPausedAt(now, zone) }?.nextAfter(now, zone)
-        ?.let { shortDate(dayAt(it, zone), dayAt(now, zone), LocalConfiguration.current.locales[0]) }
+    val today = dayAt(now, zone)
+    // As it would be saved: the ring to skip follows the time and the days being chosen.
+    val saved = draft.withFreshPause(now, zone)
+    val skips = saved.skippedAt
+        ?.let { stringResource(R.string.skips_day, LocalContext.current.weekdayInSentence(dayAt(it, zone), today)) }
+    val back = saved.takeIf { it.pausedUntil != null && skips == null }?.nextAfter(now, zone)
+        ?.let { shortDate(dayAt(it, zone), today, LocalConfiguration.current.locales[0]) }
     val description = listOfNotNull(
         stringResource(R.string.pause_alarm),
-        back?.let { stringResource(R.string.back_on, it) }
+        skips ?: back?.let { stringResource(R.string.back_on, it) }
     ).joinToString()
+    val isPaused = skips != null || back != null
     BigButton(
         onClick = onClick,
         height = 56.dp,
-        color = MaterialTheme.colorScheme.run { if (back == null) secondaryContainer else tertiaryContainer },
+        color = MaterialTheme.colorScheme.run { if (isPaused) tertiaryContainer else secondaryContainer },
         modifier = modifier.semantics { contentDescription = description }
     ) {
-        val text = back ?: stringResource(R.string.pause)
+        val text = skips ?: back ?: stringResource(R.string.pause)
         IconAndText(R.drawable.ic_pause_outline, text, MaterialTheme.typography.titleMedium, iconSize = 24.dp)
     }
 }

@@ -8,6 +8,7 @@
 
 - Lembretes: tocam uma única vez, na data escolhida, e ficam acima dos alarmes.
 - Um alarme que se repete pode ser pausado, nas férias, por exemplo. Ele volta sozinho no dia escolhido.
+- Um alarme que se repete pode ignorar só o próximo toque, com o botão "Ignorar uma vez" do cartão dele. Ele volta a tocar na vez seguinte.
 
 ## 0.3.0 - 2026-12-25
 

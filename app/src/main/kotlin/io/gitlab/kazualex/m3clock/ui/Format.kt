@@ -62,13 +62,23 @@ fun Context.dayText(day: LocalDate, today: LocalDate): String = when (day) {
 }
 
 /** "tomorrow", or "Mon, Jan 4" with what has to come before a date in the language, like "le" in French. */
-fun Context.dayInSentence(day: LocalDate, today: LocalDate): String {
-    val locale = resources.configuration.locales[0]
-    return when (day) {
-        today -> getString(R.string.today_in_sentence)
-        today.plusDays(1) -> getString(R.string.tomorrow_in_sentence)
-        else -> getString(R.string.on_day, shortDateInSentence(day, today, locale))
-    }
+fun Context.dayInSentence(day: LocalDate, today: LocalDate): String =
+    closeDay(day, today) ?: getString(R.string.on_day, bareDate(day, today))
+
+/** "tomorrow", or "Mon, Jan 4" alone: after a word that does without "le" in French, like "reprise". */
+fun Context.dayAfterWord(day: LocalDate, today: LocalDate): String = closeDay(day, today) ?: bareDate(day, today)
+
+/** "tomorrow", or "Mon": enough for a day of the coming week. */
+fun Context.weekdayInSentence(day: LocalDate, today: LocalDate): String =
+    closeDay(day, today) ?: day.dayOfWeek.getDisplayName(TextStyle.SHORT, resources.configuration.locales[0])
+
+private fun Context.bareDate(day: LocalDate, today: LocalDate) =
+    shortDateInSentence(day, today, resources.configuration.locales[0])
+
+private fun Context.closeDay(day: LocalDate, today: LocalDate) = when (day) {
+    today -> getString(R.string.today_in_sentence)
+    today.plusDays(1) -> getString(R.string.tomorrow_in_sentence)
+    else -> null
 }
 
 /** "8 h" or "7 h 30", from minutes. */

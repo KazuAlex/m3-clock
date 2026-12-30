@@ -4,6 +4,8 @@ package io.gitlab.kazualex.m3clock.ui.alarm
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3clock.R
 import io.gitlab.kazualex.m3clock.model.Alarm
 import io.gitlab.kazualex.m3clock.model.dayAt
+import io.gitlab.kazualex.m3clock.ui.capitalized
 import io.gitlab.kazualex.m3clock.ui.components.BigButton
 import io.gitlab.kazualex.m3clock.ui.components.CalendarCard
 import io.gitlab.kazualex.m3clock.ui.components.Sheet
@@ -44,9 +47,18 @@ import java.time.temporal.ChronoUnit
 /** The pause that is suggested first, in days. */
 private const val USUAL_PAUSE = 7L
 
-/** Chooses the first day this alarm can ring again. It gives no day to end the pause now. */
+/**
+ * Chooses the first day this alarm can ring again, or to skip its next ring only. It gives no day to end the pause
+ * now.
+ */
 @Composable
-fun PauseSheet(alarm: Alarm, onPause: (LocalDate?) -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+fun PauseSheet(
+    alarm: Alarm,
+    onPause: (LocalDate?) -> Unit,
+    onSkip: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
     val zone = ZoneId.systemDefault()
     val now = currentMillis()
@@ -56,7 +68,9 @@ fun PauseSheet(alarm: Alarm, onPause: (LocalDate?) -> Unit, onDismiss: () -> Uni
     // Not read again: the alarm is already paused while the sheet closes.
     val wasPaused = rememberSaveable { alarm.isPausedAt(now, zone) }
     var chosen by rememberSaveable {
-        mutableStateOf(alarm.pausedUntil?.takeIf { wasPaused } ?: start.plusDays(USUAL_PAUSE))
+        // A skip is not a number of days to start from.
+        val paused = alarm.pausedUntil?.takeIf { wasPaused && alarm.skippedAt == null }
+        mutableStateOf(paused ?: start.plusDays(USUAL_PAUSE))
     }
     // The first day can change while the sheet is open.
     val end = chosen.coerceIn(allowed)
@@ -70,6 +84,20 @@ fun PauseSheet(alarm: Alarm, onPause: (LocalDate?) -> Unit, onDismiss: () -> Uni
         dialogWidth = 440.dp
     ) { close ->
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val next = alarm.withPause(null).nextAfter(now, zone)
+            if (next != null) {
+                SkipNext(
+                    whenText = stringResource(
+                        R.string.day_at_time,
+                        context.dayInSentence(dayAt(next, zone), today),
+                        alarm.time
+                    ),
+                    onClick = {
+                        onSkip()
+                        close()
+                    }
+                )
+            }
             PauseLength(
                 days = ChronoUnit.DAYS.between(start, end).toInt(),
                 onChange = { chosen = start.plusDays(it.toLong()) }
@@ -83,7 +111,7 @@ fun PauseSheet(alarm: Alarm, onPause: (LocalDate?) -> Unit, onDismiss: () -> Uni
                 hint = stringResource(R.string.pause_hint)
             )
             Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
-                val back = alarm.copy(pausedUntil = end).nextAfter(now, zone)?.let { dayAt(it, zone) } ?: end
+                val back = alarm.withPause(end).nextAfter(now, zone)?.let { dayAt(it, zone) } ?: end
                 Text(
                     text = stringResource(R.string.rings_again_on, context.dayInSentence(back, today), alarm.time),
                     style = MaterialTheme.typography.titleMedium
@@ -119,6 +147,32 @@ fun PauseSheet(alarm: Alarm, onPause: (LocalDate?) -> Unit, onDismiss: () -> Uni
                     height = 56.dp,
                     modifier = Modifier.weight(1f)
                 ) { Text(stringResource(R.string.pause), style = MaterialTheme.typography.titleMedium) }
+            }
+        }
+    }
+}
+
+/** The shortest pause, without counting days. */
+@Composable
+private fun SkipNext(whenText: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer
+    ) {
+        Row(
+            modifier = Modifier.heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(painterResource(R.drawable.ic_skip_next), null)
+            Column {
+                Text(stringResource(R.string.skip_only_next), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = whenText.capitalized(LocalConfiguration.current.locales[0]),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             }
         }
     }

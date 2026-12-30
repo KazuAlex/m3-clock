@@ -15,6 +15,7 @@ No ads, no tracking, and no access to the Internet.
 - **Alarms** that show on the lock screen and ring after a restart, even before the phone is unlocked
 - **Reminders** that ring once, on the date you pick
 - **Pause** for an alarm that repeats, until the day you choose
+- **Skip once**, to silence only the next ring of an alarm that repeats
 - **Challenges** to dismiss an alarm: solve sums, or scan a QR code you chose
 - **"Are you awake?"** once an alarm is stopped: without an answer within a minute, it is snoozed
 - **Sound and vibration** for each alarm: the phone's alarm sounds or your own file, rising volume, four vibrations

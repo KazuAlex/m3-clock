@@ -107,6 +107,14 @@
     <string name="resume_now">Riprendi ora</string>
     <string name="resume_alarm">Riprendi %1$s</string>
     <string name="back_on">Riprende %1$s</string>
+    <string name="skip_once">Salta una volta</string>
+    <string name="skip_once_named">Salta una volta: %1$s, %2$s alle %3$s</string>
+    <string name="skip_only_next">Salta solo la prossima</string>
+    <string name="day_at_time">%1$s alle %2$s</string>
+    <string name="skips_day">Salta %1$s</string>
+    <string name="skips_day_back">Salta %1$s, riprende %2$s</string>
+    <string name="next_skipped">Prossima saltata. Suonerà di nuovo %1$s</string>
+    <string name="ring_anyway">Suona comunque: %1$s</string>
     <string name="new_reminder">Nuovo promemoria</string>
     <string name="edit_reminder">Modifica promemoria</string>
     <string name="delete_reminder">Elimina promemoria</string>

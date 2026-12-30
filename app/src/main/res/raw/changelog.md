@@ -8,6 +8,7 @@
 
 - Reminders: they ring once, on the date you pick, and are at the top of the alarms.
 - An alarm that repeats can be paused, during your holidays for example. It turns on again by itself on the day you choose.
+- An alarm that repeats can skip its next ring only, with the "Skip once" button of its card. It rings again the time after.
 
 ## 0.3.0 - 2026-12-25
 
